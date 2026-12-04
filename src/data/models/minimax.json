@@ -12,12 +12,12 @@
   },
   "seo": {
     "title": {
-      "en": "MiniMax-M4: 1M Multimodal Model, 0.3x Access, and Media Limits",
-      "zh": "MiniMax-M4：1M 原生多模态模型、0.3x 入口与媒体边界"
+      "en": "MiniMax-M4: 1M Multimodal Model, 0.3x Access, and Workflows",
+      "zh": "MiniMax-M4：1M 原生多模态模型、0.3x 入口与实战场景"
     },
     "description": {
-      "en": "Use MiniMax-M4 at 0.3x in Floatboat Desktop with 1M context, native image understanding, and streaming tool calls. Review model IDs, API pricing, and separate video paths.",
-      "zh": "在 Floatboat 桌面端以 0.3x 直接使用 MiniMax-M4，支持 1M 上下文、原生识图与流式工具调用；查看准确模型 ID、官方价格及独立视频工作流边界。"
+      "en": "Use MiniMax-M4 at 0.3x in Floatboat Desktop with a 1M context window, native image understanding, adaptive thinking, and multi-step tool workflows.",
+      "zh": "在 Floatboat 桌面端以 0.3x 直接使用 MiniMax-M4，支持 1M 上下文、原生识图、自适应思考与多步工具协作，快速上手长文档、看图改界面与日常研发任务。"
     },
     "keywords": [
       {
@@ -41,11 +41,11 @@
   "hero": {
     "title": {
       "en": "MiniMax-M4: 1M multimodal reasoning at 0.3x.",
-      "zh": "MiniMax-M4：0.3x 价位的 1M 原生多模态推理模型。"
+      "zh": "MiniMax-M4：0.3x 的 1M 原生多模态推理模型。"
     },
     "description": {
-      "en": "Select MiniMax-M4 under More in the Floatboat desktop model picker for long-context coding, screenshot inspection, and tool-driven workflows. Video and speech models such as MiniMax H3 remain on separate media workflows.",
-      "zh": "在 Floatboat 桌面端模型选择器「更多」中直接选用 MiniMax-M4，处理 1M 长上下文编程、截图走查与多轮工具任务；MiniMax H3 等视频和语音模型仍走独立媒体工作流。"
+      "en": "Select MiniMax-M4 under More in the Floatboat desktop model picker for long-context coding, screenshot inspection, and multi-step tool workflows. Video and speech generation remain on dedicated media workflows.",
+      "zh": "在 Floatboat 桌面端模型选择器「更多」中直接选用 MiniMax-M4，处理 1M 长上下文编程、截图走查与多轮工具协作任务；视频和语音制作仍走独立媒体工作流。"
     },
     "prompts": [
       {
@@ -53,7 +53,7 @@
         "zh": "查看这张界面截图并修复页面布局"
       },
       {
-        "en": "Audit a long multi-file repository change at 0.3x",
+        "en": "Review a long multi-file repository change at 0.3x",
         "zh": "以 0.3x 核查跨文件的长上下文代码改动"
       }
     ]
@@ -102,12 +102,12 @@
   ],
   "positioning": {
     "title": {
-      "en": "Built for high-cache, long-horizon multimodal work.",
-      "zh": "面向高缓存命中、长上下文多模态工作而设计。"
+      "en": "Built for long-context, multimodal desktop workflows.",
+      "zh": "面向超长上下文与多模态桌面工作流而设计。"
     },
     "description": {
-      "en": "MiniMax-M4 pairs a 2.74T MoE (66B active) architecture and flat 1M-context API economics with native vision and tool use inside Floatboat, while keeping video generation on separate media routes.",
-      "zh": "MiniMax-M4 将 2.74T MoE（66B 激活）架构、1M 全窗口统一价与原生识图、工具调用结合进 Floatboat 对话入口，同时与视频生成媒体路径保持清晰边界。"
+      "en": "MiniMax-M4 combines a 2.74T MoE (66B active) architecture, a 1M context window, native vision, and multi-step tool execution inside Floatboat Desktop, while keeping video and audio generation on dedicated media workflows.",
+      "zh": "MiniMax-M4 将 2.74T MoE（66B 激活）架构、1M 上下文窗口、原生识图与多步工具执行整合进 Floatboat 桌面端，让日常研发、看图改界面与长资料整理都能在一次会话里闭环完成。"
     },
     "traits": [
       {
@@ -120,22 +120,22 @@
           "zh": "2.74T MoE · 66B 激活"
         },
         "description": {
-          "en": "Sparse attention (MSA2) and SSD-backed KV offloading (MFlashKV) target long-context latency and throughput.",
-          "zh": "通过 MSA2 稀疏注意力与 MFlashKV 缓存卸载优化长上下文延迟与吞吐。"
+          "en": "Sparse attention (MSA2) and SSD-backed KV offloading (MFlashKV) keep long-context reasoning fast and responsive.",
+          "zh": "通过 MSA2 稀疏注意力与 MFlashKV 缓存卸载机制，在长上下文下保持响应速度与吞吐。"
         }
       },
       {
         "label": {
-          "en": "Economics",
-          "zh": "计费经济性"
+          "en": "Long context",
+          "zh": "超长上下文"
         },
         "value": {
-          "en": "0.3x · $0.05/M cached",
-          "zh": "0.3x · 缓存 $0.05/M"
+          "en": "1M tokens · 0.3x",
+          "zh": "1M token · 0.3x"
         },
         "description": {
-          "en": "Flat $0.80 input / $3.10 output / $0.05 cached input per million tokens across the full 1M context window.",
-          "zh": "官方国际站 1M 窗口不分档统一计价：输入 $0.80、输出 $3.10、缓存命中 $0.05（每百万 token）。"
+          "en": "Read entire documentation folders, contracts, or multi-file repositories in a single thread without manual chunking.",
+          "zh": "在单个会话里一次通读整套文档目录、合同条款或跨文件代码库，无需手工拆段喂给模型。"
         }
       },
       {
@@ -158,8 +158,8 @@
           "zh": "媒体能力边界"
         },
         "value": {
-          "en": "Separate video/TTS routes",
-          "zh": "独立视频与语音链路"
+          "en": "Separate video/TTS workflows",
+          "zh": "独立视频与语音工作流"
         },
         "description": {
           "en": "Video generation (MiniMax H3) and speech synthesis remain separate media workflows outside the chat picker.",
@@ -170,12 +170,12 @@
   },
   "lineup": {
     "title": {
-      "en": "MiniMax-M4 live in the picker, plus M3 gateway models.",
-      "zh": "MiniMax-M4 已上线选择器，网关同步保留 M3 系列。"
+      "en": "MiniMax-M4 is live in the Floatboat model picker.",
+      "zh": "MiniMax-M4 已上线 Floatboat 桌面端模型选择器。"
     },
     "description": {
-      "en": "MiniMax-M4 is selectable directly in Floatboat Desktop under More at 0.3x as of December 4, 2026. Earlier M3 text models remain configured on the managed gateway without a dedicated picker entry.",
-      "zh": "截至 2026 年 12 月 4 日，MiniMax-M4 已在 Floatboat 桌面端「更多」菜单中以 0.3x 直接可选；M3 与 M3.1-Flash 保留在网关层配置，未单独放进选择器。"
+      "en": "Open the model selector in Floatboat Desktop, expand More, and pick MiniMax-M4 at 0.3x—no external API key or manual setup required.",
+      "zh": "打开 Floatboat 桌面端模型选择器，展开「更多」菜单即可直接选用 MiniMax-M4（0.3x），无需额外配置 API Key。"
     },
     "items": [
       {
@@ -185,34 +185,18 @@
         },
         "title": "MiniMax-M4",
         "description": {
-          "en": "2.74T MoE (66B active), 1M context, native image input, always-on adaptive thinking, and streaming tool calls.",
-          "zh": "2.74T MoE（66B 激活）、1M 上下文、原生识图、常开自适应思考与流式工具调用。"
+          "en": "2.74T MoE (66B active), 1M context, native image input, always-on adaptive thinking, and multi-step tool execution.",
+          "zh": "2.74T MoE（66B 激活）、1M 上下文、原生识图、常开自适应思考与多步工具协作。"
         },
         "meta": {
-          "en": "0.3x · More menu · Verified Dec 4, 2026",
-          "zh": "0.3x · 「更多」菜单 · 2026-12-04 已实测"
+          "en": "0.3x · More menu",
+          "zh": "0.3x · 「更多」菜单"
         },
         "availability": "picker",
         "source": {
-          "url": "https://platform.minimax.io/docs/pricing/overview",
+          "url": "https://github.com/MiniMax-AI/MiniMax-M4",
           "checkedAt": "2026-12-04"
         }
-      },
-      {
-        "label": {
-          "en": "Gateway text tier",
-          "zh": "网关文本档"
-        },
-        "title": "MiniMax-M3.1-Flash · MiniMax-M3",
-        "description": {
-          "en": "Configured on Floatboat’s MiniMax international gateway for API/gateway routing; not exposed in the desktop picker.",
-          "zh": "已配置在 Floatboat 的 MiniMax 国际站网关通道上，未单独在桌面端模型选择器中展示。"
-        },
-        "meta": {
-          "en": "Gateway configured only",
-          "zh": "仅网关层配置"
-        },
-        "availability": "configured"
       }
     ]
   },
@@ -222,18 +206,18 @@
       "en": "Use Cases for MiniMax Models"
     },
     "description": {
-      "zh": "MiniMax-M4 以 0.3x 价位提供 1M 上下文、原生识图和流式工具调用，适合高频多轮迭代；视频与语音制作仍需切换到独立媒体工作流。",
-      "en": "MiniMax-M4 brings 1M context, native vision, and streaming tool calls to Floatboat Desktop at 0.3x, making it practical for multi-turn verification while keeping video generation on separate media routes."
+      "zh": "MiniMax-M4 以 0.3x 提供 1M 上下文、原生识图和多步工具协作，适合高频多轮迭代；视频与语音制作仍需切换到独立媒体工作流。",
+      "en": "MiniMax-M4 brings 1M context, native vision, and multi-step tool execution to Floatboat Desktop at 0.3x, making it practical for multi-turn iteration while keeping video generation on separate media workflows."
     },
     "items": [
       {
         "title": {
-          "en": "Multi-file coding with heavy prompt caching",
-          "zh": "高缓存命中的跨文件编程迭代"
+          "en": "Multi-file coding and iterative verification",
+          "zh": "跨文件编程与多轮验证迭代"
         },
         "description": {
-          "en": "Long coding sessions repeatedly resend repository context, system rules, and tool schemas. MiniMax-M4’s $0.05/M cached input rate and 0.3x Floatboat multiplier let you run additional test, inspect, and refactor loops over a 1M window before escalating hard failures to a higher-cost flagship.",
-          "zh": "多轮编程会话会反复重发仓库上下文、规则和工具定义。借助 MiniMax-M4 每百万 0.05 美元的缓存读单价与桌面端 0.3x 倍率，团队可以在 1M 窗口内多跑几轮编译、单测和重构验证，把高价旗舰留给真正棘手的疑难故障。"
+          "en": "Routine feature builds, refactoring passes, log analysis, and test-fix loops often take ten or more turns across multiple files. Running those loops on MiniMax-M4 at 0.3x with a 1M context window lets you inspect full repositories, execute real test suites, and refine edge cases thoroughly before escalating stubborn failures to a heavier flagship.",
+          "zh": "日常功能迭代、批量重构、日志排障和单测修复往往需要跨多个文件连续跑上十来轮。在 MiniMax-M4 的 1M 上下文与 0.3x 档位下，你可以完整读取相关代码、运行真实测试并多轮打磨边界情况，把更高档位旗舰留给真正棘手的底层疑难问题。"
         }
       },
       {
@@ -270,22 +254,22 @@
   },
   "capabilities": {
     "title": {
-      "en": "Core verified capabilities in Floatboat Desktop.",
-      "zh": "已在 Floatboat 桌面端实测验证的核心能力。"
+      "en": "Core capabilities in Floatboat Desktop.",
+      "zh": "Floatboat 桌面端可用的核心能力。"
     },
     "description": {
-      "en": "Every capability below was verified against the live MiniMax international API and Floatboat’s managed gateway on December 4, 2026; video generation remains separate.",
-      "zh": "以下能力均已于 2026 年 12 月 4 日通过 MiniMax 国际站与 Floatboat 生产网关实测验证，视频生成仍走独立媒体路径。"
+      "en": "MiniMax-M4 works inside Floatboat’s local workspace for text, code, images, and multi-step tool use; video generation remains on separate media workflows.",
+      "zh": "MiniMax-M4 直接接入 Floatboat 本地工作区，覆盖文本、代码、识图与多步工具执行；视频生成仍由独立媒体工作流承载。"
     },
     "items": [
       {
         "title": {
-          "en": "1M flat-rate context window",
-          "zh": "1M 全窗口统一计价"
+          "en": "1M context window",
+          "zh": "1M 超长上下文窗口"
         },
         "description": {
-          "en": "Standard $0.80 input / $3.10 output / $0.05 cached input pricing holds across the full 1M window with no long-context surcharge.",
-          "zh": "在完整 1M 上下文内保持输入 $0.80、输出 $3.10、缓存 $0.05 的统一单价，不设超长阶梯加价。"
+          "en": "Holds entire project folders, long specifications, and multi-turn tool outputs in one conversation without constant manual trimming.",
+          "zh": "在单个会话中容纳整套项目目录、超长规格文档与多轮工具输出，无需频繁手工截断上下文。"
         }
       },
       {
@@ -304,8 +288,8 @@
           "zh": "常开自适应思考"
         },
         "description": {
-          "en": "Separates reasoning from final answers cleanly via `reasoning_content` and supports tunable effort levels.",
-          "zh": "通过独立的 `reasoning_content` 返回思考过程，不污染正文，并支持按 effort 调节深度。"
+          "en": "Separates reasoning from final answers cleanly and scales deliberation depth to match task complexity.",
+          "zh": "将思考过程与最终结论清晰分离，并根据任务复杂度动态调节推理深度。"
         }
       },
       {
@@ -322,46 +306,46 @@
   },
   "selection": {
     "title": {
-      "en": "When to pick MiniMax-M4 versus other Floatboat models.",
-      "zh": "什么时候选 MiniMax-M4，什么时候换其他模型。"
+      "en": "When to use MiniMax-M4—and when to switch",
+      "zh": "什么时候用 MiniMax-M4，什么时候换别的模型"
     },
     "choose": {
       "title": {
-        "en": "Good fit for MiniMax-M4 (0.3x)",
-        "zh": "适合优先选 MiniMax-M4（0.3x）"
+        "en": "Reach for MiniMax-M4 first when",
+        "zh": "这些任务直接用 MiniMax-M4"
       },
       "items": [
         {
-          "en": "Multi-turn coding or document work with large reusable context and high cache hits.",
-          "zh": "需要大上下文与高频缓存命中的多轮编程或长文档整理。"
+          "en": "You have a large folder of docs, contracts, or code files and want to review everything in one pass without slicing it up.",
+          "zh": "手头有一大堆文档、合同或代码文件，想一次丢给 AI 通读整理，不想反复拆段。"
         },
         {
-          "en": "UI debugging or asset reviews that combine screenshots with file edits.",
-          "zh": "需要结合界面截图与代码修改的前端走查任务。"
+          "en": "You are fixing a broken layout or checking designs from screenshots and want the model to inspect the image and edit files in the same thread.",
+          "zh": "边看截图边改页面或核对设计稿，希望模型直接看懂图里的细节再动手改文件。"
         },
         {
-          "en": "Iterative prototyping where 0.3x economics let you run more verification rounds.",
-          "zh": "希望以 0.3x 成本多跑几轮验证与迭代的日常研发任务。"
+          "en": "You expect ten or more rounds of coding, debugging, or data cleanup and want 0.3x credit usage while you iterate.",
+          "zh": "日常写代码、改 bug、洗数据需要来回跑很多轮，想用 0.3x 省着点把事做完。"
         }
       ]
     },
     "alternative": {
       "title": {
-        "en": "Switch to another model or workflow when",
-        "zh": "这些情况切换其他模型或工作流"
+        "en": "Switch to another option when",
+        "zh": "遇到这些情况，换个模型更顺手"
       },
       "items": [
         {
-          "en": "A stubborn architecture or security bug justifies a 0.8x–4x Claude, GPT, or Gemini flagship.",
-          "zh": "遇到极复杂的底层排障或架构设计，需要 0.8x–4x 档位旗舰模型攻坚。"
+          "en": "You are stuck on a tough architecture decision or subtle production bug where a heavier Claude, GPT, or Gemini flagship is worth the extra credits.",
+          "zh": "卡在非常棘手的架构设计、复杂线上故障或关键决策上，直接切到 Claude、GPT 或 Gemini 高配旗舰。"
         },
         {
-          "en": "Your deliverable is a generated video or audio track (use MiniMax H3 / media workflows).",
-          "zh": "交付物本身是生成视频或音频（应使用 MiniMax H3 等独立媒体工作流）。"
+          "en": "You want to generate finished video or audio clips directly rather than write, code, or analyze images—use a dedicated media workflow for that.",
+          "zh": "你想直接生成视频或配音，而不是写文案、看图或写代码，这类制作请用专门的视频/音频工具。"
         },
         {
-          "en": "You need downloadable open weights today (MiniMax-M4 weights are announced as coming soon).",
-          "zh": "需要当天就能本地部署的开放权重文件（MiniMax-M4 权重尚未正式放出）。"
+          "en": "You only need a quick one-off answer with minimal waiting, where a lightweight fast model feels snappier.",
+          "zh": "只是随手问一两个简单问题、追求秒回，换更轻快的日常模型就行。"
         }
       ]
     }
@@ -393,18 +377,18 @@
         "zh": "MiniMax-M4 在 Floatboat 里支持看图吗？"
       },
       "answer": {
-        "en": "Yes. MiniMax-M4 is natively multimodal and was verified on December 4, 2026 to read images directly inside multi-turn tool sessions.",
-        "zh": "支持。MiniMax-M4 具备原生多模态识图能力，已于 2026 年 12 月 4 日实测通过多轮工具会话中的直接识图。"
+        "en": "Yes. MiniMax-M4 is natively multimodal, so you can drop screenshots and local images straight into a Floatboat thread alongside file edits and terminal checks.",
+        "zh": "支持。MiniMax-M4 具备原生多模态识图能力，可以直接在 Floatboat 对话里拖入截图和本地图片，并联动文件修改与终端检查。"
       }
     },
     {
       "question": {
-        "en": "How is MiniMax-M4 priced?",
-        "zh": "MiniMax-M4 怎么计价？"
+        "en": "Can I switch between MiniMax-M4 and other models in the same conversation?",
+        "zh": "同一段对话里可以随时在 MiniMax-M4 和其他模型之间切换吗？"
       },
       "answer": {
-        "en": "MiniMax’s international pay-as-you-go API charges a flat $0.80 input, $3.10 output, and $0.05 cached input per million tokens across the full 1M context window. Floatboat displays it at 0.3x.",
-        "zh": "MiniMax 国际站按量 API 在 1M 全窗口内统一收输入 $0.80、输出 $3.10、缓存命中 $0.05（每百万 token）；Floatboat 选择器标签为 0.3x。"
+        "en": "Yes. In Floatboat Desktop you can start long-context reading or iterative edits on MiniMax-M4 (0.3x) and switch to Claude, GPT, or Gemini mid-thread whenever a step needs a different model.",
+        "zh": "可以。在 Floatboat 桌面端里，你可以先用 MiniMax-M4（0.3x）做长资料通读与多轮迭代，遇到需要其他模型擅长的步骤时，直接在当前会话里切换即可。"
       }
     },
     {
@@ -413,8 +397,8 @@
         "zh": "MiniMax-M4 的开放权重已经放出了吗？"
       },
       "answer": {
-        "en": "As of December 4, 2026, the official MiniMax-AI/MiniMax-M4 GitHub repository still lists weights as coming soon; only the hosted API is live.",
-        "zh": "截至 2026 年 12 月 4 日，官方 GitHub 仓库仍标注权重即将发布，当前仅开放托管 API。"
+        "en": "As of December 4, 2026, the official MiniMax-AI/MiniMax-M4 GitHub repository still lists weights as coming soon; only the hosted service is live.",
+        "zh": "截至 2026 年 12 月 4 日，官方 GitHub 仓库仍标注权重即将发布，当前仅开放托管服务。"
       }
     },
     {
@@ -430,12 +414,12 @@
   ],
   "finalCta": {
     "title": {
-      "en": "Test MiniMax-M4 on a real repo or screenshot task",
-      "zh": "用真实代码或截图任务试跑 MiniMax-M4"
+      "en": "Try MiniMax-M4 in Floatboat Desktop",
+      "zh": "在 Floatboat 桌面端体验 MiniMax-M4"
     },
     "description": {
-      "en": "Pick a verifiable coding, layout, or long-document task in Floatboat Desktop, switch to More → MiniMax-M4 (0.3x), and compare output quality and credits against your current default.",
-      "zh": "在 Floatboat 桌面端挑一个可验收的编程、界面走查或长文档任务，切到「更多 → MiniMax-M4（0.3x）」，直接对比产出质量与实际积分消耗。"
+      "en": "Open any conversation in Floatboat Desktop, switch to More → MiniMax-M4 (0.3x), and put its 1M context and native vision to work on your local files.",
+      "zh": "打开 Floatboat 桌面端任意对话，切到「更多 → MiniMax-M4（0.3x）」，直接在本地项目里体验 1M 上下文与原生识图能力。"
     }
   }
 }

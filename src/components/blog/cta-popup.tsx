@@ -16,6 +16,9 @@ const EVENT_ENDPOINT =
 const STORAGE_DISMISSED = "fb_cta_popup_dismissed_at";
 const STORAGE_CONVERTED = "fb_cta_popup_converted_at";
 
+/* $1 trial 活动已下线，默认隐藏弹窗；后续如有新活动再开启并更新文案与截止时间 */
+const POPUP_ENABLED = false;
+
 /* 活动截止时间：改活动档期时只动这一行（过期后倒计时条自动隐藏） */
 const COUNTDOWN_ENDS_AT = "2026-09-25T16:24:15+08:00";
 
@@ -110,6 +113,17 @@ function sendPopupEvent(eventName: string) {
  * Closes ONLY via the X button — no outside-click, no Escape.
  */
 export function BlogCtaPopup({
+  copy,
+  locale,
+}: {
+  copy: PopupCopy;
+  locale: PopupLocale;
+}) {
+  if (!POPUP_ENABLED) return null;
+  return <BlogCtaPopupInner copy={copy} locale={locale} />;
+}
+
+function BlogCtaPopupInner({
   copy,
   locale,
 }: {
