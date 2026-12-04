@@ -63,7 +63,3 @@ You do not have to standardize every task on a single model:
 - **Start on MiniMax-M4 (`0.3x`)** for long-context reading, screenshot-to-code reviews, structured data work, and iterative prototyping.
 - **Escalate mid-thread** to a higher-tier flagship (Claude, GPT, or Gemini) when you hit a stubborn architectural bug or high-stakes review.
 - **Use dedicated media workflows** when the deliverable itself is video or audio—MiniMax-M4 is a text-and-vision reasoning model, whereas clip generation belongs on media pipelines such as [MiniMax H3](/blog/what-is-minimax-h3). For a summary of the MiniMax family in Floatboat, see the [MiniMax model page](/models/minimax).
-
-## Getting Started: Run One Real Task First
-
-Benchmarks are only a rough filter; your own files and verification checks tell the real story. Pick one concrete task sitting in your queue today—a screenshot layout bug, a multi-file refactor with an existing test suite, or a long folder of notes that needs an accurate summary—switch to **More → MiniMax-M4 (0.3x)** in Floatboat, and judge the result by accepted output quality and total credits spent.
