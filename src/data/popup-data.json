@@ -1749,6 +1749,16 @@
         "title": "先验证一个设计交付",
         "body": "带上设计节点、目标组件和验收条件，把第一轮任务缩到能用截图、键盘操作和一份 diff 核对的范围。"
       }
+    },
+    "minimax-m4": {
+      "en": {
+        "title": "Try MiniMax-M4 at 0.3x in Floatboat",
+        "body": "Run 1M-context multimodal coding, screenshot reviews, and tool workflows on MiniMax-M4 inside Floatboat Desktop—no separate API key needed."
+      },
+      "zh": {
+        "title": "在 Floatboat 以 0.3x 直接体验 MiniMax-M4",
+        "body": "免配置 API Key，在 Floatboat 桌面端直接调用 1M 上下文、原生识图与工具调用，用真实任务实测 MiniMax-M4。"
+      }
     }
   }
 }
