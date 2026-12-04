@@ -1,8 +1,8 @@
 ---
-title: "MiniMax-M4 Is Live in Floatboat: 1M Multimodal Specs, Pricing, and How to Use It"
-seoTitle: "MiniMax-M4: 1M Multimodal Specs, Pricing, and Floatboat Setup"
-seoDescription: "MiniMax-M4 brings 2.74T MoE (66B active), 1M context, native vision, and $0.80/$3.10 API pricing. Learn its architecture, protocol limits, and how to run it at 0.3x in Floatboat."
-description: "MiniMax-M4 is now live in the Floatboat desktop model picker at 0.3x. Review its 2.74T MoE architecture, MSA2 and MFlashKV design, open-weight release status, flat 1M-context API pricing, and practical workflows."
+title: "MiniMax-M4 Is Live in Floatboat: 1M Multimodal Specs and Practical Workflows"
+seoTitle: "MiniMax-M4: 1M Multimodal Specs and Floatboat Workflows"
+seoDescription: "MiniMax-M4 brings a 2.74T MoE (66B active) architecture, 1M context, native vision, and adaptive reasoning. See what it ships and how to run it at 0.3x in Floatboat Desktop."
+description: "MiniMax-M4 is now live in the Floatboat desktop model picker at 0.3x. Review its 2.74T MoE architecture, MSA2 and MFlashKV design, open-weight status, and practical multimodal workflows in Floatboat."
 slug: "minimax-m4"
 date: "2026-12-04"
 author: "Floatboat Team"
@@ -12,70 +12,58 @@ locale: "en"
 draft: false
 ---
 
-MiniMax-M4 is MiniMax’s flagship natively multimodal reasoning model, announced on December 3, 2026, and it is now live in the Floatboat desktop workspace under **More → MiniMax-M4** at **0.3x**. On paper, it combines a 2.74-trillion-parameter Mixture-of-Experts architecture (66B active parameters per token), a 1-million-token context window, native vision and tool use, and flat pay-as-you-go API pricing of $0.80 input / $3.10 output / $0.05 cached input per million tokens. [MiniMax-M4 GitHub repository](https://github.com/MiniMax-AI/MiniMax-M4) · [MiniMax official pricing](https://platform.minimax.io/docs/pricing/overview)
+MiniMax-M4 is MiniMax’s flagship natively multimodal reasoning model, announced on December 3, 2026, and it is now live in the Floatboat desktop workspace under **More → MiniMax-M4** at **0.3x**. Built on a 2.74-trillion-parameter Mixture-of-Experts architecture (66B active parameters per token), it pairs a 1-million-token context window with native image understanding, adaptive reasoning, and tool use. [MiniMax-M4 GitHub repository](https://github.com/MiniMax-AI/MiniMax-M4) · [MiniMax official pricing](https://platform.minimax.io/docs/pricing/overview)
 
-**Verified December 4, 2026 against MiniMax’s published repository, pricing tables, and live calls to `https://api.minimax.io`.**
+**Verified December 4, 2026 against MiniMax’s published repository and official platform documentation.**
 
-For teams and solo operators, the practical question is not whether M4 looks impressive in a release chart—it is where a $0.80/$3.10 multimodal reasoning model actually earns a slot alongside Claude, GPT, Gemini, and GLM, and what technical caveats to watch before moving long-running agent work onto it.
+For solo operators and small teams, the practical question is straightforward: what changed under the hood in M4, and which everyday tasks inside Floatboat actually benefit from switching to it?
 
 ## What MiniMax-M4 Actually Ships Under the Hood
 
-According to the [MiniMax-M4 technical overview](https://github.com/MiniMax-AI/MiniMax-M4), M4 is built around compute efficiency rather than raw HBM footprint:
+According to the [MiniMax-M4 technical overview](https://github.com/MiniMax-AI/MiniMax-M4), M4 is engineered around compute and memory efficiency rather than raw HBM footprint:
 
 - **Scale and sparsity**: 2.74T total parameters with **66B active parameters per token**, paired with a native **1,000,000-token context window**.
-- **Native multimodality**: Accepts text, code, and images directly inside multi-turn tool loops instead of forcing an external vision-to-text preprocessor.
-- **MSA2 and MFlashKV**: Introduces MiniMax Sparse Attention 2 (MSA2) and MFlashKV so runtime KV caches can be offloaded to SSDs without collapsing latency, reducing dependence on scarce high-bandwidth memory across heterogeneous accelerators.
-- **Scale-out-then-scale-in RL**: Domain-specialist models are trained via reinforcement learning across separate clusters and then merged into one unified checkpoint using multi-teacher on-policy distillation (MOPD).
-- **Always-on adaptive thinking**: M4 reasons before answering and exposes effort levels (`low`, `medium`, `high`, `xhigh`, `max`). Requests cannot simply switch reasoning off; instead, you dial compute depth up or down to match the task—similar to [effort control for AI work](/blog/effort-control-fast-mode-ai-work).
+- **Native multimodality**: Accepts text, code, and images directly inside multi-turn conversations instead of relying on an external vision-to-text step.
+- **MSA2 and MFlashKV**: Introduces MiniMax Sparse Attention 2 (MSA2) and MFlashKV so runtime KV caches can be offloaded directly to SSDs without sacrificing latency, easing high-bandwidth memory limits across heterogeneous accelerators.
+- **Scale-out-then-scale-in RL**: Domain-specialist models are trained with reinforcement learning across separate clusters and then consolidated into one unified model via multi-teacher on-policy distillation (MOPD).
+- **Always-on adaptive thinking**: M4 reasons before answering and scales compute depth by effort level (`low`, `medium`, `high`, `xhigh`, `max`)—aligning with [effort control for AI work](/blog/effort-control-fast-mode-ai-work) so harder multi-step problems receive deeper deliberation.
 
 ### Open-weight status: check before planning self-hosting
 
-MiniMax positions M4 as an open-weight frontier model, **but as of December 4, 2026, the official repository still states: “We will release the weights soon.”** Only the hosted API is live today. Just as we noted when reviewing [GLM-5.3’s open-weight release status](/blog/glm-5-3), do not commit to a self-hosted hardware budget until downloadable checkpoints, checksums, and the exact license file are published.
+MiniMax positions M4 as an open-weight frontier model, **but as of December 4, 2026, the official repository still states: “We will release the weights soon.”** Only the hosted service is live today. Just as we noted when reviewing [GLM-5.3’s open-weight release status](/blog/glm-5-3), wait for downloadable checkpoints, checksums, and the exact license terms before committing to self-hosted hardware.
 
-## Pricing and Cost Math: Why M4 Lands at 0.3x in Floatboat
+## How to Use MiniMax-M4 in Floatboat Desktop
 
-Unlike earlier models that doubled token rates past 200K or 512K context, MiniMax-M4 uses a **flat rate across the full 1M context window** on the international API (`platform.minimax.io`):
+You can run MiniMax-M4 in Floatboat immediately—no separate API key, regional billing setup, or proxy configuration required:
 
-| Metric | MiniMax-M4 | MiniMax-M3 | GLM-5.4 (reference) |
-| --- | ---: | ---: | ---: |
-| Context window | 1,000,000 | 1,000,000 | 1,000,000 |
-| Input (per 1M tokens) | $0.80 | $0.30 (≤512K) | $1.40 |
-| Output (per 1M tokens) | $3.10 | $1.20 (≤512K) | $4.40 |
-| Cached input (per 1M tokens) | $0.05 | $0.06 | $0.26 |
-| Floatboat picker label | **0.3x** | — | 0.6x |
-
-The standout line for real agent sessions is **$0.05 per million cached input tokens**—a **93.75% discount** off uncached input. In multi-turn tool workflows, system instructions, tool schemas, and earlier turns dominate input volume. A 20-turn coding or document session that sends 120,000 tokens per step with 85% cache hit and 1,500 output tokens per turn works out to roughly $0.02 per turn in token costs—dramatically cheaper than frontier proprietary flagships while keeping native vision and long-horizon reasoning intact.
-
-Remember that **reasoning tokens are billed as output tokens**. On short, routine prompts, leaving effort unnecessarily high inflates latency and output spend; on multi-file refactors or cross-document audits, the extra reasoning tokens pay for themselves by cutting failed tool retries.
-
-## Three Protocols and Live Integration Notes
-
-If you integrate `MiniMax-M4` directly via `https://api.minimax.io` (separate from the mainland China endpoint `api.minimaxi.com`, which uses separate keys), MiniMax’s international gateway natively exposes three wire protocols—all live-tested on December 4, 2026:
-
-1. **OpenAI Chat Completions (`/v1/chat/completions`)**: Returns reasoning cleanly in `reasoning_content` (no `<think>` tags leaked into assistant prose, unlike legacy `MiniMax-M3`), streams tool calls cleanly, accepts base64 `image_url` inputs, and returns exact `prompt_tokens_details.cached_tokens` when `stream_options.include_usage` is sent.
-2. **Anthropic Messages (`/anthropic/v1/messages`)**: MiniMax’s recommended route for preserving interleaved `thinking` blocks and signatures across tool turns, with `cache_read_input_tokens` reported natively.
-3. **OpenAI Responses (`/v1/responses`)**: Supports `instructions`, `reasoning.effort`, `function_call` / `function_call_output`, `input_image`, and streaming `response.completed` usage events, and even accepts opaque cross-provider tool histories without failing.
-
-One subtle operational detail for gateway maintainers: clients that lowercase model identifiers send `minimax-m4`, whereas MiniMax’s catalog uses `MiniMax-M4`. Gateways with case-sensitive model routing tables must map `minimax-m4 → MiniMax-M4` and ensure streaming `stream_options` are preserved so cached token counts are not lost to local token estimation.
-
-## Using MiniMax-M4 in Floatboat Desktop Right Now
-
-You do not need a separate MiniMax API key, regional billing account, or proxy setup to try M4 inside Floatboat:
-
-1. Open any conversation in the Floatboat desktop app.
-2. Click the model selector at the bottom of the composer and open **More**.
+1. Open any conversation in the **Floatboat** desktop app.
+2. Click the model selector below the composer and open **More**.
 3. Choose **MiniMax-M4** (`0.3x`, 1M context window).
 
-Floatboat routes requests through its managed gateway with prompt caching, streaming tool calls, and native image input active out of the box—no text-only image fallback needed. (In current client builds, the MiniMax supplier badge displays a fallback `M` icon until the next desktop build bundles the MiniMax SVG mark; functionality and billing are unaffected.)
+Because Floatboat runs locally on your machine inside a single [agent harness](/blog/what-is-an-agent-harness), MiniMax-M4 can read your workspace files, inspect local screenshots, execute commands, and work through your authorized [agent connectors](/blog/ai-agent-connectors-explained) in the same thread—and you can switch models mid-conversation whenever a step calls for a different balance of speed, cost, or depth.
 
-### Where MiniMax-M4 fits best in a multi-model workspace
+## Four Everyday Workflows That Fit MiniMax-M4
 
-Because Floatboat lets you switch models mid-conversation inside the same [agent harness](/blog/what-is-an-agent-harness) and reuse your [configured connectors](/blog/ai-agent-connectors-explained), you do not have to bet every task on one vendor:
+### 1. Screenshot-driven UI fixes and design checks
 
-- **Strong fit for MiniMax-M4 (`0.3x`)**: Long-context repository or document synthesis (hundreds of thousands of tokens with heavy prompt caching), multimodal UI/screenshot inspection paired with file edits, structured data analysis, and iterative web/frontend prototyping where 0.3x economics let you run more verification rounds.
-- **When to reach for a higher-tier flagship**: Hard architectural debugging, tricky cross-system security reviews, or edge-case coding failures where Claude Opus/Fable, GPT-6.2, or Gemini 4 still justify 0.8x–4x spend.
-- **When you need video or speech**: MiniMax-M4 is a text-and-vision reasoning model; for audio-visual video generation, use separate media workflows such as [MiniMax H3](/blog/what-is-minimax-h3). For model-family availability notes, see the [MiniMax model overview](/models/minimax).
+When a page layout breaks or a component drifts from a mockup, drop the screenshot directly into a Floatboat thread with **MiniMax-M4**. Ask it to inspect the visual mismatch, open the relevant stylesheet or component files in your repository, apply a targeted fix, and review a fresh screenshot after the rebuild. Native vision keeps the visual context intact across edits without manually describing every pixel.
 
-## Conclusion: How to Pilot MiniMax-M4
+### 2. Full-folder and long-document synthesis in one pass
 
-Treat vendor benchmark headlines as a starting hypothesis, not a guarantee. Pick one real task you already know how to verify—a multi-file bug fix with an existing test suite, a screenshot-to-layout review, or a long document extraction with known edge cases—and run it once on **MiniMax-M4 (0.3x)** in Floatboat. Measure accepted output quality, tool-call accuracy, and total credits spent across the full run. At $0.05/M cached input and 0.3x in the picker, M4 is inexpensive enough to test directly on real work today.
+With a 1-million-token context window, you can point MiniMax-M4 at an entire folder of specifications, contracts, customer notes, or release changelogs instead of slicing files by hand. Ask for a structured comparison table, missing-clause audit, or action checklist anchored to exact file paths and section headings so you can spot-check every claim against the source.
+
+### 3. Multi-step coding and data analysis iterations
+
+Routine feature builds, refactoring passes, log analysis, and spreadsheet cleanup often take five to fifteen turns of reading files, running scripts, fixing edge cases, and re-running tests. Running those loops on **MiniMax-M4 (0.3x)** lets you iterate thoroughly and verify outputs with real test runs before deciding whether any remaining edge case needs a heavier model.
+
+### 4. Pairing M4 with specialized models in the same workspace
+
+You do not have to standardize every task on a single model:
+
+- **Start on MiniMax-M4 (`0.3x`)** for long-context reading, screenshot-to-code reviews, structured data work, and iterative prototyping.
+- **Escalate mid-thread** to a higher-tier flagship (Claude, GPT, or Gemini) when you hit a stubborn architectural bug or high-stakes review.
+- **Use dedicated media workflows** when the deliverable itself is video or audio—MiniMax-M4 is a text-and-vision reasoning model, whereas clip generation belongs on media pipelines such as [MiniMax H3](/blog/what-is-minimax-h3). For a summary of the MiniMax family in Floatboat, see the [MiniMax model page](/models/minimax).
+
+## Getting Started: Run One Real Task First
+
+Benchmarks are only a rough filter; your own files and verification checks tell the real story. Pick one concrete task sitting in your queue today—a screenshot layout bug, a multi-file refactor with an existing test suite, or a long folder of notes that needs an accurate summary—switch to **More → MiniMax-M4 (0.3x)** in Floatboat, and judge the result by accepted output quality and total credits spent.

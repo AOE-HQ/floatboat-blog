@@ -310,12 +310,12 @@
       },
       {
         "title": {
-          "en": "Multi-protocol gateway support",
-          "zh": "多协议网关兼容"
+          "en": "Long-horizon tool execution",
+          "zh": "长程多步工具协作"
         },
         "description": {
-          "en": "Live-tested across OpenAI Chat Completions, Anthropic Messages, and OpenAI Responses with streaming cache accounting.",
-          "zh": "已实测兼容 OpenAI Chat Completions、Anthropic Messages 与 OpenAI Responses，并准确记录流式缓存命中。"
+          "en": "Combines local file edits, terminal verification, and workspace connectors inside a single 1M-context thread.",
+          "zh": "在同一个 1M 上下文会话中连续完成本地文件修改、终端验证与工作区连接器调用。"
         }
       }
     ]
