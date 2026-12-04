@@ -85,7 +85,7 @@ Local deployment of H3-Base does not reproduce every module in the hosted workfl
 
 Whether H3 fits advertising, e-commerce, interface demos, or character-reference work cannot be established from the model card alone. Build a fixed asset set for each job, then score readability, subject continuity, audio-video synchronization, regeneration count, and human correction time. Compare the hosted Context-IR and regeneration path separately from the downloadable H3-Base path because they are not the same system boundary.
 
-Solo operators and studios should calculate cost per accepted clip from output duration, reference-material charges, regeneration, compute, and review time. The related [MiniMax H3 Max live-streaming page](/blog/minimax-h3-max-infinite-ai-livestream) covers a different workload and should not be used as evidence for H3 clip quality.
+Solo operators and studios should calculate cost per accepted clip from output duration, reference-material charges, regeneration, compute, and review time. The related [MiniMax H3 Max live-streaming page](/blog/minimax-h3-max-infinite-ai-livestream) covers a different workload and should not be used as evidence for H3 clip quality. For long-context document analysis, coding, and tool-driven agent work instead of video generation, see [MiniMax-M4 in Floatboat Desktop](/blog/minimax-m4).
 
 ## 8\. Conclusion
 

@@ -12039,6 +12039,62 @@
           "answer": "需要在执行任务的宿主中按各详情页的说明加载组件并授权连接器。复制请求只准备任务内容。若某一步只支持外部宿主，可先在那里获取设计资料或 diff，再把已核实的材料带回 Floatboat。"
         }
       ]
+    },
+    "/blog/minimax-m4": {
+      "items": [
+        {
+          "question": "How do I use MiniMax-M4 in the Floatboat desktop app?",
+          "answer": "Open any conversation in Floatboat Desktop, click the model selector below the composer, expand More, and select MiniMax-M4 (0.3x). No separate MiniMax API key or proxy setup is required."
+        },
+        {
+          "question": "What are MiniMax-M4’s architecture specs and context window?",
+          "answer": "According to MiniMax’s official repository, MiniMax-M4 is a natively multimodal Mixture-of-Experts model with 2.74 trillion total parameters, 66 billion active parameters per token, a 1-million-token context window, and MSA2 + MFlashKV for SSD-backed KV cache offloading."
+        },
+        {
+          "question": "Does MiniMax-M4 support images and tool use in Floatboat?",
+          "answer": "Yes. MiniMax-M4 is natively multimodal, so you can drop screenshots or images straight into a Floatboat thread while the agent reads files, runs commands, and calls your configured connectors."
+        },
+        {
+          "question": "What tasks are the best fit for MiniMax-M4 (0.3x)?",
+          "answer": "It fits screenshot-driven UI fixes, long-document or full-folder synthesis across up to 1M tokens, and multi-turn coding or data-analysis loops where running extra verification rounds pays off."
+        },
+        {
+          "question": "Are MiniMax-M4’s open weights downloadable today?",
+          "answer": "Not yet. As of December 4, 2026, the official MiniMax-AI/MiniMax-M4 GitHub repository states that weights will be released soon. Verify the downloadable files and exact license before committing to self-hosted hardware."
+        },
+        {
+          "question": "How does MiniMax-M4 differ from MiniMax H3?",
+          "answer": "MiniMax-M4 is a text-and-vision reasoning model for coding, document analysis, and tool-driven work in chat. MiniMax H3 is a separate video generation model used through dedicated media workflows."
+        }
+      ]
+    },
+    "/zh/blog/minimax-m4": {
+      "items": [
+        {
+          "question": "在 Floatboat 桌面端怎么选用 MiniMax-M4？",
+          "answer": "打开 Floatboat 桌面端任意对话，点击输入框下方的模型选择器，展开「更多」菜单即可选择 MiniMax-M4（0.3x），无需自己申请 MiniMax 密钥或配置代理。"
+        },
+        {
+          "question": "MiniMax-M4 的参数规模和上下文窗口是多少？",
+          "answer": "据 MiniMax 官方仓库说明，MiniMax-M4 是原生多模态 MoE 模型，总参数 2.74 万亿、单 token 激活 660 亿参数，支持 100 万 token 上下文，并引入 MSA2 稀疏注意力与 MFlashKV 以支持将 KV Cache 卸载至 SSD。"
+        },
+        {
+          "question": "MiniMax-M4 在 Floatboat 里支持看图和调用本地工具吗？",
+          "answer": "支持。MiniMax-M4 具备原生多模态理解能力，可以直接在 Floatboat 对话里拖入截图或图片，并联动本地文件读写、命令行与已授权的连接器完成多步任务。"
+        },
+        {
+          "question": "哪些工作流最适合用 MiniMax-M4（0.3x）？",
+          "answer": "非常适合看截图修页面布局、把整批长文档或代码目录放进 1M 上下文一次核查整理，以及需要连续跑多轮测试与修改的日常开发和数据分析任务。"
+        },
+        {
+          "question": "现在能下载 MiniMax-M4 的开放权重自己部署吗？",
+          "answer": "还不能。截至 2026 年 12 月 4 日，官方 GitHub 仓库 MiniMax-AI/MiniMax-M4 的发布状态仍标注权重即将放出，目前仅开放托管服务。建议等正式权重与许可证公布后再评估自托管预算。"
+        },
+        {
+          "question": "MiniMax-M4 和 MiniMax H3 有什么区别？",
+          "answer": "MiniMax-M4 是面向编程、文档分析与工具协作的文本和视觉推理模型；MiniMax H3 是独立的视频生成模型，通过专门的媒体工作流使用。"
+        }
+      ]
     }
   }
 }
