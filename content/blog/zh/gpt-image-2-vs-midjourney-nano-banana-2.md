@@ -19,7 +19,7 @@ draft: false
 ## 对比前先确认当前状态
 
 - **GPT Image 2：**OpenAI 仍列出该模型，但当前[图像生成文档](https://developers.openai.com/api/docs/guides/image-generation)也把新 API 工作流引向 GPT Image 2.5。费用包含文字输入、图片输入与图片输出 token。
-- **Nano Banana 2：**Google 将 `gemini-3.1-flash-image` 列为上一代高效主力，并建议新项目使用 [Nano Banana 2.1](https://ai.google.dev/gemini-api/docs/image-generation)。当前文档记录了 1K、2K、4K、对话式编辑、参考图与 SynthID。
+- **Nano Banana 2：**Google 将 `gemini-3.1-flash-image` 列为上一代高效主力，并建议新项目使用 [Nano Banana 2.1](https://ai.google.dev/gemini-api/docs/image-generation)。当前文档记录了 1K、2K、4K、对话式编辑、参考图与 SynthID。Google 已于 2026 年 12 月 8 日发布 Nano Banana 3，它在文字、改图和一致性上的表现见我们的 [Nano Banana 3 实测](/zh/blog/nano-banana-3)。
 - **Midjourney：**快速/Relax 用量、隐私与商用条件取决于当前套餐。采购前核对[官方套餐页](https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans)与条款。
 
 ## 用同一套任务测试

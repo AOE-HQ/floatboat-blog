@@ -19,7 +19,7 @@ GPT Image 2, Midjourney, and Nano Banana 2 should be compared on accepted output
 ## Current status before you compare
 
 - **GPT Image 2:** still listed by OpenAI. The [current image guide](https://developers.openai.com/api/docs/guides/image-generation) also points new API workflows to GPT Image 2.5 variants. GPT Image pricing includes text input, image input, and image output tokens.
-- **Nano Banana 2:** Google lists `gemini-3.1-flash-image` as the previous-generation workhorse and recommends [Nano Banana 2.1](https://ai.google.dev/gemini-api/docs/image-generation) for new projects. Google documents 1K, 2K, and 4K generation, conversational editing, reference inputs, and SynthID.
+- **Nano Banana 2:** Google lists `gemini-3.1-flash-image` as the previous-generation workhorse and recommends [Nano Banana 2.1](https://ai.google.dev/gemini-api/docs/image-generation) for new projects. Google documents 1K, 2K, and 4K generation, conversational editing, reference inputs, and SynthID. On December 8, 2026, Google released Nano Banana 3; see our [Nano Banana 3 tests](/blog/nano-banana-3) for its text, editing, and consistency results.
 - **Midjourney:** access, fast/relax capacity, privacy, and commercial conditions depend on the current plan. Verify the [official plan comparison](https://docs.midjourney.com/hc/en-us/articles/27870484040333-Comparing-Midjourney-Plans) and terms before buying for client work.
 
 ## Use one test pack, not three impressions
