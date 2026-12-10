@@ -12,7 +12,7 @@ locale: "zh"
 draft: false
 ---
 
-过去用 AI 出图，最让人头疼的往往不是画得不够美，而是三件事：图里的字写错、只想改一处却整张重画、同一个商品或角色换个场景就变了样。Google 12 月 8 日发布的 **Nano Banana 3**，正是冲着这三件事来的。它现在已经通过内置 Combo [**Nano Banana 3 Image Generation**](https://floatboat.ai/zh/combostore/nano-banana-3-image-generation-33hH2J) 接入 Floatboat 桌面端，在对话里用一句话描述就能出图、改图、合成。 [Google 官方发布](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) · [Gemini API 模型说明](https://aistudio.google.com/docs/models/gemini-nano-banana-3)
+过去用 AI 出图，最让人头疼的往往不是画得不够美，而是三件事：图里的字写错、只想改一处却整张重画、同一个商品或角色换个场景就变了样。Google 12 月 8 日发布的 **Nano Banana 3**，正是冲着这三件事来的。它现在已经通过内置 Combo [**Nano Banana 3**](https://floatboat.ai/zh/combostore/nano-banana-3-image-generation-33hH2J) 接入 Floatboat 桌面端，在对话里用一句话描述就能出图、改图、合成。 [Google 官方发布](https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/) · [Gemini API 模型说明](https://aistudio.google.com/docs/models/gemini-nano-banana-3)
 
 **本文模型信息于 2026 年 12 月 10 日对照 Google 官方发布与 Gemini API 文档核对；文中所有示例图均由 Nano Banana 3 直接生成，未做修图（对比图为拼版，大图在页面上缩小显示）。**
 
@@ -90,7 +90,7 @@ Combo 一次最多可以给 10 张参考图。我们把第 4 节的角色设定�
 
 1. 登录 **Floatboat** 桌面端。内置 Combo 会自动安装，不需要去 Combo 商店手动添加。
 2. 新建一个对话。内置 Combo 会自动挂到每个新对话上，直接说「帮我画一张……」就可以。
-3. 想确保用 Nano Banana 3 出图，点输入框旁的「**生成图片**」；如果列出了多个生图 Combo，勾选 **Nano Banana 3 Image Generation**。输入框里会出现「使用[Nano Banana 3 Image Generation Combo Skill]执行任务：」，在后面接着写需求即可。
+3. 想确保用 Nano Banana 3 出图，点输入框旁的「**生成图片**」；如果列出了多个生图 Combo，勾选 **Nano Banana 3**。输入框里会出现「使用[Nano Banana 3 Combo Skill]执行任务：」，在后面接着写需求即可。
 4. 用自然语言描述想要的画面。比例、清晰度、张数有要求就一起说；不说的话默认 1K、一张、由模型决定构图。
 5. 要改图或合成时，把参考图发进对话（或给出本地路径、图片链接），并说明每张图的作用。
 

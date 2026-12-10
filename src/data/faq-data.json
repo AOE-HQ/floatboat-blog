@@ -12128,10 +12128,10 @@
       "items": [
         {
           "question": "在 Floatboat 桌面端怎么用 Nano Banana 3？",
-          "answer": "登录 Floatboat 桌面端后，内置的 Nano Banana 3 Image Generation Combo 会自动安装并挂到新对话上，直接描述想要的画面即可。想确保用它出图，点输入框旁的「生成图片」并勾选 Nano Banana 3 Image Generation。生成的图片默认保存在「下载」文件夹。"
+          "answer": "登录 Floatboat 桌面端后，内置的 Nano Banana 3 Combo 会自动安装并挂到新对话上，直接描述想要的画面即可。想确保用它出图，点输入框旁的「生成图片」并勾选 Nano Banana 3。生成的图片默认保存在「下载」文件夹。"
         },
         {
-          "question": "Floatboat 的 Nano Banana 3 Image Generation Combo 能做哪些事？",
+          "question": "Floatboat 的 Nano Banana 3 Combo 能做哪些事？",
           "answer": "支持文生图、用 1 张参考图改图，以及把 2～10 张参考图合成一张。画面比例有 11 种选项，清晰度可选 1K、2K、4K，一次可生成 1～4 张。"
         },
         {
