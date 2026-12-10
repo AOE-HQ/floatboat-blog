@@ -2,7 +2,7 @@
 title: "Nano Banana 3 功能逐项拆解：图层、透明背景、可编辑 SVG 和 8K，出图开始变成素材文件"
 seoTitle: "Nano Banana 3 功能拆解：图层、透明背景、SVG、8K 与 Floatboat 用法"
 seoDescription: "逐项拆解 Nano Banana 3 的图层拆分、透明背景、分层 SVG、hex 改色、8K、多图一致性与图中文字，附社区实测与短板，以及在 Floatboat 内置 Combo 里怎么用。"
-description: "Google 12 月 8 日发布的 Nano Banana 3 把抠图、分层、改字、换色这些下游步骤搬进了模型。本文逐项讲清每个功能能做什么、社区做出了什么、哪里会翻车，并在每一节补上在 Floatboat 里怎么用。"
+description: "Google 12 月 8 日发布的 Nano Banana 3 把抠图、分层、改字、换色这些下游步骤搬进了模型。本文逐项讲清每个功能能做什么、社区做出了什么、哪里会翻车，并补上在 Floatboat 里怎么用。"
 slug: "nano-banana-3"
 date: "2026-12-10"
 author: "Floatboat Team"
