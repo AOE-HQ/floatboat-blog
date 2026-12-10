@@ -12095,6 +12095,62 @@
           "answer": "MiniMax-M4 是面向编程、文档分析与工具协作的文本和视觉推理模型；MiniMax H3 是独立的视频生成模型，通过专门的媒体工作流使用。"
         }
       ]
+    },
+    "/blog/nano-banana-3": {
+      "items": [
+        {
+          "question": "How do I use Nano Banana 3 in the Floatboat desktop app?",
+          "answer": "Open a conversation in Floatboat Desktop, click @ at the bottom left of the composer, and choose the built-in Nano Banana 3 Combo. Then describe the image you want in plain language; finished images are saved to your Downloads folder by default."
+        },
+        {
+          "question": "What can the Floatboat Nano Banana 3 Combo do?",
+          "answer": "It generates images from text, edits an image from one reference, and combines 2 to 10 reference images into one result. You can choose 11 aspect ratio options, 1K, 2K, or 4K resolution, and 1 to 4 images per request."
+        },
+        {
+          "question": "Does Nano Banana 3 render Chinese and English text correctly?",
+          "answer": "In our Floatboat tests, Chinese headlines and English subtitles on posters rendered without broken or missing characters. Put the exact words in quotation marks and describe their position and font style for the most reliable result."
+        },
+        {
+          "question": "Can I split images into layers or make transparent PNGs in Floatboat?",
+          "answer": "Not yet. Google added layer decomposition, transparent backgrounds, SVG output, and 8K upscaling to Nano Banana 3, but the Floatboat Combo currently covers text-to-image, editing, and multi-image composition up to 4K."
+        },
+        {
+          "question": "How is Nano Banana 3 different from Nano Banana 2?",
+          "answer": "Google positions Nano Banana 3 as its most precise image model so far, with object-level editing, layers, transparent backgrounds, steadier consistency across follow-up edits, and better text rendering. Nano Banana 2 remains a separate, earlier model."
+        },
+        {
+          "question": "Are images made with Nano Banana 3 marked as AI-generated?",
+          "answer": "Yes. According to Google, every image generated or edited with Nano Banana 3 carries an invisible SynthID watermark and C2PA Content Credentials."
+        }
+      ]
+    },
+    "/zh/blog/nano-banana-3": {
+      "items": [
+        {
+          "question": "在 Floatboat 桌面端怎么用 Nano Banana 3？",
+          "answer": "打开 Floatboat 桌面端的对话，点输入框左下角的「@」，选择内置的「Nano Banana 3 生图」Combo，再用自然语言描述想要的画面即可。生成的图片默认保存在「下载」文件夹。"
+        },
+        {
+          "question": "Floatboat 的 Nano Banana 3 Combo 能做哪些事？",
+          "answer": "支持文生图、用 1 张参考图改图，以及把 2～10 张参考图合成一张。画面比例有 11 种选项，清晰度可选 1K、2K、4K，一次可生成 1～4 张。"
+        },
+        {
+          "question": "Nano Banana 3 画图里的中文字准吗？",
+          "answer": "在 Floatboat 实测中，海报上的中文标题和英文副标题都没有出现错字或缺笔。把要出现的文字放进引号，并说明位置和字体风格，效果最稳定。"
+        },
+        {
+          "question": "在 Floatboat 里能拆图层或生成透明背景 PNG 吗？",
+          "answer": "暂时不能。图层拆分、透明背景、SVG 输出和 8K 放大是 Google 为 Nano Banana 3 新增的能力，Floatboat Combo 目前覆盖文生图、改图和多图合成，最高 4K。"
+        },
+        {
+          "question": "Nano Banana 3 和 Nano Banana 2 有什么区别？",
+          "answer": "Google 将 Nano Banana 3 定位为迄今最精确的图像模型，新增按对象编辑、图层、透明背景，多轮修改时一致性更稳定，文字渲染也更可靠。Nano Banana 2 是更早的独立模型。"
+        },
+        {
+          "question": "用 Nano Banana 3 生成的图片会被标记为 AI 生成吗？",
+          "answer": "会。据 Google 说明，每张由 Nano Banana 3 生成或编辑的图片都带有 SynthID 隐形水印和 C2PA 内容凭证。"
+        }
+      ]
     }
   }
 }
