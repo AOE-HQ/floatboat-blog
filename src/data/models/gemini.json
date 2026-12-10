@@ -229,8 +229,8 @@
           "zh": "Google 于 2026 年 12 月 8 日发布的 Nano Banana 3：文生图且图中文字准确，可用 1 张参考图改图、2～10 张参考图合成，支持 1K、2K、4K。"
         },
         "meta": {
-          "en": "Live · Nano Banana 3 Combo",
-          "zh": "已上线 · 「Nano Banana 3 生图」Combo"
+          "en": "Live · Nano Banana 3 Image Generation Combo",
+          "zh": "已上线 · Nano Banana 3 Image Generation Combo"
         },
         "availability": "combo",
         "source": {
@@ -390,8 +390,8 @@
           "zh": "独立生图路径"
         },
         "description": {
-          "en": "Gemini image models run through built-in image Combos, including the Nano Banana 3 Combo, not the main chat picker.",
-          "zh": "Gemini 图像模型通过内置生图 Combo 使用（包括「Nano Banana 3 生图」），不属于主对话选择器。"
+          "en": "Gemini image models run through built-in image Combos, including Nano Banana 3 Image Generation, not the main chat picker; click gen-image next to the composer to choose one.",
+          "zh": "Gemini 图像模型通过内置生图 Combo 使用（包括 Nano Banana 3 Image Generation），不属于主对话选择器；点输入框旁的「生成图片」即可选择。"
         }
       }
     ]
@@ -436,8 +436,8 @@
           "zh": "主要风险是深层架构决策，可考虑 Claude Opus。"
         },
         {
-          "en": "The deliverable is a generated or edited image; use the Nano Banana 3 Combo.",
-          "zh": "交付物是生成或修改后的图片，应使用「Nano Banana 3 生图」Combo。"
+          "en": "The deliverable is a generated or edited image; use the Nano Banana 3 Image Generation Combo.",
+          "zh": "交付物是生成或修改后的图片，应使用 Nano Banana 3 Image Generation Combo。"
         }
       ]
     }
@@ -480,7 +480,7 @@
       },
       "answer": {
         "en": "The newest is `gemini-nano-banana-3` (Nano Banana 3), available through its built-in Combo. Earlier records list `gemini-3-pro-image-preview`, `gemini-2.5-flash-image`, and `gemini-3.1-flash-image-preview` for complex generation, editing, and faster image work.",
-        "zh": "最新的是 `gemini-nano-banana-3`（Nano Banana 3），通过内置的「Nano Banana 3 生图」Combo 使用。更早的记录还有 `gemini-3-pro-image-preview`、`gemini-2.5-flash-image` 与 `gemini-3.1-flash-image-preview`，分别覆盖复杂生成、编辑与快速生图。"
+        "zh": "最新的是 `gemini-nano-banana-3`（Nano Banana 3），通过内置的 Nano Banana 3 Image Generation Combo 使用。更早的记录还有 `gemini-3-pro-image-preview`、`gemini-2.5-flash-image` 与 `gemini-3.1-flash-image-preview`，分别覆盖复杂生成、编辑与快速生图。"
       }
     },
     {
@@ -489,8 +489,8 @@
         "zh": "在 Floatboat 里怎么用 Nano Banana 3？"
       },
       "answer": {
-        "en": "Open a conversation, click @ at the bottom left of the composer, choose the Nano Banana 3 Combo, and describe the image. It supports text-to-image, editing, and multi-image composition at up to 4K; layer splitting, SVG output, and transparent backgrounds are not available in the Combo yet.",
-        "zh": "打开对话，点输入框左下角的「@」选择「Nano Banana 3 生图」，再描述想要的画面即可。它支持文生图、改图和多图合成，最高 4K；图层拆分、SVG 输出和透明背景暂未在 Combo 中开放。"
+        "en": "Built-in Combos install automatically and are attached to new conversations, so you can simply describe the image; to make sure Nano Banana 3 is used, click gen-image next to the composer and select Nano Banana 3 Image Generation. It supports text-to-image, editing, and multi-image composition at up to 4K; layer splitting, SVG output, and transparent backgrounds are not available in the Combo yet.",
+        "zh": "内置 Combo 会自动安装并挂到新对话上，直接描述想要的画面即可；想确保用 Nano Banana 3，点输入框旁的「生成图片」并勾选 Nano Banana 3 Image Generation。它支持文生图、改图和多图合成，最高 4K；图层拆分、SVG 输出和透明背景暂未在 Combo 中开放。"
       }
     },
     {

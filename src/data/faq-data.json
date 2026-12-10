@@ -12100,10 +12100,10 @@
       "items": [
         {
           "question": "How do I use Nano Banana 3 in the Floatboat desktop app?",
-          "answer": "Open a conversation in Floatboat Desktop, click @ at the bottom left of the composer, and choose the built-in Nano Banana 3 Combo. Then describe the image you want in plain language; finished images are saved to your Downloads folder by default."
+          "answer": "Sign in to Floatboat Desktop; the built-in Nano Banana 3 Image Generation Combo installs automatically and is attached to new conversations, so you can just describe the image you want. To make sure it is used, click gen-image next to the composer and select Nano Banana 3 Image Generation. Images are saved to your Downloads folder by default."
         },
         {
-          "question": "What can the Floatboat Nano Banana 3 Combo do?",
+          "question": "What can the Nano Banana 3 Image Generation Combo do?",
           "answer": "It generates images from text, edits an image from one reference, and combines 2 to 10 reference images into one result. You can choose 11 aspect ratio options, 1K, 2K, or 4K resolution, and 1 to 4 images per request."
         },
         {
@@ -12128,10 +12128,10 @@
       "items": [
         {
           "question": "在 Floatboat 桌面端怎么用 Nano Banana 3？",
-          "answer": "打开 Floatboat 桌面端的对话，点输入框左下角的「@」，选择内置的「Nano Banana 3 生图」Combo，再用自然语言描述想要的画面即可。生成的图片默认保存在「下载」文件夹。"
+          "answer": "登录 Floatboat 桌面端后，内置的 Nano Banana 3 Image Generation Combo 会自动安装并挂到新对话上，直接描述想要的画面即可。想确保用它出图，点输入框旁的「生成图片」并勾选 Nano Banana 3 Image Generation。生成的图片默认保存在「下载」文件夹。"
         },
         {
-          "question": "Floatboat 的 Nano Banana 3 Combo 能做哪些事？",
+          "question": "Floatboat 的 Nano Banana 3 Image Generation Combo 能做哪些事？",
           "answer": "支持文生图、用 1 张参考图改图，以及把 2～10 张参考图合成一张。画面比例有 11 种选项，清晰度可选 1K、2K、4K，一次可生成 1～4 张。"
         },
         {
