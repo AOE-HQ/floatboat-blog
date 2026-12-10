@@ -1,8 +1,8 @@
 ---
 title: "Nano Banana 3, Feature by Feature: Layers, Transparency, Editable SVG, and 8K Turn Images into Asset Files"
 seoTitle: "Nano Banana 3 Features: Layers, Transparency, SVG, 8K, and Floatboat Use"
-seoDescription: "A feature-by-feature look at Nano Banana 3: layer splitting, transparency, layered SVG, hex edits, 8K, consistency, and in-image text, with community tests, weak spots, and how each works in Floatboat."
-description: "Google's Nano Banana 3, released December 8, moves cutouts, layers, text edits, and recoloring into the model itself. We go through what each feature does, what the community has built, where it breaks, and how to use it in Floatboat: what the built-in Combo already handles and what is not available yet."
+seoDescription: "A feature-by-feature look at Nano Banana 3: layer splitting, transparency, layered SVG, hex edits, 8K, consistency, and in-image text, with community tests, weak spots, and how to use it in Floatboat."
+description: "Google's Nano Banana 3, released December 8, moves cutouts, layers, text edits, and recoloring into the model itself. We go through what each feature does, what the community has built, where it breaks, and how to use it in Floatboat."
 slug: "nano-banana-3"
 date: "2026-12-10"
 author: "Floatboat Team"
@@ -14,7 +14,7 @@ draft: false
 
 **Short answer:** Nano Banana 3 (API name `gemini-nano-banana-3`) is the image generation and editing model Google DeepMind released on December 8, 2026. It launched as generally available, and its [model card](https://deepmind.google/models/model-cards/nano-banana-3/) says it is adapted from Gemini 3.6 Flash. The biggest change is in what it delivers: according to the [AI Studio release notes](https://aistudio.google.com/docs/changelog), it can return PNGs with a real alpha channel, split one image into 3 to 6 full-canvas layers, cut out individual objects, output layered SVGs whose text stays editable, and upscale existing images directly to 8K. The Gemini API offers it on the paid tier only, with no free tier ([pricing page](https://ai.google.dev/gemini-api/docs/pricing)).
 
-In the Floatboat desktop app, it is available through the built-in [**Nano Banana 3 Image Generation**](https://floatboat.ai/combostore/nano-banana-3-image-generation-33hH2J) Combo, which handles text-to-image, editing, and multi-image composition at up to 4K. Layers, transparent backgrounds, SVG, and 8K are not in the Combo yet. Every section below ends with how to use that feature in Floatboat.
+In the Floatboat desktop app, it is available through the built-in [**Nano Banana 3 Image Generation**](https://floatboat.ai/combostore/nano-banana-3-image-generation-33hH2J) Combo, which handles text-to-image, editing, and multi-image composition at up to 4K. Where it applies, the sections below end with how to use the feature in Floatboat.
 
 Who should use it: people making e-commerce and ad assets who need transparent backgrounds and brand colors; game and animation teams who need cut-apart parts and multiple views; anyone making infographics or comics who needs the text in the image to be right. If you only want the most photorealistic portrait, OpenAI's GPT Image models still rank ahead of it in third-party blind tests ([LMArena](https://arena.ai/leaderboard/image/image-edit/single-image), [Artificial Analysis](https://artificialanalysis.ai/image/leaderboard/text-to-image)).
 
@@ -23,7 +23,7 @@ Who should use it: people making e-commerce and ad assets who need transparent b
 | What's new | Native RGBA, 3–6 layer splitting, object segmentation, layered SVG, hard-mask editing, direct upscaling to 8K, segmentation/depth/normal maps |
 | Who it's for | E-commerce and brand assets, game and animation parts, infographics and comics, designs that need many rounds of precise edits |
 | Where to use it | Gemini app, AI Mode in Google Search, Gemini Notebook, Flow, AI Studio and the paid Gemini API, Vertex (global endpoint only) |
-| In Floatboat | Built-in Combo: text-to-image, editing, combining 2–10 images, 1K/2K/4K, 1–4 images per request; layers, transparency, SVG, and 8K not available yet |
+| In Floatboat | Built-in Combo: text-to-image, editing, combining 2–10 images, 1K/2K/4K, 1–4 images per request |
 | Weak spots | Disputed photoreal portraits, small text and long paragraphs still blur, hidden areas are guessed |
 
 ![Screenshot of Google's Nano Banana 3 launch post titled Nano Banana 3 brings precise creative control to your images, with a woman in a yellow dress standing on grass among colorful hanging textiles](/blog/images/nano-banana-3/shot-google-blog.webp)
@@ -48,7 +48,6 @@ Images are saved to your Downloads folder by default, or to any folder you name.
 | Aspect ratio | auto, 1:1, 16:9, 9:16, 4:3, 3:4, 3:2, 2:3, 4:5, 5:4, 21:9 |
 | Resolution | 1K, 2K, 4K |
 | Images per request | 1 to 4 |
-| Layer splitting, layered SVG, transparent backgrounds, 8K | Not yet (available in Google's own tools and API) |
 
 ## One Image Becomes a Set of Files
 
@@ -74,11 +73,9 @@ Image: the Nano Banana 3 entry in the AI Studio release notes, which says it is 
 
 The 33-second demo in the [launch post](https://x.com/GoogleDeepMind/status/2130347348953845824) shows the same three things: isolating an object by clicking, splitting layers, and transparent backgrounds. The sections below cover each feature: what it does, what people on X have made with it, where it breaks, and how to use it in Floatboat.
 
-### In Floatboat: the Combo currently delivers single images
+### In Floatboat: from copy to image in one conversation
 
-Of those seven outputs, the Floatboat Combo currently delivers the most basic one: a single flattened image. Transparent PNGs, layers, object cutouts, layered SVG, and 8K are not available yet. Hard-mask editing does not accept an uploaded mask, but you can describe exactly what to change in words (see "Isolate an Object by Clicking or Prompting" below). Resolution goes up to 4K, with no separate upscaling mode.
-
-What Floatboat adds is that the whole workflow stays in one conversation: a chat model can draft the copy and shot list first, the Combo renders the final prompt, and the agent can then rename, file, or caption the results.
+In Floatboat, the whole workflow stays in one conversation: a chat model can draft the copy and shot list first, the Combo renders the final prompt, and the agent can then rename, file, or caption the results.
 
 ## Layer Splitting: 3 to 6 Layers, with Hidden Areas Filled In
 
@@ -91,10 +88,6 @@ In the [official model card](https://deepmind.google/models/model-cards/nano-ban
 Image: @Rickhuanglp splitting a poster into background, subject, and text layers. ([original post](https://x.com/Rickhuanglp/status/2130505203246059977))
 
 Two things to keep in mind. First, the filled-in background is the model's guess. On HN, rafram [replied](https://news.ycombinator.com/item?id=50811146) to Google's claim about completing hidden content that the model doesn't know what is back there; it is guessing what is most likely. That is fine for product shots and risky for evidence or restoration work. Second, layers are billed per layer, so more layers cost noticeably more than a single image ([Vertex documentation](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3)).
-
-### In Floatboat: layer splitting is not in the Combo yet
-
-The Combo currently returns a single flattened image and cannot split layers. If you need layered files, use Google AI Studio, the Gemini API, or Flow for now. In Floatboat, you can get the poster's image and text to a final version first and then take the finished file elsewhere to split it. If you just need a standalone subject, ask the Combo to draw it on a plain, solid background, which makes later cleanup much easier.
 
 ## Native Transparent Backgrounds: No More Fake Checkerboards
 
@@ -111,10 +104,6 @@ Icons and game assets benefit directly too. @Rickhuanglp generated a 2048×2048 
 ![@Rickhuanglp's 2048×2048 RGBA hovercraft icon, shown half on a transparency checkerboard and half on a dark blue game canvas, with its cyan glow preserved](/blog/images/nano-banana-3/x-rickhuanglp-transparent-icon.webp)
 
 Image: a 2048×2048 RGBA hovercraft icon. ([original post](https://x.com/Rickhuanglp/status/2130505203246059977))
-
-### In Floatboat: use a solid background, then remove it
-
-The Combo does not output images with a transparency channel yet. For icons, stickers, or game assets, ask for "a pure white background" or "a solid background, full subject, no shadow," then remove the background in a design tool. If you see a gray-and-white checkerboard in the result, it was painted in; it is not real transparency.
 
 ## Isolate an Object by Clicking or Prompting
 
@@ -136,7 +125,7 @@ Image: known limitations listed in DeepMind's model card.
 
 ### In Floatboat: draw the line with one sentence
 
-The Combo has no click selection and does not take uploaded masks, but stating clearly what to change and what to keep gets you close. We generated a serum product shot, used it as the reference, and said only: change the cap and dropper bulb to deep green **#1F6F5C** and keep everything else exactly the same.
+In Floatboat, just state clearly what to change and what to keep when you edit. We generated a serum product shot, used it as the reference, and said only: change the cap and dropper bulb to deep green **#1F6F5C** and keep everything else exactly the same.
 
 ![Left: the original amber dropper bottle with a black cap, a white LUMEN Vitamin C Brightening Serum label, and blood orange slices. Right: the edited version, where only the cap and dropper bulb turned deep green while the label, fruit, stone surface, and light are unchanged](/blog/images/nano-banana-3/serum-recolor-before-after.webp)
 
@@ -174,13 +163,13 @@ Image: the cover frame of @GoogleDeepMind's layered SVG demo video. ([original p
 
 People making multilingual ads will use this first: to put the same poster in another language, you only change the `<text>` nodes, and not a single pixel of the image is regenerated. OpenAI's [GPT Image 2.6](https://openai.com/index/introducing-images-2-6/) also exports SVG; there is no public head-to-head comparison of the two yet.
 
-### In Floatboat: translate with an edit for now
+### In Floatboat: another language in one sentence
 
-The Combo does not output SVG yet. For a version in another language, use the finished image as the reference and ask it to translate the text while keeping everything else. We gave Nano Banana 3 the Chinese infographic from "Charts and In-Image Text" below with one instruction: translate every piece of Chinese into natural English and keep the layout, colors, and illustrations unchanged.
+For a version in another language, use the finished image as the reference and ask it to translate the text while keeping everything else. We gave Nano Banana 3 the Chinese infographic from "Charts and In-Image Text" below with one instruction: translate every piece of Chinese into natural English and keep the layout, colors, and illustrations unchanged.
 
 ![The same infographic translated into English: 6 STEPS TO POUR-OVER COFFEE with Grind Beans, Rinse & Pre-warm, Bloom, First Pour, Second Pour, and Finish, with identical illustrations and layout](/blog/images/nano-banana-3/infographic-en.webp)
 
-Card positions, illustrations, colors, and numbers stayed put; only the language changed, and the bloom step (闷蒸) came back as "Bloom," the term baristas actually use. Unlike SVG, this regenerates the whole image, so proofread every word before delivery.
+Card positions, illustrations, colors, and numbers stayed put; only the language changed, and the bloom step (闷蒸) came back as "Bloom," the term baristas actually use. Proofread every word before delivery.
 
 ## 8K and Direct Upscaling
 
@@ -188,7 +177,7 @@ According to the [Vertex documentation](https://docs.cloud.google.com/gemini/pla
 
 An 8K image costs far more than a 1K one ([pricing page](https://ai.google.dev/gemini-api/docs/pricing)). In Promptslove's tests through OpenRouter, a 2K image took about 10.6 seconds and an 8K image about 29 seconds. The sensible workflow is to iterate at 1K or 2K and upscale only the final version, instead of starting at 8K.
 
-### In Floatboat: up to 4K, small first
+### In Floatboat: 4K output, small first
 
 The Combo supports 1K, 2K, and 4K, and uses 1K if you don't say. The same advice applies: work out the composition at 1K, then ask for "4K" for the final version. At 4K, a 16:9 image comes out at 5440 × 3060 pixels, like this hummingbird feeding mid-flight:
 
@@ -198,7 +187,7 @@ And the bird's head cropped at 100% from the original file:
 
 ![A 100 percent crop of the 4K original showing the hummingbird's head: each scale-like ruby throat feather is distinct, the eye has a clear reflection, and the crown shows a metallic green sheen](/blog/images/nano-banana-3/hummingbird-4k-crop.webp)
 
-Individual throat feathers, the reflection in the eye, and the metallic sheen on the crown all hold up at full size, enough for print or a large-screen wallpaper. 8K and the direct upscaling mode are not available in the Combo yet.
+Individual throat feathers, the reflection in the eye, and the metallic sheen on the crown all hold up at full size, enough for print or a large-screen wallpaper.
 
 ## Multi-Image Editing and Character Consistency
 
@@ -208,7 +197,7 @@ The [Vertex documentation](https://docs.cloud.google.com/gemini/platform/models/
 
 Consistency has a downside too. A [popular r/GeminiAI thread](https://www.reddit.com/r/GeminiAI/comments/1yg8o4d/image_generation_sucks_now/) complains that it sticks to reference images too closely, so poses won't change, which is the same "persistent pose" the model card admits. The model card also says character consistency is not always perfect.
 
-### In Floatboat: up to 10 reference images
+### In Floatboat: several references, consistent products and characters
 
 The Combo accepts up to 10 reference images at once. Using the same serum product shot as the reference, we had Nano Banana 3 generate three scenes: a bathroom counter, an outdoor in-hand shot, and a white-background listing image.
 
@@ -270,7 +259,7 @@ Image: a five-panel comic generated by Gemini Notebook. ([original post](https:/
 
 ### In Floatboat: multi-view sheets and comics work today
 
-Of these four uses, multi-view sheets and comics fall within what the Combo supports (text-to-image plus reference-based edits). We first asked Nano Banana 3 for a four-view sheet of an original character:
+In Floatboat, you can make multi-view sheets and comics directly. We first asked Nano Banana 3 for a four-view sheet of an original character:
 
 ![Original anime-style character sheet, labeled in Chinese, of a teenage courier in an orange knit beanie, olive work jacket, and khaki trousers, shown from the front, three-quarter, side, and back views with labels underneath, carrying a brown messenger bag with a small white paper-boat patch](/blog/images/nano-banana-3/character-sheet.webp)
 
@@ -280,7 +269,7 @@ With that sheet as the reference and the dialogue written into the request, we g
 
 ![Four-panel comic with the same courier: riding a bike in the rain saying Last delivery, ringing a doorbell, an elderly woman handing him a blue umbrella saying It's pouring. Take this., and the courier wheeling his bike away under the umbrella saying Thank you, Grandma while she waves from the door](/blog/images/nano-banana-3/comic-en.webp)
 
-The beanie, jacket, and bag stay consistent in every panel, and the dialogue is clean in both the Chinese original and the English version. The small nameplate by the door in panel 2 is still unreadable, in line with the small-text weakness above. For segmentation, depth, or normal-style color maps, you can try writing @dotey's color rules into an edit request, but the Combo has no dedicated perception output. Live2D and skeletal sprite sheets depend on transparent parts, so they will have to wait for transparent backgrounds.
+The beanie, jacket, and bag stay consistent in every panel, and the dialogue is clean in both the Chinese original and the English version. The small nameplate by the door in panel 2 is still unreadable, in line with the small-text weakness above.
 
 ## Where to Use It
 

@@ -12115,8 +12115,8 @@
           "answer": "Yes, in our test. Asking it to recolor only a serum bottle's cap and dropper bulb to #1F6F5C changed 0.34% of the image's pixels, all inside the cap and dropper area, while the label text and background stayed the same."
         },
         {
-          "question": "Can I split images into layers or make transparent PNGs in Floatboat?",
-          "answer": "Not yet. Google added layer decomposition, transparent backgrounds, SVG output, and 8K upscaling to Nano Banana 3, but the Floatboat Combo currently covers text-to-image, editing, and multi-image composition up to 4K. For icons or stickers, ask for a plain solid background and remove it in a design tool afterward."
+          "question": "Can Nano Banana 3 in Floatboat translate the text inside an image?",
+          "answer": "Yes. Attach the finished image and ask it to translate the text while keeping the layout, colors, and illustrations. In our test, a Chinese pour-over coffee infographic came back in natural English with every card, illustration, and number in place. Proofread the result before publishing."
         },
         {
           "question": "What is new in Nano Banana 3?",
@@ -12143,8 +12143,8 @@
           "answer": "能。实测中让它只把精华瓶的瓶盖和滴管胶头改成 #1F6F5C 墨绿色，整张图只有 0.34% 的像素明显变化，而且全部在瓶盖和滴管范围内，标签文字和背景都保持不变。"
         },
         {
-          "question": "在 Floatboat 里能拆图层或生成透明背景 PNG 吗？",
-          "answer": "暂时不能。图层拆分、透明背景、SVG 输出和 8K 放大是 Google 为 Nano Banana 3 新增的能力，Floatboat Combo 目前覆盖文生图、改图和多图合成，最高 4K。做图标或贴纸时，可以先让它画在纯色背景上，再用设计工具去底。"
+          "question": "在 Floatboat 里能用 Nano Banana 3 翻译图里的文字吗？",
+          "answer": "能。把成品图拖进对话，让它翻译图里的文字、保持版式、配色和插画不变即可。实测中，一张中文手冲咖啡信息图被译成了自然的英文，卡片、插画和数字都在原位。发布前再逐字核对一遍。"
         },
         {
           "question": "Nano Banana 3 新增了哪些能力？",

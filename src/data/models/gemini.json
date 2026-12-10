@@ -489,8 +489,8 @@
         "zh": "在 Floatboat 里怎么用 Nano Banana 3？"
       },
       "answer": {
-        "en": "Built-in Combos install automatically and are attached to new conversations, so you can simply describe the image; to make sure Nano Banana 3 is used, click gen-image next to the composer and select Nano Banana 3 Image Generation. It supports text-to-image, editing, and multi-image composition at up to 4K; layer splitting, SVG output, and transparent backgrounds are not available in the Combo yet.",
-        "zh": "内置 Combo 会自动安装并挂到新对话上，直接描述想要的画面即可；想确保用 Nano Banana 3，点输入框旁的「生成图片」并勾选 Nano Banana 3。它支持文生图、改图和多图合成，最高 4K；图层拆分、SVG 输出和透明背景暂未在 Combo 中开放。"
+        "en": "Built-in Combos install automatically and are attached to new conversations, so you can simply describe the image; to make sure Nano Banana 3 is used, click gen-image next to the composer and select Nano Banana 3 Image Generation. It supports text-to-image, editing, and multi-image composition at up to 4K.",
+        "zh": "内置 Combo 会自动安装并挂到新对话上，直接描述想要的画面即可；想确保用 Nano Banana 3，点输入框旁的「生成图片」并勾选 Nano Banana 3。它支持文生图、改图和多图合成，最高 4K。"
       }
     },
     {

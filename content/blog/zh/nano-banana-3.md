@@ -1,8 +1,8 @@
 ---
 title: "Nano Banana 3 功能逐项拆解：图层、透明背景、可编辑 SVG 和 8K，出图开始变成素材文件"
 seoTitle: "Nano Banana 3 功能拆解：图层、透明背景、SVG、8K 与 Floatboat 用法"
-seoDescription: "逐项拆解 Nano Banana 3 的图层拆分、透明背景、分层 SVG、hex 改色、8K、多图一致性与图中文字，附社区实测与短板，并说明每项在 Floatboat 内置 Combo 里能怎么用。"
-description: "Google 12 月 8 日发布的 Nano Banana 3 把抠图、分层、改字、换色这些下游步骤搬进了模型。本文逐项讲清每个功能能做什么、社区做出了什么、哪里会翻车，并在每一节补上在 Floatboat 里怎么用：哪些 Combo 已经能做，哪些暂未开放。"
+seoDescription: "逐项拆解 Nano Banana 3 的图层拆分、透明背景、分层 SVG、hex 改色、8K、多图一致性与图中文字，附社区实测与短板，以及在 Floatboat 内置 Combo 里怎么用。"
+description: "Google 12 月 8 日发布的 Nano Banana 3 把抠图、分层、改字、换色这些下游步骤搬进了模型。本文逐项讲清每个功能能做什么、社区做出了什么、哪里会翻车，并在每一节补上在 Floatboat 里怎么用。"
 slug: "nano-banana-3"
 date: "2026-12-10"
 author: "Floatboat Team"
@@ -14,7 +14,7 @@ draft: false
 
 **直接回答：** Nano Banana 3（API 名 `gemini-nano-banana-3`）是 Google DeepMind 在 2026 年 12 月 8 日发布的图像生成和编辑模型，发布即 GA，[模型卡](https://deepmind.google/models/model-cards/nano-banana-3/)说它由 Gemini 3.6 Flash 改造而来。这一代最大的变化在交付物上：据 [AI Studio 更新日志](https://aistudio.google.com/docs/changelog)，它能直接给出带 alpha 通道的 PNG，能把一张图拆成 3 到 6 个全画布图层，能把单个物体抠出来，能输出文字仍可编辑的分层 SVG，还能把已有图片直接放大到 8K。Gemini API 只开放付费档，没有免费额度（[定价页](https://ai.google.dev/gemini-api/docs/pricing)）。
 
-在 Floatboat 桌面端，它已经通过内置 Combo [**Nano Banana 3**](https://floatboat.ai/zh/combostore/nano-banana-3-image-generation-33hH2J) 接入，支持文生图、改图和多图合成，最高 4K；图层、透明背景、SVG 和 8K 暂未在 Combo 中开放。下面每一节在讲完功能后，都补了一段「在 Floatboat 里」怎么用。
+在 Floatboat 桌面端，它已经通过内置 Combo [**Nano Banana 3**](https://floatboat.ai/zh/combostore/nano-banana-3-image-generation-33hH2J) 接入，支持文生图、改图和多图合成，最高 4K。下文在讲完相关功能后，补充了在 Floatboat 里的用法。
 
 谁该用它：做电商和广告素材、要透明底和品牌色的人；做游戏和动画、要拆件和多视图的人；做信息图、漫画、要求图里文字靠得住的人。如果你只要一张最写实的人像，第三方盲测里 OpenAI 的 GPT Image 系列目前仍然排在它前面（[LMArena](https://arena.ai/leaderboard/image/image-edit/single-image)、[Artificial Analysis](https://artificialanalysis.ai/image/leaderboard/text-to-image)）。
 
@@ -23,7 +23,7 @@ draft: false
 | 新在哪 | 原生 RGBA、3–6 层拆分、物体分割、分层 SVG、硬蒙版编辑、直接放大到 8K、分割/深度/法线图 |
 | 适合谁 | 电商与品牌素材、游戏和动画拆件、信息图与漫画、需要多轮精确修改的设计稿 |
 | 在哪用 | Gemini app、Google 搜索 AI Mode、Gemini Notebook、Flow、AI Studio 与 Gemini API 付费档、Vertex（仅 global 端点） |
-| 在 Floatboat 里 | 内置 Combo：文生图、改图、2–10 张图合成，1K/2K/4K，一次 1–4 张；图层、透明背景、SVG、8K 暂未开放 |
+| 在 Floatboat 里 | 内置 Combo：文生图、改图、2–10 张图合成，1K/2K/4K，一次 1–4 张 |
 | 短板 | 写实人像有争议，小字和长段落仍会糊，被遮挡区域是推测出来的 |
 
 ![Google 官方博客的 Nano Banana 3 发布页截图，标题为 Nano Banana 3 brings precise creative control to your images，下方是一位穿黄色长裙的女性站在挂满彩色布艺的草地上](/blog/images/nano-banana-3/shot-google-blog.webp)
@@ -48,7 +48,6 @@ draft: false
 | 画面比例 | auto、1:1、16:9、9:16、4:3、3:4、3:2、2:3、4:5、5:4、21:9 |
 | 清晰度 | 1K、2K、4K |
 | 一次生成 | 1～4 张 |
-| 图层拆分、分层 SVG、透明背景、8K | 暂未开放（可在 Google 自家工具和 API 中使用） |
 
 ## 一张图变成一组文件
 
@@ -74,11 +73,9 @@ draft: false
 
 [发布帖](https://x.com/GoogleDeepMind/status/2130347348953845824)的 33 秒演示视频，展示的也正是点选隔离、拆图层和透明背景这三件事。下面按功能逐项讲：每项能做什么、X 上有人做出了什么、哪里会翻车，以及在 Floatboat 里怎么用。
 
-### 在 Floatboat 里：Combo 目前交付的是单张图片
+### 在 Floatboat 里：从文案到出图在一个对话里完成
 
-七种交付物里，Floatboat 的 Combo 目前给的是最基础的一种：压平的单张图片。透明 PNG、图层、物体抠图、分层 SVG 和 8K 还没有开放；硬蒙版编辑不支持上传蒙版，但可以用文字说清楚只改哪里（见下文「点选或用提示词隔离物体」）；放大最高到 4K，没有单独的放大模式。
-
-它的优势在于整条流程都在一个对话里：可以先让对话里的模型帮你写文案和镜头清单，把定稿的提示词交给 Combo 出图，再让 agent 帮你重命名、归档或写配文。
+在 Floatboat 里，整条流程都在一个对话里：可以先让对话里的模型帮你写文案和镜头清单，把定稿的提示词交给 Combo 出图，再让 agent 帮你重命名、归档或写配文。
 
 ## 图层拆分：3 到 6 层，被挡住的地方会补画
 
@@ -91,10 +88,6 @@ draft: false
 图：@Rickhuanglp 把一张海报拆成背景、主体和文字三层的测试截图。（[原帖](https://x.com/Rickhuanglp/status/2130505203246059977)）
 
 两点要先想清楚。第一，补出来的背景是模型猜的。HN 上 rafram 对官方「补全被遮挡内容」的说法[回了一句](https://news.ycombinator.com/item?id=50811146)：它并不知道后面有什么，只是在猜最可能有什么。拿来做商品图没问题，拿来做证据、做文物修复就要小心。第二，图层按层计费，层数一多，成本会明显超过单张出图（[Vertex 文档](https://docs.cloud.google.com/gemini/platform/models/gemini/nano-banana-3)）。
-
-### 在 Floatboat 里：拆层要等 Combo 开放
-
-Combo 暂时只返回单张压平的图片，还不能拆层。需要分层文件时，目前要用 Google AI Studio、Gemini API 或 Flow。在 Floatboat 里可以先把海报的画面和文字改到定稿，再拿成品去拆层；如果只是需要一个单独的主体，也可以直接让 Combo 把主体画在纯色背景上，后期处理更省事。
 
 ## 原生透明背景：不再画假棋盘格
 
@@ -111,10 +104,6 @@ Combo 暂时只返回单张压平的图片，还不能拆层。需要分层文�
 ![@Rickhuanglp 生成的 2048×2048 RGBA 悬浮艇图标，左半边显示在透明棋盘格上，右半边叠在深蓝色游戏画布上，边缘的青色光晕保留](/blog/images/nano-banana-3/x-rickhuanglp-transparent-icon.webp)
 
 图：2048×2048 的 RGBA 悬浮艇图标。（[原帖](https://x.com/Rickhuanglp/status/2130505203246059977)）
-
-### 在 Floatboat 里：先出纯色底，再去底
-
-Combo 暂时不输出带透明通道的图片。做图标、贴纸或游戏素材时，可以在需求里写明「纯白背景」或「纯色背景、主体完整、不要投影」，出图后再用设计工具去底。注意：如果图里出现了灰白棋盘格，那是画出来的，不是真透明。
 
 ## 点选或用提示词隔离物体
 
@@ -136,7 +125,7 @@ Combo 暂时不输出带透明通道的图片。做图标、贴纸或游戏素�
 
 ### 在 Floatboat 里：用一句话圈定改动范围
 
-Combo 没有点选，也不能上传蒙版，但改图时把「改什么」和「保留什么」都写清楚，效果可以很接近。我们生成了一张精华产品图，再把它作为参考图，只说了一句：只把瓶盖和滴管胶头改成墨绿色 **#1F6F5C**，其余保持完全不变。
+在 Floatboat 里，改图时把「改什么」和「保留什么」都写清楚就行。我们生成了一张精华产品图，再把它作为参考图，只说了一句：只把瓶盖和滴管胶头改成墨绿色 **#1F6F5C**，其余保持完全不变。
 
 ![左边是原图：琥珀色玻璃滴管瓶，黑色瓶盖，白色标签写着 LUMEN 和 Vitamin C Brightening Serum，旁边是切开的血橙；右边是改图后的版本，只有瓶盖和胶头变成墨绿色，标签、血橙、台面和光线都没有变化](/blog/images/nano-banana-3/serum-recolor-before-after.webp)
 
@@ -174,13 +163,13 @@ Combo 没有点选，也不能上传蒙版，但改图时把「改什么」和�
 
 做多语言广告图的人会最先用上：同一张海报换一种语言，只改 `<text>` 节点，画面一个像素都不用重算。OpenAI 的 [GPT Image 2.6](https://openai.com/index/introducing-images-2-6/) 也支持 SVG 导出，两家的 SVG 目前还没有公开的同题对比。
 
-### 在 Floatboat 里：多语言版本先用改图翻译
+### 在 Floatboat 里：一句话出多语言版本
 
-Combo 暂不输出 SVG。要出多语言版本，可以把成品图当参考图，让它翻译图里的文字、保持其他不变。我们把下文「图表和图中文字」里那张中文信息图作为参考图交给 Nano Banana 3，只说了一句：把图里所有中文翻译成自然的英文，版式、配色、插画都不变。
+要出多语言版本，可以把成品图当参考图，让它翻译图里的文字、保持其他不变。我们把下文「图表和图中文字」里那张中文信息图作为参考图交给 Nano Banana 3，只说了一句：把图里所有中文翻译成自然的英文，版式、配色、插画都不变。
 
 ![同一张信息图翻译成英文后的版本：标题 6 STEPS TO POUR-OVER COFFEE，Grind Beans、Rinse & Pre-warm、Bloom、First Pour、Second Pour、Finish 六个步骤，插画与布局和中文版完全一致](/blog/images/nano-banana-3/infographic-en.webp)
 
-卡片位置、插画、配色、数字都没动，只有语言变了，「闷蒸」还被译成了咖啡师常用的「Bloom」。和 SVG 不同，这是整张重新生成，交付前要逐字核对。
+卡片位置、插画、配色、数字都没动，只有语言变了，「闷蒸」还被译成了咖啡师常用的「Bloom」。交付前记得逐字核对一遍。
 
 ## 8K 和直接放大
 
@@ -188,7 +177,7 @@ Combo 暂不输出 SVG。要出多语言版本，可以把成品图当参考图�
 
 8K 的单张成本远高于 1K（[定价页](https://ai.google.dev/gemini-api/docs/pricing)）。Promptslove 通过 OpenRouter 实测，2K 一张约 10.6 秒，8K 约 29 秒。所以合理的流程是用 1K 或 2K 反复试，定稿后再放大，别一上来就开 8K。
 
-### 在 Floatboat 里：最高 4K，先小后大
+### 在 Floatboat 里：4K 出图，先小后大
 
 Combo 支持 1K、2K、4K，不写就是 1K。同样建议先用 1K 试构图，定稿后在需求里写「4K」再出一张。4K 下 16:9 的图是 5440 × 3060 像素，比如这只悬停取食的蜂鸟：
 
@@ -198,7 +187,7 @@ Combo 支持 1K、2K、4K，不写就是 1K。同样建议先用 1K 试构图，
 
 ![4K 原图按原始像素裁切的蜂鸟头部特写：喉部红宝石色羽毛一片片清晰分明，眼睛里有高光反射，头顶绿色羽毛呈现金属光泽](/blog/images/nano-banana-3/hummingbird-4k-crop.webp)
 
-喉部一片片的羽毛、眼睛里的反光、头顶的金属光泽，放大到原始像素依然清楚，够做印刷物或大屏壁纸。8K 和「直接放大」模式暂未在 Combo 中开放。
+喉部一片片的羽毛、眼睛里的反光、头顶的金属光泽，放大到原始像素依然清楚，够做印刷物或大屏壁纸。
 
 ## 多图编辑与角色一致性
 
@@ -208,9 +197,9 @@ Combo 支持 1K、2K、4K，不写就是 1K。同样建议先用 1K 试构图，
 
 一致性也有反面。[r/GeminiAI 上的热帖](https://www.reddit.com/r/GeminiAI/comments/1yg8o4d/image_generation_sucks_now/)抱怨它对参考图「贴得太死」，想改姿势改不动，这和模型卡承认的「姿态粘连」是同一个现象。模型卡同样写明角色一致性并不总是完美。
 
-### 在 Floatboat 里：最多 10 张参考图
+### 在 Floatboat 里：多张参考图，商品和角色不走样
 
-Combo 一次最多接受 10 张参考图。我们用同一张精华产品图做参考，让 Nano Banana 3 分别生成了浴室台面、户外手持和白底主图三个场景：
+Combo 一次可以放进多达 10 张参考图。我们用同一张精华产品图做参考，让 Nano Banana 3 分别生成了浴室台面、户外手持和白底主图三个场景：
 
 ![同一瓶 LUMEN 精华在三个场景中：上方是清晨浴室大理石台面、旁边有白毛巾和尤加利叶；左下是女性手在棕榈叶背景前握着瓶子；右下是纯白背景的电商主图。三张图里瓶型、颜色和标签文字完全一致](/blog/images/nano-banana-3/serum-three-scenes.webp)
 
@@ -270,7 +259,7 @@ Combo 一次最多接受 10 张参考图。我们用同一张精华产品图做�
 
 ### 在 Floatboat 里：多视图和漫画可以直接做
 
-四种玩法里，多视图和漫画都在 Combo 支持的范围内（文生图加参考图改图）。我们先让 Nano Banana 3 画了一张原创角色的四视图设定图：
+在 Floatboat 里，多视图设定图和漫画都可以直接做。我们先让 Nano Banana 3 画了一张原创角色的四视图设定图：
 
 ![原创动画角色设定图：一位戴橙色针织帽、穿橄榄绿工装夹克和卡其色长裤的少年快递员，从左到右是正面、3/4 侧面、侧面、背面四个视图，下方分别标注文字，斜挎的棕色邮差包上有白色纸船图案](/blog/images/nano-banana-3/character-sheet.webp)
 
@@ -280,7 +269,7 @@ Combo 一次最多接受 10 张参考图。我们用同一张精华产品图做�
 
 ![用同一个角色画的四格漫画：雨夜少年骑车送快递说「最后一单！」，按门铃说「您好，快递～」，白发老奶奶递来蓝色雨伞说「雨大，拿着吧。」，少年推着自行车撑伞离开、笑着说「谢谢奶奶！」，老奶奶在门口挥手](/blog/images/nano-banana-3/comic-zh.webp)
 
-针织帽、夹克、邮差包在每一格里都没走样，台词也都写对了；第 2 格门边的小门牌仍然看不清，和前面说的小字短板一致。分割、深度、法线这类色块图，可以照 @dotey 的颜色规则写进改图需求试试，但 Combo 没有专门的感知图输出；Live2D 和龙骨拆件依赖透明底素材，要等透明背景开放。
+针织帽、夹克、邮差包在每一格里都没走样，台词也都写对了；第 2 格门边的小门牌仍然看不清，和前面说的小字短板一致。
 
 ## 在哪能用
 
@@ -353,4 +342,4 @@ Nano Banana 3 的位置很清楚：出图之后还要进设计工具、游戏引
 
 写实人像上它确实没赢，人脸争议也值得认真对待。但如果你的工作是生产素材，而不是在投票里赢一张图，这一代值得马上接进流水线试一试。
 
-*本文正文原载于 Remy 的博客（[原文](https://redreamality.com/cn/blog/nano-banana-3-features/)），Floatboat 团队补充了各节「在 Floatboat 里」的用法和实测图。社区截图版权归各原帖作者所有，均已注明出处。*
+*本文正文原载于 Remy 的博客（[原文](https://redreamality.com/cn/blog/nano-banana-3-features/)），Floatboat 团队补充了「在 Floatboat 里」的用法和实测图。社区截图版权归各原帖作者所有，均已注明出处。*
