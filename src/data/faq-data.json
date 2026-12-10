@@ -12095,6 +12095,62 @@
           "answer": "MiniMax-M4 是面向编程、文档分析与工具协作的文本和视觉推理模型；MiniMax H3 是独立的视频生成模型，通过专门的媒体工作流使用。"
         }
       ]
+    },
+    "/blog/nano-banana-3": {
+      "items": [
+        {
+          "question": "How do I use Nano Banana 3 in the Floatboat desktop app?",
+          "answer": "Sign in to Floatboat Desktop; the built-in Nano Banana 3 Image Generation Combo installs automatically and is attached to new conversations, so you can just describe the image you want. To make sure it is used, click gen-image next to the composer and select Nano Banana 3 Image Generation. Images are saved to your Downloads folder by default."
+        },
+        {
+          "question": "What can the Nano Banana 3 Image Generation Combo do?",
+          "answer": "It generates images from text, edits an image from one reference, and combines 2 to 10 reference images into one result. You can choose 11 aspect ratio options, 1K, 2K, or 4K resolution, and 1 to 4 images per request."
+        },
+        {
+          "question": "Does Nano Banana 3 render Chinese and English text correctly?",
+          "answer": "In our tests, a 3:4 infographic with 90 Chinese characters and several weights, times, and ratios rendered with no errors on the first try, and a one-line edit translated it into English without changing the layout. Small background text can still blur, so put any words that matter in quotation marks in the prompt."
+        },
+        {
+          "question": "Can Nano Banana 3 change one part of an image without redrawing the rest?",
+          "answer": "Yes, in our test. Asking it to recolor only a serum bottle's cap and dropper bulb to #1F6F5C changed 0.34% of the image's pixels, all inside the cap and dropper area, while the label text and background stayed the same."
+        },
+        {
+          "question": "Can Nano Banana 3 in Floatboat translate the text inside an image?",
+          "answer": "Yes. Attach the finished image and ask it to translate the text while keeping the layout, colors, and illustrations. In our test, a Chinese pour-over coffee infographic came back in natural English with every card, illustration, and number in place. Proofread the result before publishing."
+        },
+        {
+          "question": "What is new in Nano Banana 3?",
+          "answer": "Google's release notes list native alpha transparency, splitting an image into 3 to 6 full-canvas layers, object segmentation, layered SVG with editable text, hard-mask editing, direct upscaling to 8K, and segmentation, depth, and normal maps. Every image also carries an invisible SynthID watermark and C2PA Content Credentials."
+        }
+      ]
+    },
+    "/zh/blog/nano-banana-3": {
+      "items": [
+        {
+          "question": "在 Floatboat 桌面端怎么用 Nano Banana 3？",
+          "answer": "登录 Floatboat 桌面端后，内置的 Nano Banana 3 Combo 会自动安装并挂到新对话上，直接描述想要的画面即可。想确保用它出图，点输入框旁的「生成图片」并勾选 Nano Banana 3。生成的图片默认保存在「下载」文件夹。"
+        },
+        {
+          "question": "Floatboat 的 Nano Banana 3 Combo 能做哪些事？",
+          "answer": "支持文生图、用 1 张参考图改图，以及把 2～10 张参考图合成一张。画面比例有 11 种选项，清晰度可选 1K、2K、4K，一次可生成 1～4 张。"
+        },
+        {
+          "question": "Nano Banana 3 画图里的中文字准吗？",
+          "answer": "在我们的实测中，一张含 90 个汉字和多组克数、时间和比例的 3:4 信息图第一次生成就全部正确，再用一句话就能把整张图翻译成英文，版式不变。画面角落的小字仍可能模糊，需要读的文字请放进引号写进提示词。"
+        },
+        {
+          "question": "Nano Banana 3 能只改图里的一处而不动其他地方吗？",
+          "answer": "能。实测中让它只把精华瓶的瓶盖和滴管胶头改成 #1F6F5C 墨绿色，整张图只有 0.34% 的像素明显变化，而且全部在瓶盖和滴管范围内，标签文字和背景都保持不变。"
+        },
+        {
+          "question": "在 Floatboat 里能用 Nano Banana 3 翻译图里的文字吗？",
+          "answer": "能。把成品图拖进对话，让它翻译图里的文字、保持版式、配色和插画不变即可。实测中，一张中文手冲咖啡信息图被译成了自然的英文，卡片、插画和数字都在原位。发布前再逐字核对一遍。"
+        },
+        {
+          "question": "Nano Banana 3 新增了哪些能力？",
+          "answer": "据 Google 的更新日志，新增了原生透明通道、把一张图拆成 3～6 个全画布图层、物体分割、文字可编辑的分层 SVG、硬蒙版编辑、直接放大到 8K，以及分割、深度和法线图。每张图也都带有 SynthID 隐形水印和 C2PA 内容凭证。"
+        }
+      ]
     }
   }
 }

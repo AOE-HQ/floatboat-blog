@@ -7,17 +7,17 @@
     "zh": "Google · 已有对话入口记录"
   },
   "summary": {
-    "en": "Gemini 4 Argon is publicly listed; existing Pro, Flash, and image entries document different task and access paths.",
-    "zh": "Gemini 4 Argon 已公开列出；已有 Pro、Flash 与生图条目分别记录不同任务和使用入口。"
+    "en": "Nano Banana 3 is live through a built-in image Combo, Gemini 4 Argon is publicly listed, and Pro, Flash, and earlier image entries document different task and access paths.",
+    "zh": "Nano Banana 3 已通过内置生图 Combo 上线；Gemini 4 Argon 已公开列出；Pro、Flash 与更早的生图条目分别记录不同任务和使用入口。"
   },
   "seo": {
     "title": {
-      "en": "Gemini Models: Argon, Pro, Flash, and Image Route Records",
-      "zh": "Gemini 模型：Argon、Pro、Flash 与图像入口记录"
+      "en": "Gemini Models: Argon, Pro, Flash, and Nano Banana 3 Image Routes",
+      "zh": "Gemini 模型：Argon、Pro、Flash 与 Nano Banana 3 生图入口"
     },
     "description": {
-      "en": "Review Gemini Argon, Pro, Flash, and image-generation records in Floatboat. Keep display aliases, exact model IDs, pricing-page listings, and client access distinct.",
-      "zh": "查看 Floatboat 的 Gemini Argon、Pro、Flash 与图像生成记录，区分展示别名、准确模型 ID、价格页列出和客户端访问，按资料理解、速度或创作需求核对入口。"
+      "en": "Review Gemini Argon, Pro, Flash, and Nano Banana 3 image generation in Floatboat. Keep display aliases, exact model IDs, pricing-page listings, chat entries, and image Combos distinct.",
+      "zh": "查看 Floatboat 的 Gemini Argon、Pro、Flash 与 Nano Banana 3 生图入口，区分展示别名、准确模型 ID、价格页列出、对话入口和生图 Combo，按资料理解、速度或创作需求选择。"
     },
     "keywords": [
       {
@@ -35,17 +35,21 @@
       {
         "en": "Gemini 1M context",
         "zh": "Gemini 1M 上下文"
+      },
+      {
+        "en": "Nano Banana 3",
+        "zh": "Nano Banana 3"
       }
     ]
   },
   "hero": {
     "title": {
-      "en": "Gemini models: 4 Argon, Pro, Flash, and image generation.",
-      "zh": "Gemini 模型：4 Argon、Pro、Flash 与图像生成。"
+      "en": "Gemini models: 4 Argon, Pro, Flash, and Nano Banana 3.",
+      "zh": "Gemini 模型：4 Argon、Pro、Flash 与 Nano Banana 3。"
     },
     "description": {
-      "en": "Gemini 4 Argon now appears on Floatboat’s pricing page. Compare that public listing with the recorded Pro, Flash, and image routes, keeping aliases and exact model IDs distinct.",
-      "zh": "Floatboat 价格页现已展示 Gemini 4 Argon。本页同时整理 Pro、Flash 与生图入口记录，并区分展示别名与准确模型 ID。"
+      "en": "Nano Banana 3 is now available through a built-in image Combo, and Gemini 4 Argon appears on Floatboat’s pricing page. Compare them with the recorded Pro, Flash, and earlier image routes, keeping aliases and exact model IDs distinct.",
+      "zh": "Nano Banana 3 已通过内置生图 Combo 上线，Gemini 4 Argon 也已出现在 Floatboat 价格页。本页同时整理 Pro、Flash 与更早的生图入口记录，并区分展示别名与准确模型 ID。"
     },
     "prompts": [
       {
@@ -216,6 +220,26 @@
       },
       {
         "label": {
+          "en": "New image Combo",
+          "zh": "生图 Combo 新上线"
+        },
+        "title": "gemini-nano-banana-3",
+        "description": {
+          "en": "Nano Banana 3, released by Google on December 8, 2026: text-to-image with accurate in-image text, edits from one reference, and composition from 2 to 10 references at 1K, 2K, or 4K.",
+          "zh": "Google 于 2026 年 12 月 8 日发布的 Nano Banana 3：文生图且图中文字准确，可用 1 张参考图改图、2～10 张参考图合成，支持 1K、2K、4K。"
+        },
+        "meta": {
+          "en": "Live · Nano Banana 3 Image Generation Combo",
+          "zh": "已上线 · Nano Banana 3 Combo"
+        },
+        "availability": "combo",
+        "source": {
+          "url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+          "checkedAt": "2026-12-10"
+        }
+      },
+      {
+        "label": {
           "en": "Nano Banana Pro record",
           "zh": "Nano Banana Pro 接入记录"
         },
@@ -366,8 +390,8 @@
           "zh": "独立生图路径"
         },
         "description": {
-          "en": "Gemini image models are live through `ai-image-drawing`, not the main chat picker.",
-          "zh": "Gemini 图像模型通过 `ai-image-drawing` 上线，不属于主对话选择器。"
+          "en": "Gemini image models run through built-in image Combos, including Nano Banana 3 Image Generation, not the main chat picker; click gen-image next to the composer to choose one.",
+          "zh": "Gemini 图像模型通过内置生图 Combo 使用（包括 Nano Banana 3），不属于主对话选择器；点输入框旁的「生成图片」即可选择。"
         }
       }
     ]
@@ -412,8 +436,8 @@
           "zh": "主要风险是深层架构决策，可考虑 Claude Opus。"
         },
         {
-          "en": "The deliverable is a generated image; use the drawing Combo.",
-          "zh": "交付物是生成图片，应使用画图 Combo。"
+          "en": "The deliverable is a generated or edited image; use the Nano Banana 3 Image Generation Combo.",
+          "zh": "交付物是生成或修改后的图片，应使用 Nano Banana 3 Combo。"
         }
       ]
     }
@@ -455,8 +479,18 @@
         "zh": "有哪些 Gemini 图像生成模型？"
       },
       "answer": {
-        "en": "The matrix lists `gemini-3-pro-image-preview`, `gemini-2.5-flash-image`, and `gemini-3.1-flash-image-preview` for complex generation, editing, and faster image work.",
-        "zh": "矩阵列出 `gemini-3-pro-image-preview`、`gemini-2.5-flash-image` 与 `gemini-3.1-flash-image-preview`，分别覆盖复杂生成、编辑与快速生图。"
+        "en": "The newest is `gemini-nano-banana-3` (Nano Banana 3), available through its built-in Combo. Earlier records list `gemini-3-pro-image-preview`, `gemini-2.5-flash-image`, and `gemini-3.1-flash-image-preview` for complex generation, editing, and faster image work.",
+        "zh": "最新的是 `gemini-nano-banana-3`（Nano Banana 3），通过内置的 Nano Banana 3 Combo 使用。更早的记录还有 `gemini-3-pro-image-preview`、`gemini-2.5-flash-image` 与 `gemini-3.1-flash-image-preview`，分别覆盖复杂生成、编辑与快速生图。"
+      }
+    },
+    {
+      "question": {
+        "en": "How do I use Nano Banana 3 in Floatboat?",
+        "zh": "在 Floatboat 里怎么用 Nano Banana 3？"
+      },
+      "answer": {
+        "en": "Built-in Combos install automatically and are attached to new conversations, so you can simply describe the image; to make sure Nano Banana 3 is used, click gen-image next to the composer and select Nano Banana 3 Image Generation. It supports text-to-image, editing, and multi-image composition at up to 4K.",
+        "zh": "内置 Combo 会自动安装并挂到新对话上，直接描述想要的画面即可；想确保用 Nano Banana 3，点输入框旁的「生成图片」并勾选 Nano Banana 3。它支持文生图、改图和多图合成，最高 4K。"
       }
     },
     {

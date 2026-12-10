@@ -1759,6 +1759,16 @@
         "title": "在 Floatboat 以 0.3x 直接体验 MiniMax-M4",
         "body": "免配置 API Key，在 Floatboat 桌面端直接调用 1M 上下文、原生识图与工具调用，用真实任务实测 MiniMax-M4。"
       }
+    },
+    "nano-banana-3": {
+      "en": {
+        "title": "Make images with Nano Banana 3 in Floatboat",
+        "body": "Generate images with accurate text, recolor one part by hex value, or keep a product or character consistent across scenes, right from a Floatboat Desktop conversation."
+      },
+      "zh": {
+        "title": "在 Floatboat 里用 Nano Banana 3 出图",
+        "body": "在 Floatboat 桌面端的对话里直接出文字准确的图、按 hex 色值只改一处，或让商品和角色在不同场景里保持一致。"
+      }
     }
   }
 }
