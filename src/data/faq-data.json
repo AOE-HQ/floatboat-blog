@@ -12108,15 +12108,15 @@
         },
         {
           "question": "Does Nano Banana 3 render Chinese and English text correctly?",
-          "answer": "In our Floatboat tests, Chinese headlines and English subtitles on posters rendered without broken or missing characters. Put the exact words in quotation marks and describe their position and font style for the most reliable result."
+          "answer": "In our tests, a 3:4 infographic with 90 Chinese characters and a dozen weights and times rendered with no errors on the first try, and a one-line edit translated it into English without changing the layout. Small background text can still blur, so put any words that matter in quotation marks in the prompt."
+        },
+        {
+          "question": "Can Nano Banana 3 change one part of an image without redrawing the rest?",
+          "answer": "Yes, in our test. Asking it to recolor only a serum bottle's cap to #1F6F5C changed 0.34% of the image's pixels, all inside the cap and dropper area, while the label text and background stayed the same."
         },
         {
           "question": "Can I split images into layers or make transparent PNGs in Floatboat?",
           "answer": "Not yet. Google added layer decomposition, transparent backgrounds, SVG output, and 8K upscaling to Nano Banana 3, but the Floatboat Combo currently covers text-to-image, editing, and multi-image composition up to 4K."
-        },
-        {
-          "question": "How is Nano Banana 3 different from Nano Banana 2?",
-          "answer": "Google positions Nano Banana 3 as its most precise image model so far, with object-level editing, layers, transparent backgrounds, steadier consistency across follow-up edits, and better text rendering. Nano Banana 2 remains a separate, earlier model."
         },
         {
           "question": "Are images made with Nano Banana 3 marked as AI-generated?",
@@ -12136,15 +12136,15 @@
         },
         {
           "question": "Nano Banana 3 画图里的中文字准吗？",
-          "answer": "在 Floatboat 实测中，海报上的中文标题和英文副标题都没有出现错字或缺笔。把要出现的文字放进引号，并说明位置和字体风格，效果最稳定。"
+          "answer": "在我们的实测中，一张含 90 个汉字和十几组克数、时间的 3:4 信息图第一次生成就全部正确，再用一句话就能把整张图翻译成英文，版式不变。画面角落的小字仍可能模糊，需要读的文字请放进引号写进提示词。"
+        },
+        {
+          "question": "Nano Banana 3 能只改图里的一处而不动其他地方吗？",
+          "answer": "能。实测中让它只把精华瓶的瓶盖改成 #1F6F5C 墨绿色，整张图只有 0.34% 的像素明显变化，而且全部在瓶盖和滴管范围内，标签文字和背景都保持不变。"
         },
         {
           "question": "在 Floatboat 里能拆图层或生成透明背景 PNG 吗？",
           "answer": "暂时不能。图层拆分、透明背景、SVG 输出和 8K 放大是 Google 为 Nano Banana 3 新增的能力，Floatboat Combo 目前覆盖文生图、改图和多图合成，最高 4K。"
-        },
-        {
-          "question": "Nano Banana 3 和 Nano Banana 2 有什么区别？",
-          "answer": "Google 将 Nano Banana 3 定位为迄今最精确的图像模型，新增按对象编辑、图层、透明背景，多轮修改时一致性更稳定，文字渲染也更可靠。Nano Banana 2 是更早的独立模型。"
         },
         {
           "question": "用 Nano Banana 3 生成的图片会被标记为 AI 生成吗？",
