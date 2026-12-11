@@ -59,7 +59,7 @@ Google 在官方的 [Nano Banana 提示词指南](https://cloud.google.com/blog/
 
 ### 出图之后
 
-图片默认保存在「下载」文件夹，也可以在需求里指定目录。想接着改，把那张图拖回对话，说明要改哪里就行。Combo 和对话里的 agent 在同一个[工作空间](/zh/blog/what-is-an-agent-harness)里，你可以先让对话模型写好文案和镜头清单，再交给 Combo 出图，最后让 agent 把一批图按用途重命名、归档。
+图片默认保存在「下载」文件夹，也可以在需求里指定目录。想接着改，把那张图拖回对话，说明要改哪里就行。Combo 和对话里的 agent 在同一个[工作空间](/zh/blog/what-is-an-agent-harness)里，你可以先让对话模型写好文案和镜头清单，再交给 Combo 出图，最后让 agent 把一批图按用途重命名、归档。定稿的图还可以交给 [MAGI-2](/zh/blog/magi-2) 当开头画面，做成一段带声音的视频。
 
 | 能力 | Floatboat 中的 Nano Banana 3 |
 | --- | --- |

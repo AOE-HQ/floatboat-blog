@@ -1769,6 +1769,16 @@
         "title": "在 Floatboat 里用 Nano Banana 3 出图",
         "body": "在 Floatboat 桌面端的对话里直接出文字准确的图、按 hex 色值只改一处，或让商品和角色在不同场景里保持一致。"
       }
+    },
+    "magi-2": {
+      "en": {
+        "title": "Make videos with MAGI-2 in Floatboat",
+        "body": "Write a shot list with dialogue in one prompt, or turn a finished image into the opening shot, and get up to 30 seconds of 1080p video with sound right from a Floatboat Desktop conversation."
+      },
+      "zh": {
+        "title": "在 Floatboat 里用 MAGI-2 做视频",
+        "body": "在 Floatboat 桌面端的对话里写好分镜和台词，或拿一张定稿图当开头画面，直接生成最长 30 秒、带声音的 1080p 视频。"
+      }
     }
   }
 }
