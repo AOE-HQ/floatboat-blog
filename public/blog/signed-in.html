@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Signed in · Floatboat</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        background: #fbfaf5;
+        color: #1b1a18;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        text-align: center;
+      }
+      button {
+        margin-top: 12px;
+        border: 0;
+        border-radius: 999px;
+        background: #f7d68b;
+        padding: 10px 20px;
+        font: inherit;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <p>You are signed in. Go back to the Floatboat blog tab to finish subscribing.</p>
+      <button type="button" onclick="window.close()">Close this window</button>
+    </main>
+    <script>
+      // Where better-auth sends a Google sign-in started in the blog's
+      // subscribe popup (src/components/blog/subscribe-popup.tsx).
+      // In the popup window (?popup=1): tell the blog tab over a
+      // BroadcastChannel (Google's COOP cuts window.opener), then close.
+      // In the tab itself (phones, blocked popups): back to the blog page,
+      // which finishes the subscription. Only /blog and /zh/blog paths.
+      (function () {
+        var params = new URLSearchParams(location.search);
+        if (params.get("popup") === "1") {
+          try {
+            new BroadcastChannel("fb-blog-auth").postMessage({ type: "signed-in" });
+          } catch (e) {}
+          window.close();
+          return;
+        }
+        var back = params.get("back") || "";
+        var safe = /^\/(?:zh\/)?blog(?:\/[a-z0-9][a-z0-9/_-]*)?$/i.test(back) ? back : "/blog";
+        location.replace(safe + "?blog_subscribe=google");
+      })();
+    </script>
+  </body>
+</html>
