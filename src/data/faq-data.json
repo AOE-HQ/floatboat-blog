@@ -12151,6 +12151,62 @@
           "answer": "看任务。首批评测里，Nano Banana 3 在改图上领先：要求之外的区域几乎不动，商品和角色跨场景保持一致；GPT Image 2.6 在从零出单张图和文字密集的海报上更好。如果 Floatboat 的「生成图片」里有多个生图 Combo，可以用同一段需求各出一张来比。"
         }
       ]
+    },
+    "/blog/magi-2": {
+      "items": [
+        {
+          "question": "How do I use MAGI-2 in the Floatboat desktop app?",
+          "answer": "After you sign in, the built-in MAGI-2 Video Generation Combo installs automatically and attaches to new conversations. Click gen-video next to the composer, select MAGI-2 Video Generation if several video Combos are listed, and write your request, including the aspect ratio, length, and whether you want sound. Videos are saved to your Downloads folder by default. Video generation is currently available on paid plans."
+        },
+        {
+          "question": "What can the MAGI-2 Combo in Floatboat do?",
+          "answer": "It supports text-to-video, first-frame and first-and-last-frame image-to-video, plus a reference video (public URL) and reference audio. Output is 1080p, 4–30 seconds, in 16:9, 9:16, 1:1, 4:3, 3:4, or 21:9, or following the opening image. Dialogue, sound effects, and music are on by default and can be turned off."
+        },
+        {
+          "question": "How do I get MAGI-2 to cut between shots and speak dialogue in one clip?",
+          "answer": "Open with a sentence or two about the whole clip, then write timed shots, for example: Shot 2 (5–10 s): medium close-up, the cashier hands him a coffee and asks, \"Last delivery again?\" Name the speaker, put lines in quotes, and make the shot times add up to the clip length. In our 15-second, three-shot test, the cuts landed at 4.8 and 9.5 seconds and both lines came from the right characters."
+        },
+        {
+          "question": "How good is MAGI-2's audio?",
+          "answer": "Picture and sound come from the same generation and dialogue is lip-synced; the Chinese and Korean lines in our tests were spoken correctly. Several reviews still describe the voices as somewhat synthetic, so consider re-recording important dialogue for published work, or add \"no sound\" to the request if you only need the picture."
+        },
+        {
+          "question": "Should I use MAGI-2 or Seedance 2.5?",
+          "answer": "It depends on the task. They are statistically tied on Artificial Analysis's image-to-video with audio leaderboard; in Kapwing's task-by-task comparison Seedance 2.5 won more often, including every reference-video task, and it is more accurate with on-screen text. MAGI-2 is stronger for multi-shot dialogue, photoreal characters, and one-take shots. If gen-video lists more than one video Combo, run the same request through each and compare."
+        },
+        {
+          "question": "Is MAGI-2 open source?",
+          "answer": "The full model isn't yet. Sand AI released the smaller MAGI-2 Preview (114 billion parameters) in August. It says the full model (about 480 billion parameters) will be open-sourced with a technical report but has not given a date."
+        }
+      ]
+    },
+    "/zh/blog/magi-2": {
+      "items": [
+        {
+          "question": "在 Floatboat 桌面端怎么用 MAGI-2？",
+          "answer": "登录 Floatboat 桌面端后，内置的 MAGI-2 视频生成 Combo 会自动安装并挂到新对话上。点输入框旁的「生成视频」，列出多个视频 Combo 时勾选 MAGI-2 视频生成，再写需求即可；画面比例、时长、要不要声音直接写进需求。生成的视频默认保存在「下载」文件夹。目前视频生成面向付费会员开放。"
+        },
+        {
+          "question": "Floatboat 的 MAGI-2 Combo 能做哪些事？",
+          "answer": "支持文生视频、首帧和首尾帧图生视频，也可以加参考视频（公网链接）和参考音频。输出固定 1080p，时长 4～30 秒，比例有 16:9、9:16、1:1、4:3、3:4、21:9，给了首帧图时可跟随原图；默认带台词、音效和音乐，可以关闭声音。"
+        },
+        {
+          "question": "怎么让 MAGI-2 在一段视频里切镜头、说台词？",
+          "answer": "先用一两句话交代整体，再按时间写分镜，例如「镜头 2（5–10 秒）：近景，女店员递过一杯热咖啡，说：“又是最后一单？”」。台词写明谁说并放进引号，分镜总时长和视频时长对上。我们实测 15 秒三个镜头，切镜点落在 4.8 秒和 9.5 秒，两句台词都由对应的人说对了。"
+        },
+        {
+          "question": "MAGI-2 的配音效果怎么样？",
+          "answer": "画面和声音在同一次生成里完成，台词能对上口型，我们测试的中文和韩语台词都说对了。但多家评测认为它的人声偏合成感、「AI 味」明显，对外发布的成片可以考虑后期重新配音；不需要声音时在需求里写「不要声音」。"
+        },
+        {
+          "question": "MAGI-2 和 Seedance 2.5 该选哪个？",
+          "answer": "看任务。Artificial Analysis 带声音的图生视频榜上两者统计打平；Kapwing 的逐项对比里 Seedance 2.5 赢得更多，参考视频类任务全部是 Seedance 2.5 赢，画面文字也更准。MAGI-2 在多镜头对白、写实人物和一镜到底上更有优势。如果「生成视频」里有多个视频 Combo，用同一段需求各出一段来比。"
+        },
+        {
+          "question": "MAGI-2 开源了吗？",
+          "answer": "正式版还没有。Sand AI 8 月公开了较小的 MAGI-2 Preview（1140 亿参数），正式版（约 4800 亿参数）官方表示会开源并发布技术报告，但未给出时间。"
+        }
+      ]
     }
   }
 }

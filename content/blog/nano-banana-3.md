@@ -59,7 +59,7 @@ Google's official [Nano Banana prompting guide](https://cloud.google.com/blog/pr
 
 ### After the image is ready
 
-Images are saved to your Downloads folder by default, or to any folder you name in the request. To keep editing, drag that image back into the conversation and describe the change. Because the Combo runs in the same [agent workspace](/blog/what-is-an-agent-harness) as your conversation, a chat model can draft the copy and shot list first, the Combo can render the images, and the agent can then rename and file the batch by purpose.
+Images are saved to your Downloads folder by default, or to any folder you name in the request. To keep editing, drag that image back into the conversation and describe the change. Because the Combo runs in the same [agent workspace](/blog/what-is-an-agent-harness) as your conversation, a chat model can draft the copy and shot list first, the Combo can render the images, and the agent can then rename and file the batch by purpose. A finished image can also go to [MAGI-2](/blog/magi-2) as the opening frame of a video with sound.
 
 | Capability | Nano Banana 3 in Floatboat |
 | --- | --- |
