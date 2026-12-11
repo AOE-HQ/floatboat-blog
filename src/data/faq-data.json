@@ -12116,11 +12116,11 @@
         },
         {
           "question": "Can Nano Banana 3 in Floatboat translate the text inside an image?",
-          "answer": "Yes. Attach the finished image and ask it to translate the text while keeping the layout, colors, and illustrations. In our test, a Chinese pour-over coffee infographic came back in natural English with every card, illustration, and number in place. Proofread the result before publishing."
+          "answer": "Yes. Attach the finished image and ask it to translate the text while keeping the layout, colors, and illustrations. In our test through the API, a Chinese pour-over coffee infographic came back in natural English with every card, illustration, and number in place. Proofread the result before publishing."
         },
         {
-          "question": "What is new in Nano Banana 3?",
-          "answer": "Google's release notes list native alpha transparency, splitting an image into 3 to 6 full-canvas layers, object segmentation, layered SVG with editable text, hard-mask editing, direct upscaling to 8K, and segmentation, depth, and normal maps. Every image also carries an invisible SynthID watermark and C2PA Content Credentials."
+          "question": "Should I use Nano Banana 3 or GPT Image 2.6?",
+          "answer": "It depends on the job. In early reviews, Nano Banana 3 led on editing: it changed far fewer pixels outside the requested area and kept products and characters consistent. GPT Image 2.6 led on single images generated from scratch and text-heavy posters. If more than one image Combo appears under gen-image in Floatboat, run the same request through each and compare."
         }
       ]
     },
@@ -12144,11 +12144,11 @@
         },
         {
           "question": "在 Floatboat 里能用 Nano Banana 3 翻译图里的文字吗？",
-          "answer": "能。把成品图拖进对话，让它翻译图里的文字、保持版式、配色和插画不变即可。实测中，一张中文手冲咖啡信息图被译成了自然的英文，卡片、插画和数字都在原位。发布前再逐字核对一遍。"
+          "answer": "能。把成品图拖进对话，让它翻译图里的文字、保持版式、配色和插画不变即可。我们通过 API 实测，一张中文手冲咖啡信息图被译成了自然的英文，卡片、插画和数字都在原位。发布前再逐字核对一遍。"
         },
         {
-          "question": "Nano Banana 3 新增了哪些能力？",
-          "answer": "据 Google 的更新日志，新增了原生透明通道、把一张图拆成 3～6 个全画布图层、物体分割、文字可编辑的分层 SVG、硬蒙版编辑、直接放大到 8K，以及分割、深度和法线图。每张图也都带有 SynthID 隐形水印和 C2PA 内容凭证。"
+          "question": "Nano Banana 3 和 GPT Image 2.6 该选哪个？",
+          "answer": "看任务。首批评测里，Nano Banana 3 在改图上领先：要求之外的区域几乎不动，商品和角色跨场景保持一致；GPT Image 2.6 在从零出单张图和文字密集的海报上更好。如果 Floatboat 的「生成图片」里有多个生图 Combo，可以用同一段需求各出一张来比。"
         }
       ]
     }
