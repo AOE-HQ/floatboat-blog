@@ -1,4 +1,5 @@
 import { resolveBlogChrome } from "@/chrome/resolve-chrome";
+import { BlogSubscribePopup } from "@/components/blog/subscribe-popup";
 
 export const revalidate = 3600;
 
@@ -14,6 +15,7 @@ export default async function ZhBlogLayout({
       <Header />
       <main className="flex-1">{children}</main>
       <Footer />
+      <BlogSubscribePopup locale="zh" />
     </div>
   );
 }
