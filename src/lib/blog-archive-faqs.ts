@@ -1,5 +1,5 @@
 import type { FaqItem, PostMeta } from "@openblog/core";
-import { tagToSlug } from "@openblog/core";
+import { authorToSlug } from "@openblog/core";
 
 import categoryFaqs from "@/data/blog-category-faqs.json";
 import authorSelections from "@/data/blog-author-faq-selections.json";
@@ -20,7 +20,7 @@ export function getAuthorFaqs(slug: string, locale: Locale, posts: PostMeta[]): 
   return selections.map(({ article, questionIndex }) => {
     const post = getPostBySlug(article, locale);
     const item = post?.faq?.[questionIndex];
-    if (!post || tagToSlug(post.author ?? "") !== slug || !posts.some((entry) => entry.slug === article) || !item) {
+    if (!post || authorToSlug(post.author ?? "") !== slug || !posts.some((entry) => entry.slug === article) || !item) {
       throw new Error(`Invalid author FAQ source: ${locale}/${slug}/${article}#${questionIndex}`);
     }
     const href = `https://floatboat.ai${locale === "zh" ? "/zh" : ""}/blog/${post.slug}`;

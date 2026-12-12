@@ -231,6 +231,16 @@
         "title": "Jade 文章：编程 Agent、Harness 插件与模型比较",
         "description": "查看 Jade 发表的编程 Agent 替代方案、DeepSeek Harness 插件、Grok 模型与 Claude Cowork 解读，比较运行机制、接入范围和任务适配。"
       }
+    },
+    "bie-nie-zhu-er-duo": {
+      "en": {
+        "title": "别捏猪耳朵: GPT-6.3 Astra Launch Notes and Model Tests",
+        "description": "Read 别捏猪耳朵's articles on new models in Floatboat, starting with GPT-6.3 Astra: how to use it, benchmark results, and a hands-on comparison with GPT-6.2 Astra."
+      },
+      "zh": {
+        "title": "别捏猪耳朵 文章：GPT-6.3 Astra 上新与模型实测",
+        "description": "阅读别捏猪耳朵撰写的 Floatboat 新模型文章，目前包括 GPT-6.3 Astra：在 Floatboat 里的用法、评测数据，以及和 GPT-6.2 Astra 的对比实测。"
+      }
     }
   }
 }

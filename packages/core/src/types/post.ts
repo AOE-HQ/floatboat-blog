@@ -140,6 +140,9 @@ export function tagToSlug(tag: string): string {
   return categoryToSlug(tag);
 }
 
+/** Author names that do not transliterate to an ASCII slug (e.g. Chinese pen names). */
+const AUTHOR_SLUG_OVERRIDES = new Map<string, string>([["别捏猪耳朵", "bie-nie-zhu-er-duo"]]);
+
 export function authorToSlug(author: string): string {
-  return categoryToSlug(author);
+  return AUTHOR_SLUG_OVERRIDES.get(author.trim()) ?? categoryToSlug(author);
 }

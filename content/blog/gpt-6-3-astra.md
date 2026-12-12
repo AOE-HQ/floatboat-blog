@@ -5,7 +5,7 @@ seoDescription: "GPT-6.3 Astra is now on Floatboat: #2 on Artificial Analysis at
 description: "OpenAI's GPT-6.3 Astra, released December 11, is now in the Floatboat desktop app. Same API price as GPT-6.2 Astra, stronger terminal coding and frontend design, and #2 on a third-party intelligence index. Learn how to use it, then see the benchmarks, our comparison test, and what to watch for."
 slug: "gpt-6-3-astra"
 date: "2026-12-11"
-author: "Floatboat Team"
+author: "别捏猪耳朵"
 category: "Model & Benchmarks"
 cover: "/blog/images/gpt-6-3-astra/og-en.webp"
 locale: "en"

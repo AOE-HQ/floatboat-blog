@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
 import { CategoryArchive } from "@openblog/components";
-import { resolveFeatures, tagToSlug } from "@openblog/core";
+import { resolveFeatures, authorToSlug } from "@openblog/core";
 
 import { config } from "@/lib/openblog-config";
 import { createLocaleSiteHelpers } from "@/lib/locale-site";
@@ -24,7 +24,7 @@ function resolveAuthorName(
   authorSlug: string,
 ): string {
   return (
-    posts.find((post) => post.author && tagToSlug(post.author) === authorSlug)
+    posts.find((post) => post.author && authorToSlug(post.author) === authorSlug)
       ?.author ?? authorSlug
   );
 }
@@ -37,7 +37,7 @@ export async function generateStaticParams() {
   const posts = getAllPosts(locale);
   const slugs = new Set(
     posts
-      .map((post) => (post.author ? tagToSlug(post.author) : undefined))
+      .map((post) => (post.author ? authorToSlug(post.author) : undefined))
       .filter((slug): slug is string => Boolean(slug)),
   );
 

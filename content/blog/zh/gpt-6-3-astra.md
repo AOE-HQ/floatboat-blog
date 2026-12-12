@@ -5,7 +5,7 @@ seoDescription: "OpenAI 的 GPT-6.3 Astra 已上线 Floatboat。汇总官方与 
 description: "OpenAI 12 月 11 日发布的 GPT-6.3 Astra 已上线 Floatboat 桌面端：API 价格与 6.2 Astra 相同，终端编程和前端设计更强，第三方智能指数排第二。本文先讲在 Floatboat 里怎么用，再看评测、我们自己的对比测试和需要注意的地方。"
 slug: "gpt-6-3-astra"
 date: "2026-12-11"
-author: "Floatboat Team"
+author: "别捏猪耳朵"
 category: "Model & Benchmarks"
 cover: "/blog/images/gpt-6-3-astra/og-zh.webp"
 locale: "zh"

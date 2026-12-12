@@ -1,5 +1,5 @@
 import type { Post, PostMeta } from "../types/post";
-import { getPostCategories, tagToSlug } from "../types/post";
+import { getPostCategories, tagToSlug, authorToSlug } from "../types/post";
 import { resolvePostImageUrl } from "../utils/index";
 import type { SiteHelpers } from "../site/context";
 
@@ -226,12 +226,12 @@ export function buildSitemapXml(posts: PostMeta[], site: SiteHelpers): string {
   if (features.authors) {
     const authorSlugs = new Set(
       posts
-        .map((post) => (post.author ? tagToSlug(post.author) : undefined))
+        .map((post) => (post.author ? authorToSlug(post.author) : undefined))
         .filter((slug): slug is string => Boolean(slug)),
     );
     for (const slug of authorSlugs) {
       const authorPosts = posts.filter(
-        (post) => post.author && tagToSlug(post.author) === slug,
+        (post) => post.author && authorToSlug(post.author) === slug,
       );
       const lastmod = latestDateFromPosts(authorPosts);
       entries.push({
