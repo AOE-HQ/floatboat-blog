@@ -14,6 +14,8 @@ draft: false
 
 **信息核对截至 2026 年 10 月 13 日。** GPT-6 Astra 于 9 月 3 日发布，此后 GPT-6 产品线已经扩展。本文采用当前 API 目录，而不是发布日的“未来几天开放”口径。
 
+后续版本：OpenAI 已于 12 月 11 日发布 GPT-6.3 Astra，价格比本文的 GPT-6 Astra 更低，并已上线 Floatboat，见 [GPT-6.3 Astra 上线 Floatboat](/zh/blog/gpt-6-3-astra)。
+
 GPT-6 Astra（`gpt-6-astra`）是 OpenAI 面向高难度推理、编程、电脑操作、研究和文档工作的最高能力 API 模型。它已不再是唯一的 GPT-6 选择：OpenAI 当前指南还列出更均衡的 GPT-6.1 Sol，以及面向聚焦、高吞吐任务的 GPT-6 Luna。因此是否使用 Astra，应由任务价值决定，而不是只看“旗舰”标签。
 
 ## GPT-6 Astra 当前规格

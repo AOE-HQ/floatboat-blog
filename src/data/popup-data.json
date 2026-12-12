@@ -1779,6 +1779,16 @@
         "title": "在 Floatboat 里用 MAGI-2 做视频",
         "body": "在 Floatboat 桌面端的对话里写好分镜和台词，或拿一张定稿图当开头画面，直接生成最长 30 秒、带声音的 1080p 视频。"
       }
+    },
+    "gpt-6-3-astra": {
+      "en": {
+        "title": "Try GPT-6.3 Astra in Floatboat",
+        "body": "Pick GPT-6.3 Astra in the Floatboat Desktop model selector and let it fix bugs, build pages, or read a folder of documents for you, start to finish."
+      },
+      "zh": {
+        "title": "在 Floatboat 里用 GPT-6.3 Astra",
+        "body": "在 Floatboat 桌面端的模型选择器里选 GPT-6.3 Astra，让它帮你修 bug、做网页、通读一整个文件夹的文档，从头做到尾。"
+      }
     }
   }
 }

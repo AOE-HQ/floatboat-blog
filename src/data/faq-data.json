@@ -12207,6 +12207,62 @@
           "answer": "正式版还没有。Sand AI 8 月公开了较小的 MAGI-2 Preview（1140 亿参数），正式版（约 4800 亿参数）官方表示会开源并发布技术报告，但未给出时间。"
         }
       ]
+    },
+    "/zh/blog/gpt-6-3-astra": {
+      "items": [
+        {
+          "question": "在 Floatboat 里怎么用 GPT-6.3 Astra？",
+          "answer": "打开 Floatboat 桌面端，新建对话，点输入框下方的模型选择器选 GPT-6.3 Astra，再把任务和文件交给它。它面向 Pro 及以上会员开放。对话里的 agent 可以读写工作空间里的文件、运行命令、搜索网页，由 GPT-6.3 Astra 负责思考和决定下一步。"
+        },
+        {
+          "question": "GPT-6.3 Astra 和 GPT-6.2 Astra 有什么区别？",
+          "answer": "API 价格相同：每百万 token 输入 8 美元、缓存命中 0.4 美元、输出 40 美元；上下文 105 万 token、知识截止 2026 年 5 月 18 日也一样。变化在能力和速度：OpenAI 称终端编程、前端设计更强，API 服务快了 25%；Artificial Analysis 的智能指数从 62 升到 64。"
+        },
+        {
+          "question": "GPT-6.3 Astra 的评测成绩怎么样？",
+          "answer": "OpenAI 公布 Terminal-Bench 4.1 为 67.3%，高于 Claude Opus 5.5 和 Claude Fable 5.2 并列的 65.8%。第三方 Artificial Analysis 的独立测试里它以 64 分排第二，仅次于 Claude Fable 5.2，每个任务的成本约为后者的四分之一。"
+        },
+        {
+          "question": "GPT-6.3 Astra 有哪些需要注意的地方？",
+          "answer": "Artificial Analysis 测出它在知识问答里的幻觉率是 64%，比 6.2 Astra 高 5 个百分点，涉及数字、日期、引用时最好让它附出处。OpenAI 系统卡也提到，它更可能不问就继续做、做超出要求的事，重要操作建议先让它列计划。"
+        },
+        {
+          "question": "GPT-6.3 Astra 比 6.2 Astra 快吗？",
+          "answer": "OpenAI 称 API 服务速度快了 25%。我们用三道题对比时，两者每秒输出的 token 数差不多，但 6.3 每道题的输出是 6.2 的 1.7～2.9 倍，所以总耗时反而更长。三道题两个模型都做对了。想要短一点的回答，可以在需求里直接说明。"
+        },
+        {
+          "question": "什么时候不必用 GPT-6.3 Astra？",
+          "answer": "改文案、问简单问题、批量处理格式类似的文件这类小任务，用 GPT-6.2 Sol 这类更便宜的模型就够了。遇到难题卡住时，也可以换 Claude Opus 5.5 试一次。"
+        }
+      ]
+    },
+    "/blog/gpt-6-3-astra": {
+      "items": [
+        {
+          "question": "How do I use GPT-6.3 Astra in Floatboat?",
+          "answer": "Open the Floatboat desktop app, start a new conversation, choose GPT-6.3 Astra in the model selector below the input box, and hand it your task and files. It is available to Pro members and above. The agent can read and write files in your workspace, run commands, and search the web, with GPT-6.3 Astra doing the thinking and deciding the next step."
+        },
+        {
+          "question": "How is GPT-6.3 Astra different from GPT-6.2 Astra?",
+          "answer": "The API price is the same: $8 per million input tokens, $0.40 cached, and $40 output. The 1.05M-token context window and May 18, 2026 knowledge cutoff are also unchanged. What changed is capability and speed: OpenAI reports stronger terminal coding and frontend design and 25% faster API serving, and its Artificial Analysis Intelligence Index score rose from 62 to 64."
+        },
+        {
+          "question": "How does GPT-6.3 Astra perform on benchmarks?",
+          "answer": "OpenAI reports 67.3% on Terminal-Bench 4.1, ahead of Claude Opus 5.5 and Claude Fable 5.2, tied at 65.8%. In Artificial Analysis's independent testing it scores 64 and ranks second behind Claude Fable 5.2, at about a quarter of Fable's cost per task."
+        },
+        {
+          "question": "What should I watch out for with GPT-6.3 Astra?",
+          "answer": "Artificial Analysis measured a 64% hallucination rate on knowledge questions, 5 points higher than GPT-6.2 Astra, so ask for sources when numbers, dates, or citations matter. OpenAI's system card also says it is more likely to proceed without asking and to go beyond what was requested, so ask for a plan before important actions."
+        },
+        {
+          "question": "Is GPT-6.3 Astra faster than GPT-6.2 Astra?",
+          "answer": "OpenAI says API serving is 25% faster. In our three-task comparison, both models produced tokens at a similar rate, but 6.3 wrote 1.7 to 2.9 times as much per task, so it took longer overall. Both models got all three tasks right. If you want shorter answers, say so in your request."
+        },
+        {
+          "question": "When don't I need GPT-6.3 Astra?",
+          "answer": "For small tasks such as editing copy, answering simple questions, or batch-processing similar files, a cheaper model like GPT-6.2 Sol is enough. If Astra gets stuck on a hard problem, try Claude Opus 5.5."
+        }
+      ]
     }
   }
 }

@@ -1,5 +1,5 @@
 import type { AdjacentPosts, BlogIndexData, Post, PostMeta } from "@openblog/core";
-import { getPostCategories, tagToSlug } from "@openblog/core";
+import { getPostCategories, tagToSlug, authorToSlug } from "@openblog/core";
 
 export interface ContentAdapter {
   listPosts(includeDrafts?: boolean): Post[];
@@ -68,7 +68,7 @@ export function getPostsByAuthor(
   return adapter
     .listPosts()
     .map(toMeta)
-    .filter((post) => post.author && tagToSlug(post.author) === authorSlug);
+    .filter((post) => post.author && authorToSlug(post.author) === authorSlug);
 }
 
 export function getRelatedPosts(
