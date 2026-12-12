@@ -14,6 +14,8 @@ draft: false
 
 **Information checked October 13, 2026.** GPT-6 Astra launched on September 3, but the GPT-6 family expanded afterward. This page reflects the current API catalog rather than launch-day availability promises.
 
+Newer version: OpenAI released GPT-6.3 Astra on December 11 at a lower price than the GPT-6 Astra covered here, and it is now on Floatboat. See [GPT-6.3 Astra Is on Floatboat](/blog/gpt-6-3-astra).
+
 GPT-6 Astra (`gpt-6-astra`) is OpenAI’s highest-capability API model for demanding reasoning, coding, computer use, research, and document work. It is no longer the only GPT-6 choice: OpenAI’s current guide also lists GPT-6.1 Sol for a lower-cost balance and GPT-6 Luna for focused high-volume tasks. Astra should therefore be selected for measured task value, not simply because it is the flagship.
 
 ## Current GPT-6 Astra specifications
