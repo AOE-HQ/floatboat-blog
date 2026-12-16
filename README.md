@@ -15,7 +15,7 @@ Product strategy and research remain in their source repositories; this deployme
 
 - OpenBlog 0.2 (`@openblog/core`, `@openblog/components`, `@openblog/content`)
 - Next.js 16 (App Router), TypeScript, and Tailwind CSS
-- Subdirectory deployment on `floatboat.ai`, with an independent origin at `blog.floatboat.ai`
+- Subdirectory deployment on `floatboat.ai` (no separate public hostname)
 
 ## Quick start
 
@@ -98,8 +98,8 @@ The legacy migration utility remains available in `scripts/export_floatboat_blog
 
 ## Deployment
 
-Pull requests run validation and production-build checks but do not create a hosted preview. A push to `main` builds an immutable GHCR image and deploys it to EKS at `https://blog.floatboat.ai`.
+Pull requests run validation and production-build checks but do not create a hosted preview. A push to `main` builds an immutable GHCR image and deploys it to EKS as `aoe/floatboat-blog`. The deploy script probes the new pods inside the cluster through the Kubernetes API service proxy, then applies `k8s/ingress-main.yaml`.
 
-Public `floatboat.ai` routes are forwarded to that deployment by the main-site/edge routing layer. Keep `/api/analytics/events` on the main backend so attribution remains continuous across editorial and product pages.
+Public `floatboat.ai` routes are forwarded to that Service by the `floatboat-blog-main-nginx` Ingress; the service has no public hostname of its own. Keep `/api/analytics/events` on the main backend so attribution remains continuous across editorial and product pages.
 
 See `integrations/DEPLOY.md` for route ownership, environment settings, verification, and rollback details. See `docs/DEPLOY-ROUTING.md` for the optional subdomain compatibility mode.

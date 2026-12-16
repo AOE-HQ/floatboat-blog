@@ -28,7 +28,7 @@ env:
   ASSET_PREFIX: /blog
   NEXT_PUBLIC_ATTRIBUTION_WEB_EVENTS_ENABLED: "true"
   NEXT_PUBLIC_ATTRIBUTION_WEB_EVENT_URL: https://floatboat.ai/api/analytics/events
-  PREVIEW_URL: https://blog.floatboat.ai
+  PUBLIC_URL: https://floatboat.ai
 
 jobs:
   check:
@@ -128,5 +128,7 @@ jobs:
 
       - name: Verify public health
         run: |
-          curl --fail --show-error --silent --retry 20 --retry-all-errors --retry-delay 15 \
-            "${PREVIEW_URL}/blog" >/dev/null
+          for path in /blog /zh/blog; do
+            curl --fail --show-error --silent --retry 20 --retry-all-errors --retry-delay 15 \
+              "${PUBLIC_URL}${path}" >/dev/null
+          done
