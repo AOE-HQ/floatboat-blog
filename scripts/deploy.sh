@@ -5,7 +5,6 @@ set -euo pipefail
 : "${K8S_NAMESPACE:?K8S_NAMESPACE is required}"
 : "${K8S_DEPLOYMENT:?K8S_DEPLOYMENT is required}"
 : "${K8S_CONTAINER:?K8S_CONTAINER is required}"
-: "${PREVIEW_URL:?PREVIEW_URL is required}"
 
 case "${IMAGE_URI}" in
   *@sha256:*) ;;
@@ -25,7 +24,6 @@ rollback_image() {
 
 kubectl apply -f k8s/configmap.yaml
 kubectl apply -f k8s/service.yaml
-kubectl apply -f k8s/ingress.yaml
 
 kubectl set image -f k8s/deployment.yaml "${K8S_CONTAINER}=${IMAGE_URI}" --local -o yaml \
   | kubectl apply -f -
@@ -56,11 +54,24 @@ feature_paths=(
   "/zh/ai-file-organizer"
 )
 
+# Probe the new pods inside the cluster through the API server's service proxy,
+# so verification does not need a public preview hostname.
+service_proxy="/api/v1/namespaces/${K8S_NAMESPACE}/services/${K8S_SERVICE:-floatboat-blog}:80/proxy"
+
+probe_path() {
+  local path="$1" attempt
+  for attempt in $(seq 1 10); do
+    if kubectl get --raw "${service_proxy}${path}" >/dev/null; then
+      return 0
+    fi
+    sleep 3
+  done
+  return 1
+}
+
 for path in "${feature_paths[@]}"; do
-  if ! curl --fail --silent --show-error --location \
-    --retry 10 --retry-delay 3 --retry-all-errors \
-    --output /dev/null "${PREVIEW_URL}${path}"; then
-    echo "Preview probe failed for ${path}; main-site traffic was not changed." >&2
+  if ! probe_path "${path}"; then
+    echo "In-cluster probe failed for ${path}; main-site traffic was not changed." >&2
     rollback_image
     exit 1
   fi

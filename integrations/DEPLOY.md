@@ -1,6 +1,6 @@
 # Floatboat 内容站与产品页部署路由
 
-本仓库独立部署在 `blog.floatboat.ai`，同时通过 Kubernetes Ingress 将归属本仓库的路径挂载到 `floatboat.ai` 与 `www.floatboat.ai`。访客使用主域 URL，canonical 也始终指向主域。
+本仓库独立部署为 EKS `aoe/floatboat-blog`，不设单独的公网域名，通过 Kubernetes Ingress 将归属本仓库的路径挂载到 `floatboat.ai` 与 `www.floatboat.ai`。访客使用主域 URL，canonical 也始终指向主域。
 
 ## 路由归属
 
@@ -16,7 +16,7 @@
 
 `/combostore`、`/zh/combostore` 及其子路径归主站 `aoe-backend`，本仓库不保留这些本地页面，也不提供整段重定向。主站导航中的 Combo Store 链接仍指向主域旧入口。`/skills-marketplace` 替换主站原有介绍页，全部目录链接与 canonical 使用新路径。
 
-部署脚本先更新镜像，检查中英文市场、分类、发布者、Skill 和独立项目预览页，成功后再应用 `ingress-main.yaml`。如需回退本次路径迁移，须同时恢复应用镜像与迁移前的 Ingress 清单，避免只回退其中一项。
+部署脚本先更新镜像，在集群内检查中英文市场、分类、发布者、Skill 和独立项目页，成功后再应用 `ingress-main.yaml`。如需回退本次路径迁移，须同时恢复应用镜像与迁移前的 Ingress 清单，避免只回退其中一项。
 
 不要把 `/_next/image`、`/brand/*` 或 `/api/analytics/events` 整体转给本服务。博客静态资源应位于 `/blog/...`，例如：
 
@@ -50,7 +50,7 @@ Pull Request 会运行文章校验与生产构建，但不会生成托管预览�
 3. 构建并推送不可变镜像 `ghcr.io/aoe-hq/floatboat-blog:<sha>`。
 4. 部署到 EKS 的 `aoe/floatboat-blog`。
 
-部署源站为 `https://blog.floatboat.ai`。主域入口由 `floatboat-blog-main-nginx` Ingress 转发；仅更新应用代码而未更新 Ingress 时，新功能页不会在主域生效。
+部署脚本在集群内经 Kubernetes API 的 service proxy（`/api/v1/namespaces/aoe/services/floatboat-blog:80/proxy/<path>`）探测新镜像的中英文功能页，全部通过后才应用 `ingress-main.yaml`，失败则回滚镜像；最后在 `https://floatboat.ai/blog` 与 `/zh/blog` 做公网健康检查。主域入口由 `floatboat-blog-main-nginx` Ingress 转发；仅更新应用代码而未更新 Ingress 时，新功能页不会在主域生效。
 
 ## 本地容器验证
 
@@ -73,7 +73,7 @@ docker run --rm -p 3000:3000 floatboat-blog
 - [ ] canonical 指向 `https://floatboat.ai/...`，不泄漏 deployment 子域
 - [ ] 中英文页面的 hreflang 与语言切换互指正确
 - [ ] `/api/analytics/events` 仍由主站后端接收
-- [ ] `blog.floatboat.ai` 源站可以用于部署验证
+- [ ] 集群内 service proxy 探测全部通过
 
 ## 回滚
 
