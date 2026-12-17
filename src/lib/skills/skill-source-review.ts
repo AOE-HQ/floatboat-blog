@@ -26,7 +26,7 @@ const sourceSchema = z.object({
   ]).optional(),
 });
 
-export const legacyReferences = new Set(data.policy.legacyReferences);
+export const legacyReferences = new Set<string>(data.policy.legacyReferences);
 
 export function getVerifiedSkillReview(id: string, source: string) {
   const record = data.skills[id as keyof typeof data.skills];

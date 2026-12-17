@@ -7,7 +7,8 @@ import { buildCombinedSitemapXml } from "../src/lib/sitemap";
 import { executionPaths, validateExecutionPaths } from "../src/lib/skills/execution-review";
 import { githubRepositoryUrl } from "../src/lib/skills/github-repository";
 import repositoryData from "../src/data/skills/marketplace-repository-review.json";
-import { isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
+import { getVerifiedSkillReview } from "../src/lib/skills/skill-source-review";
+import { hasSkillApproval, isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
 
 // A documented workflow may be approved without claiming a local run.
 const workflow = {
@@ -57,7 +58,11 @@ assert(!isMarketplaceRepository(popular.sourceUrl, "skill", "anthropics/unreview
 assert(!isMarketplaceRepository(popular.sourceUrl.replace("/SKILL.md", "/other.md"), "skill", popular.id));
 const reference = getCatalogInventory("en").find((entry) => entry.id === "othmanadi/planning-with-files");
 assert(reference);
-assert(!isMarketplaceRepository(reference.sourceUrl, "skill", reference.id), "Source verification alone is not catalog approval");
+const reviewed = getVerifiedSkillReview(reference.id, reference.sourceUrl);
+assert(reviewed);
+assert(isMarketplaceRepository(reference.sourceUrl, "skill", reference.id));
+assert(!hasSkillApproval(reviewed.repository.toLowerCase(), { ...reviewed, catalogApproval: undefined }),
+  "Source verification alone is not catalog approval");
 
 const lowStarSkill = getCatalogInventory("en").find((entry) => entry.id === "jakubkrehel/interface-review");
 assert(lowStarSkill, "Reviewed Interface Review guide missing");

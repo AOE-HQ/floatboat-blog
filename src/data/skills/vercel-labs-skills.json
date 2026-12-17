@@ -37,12 +37,12 @@
         "zh": "Vercel React Best Practices by Vercel Labs"
       },
       "description": {
-        "en": "Use Vercel React Best Practices by Vercel Labs to write, review, and refactor React and Next.js code. Explore guidance for data fetching, bundle loading, rendering, and state updates, then focus your agent on the changes most relevant to the page or interaction you want to improve.",
+        "en": "Use Vercel React Best Practices by Vercel Labs to review React and Next.js code. Prioritize changes to data fetching, bundle loading, rendering and state updates around the page or interaction you want to improve.",
         "zh": "使用 Vercel Labs 的 Vercel React Best Practices，辅助编写、审查和重构 React 与 Next.js 代码。围绕数据请求、包体积、渲染和状态更新寻找改进方向，结合具体页面与交互，优先处理有实际影响的性能问题。"
       }
     },
     "summary": {
-      "en": "The source organizes React and Next.js performance rules into eight impact-ranked categories. That makes it useful for a focused review of fetching, bundles, server rendering, client state, and re-renders—not a substitute for profiling a real page.",
+      "en": "Eight ranked categories help prioritize React and Next.js performance reviews. Measure the page to confirm whether changing requests, bundles or rendering actually helps.",
       "zh": "原始规则按影响程度分成八类，覆盖请求、包体积、服务端渲染、客户端数据和重渲染。适合做有重点的代码审查，但不能替代真实页面的性能测量。"
     },
     "upstreamInstall": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices",
@@ -59,7 +59,7 @@
     "useCases": {
       "title": {
         "en": "Use Cases for Vercel React Best Practices Skill",
-        "zh": "Vercel React Best Practices Skill的使用场景"
+        "zh": "Vercel React Best Practices Skill 的使用场景"
       },
       "description": {
         "en": "Request waterfalls, large client bundles, and repeated rendering need different evidence. Explore how Vercel React Best Practices relates loading traces, import paths, and interaction profiles to focused changes that can be measured again.",
@@ -110,8 +110,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Review this Next.js product page for request waterfalls and unnecessary client-side JavaScript. Rank the fixes and show the exact files.",
-        "zh": "检查这个 Next.js 产品页有没有请求瀑布和不必要的客户端 JavaScript，按影响排序并指出具体文件。"
+        "en": "Review app/products/page.tsx for sequential data requests. Identify independent calls, list affected files and compare the request waterfall and response times on the same route before and after the change.",
+        "zh": "检查 app/products/page.tsx 的串行请求，找出可并行的调用，列出涉及的文件，并对比改动前后同一路由的请求瀑布图和响应时间。"
       }
     },
     "steps": [
@@ -141,8 +141,8 @@
           "zh": "比较行为与指标"
         },
         "description": {
-          "en": "Repeat the same user path after the change. Check correctness alongside loading, interaction, or bundle measurements.",
-          "zh": "修改后重复同一条用户路径。同时检查功能正确性，以及加载、交互或包体积指标。"
+          "en": "Record the changed files. Replay the same route with the same cache state, compare request timing and bundle size against baseline, and verify the page still shows the same data.",
+          "zh": "记录改动文件，在相同缓存状态下重放同一路由，与基线对比请求耗时和包体积，并确认页面数据一致。"
         }
       }
     ],
@@ -235,6 +235,17 @@
           "Vercel React Best Practices 是 Vercel Labs 在 agent-skills 仓库中发布的 Agent Skill，为 React 与 Next.js 代码提供按影响程度排序的性能规则。内容涵盖请求瀑布、包体积、服务端工作、客户端数据获取、重渲染、渲染过程与 JavaScript 开销，帮助 Agent 决定先检查哪些路径。各条规则附有解释与实现示例，适合围绕具体路由或组件开展审查和重构。使用时应说明待改进的页面、交互与现有表现，再把建议对应到代码。安装 Skill 获得的是操作指引；修改是否有效，需要通过项目中的行为验证和前后测量来判断。"
         ]
       }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
+      }
     }
   },
   {
@@ -280,8 +291,8 @@
       }
     },
     "summary": {
-      "en": "The source favors compound components and provider-owned state over prop combinations that multiply. It is most useful while designing a component library or untangling a component whose API is hard to reason about.",
-      "zh": "原始规则主张用复合组件和 Provider 管理状态，而非让属性组合无限增加。它适合设计组件库，或梳理 API 已经难以理解的组件。"
+      "en": "When boolean props multiply, compare compound parts, explicit variants and providers for shared state. Check the proposed API against real callers.",
+      "zh": "布尔属性越来越多时，比较复合部件、明确变体和用于共享状态的 Provider，再用实际调用方验证拟议的接口。"
     },
     "upstreamInstall": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns",
     "sectionTitles": {
@@ -297,7 +308,7 @@
     "useCases": {
       "title": {
         "en": "Use Cases for Vercel Composition Patterns Skill",
-        "zh": "Vercel Composition Patterns Skill的使用场景"
+        "zh": "Vercel Composition Patterns Skill 的使用场景"
       },
       "description": {
         "en": "Boolean-heavy controls, sibling state, and flexible component libraries create different API problems. Compare how Vercel Composition Patterns uses named compositions, provider boundaries, and explicit variants while preserving the behavior existing callers rely on.",
@@ -348,8 +359,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Refactor this Modal with six boolean props into an API that supports confirm and edit flows without surprising combinations.",
-        "zh": "把这个带六个布尔属性的 Modal 重构成能支持确认和编辑流程、又不会出现意外组合的 API。"
+        "en": "Review a Dialog with isEditing, isSaving and isReadOnly. Map all eight combinations, flag invalid states and propose a compound API. Verify that Escape still closes an idle dialog and that saving prevents double submission.",
+        "zh": "审查带有 isEditing、isSaving、isReadOnly 的 Dialog。列出八种组合，标出非法状态，提出复合组件接口。确认空闲时按 Escape 仍能关闭弹窗，保存期间不能重复提交。"
       }
     },
     "steps": [
@@ -473,6 +484,17 @@
           "Vercel Composition Patterns 是 Vercel Labs 发布的 React 组件设计与重构 Skill，重点处理属性和行为模式不断增加后难以理解的组件 API。它介绍复合组件、由 Provider 管理的共享状态、明确变体，以及通过 children 组织结构的方式，帮助 Agent 从真实调用出发，区分共享行为与界面表现，提出更清晰的接口。原始规则还包含 React 19 专属 API 建议，使用时需要对应项目版本。它适合组件库设计和已有复杂组件的整理；实施时应检查代表性调用，逐步迁移并验证交互，避免只为采用某种模式而增加抽象。"
         ]
       }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
+      }
     }
   },
   {
@@ -535,7 +557,7 @@
     "useCases": {
       "title": {
         "en": "Use Cases for Vercel React Native Skills",
-        "zh": "Vercel React Native Skills的使用场景"
+        "zh": "Vercel React Native Skills 的使用场景"
       },
       "description": {
         "en": "Scrolling performance, delayed gestures, and platform differences need evidence from the target device. Explore how Vercel React Native Skills separates rendering, animation, and native-layout checks instead of applying web assumptions to every mobile screen.",
@@ -586,8 +608,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Review this Expo feed screen. Scrolling stutters on mid-range Android devices; identify the likely list and image bottlenecks.",
-        "zh": "检查这个 Expo 信息流页面。中端 Android 设备滚动卡顿，请定位列表和图片方面的可能瓶颈。"
+        "en": "Review our React Native feed. Ask for the RN version, OS and device model. Replay three fast scrolls on each test device and compare dropped frames and blank rows with the baseline. Check that tapping opens the right item.",
+        "zh": "审查 React Native 信息流。先询问 RN 版本、系统版本与机型，在每台测试设备上连续快速滑动三次，对比基线的掉帧和空白行次数，并确认点击后打开正确条目。"
       }
     },
     "steps": [
@@ -597,8 +619,8 @@
           "zh": "复现页面表现"
         },
         "description": {
-          "en": "Identify the screen, platform, and interaction that shows the issue. Record your React Native or Expo version and test device.",
-          "zh": "明确出问题的页面、平台和交互。记录 React Native 或 Expo 版本，以及所用测试设备。"
+          "en": "Record the React Native version, OS, device model and exact gesture that reproduces the problem. Capture a baseline on each target device.",
+          "zh": "记录 React Native 版本、操作系统、机型和复现问题的具体手势。在每台目标设备上采集基线。"
         }
       },
       {
@@ -617,8 +639,8 @@
           "zh": "在目标设备验证"
         },
         "description": {
-          "en": "Repeat the flow on representative iOS and Android devices. Compare responsiveness and confirm gestures, layout, and content remain correct.",
-          "zh": "在代表性 iOS 与 Android 设备上重复流程。比较响应表现，并确认手势、布局与内容仍然正确。"
+          "en": "Repeat the same gestures on iOS and Android targets. Compare frame drops with baseline and verify that rows stay visible, taps open the correct item and controls respect safe areas.",
+          "zh": "在目标 iOS 和 Android 设备上重放相同手势，对比基线掉帧情况，并确认列表行持续可见、点击打开正确条目且控件未越过安全区域。"
         }
       }
     ],
@@ -711,6 +733,17 @@
           "Vercel React Native Skills 是 Vercel Labs 面向 React Native 与 Expo 开发发布的 Agent Skill，整理了列表性能、动画、导航、界面模式、状态、渲染、Monorepo 和配置等移动端规则。对于滚动、手势、安全区域和媒体处理等依赖设备或原生平台的问题，它为 Agent 提供更贴近环境的参考。使用时可以从一个具体页面和可复现现象入手，选择相关规则并提出范围明确的实现建议。安装 Skill 添加的是指令，不会同时安装 Expo 包或原生依赖；最终代码仍需在应用支持的 iOS 与 Android 环境中验证。"
         ]
       }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
+      }
     }
   },
   {
@@ -751,7 +784,7 @@
         "zh": "Vercel React View Transitions by Vercel Labs"
       },
       "description": {
-        "en": "Use React View Transitions by Vercel Labs to plan and implement transitions between React interface states. Connect cards to detail views, preserve identity during list changes, and reveal loaded content with motion that fits the relationship, your framework setup, and users’ reduced-motion preferences.",
+        "en": "Use Vercel React View Transitions by Vercel Labs to plan and implement transitions between React interface states. Connect cards to detail views, preserve identity during list changes, and reveal loaded content with motion that fits the relationship, your framework setup, and users’ reduced-motion preferences.",
         "zh": "使用 Vercel Labs 的 React View Transitions，为 React 界面状态变化设计合适的过渡。围绕卡片进入详情、列表重排和内容加载选择实现方式，让动效表达界面关系，并结合框架配置、浏览器支持与减少动态效果偏好验证体验。"
       }
     },
@@ -773,11 +806,11 @@
     "useCases": {
       "title": {
         "en": "Use Cases for Vercel React View Transitions Skill",
-        "zh": "Vercel React View Transitions Skill的使用场景"
+        "zh": "Vercel React View Transitions Skill 的使用场景"
       },
       "description": {
         "en": "List-to-detail navigation, item reordering, and Suspense reveals communicate different relationships. Compare shared-element identity and refresh behavior before selecting a React transition, including return navigation and the experience when motion is reduced or absent.",
-        "zh": "共享元素可以说明详情来自哪张卡片，稳定身份可以让排序表现为移动。React 过渡需要围绕这种关系设计，并检查 Suspense 刷新、返回导航及减少动态效果时的体验。"
+        "zh": "从列表进入详情、重新排序和 Suspense 内容加载体现不同关系。选择 React 过渡前，先比较共享元素的身份和刷新行为，再检查返回导航及减少或关闭动效时的体验。"
       },
       "items": [
         {
@@ -897,8 +930,8 @@
           "zh": "所有 React 应用都能用同一套写法吗？"
         },
         "answer": {
-          "en": "No. The source distinguishes Next.js from non-Next.js availability and recommends following its version-specific implementation references.",
-          "zh": "不能。原文区分 Next.js 与非 Next.js 的可用条件，应按版本阅读对应实现参考。"
+          "en": "The Skill distinguishes Next.js App Router, which bundles React canary internally, from projects without Next.js, where it calls for react and react-dom 19.3 or later. Check browser support before enabling motion.",
+          "zh": "按该 Skill 的说明，Next.js App Router 内部已包含 React canary，无须另装。未使用 Next.js 时，要求 react 和 react-dom 均为 19.3 或更高版本。启用动效前还要检查浏览器支持。"
         }
       },
       {
@@ -949,6 +982,17 @@
           "React View Transitions 是 Vercel Labs 发布的界面过渡 Skill，指导 Agent 使用 React 的 ViewTransition 相关 API 与 CSS 实现状态之间的动效。它围绕共享元素、内容到达、列表条目身份和导航关系组织方案，帮助确定哪些元素应保持视觉连续、何时触发过渡，以及如何表达变化。具体 API 是否可用取决于 React 与框架配置，需要在实现前核对版本。使用时应明确一段具体的界面变化与它要表达的关系，并验证导航、减少动态效果设置，以及无法运行动画时的正常使用路径。"
         ]
       }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
+      }
     }
   },
   {
@@ -965,8 +1009,8 @@
         "zh": "Web Design Guidelines：界面审查与可访问性检查"
       },
       "description": {
-        "en": "Review interface files with Vercel’s Web Design Guidelines Skill. Connect usability and accessibility findings to concrete code locations and the current source guidance.",
-        "zh": "使用 Vercel Web Design Guidelines 检查界面文件，围绕可用性和可访问性整理具体问题，将发现对应到代码位置，并核对当前原始指引与实际页面表现。"
+        "en": "Review interface files with Vercel’s Web Design Guidelines Skill. Connect usability and accessibility findings to concrete code locations and the bundled rules.",
+        "zh": "使用 Vercel Web Design Guidelines 对照随包提供的规则快照审查界面源码，按文件名和行号定位可用性与无障碍问题。"
       },
       "keywords": {
         "en": [
@@ -989,13 +1033,13 @@
         "zh": "Web Design Guidelines by Vercel Labs"
       },
       "description": {
-        "en": "Use Web Design Guidelines by Vercel Labs to review interface source files against its current Web Interface Guidelines. Give your agent a page or component to inspect, identify issues in interaction and accessibility, and receive findings tied to file and line locations for focused follow-up.",
-        "zh": "使用 Vercel Labs 的 Web Design Guidelines，按当前 Web Interface Guidelines 检查界面源码。向 Agent 指定页面或组件，审查交互与无障碍相关实现，获得带文件和行号的问题列表，便于定位、核对与后续修改。"
+        "en": "Use Web Design Guidelines by Vercel Labs to review interface source files against its bundled Web Interface Guidelines. Give your agent a page or component to inspect, identify issues in interaction and accessibility, and receive findings tied to file and line locations for focused follow-up.",
+        "zh": "使用 Vercel Labs 的 Web Design Guidelines，按随附的 Web Interface Guidelines 检查界面源码。向 Agent 指定页面或组件，审查交互与无障碍相关实现，获得带文件和行号的问题列表，便于定位、核对与后续修改。"
       }
     },
     "summary": {
-      "en": "The installed SKILL.md is a short review workflow rather than a frozen rulebook. Its agent fetches the current guideline source for each review, checks the requested files, and returns terse findings.",
-      "zh": "安装的 SKILL.md 是简短审查流程，不是固定不变的规则全集。Agent 每次先获取最新规范，再检查指定文件，并输出简洁的问题定位。"
+      "en": "Each review starts with the pinned rules in references/command.md. The agent checks your selected files and reports concise findings by file and line.",
+      "zh": "每次审查先读取随包附带的 references/command.md 规则快照，再检查指定文件，按文件名和行号列出问题。"
     },
     "upstreamInstall": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines",
     "sectionTitles": {
@@ -1004,14 +1048,14 @@
         "zh": "如何使用 Web Design Guidelines"
       },
       "howDescription": {
-        "en": "A web-interface review needs selected files and a concrete user flow. Apply the current guidelines within that scope, inspect reported locations in the rendered page, and choose repairs only after confirming the behavior that the finding describes.",
-        "zh": "界面审阅发现应能够从代码位置回到真实页面。提供指定文件和用户流程，按当前规范检查，再核对渲染行为，确认问题成立后才决定实施范围及需要复测的交互。"
+        "en": "Choose the files behind a single interaction. Check them against the bundled rules and trace each finding to a line of code. Reviewers can test the rendered page separately.",
+        "zh": "选定一项交互涉及的文件，对照随包提供的规则逐项检查，把每个问题定位到具体代码行。评审者可另行在浏览器中验证页面表现。"
       }
     },
     "useCases": {
       "title": {
         "en": "Use Cases for Web Design Guidelines Skill",
-        "zh": "Web Design Guidelines Skill的使用场景"
+        "zh": "Web Design Guidelines Skill 的使用场景"
       },
       "description": {
         "en": "Keyboard navigation, inconsistent controls, and release reviews expose different interface problems. See how Web Design Guidelines connects interaction behavior with source locations so findings can guide specific repairs and representative checks after implementation.",
@@ -1054,16 +1098,16 @@
             "zh": "检查加载与空状态反馈"
           },
           "description": {
-            "en": "A page needs to explain what is happening when data is delayed, absent, or cannot be submitted. Inspect the relevant states and controls in both code and the rendered interface, checking whether feedback leads to a useful next action. Report concrete locations and behavior instead of prescribing decorative changes that do not address the user's uncertainty.",
-            "zh": "数据延迟、缺失或无法提交时，页面需要说明当前发生了什么。结合代码和渲染界面检查相关状态与控件，判断反馈能否引导下一步有效行动。报告定位具体行为，不以无法消除用户疑问的装饰调整代替问题修复。"
+            "en": "Check how the component handles an empty list and how it labels a pending save. Look for an empty array that leaves broken controls on screen or a loading label that omits the ellipsis. Report the exact lines so a reviewer can reproduce each state separately.",
+            "zh": "检查列表为空时组件如何处理，以及保存过程中按钮如何提示。留意空数组是否会留下失效控件，加载文案是否漏掉省略号。列出相关代码行，方便评审者另行复现各个状态。"
           }
         }
       ]
     },
     "example": {
       "prompt": {
-        "en": "Review the checkout form components against current web interface guidelines. Report only actionable file:line findings.",
-        "zh": "按最新网页界面规范审查结账表单组件，只报告可执行的 file:line 问题。"
+        "en": "Read the bundled references/command.md and review CheckoutForm.tsx. Report file:line findings, including any outline removal without a visible focus replacement. Do not fetch rules online.",
+        "zh": "读取随附的 references/command.md，审查 CheckoutForm.tsx。按文件名和行号报告问题，特别留意移除轮廓后是否缺少可见焦点样式。不要联网获取规则。"
       }
     },
     "steps": [
@@ -1079,12 +1123,12 @@
       },
       {
         "title": {
-          "en": "Review against current guidelines",
-          "zh": "按当前规范检查"
+          "en": "Review against bundled guidelines",
+          "zh": "按随包提供的规范检查"
         },
         "description": {
-          "en": "Ask the agent to fetch the latest Web Interface Guidelines and inspect the named files. Request findings with file and line locations.",
-          "zh": "让 Agent 获取最新 Web Interface Guidelines 并检查指定文件。要求问题附带文件与行号。"
+          "en": "Read references/command.md from the installed Skill before each review. Apply all bundled rules to the selected files without fetching rules over the network.",
+          "zh": "每次审查先读取 Skill 自带的 references/command.md，逐条对照其中的规则检查指定文件。审查时不要联网获取规则。"
         }
       },
       {
@@ -1093,20 +1137,20 @@
           "zh": "核对并处理问题"
         },
         "description": {
-          "en": "Match findings to the rendered UI before editing. Test relevant keyboard, focus, and form behavior after changes.",
-          "zh": "修改前将发现与实际界面对应。改动后验证相关的键盘、焦点和表单行为。"
+          "en": "Check the cited line against the bundled rule. After the source review, have a person test focus and form errors separately in a browser.",
+          "zh": "对照随附规则核实报告中的代码行。源码审查结束后，由评审者另行在浏览器中测试焦点和表单报错。"
         }
       }
     ],
     "faq": [
       {
         "question": {
-          "en": "Does the Skill contain all web design rules?",
-          "zh": "这个 Skill 内置了全部网页设计规则吗？"
+          "en": "Which rules apply to my review?",
+          "zh": "审查采用哪个版本的规则？"
         },
         "answer": {
-          "en": "No. Its SKILL.md points to a separate, freshly fetched Web Interface Guidelines source.",
-          "zh": "没有。SKILL.md 指向另一个网页界面规范来源，并要求每次审查时重新获取。"
+          "en": "The installed Skill pins a Web Interface Guidelines snapshot. Its SKILL.md records the source commit and SHA-256 for references/command.md.",
+          "zh": "以安装包中的 Web Interface Guidelines 快照为准。SKILL.md 记录了 references/command.md 对应的来源提交和 SHA-256。"
         }
       },
       {
@@ -1161,31 +1205,42 @@
       },
       {
         "question": {
-          "en": "What happens if the agent cannot fetch the guidelines?",
-          "zh": "Agent 无法获取规范时怎么办？"
+          "en": "What if references/command.md is missing?",
+          "zh": "缺少 references/command.md 怎么办？"
         },
         "answer": {
-          "en": "The review needs the current guideline source. If it cannot be retrieved, restore access or use a dated copy; results based on that copy cannot establish compliance with later rule changes.",
-          "zh": "检查需要当前规范作为依据。无法获取时，可以恢复访问或使用注明日期的副本；副本检查结果不能证明符合之后更新的规则。"
+          "en": "Pause the review and restore the matching Skill package. Fetching a newer rule set during a review would change the baseline.",
+          "zh": "暂停审查，恢复对应版本的完整安装包。审查时临时下载新版规则会改变判断依据。"
         }
       }
     ],
     "cardDescription": {
-      "en": "Review interface files against current web design guidelines and return focused findings tied to the relevant code.",
-      "zh": "根据最新网页设计规范审查界面文件，将问题定位到相关代码并给出精简检查结果。"
+      "en": "Review interface files against bundled web design guidelines and return focused findings tied to the relevant code.",
+      "zh": "根据随附的网页设计规范审查界面文件，将问题定位到相关代码并给出精简检查结果。"
     },
     "overview": {
       "en": {
         "title": "About Web Design Guidelines",
         "paragraphs": [
-          "Web Design Guidelines is a review Skill published by Vercel Labs for checking UI source files against Web Interface Guidelines. Its workflow first retrieves the current rules, then reads the files or patterns named by the user and reports located findings. This makes it useful for reviewing a page or shared component before release, especially when you need issues that can be traced back to implementation. The Skill is a review entry point; the guideline document is maintained separately and should be fetched for each review. Source findings should be checked against the rendered interface, with keyboard and assistive-technology testing added where the task requires it."
+          "Vercel Labs packages Web Design Guidelines with a snapshot of the Web Interface Guidelines. Each review reads references/command.md locally, so two reviewers using the same package can check a checkout form against the same rules. Give the agent file paths or a pattern that includes the shared controls. It reports concise file:line findings. A missing focus style can be traced to a component this way. To see where focus actually moves after a failed submission, try the form with a keyboard in a separate browser test."
         ]
       },
       "zh": {
         "title": "关于 Web Design Guidelines",
         "paragraphs": [
-          "Web Design Guidelines 是 Vercel Labs 发布的界面源码审查 Skill，依据 Web Interface Guidelines 检查指定文件。其流程先获取当前规范，再读取用户提供的文件或路径模式，并用文件与行号报告问题，便于将审查结果对应到实际实现。它适合页面上线前复核和共享组件检查，尤其适用于需要明确定位的交互与无障碍问题。Skill 本身是审查入口，规则文档在独立来源维护，每次检查时都应重新获取。源码发现还需要与渲染后的界面核对；涉及键盘或辅助技术体验时，应补充实际操作验证。"
+          "Vercel Labs 将 Web Interface Guidelines 的规则快照随 Web Design Guidelines 一起发布。每次审查都从本地读取 references/command.md，两位审阅者使用同一版本的安装包，就能按同一套规则检查结账表单。提交文件路径或匹配模式时，把共用控件也包括进来。Agent 会按文件名和行号列出问题，方便追查哪个组件缺少焦点样式。至于提交失败后焦点实际移到哪里，还需要另行在浏览器里用键盘操作验证。"
         ]
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
       }
     }
   },
@@ -1227,8 +1282,8 @@
         "zh": "Writing Guidelines by Vercel Labs"
       },
       "description": {
-        "en": "Use Writing Guidelines by Vercel Labs to review existing documentation and prose against Vercel’s writing handbook. Specify the files, audience, and purpose, then inspect located feedback on language and structure while deciding which suggestions fit your own terminology, brand voice, and documentation requirements.",
-        "zh": "使用 Vercel Labs 的 Writing Guidelines，依据 Vercel 写作手册审查已有文档与文案。指定文件、读者和用途，获取可定位的语言与结构反馈，再结合自己的术语、品牌语气和文档要求，选择适合采纳的修改。"
+        "en": "Use Writing Guidelines by Vercel Labs to review existing documentation and prose against Vercel’s writing guidelines. Specify the files, audience, and purpose, then inspect located feedback on language and structure while deciding which suggestions fit your own terminology, brand voice, and documentation requirements.",
+        "zh": "使用 Vercel Labs 的 Writing Guidelines，依据 Vercel 写作规范审查已有文档与文案。指定文件、读者和用途，获取可定位的语言与结构反馈，再结合自己的术语、品牌语气和文档要求，选择适合采纳的修改。"
       }
     },
     "summary": {
@@ -1242,14 +1297,14 @@
         "zh": "如何使用 Writing Guidelines"
       },
       "howDescription": {
-        "en": "Editing starts with the draft, its reader, and the operation the text should explain. Compare the document with the relevant writing rules, then revise specific passages while preserving verified terminology, technical conditions, and the intended meaning of examples.",
-        "zh": "读者要完成的操作决定文字怎样组织，原稿和技术条件则限定哪些内容不能随意变化。对照规范修改具体段落时，术语、前提和样例含义仍需与已确认事实保持一致。"
+        "en": "Start with the draft, its intended reader and the action they need to take. Fetch the current writing guidelines, then check each suggested edit against the original technical conditions.",
+        "zh": "先交代原稿、目标读者和读者要完成的操作。获取最新写作规范后，逐条核对修改建议，确保原文规定的技术条件仍然准确。"
       }
     },
     "useCases": {
       "title": {
         "en": "Use Cases for Writing Guidelines Skill",
-        "zh": "Writing Guidelines Skill的使用场景"
+        "zh": "Writing Guidelines Skill 的使用场景"
       },
       "description": {
         "en": "Tutorials, API references, and release notes answer different reader questions. Compare how Writing Guidelines organizes prerequisites, parameter conditions, and verified user impact without substituting implementation notes or vague promotional language for useful explanations.",
@@ -1300,8 +1355,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Review these onboarding docs against the current Vercel writing guidelines. Give file:line findings; do not rewrite factual claims.",
-        "zh": "按当前 Vercel 写作规范审查这些入门文档，给出 file:line 问题，不要改写事实陈述。"
+        "en": "Fetch the latest Writing Guidelines and review docs/setup.md for new users. Report file:line findings. For each suggested change, check that the original sentence’s version requirement stays intact.",
+        "zh": "获取最新 Writing Guidelines，面向新用户审查 docs/setup.md。按文件名和行号报告问题，逐条对照原句，确认建议保留原有版本要求。"
       }
     },
     "steps": [
@@ -1317,12 +1372,12 @@
       },
       {
         "title": {
-          "en": "Review with the current handbook",
-          "zh": "按当前手册审查"
+          "en": "Review with the current guidelines",
+          "zh": "按当前规范审查"
         },
         "description": {
-          "en": "Ask the agent to fetch Vercel’s writing handbook and inspect the selected text. Request concise findings with file and line locations.",
-          "zh": "让 Agent 获取 Vercel 当前写作手册并检查所选文本。要求反馈简洁，并附文件与行号。"
+          "en": "Ask the agent to fetch Vercel’s writing guidelines and inspect the selected text. Request concise findings with file and line locations.",
+          "zh": "让 Agent 获取 Vercel 当前写作规范并检查所选文本。要求反馈简洁，并附文件与行号。"
         }
       },
       {
@@ -1331,8 +1386,8 @@
           "zh": "选择并核对修改"
         },
         "description": {
-          "en": "Compare suggestions with your own style requirements before editing. Reread the changed passages for meaning, accuracy, and consistency.",
-          "zh": "修改前先与自己的文风要求比较。完成后重读相关段落，核对含义、准确性与一致性。"
+          "en": "Match each cited line to a rule in the retrieved guidelines. Compare the revision with the original sentence for version limits, prerequisites and project terminology.",
+          "zh": "将每个行号对应到本次获取的具体规则，再对照原句检查修改后的版本限制、前置条件和项目术语。"
         }
       }
     ],
@@ -1353,8 +1408,8 @@
           "zh": "规则保存在哪里？"
         },
         "answer": {
-          "en": "The installed SKILL.md points to the separate Vercel writing-handbook source and asks the agent to fetch it fresh for each review.",
-          "zh": "安装的 SKILL.md 指向独立的 Vercel 写作手册来源，并要求 Agent 每次审查时重新获取。"
+          "en": "The installed SKILL.md points to the separate Vercel writing-guidelines repository and asks the agent to fetch it fresh for each review.",
+          "zh": "安装的 SKILL.md 指向独立的 Vercel 写作规范来源，并要求 Agent 每次审查时重新获取。"
         }
       },
       {
@@ -1399,12 +1454,12 @@
       },
       {
         "question": {
-          "en": "What should I do when Vercel’s handbook conflicts with our style guide?",
-          "zh": "Vercel 手册与自己的文风规范冲突时怎么办？"
+          "en": "What should I do when Vercel’s guidelines conflicts with our style guide?",
+          "zh": "Vercel 规范与自己的文风规范冲突时怎么办？"
         },
         "answer": {
-          "en": "State which local editorial requirements govern the document and ask the agent to identify conflicts. Use handbook findings as review input, then retain the wording and conventions required by your own documentation.",
-          "zh": "先说明这份文档必须遵循的内部编辑要求，让 Agent 标明冲突。将手册意见作为审查参考，再按自己的文档规范决定措辞和格式。"
+          "en": "State which local editorial requirements govern the document and ask the agent to identify conflicts. Use guidelines findings as review input, then retain the wording and conventions required by your own documentation.",
+          "zh": "先说明这份文档必须遵循的内部编辑要求，让 Agent 标明冲突。将规范意见作为审查参考，再按自己的文档规范决定措辞和格式。"
         }
       }
     ],
@@ -1416,14 +1471,25 @@
       "en": {
         "title": "About Writing Guidelines",
         "paragraphs": [
-          "Writing Guidelines is a Vercel Labs Skill for reviewing existing documentation and prose. It retrieves the current Vercel writing handbook, reads specified files, and reports concise findings at file and line locations. The workflow helps an agent connect editorial feedback to the exact text that needs attention, rather than returning a general impression of the document. It suits tutorials, reference pages, and release copy with a defined audience and purpose. The handbook reflects Vercel’s writing preferences, so another team should assess recommendations against its own voice and terminology. Drafting new content or applying edits is a separate task from the documented review."
+          "Writing Guidelines is a Vercel Labs Skill for reviewing existing documentation and prose. It retrieves the current Vercel writing guidelines, reads specified files, and reports concise findings at file and line locations. The workflow helps an agent connect editorial feedback to the exact text that needs attention, rather than returning a general impression of the document. It suits tutorials, reference pages, and release copy with a defined audience and purpose. The guidelines reflect Vercel’s writing preferences, so another team should assess recommendations against its own voice and terminology. Drafting new content or applying edits is a separate task from the documented review."
         ]
       },
       "zh": {
         "title": "关于 Writing Guidelines",
         "paragraphs": [
-          "Writing Guidelines 是 Vercel Labs 面向已有文档与文案发布的审查 Skill。它先获取当前 Vercel 写作手册，再读取指定文件，并以文件和行号给出简洁反馈，让 Agent 将编辑意见对应到具体文本。它适合有明确读者与用途的教程、参考文档和更新说明，帮助检查语言与结构是否服务于阅读任务。写作手册体现的是 Vercel 的表达偏好，其他团队应结合自身品牌语气、术语和文档规范判断建议。原始流程的重点是审查；生成新内容或直接修改文件，需要另外明确任务范围。"
+          "Writing Guidelines 是 Vercel Labs 面向已有文档与文案发布的审查 Skill。它先获取当前 Vercel 写作规范，再读取指定文件，并以文件和行号给出简洁反馈，让 Agent 将编辑意见对应到具体文本。它适合有明确读者与用途的教程、参考文档和更新说明，帮助检查语言与结构是否服务于阅读任务。写作规范体现的是 Vercel 的表达偏好，其他团队应结合自身品牌语气、术语和文档规范判断建议。原始流程的重点是审查；生成新内容或直接修改文件，需要另外明确任务范围。"
         ]
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
       }
     }
   },
@@ -1470,7 +1536,7 @@
       }
     },
     "summary": {
-      "en": "The original workflow starts with read-only checks for Git remote, project linkage, CLI authentication, and teams. It then selects a deployment route. A linked Git project may use a push, but the source requires asking before pushing.",
+      "en": "Check the Git remote, project link, CLI login and team before choosing a preview deployment route. Ask for permission before pushing.",
       "zh": "原始流程先只读检查 Git 远端、项目关联、CLI 登录和团队，再决定部署路径。已关联 Git 的项目可能通过推送部署，但原文要求推送前征得用户同意。"
     },
     "upstreamInstall": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel",
@@ -1480,14 +1546,14 @@
         "zh": "如何部署项目到 Vercel"
       },
       "howDescription": {
-        "en": "A preview deployment needs a confirmed local project and the intended Vercel scope. Check the branch, linked project, and team before execution, then open the resulting URL to inspect pages and assets within the authorized preview task.",
-        "zh": "预览应来自你准备审阅的分支，并指向正确项目与团队。确认本地关联和授权范围后再执行部署，返回链接还需要打开检查，才能判断页面、素材及关键行为是否符合预期。"
+        "en": "Check the branch, linked project and team before choosing a preview route. Ask before pushing, then hand the deployment link to the user without visiting it.",
+        "zh": "创建预览前先核对分支、关联项目和团队，再选择部署方式。需要推送时先征得同意。部署完成后将链接交给用户，由用户决定如何验收，Agent 不访问该地址。"
       }
     },
     "useCases": {
       "title": {
         "en": "Use Cases for Deploy to Vercel Skill",
-        "zh": "Deploy to Vercel Skill的使用场景"
+        "zh": "Deploy to Vercel Skill 的使用场景"
       },
       "description": {
         "en": "Preview builds and explicitly requested production releases both need a confirmed project and team. Deploy to Vercel distinguishes those scopes before execution, with local links, authorization, and the returned destination checked against the intended release.",
@@ -1500,8 +1566,8 @@
             "zh": "生成可供审阅的版本"
           },
           "description": {
-            "en": "A review build needs a known branch, linked project, and authorized preview scope. Request a preview rather than targeting production, then open it to check pages, assets, and key interactions. Share the resulting accessible URL only after verifying that it represents the intended change.",
-            "zh": "供审阅的构建需要明确分支、关联项目和已授权的预览范围。请求生成预览而不是直接面向生产环境，打开后检查页面、素材和关键交互。确认它确实对应本次变更，再分享可访问的预览链接。"
+            "en": "For a design review, identify the branch and linked project and request a preview. If the route requires a push, obtain approval first. The agent returns the preview link without opening it. Reviewers can inspect assets and interactions themselves.",
+            "zh": "设计评审前，明确分支和关联项目，申请生成预览。如果需要推送，先征得同意。Agent 返回预览链接，不主动打开页面。评审者可以自行检查素材和关键交互。"
           }
         },
         {
@@ -1530,8 +1596,8 @@
             "zh": "准备明确要求的生产发布"
           },
           "description": {
-            "en": "A production deployment requires an explicit request rather than an assumption based on a successful preview. Confirm the intended branch, project, team, and release scope before selecting the documented route, including approval for a Git push where that path requires it. Verify the returned production destination and relevant pages afterward, keeping deployment evidence separate from permission to publish.",
-            "zh": "生产部署需要明确请求，不能由一次预览成功自动推断。选择原始说明中的路径前，确认分支、项目、团队和发布范围；使用需要推送代码的 Git 路径时，保留相应批准。完成后检查生产目标和相关页面，让部署证据与允许发布的授权分别成立。"
+            "en": "A successful preview does not authorize production. Ask explicitly for production, confirm the team and branch, and approve any required push separately. The agent hands back the deployment link. The release owner checks the revision independently.",
+            "zh": "预览成功不代表已授权上线。生产部署需要明确提出，核对团队和分支，涉及推送还要单独授权。Agent 交回部署链接，由发布负责人另行核对版本。"
           }
         }
       ]
@@ -1559,18 +1625,18 @@
           "zh": "选择部署路径"
         },
         "description": {
-          "en": "Use the method that matches the linked repository and available access. Review any proposed Git push before authorizing it.",
-          "zh": "采用与仓库关联状态及可用访问权限匹配的方法。涉及 Git 推送时，先审阅具体操作再授权。"
+          "en": "Use a non-production branch for a linked Git preview and ask before pushing. Without login, vercel deploy --temporary creates a temporary production URL only outside CI in an unlinked directory.",
+          "zh": "关联 Git 的项目应使用非生产分支创建预览，推送前先征得同意。未登录时，vercel deploy --temporary 仅可在 CI 之外的未关联目录中创建临时生产地址。"
         }
       },
       {
         "title": {
-          "en": "Verify the deployment URL",
-          "zh": "验证部署地址"
+          "en": "Hand off the deployment link",
+          "zh": "交付部署链接"
         },
         "description": {
-          "en": "Open the returned URL and inspect representative pages. Confirm the project, version, and preview or production destination.",
-          "zh": "打开返回地址并检查代表页面。核对项目、版本，以及预览或生产环境是否正确。"
+          "en": "Return the deployment URL without fetching it. For temporary deployments, also give the user the CLI expiry and private claim URL. Warn them never to share the claim link.",
+          "zh": "交付部署地址，不主动访问。临时部署还要向用户提供 CLI 显示的到期时间和私密认领链接，并提醒用户不要分享认领链接。"
         }
       }
     ],
@@ -1591,8 +1657,8 @@
           "zh": "默认是预览部署吗？"
         },
         "answer": {
-          "en": "Yes. The source reserves production for an explicit user request.",
-          "zh": "是。原文只在用户明确提出时才走生产部署。"
+          "en": "Yes. A push to the configured production branch, often main, triggers production on a linked Git project. Use a non-production branch for preview and get permission before pushing. Production requires an explicit request.",
+          "zh": "是。关联 Git 的项目推送到生产分支（通常为 main）会触发生产部署。预览应使用非生产分支，推送前先征得同意。生产部署需要明确请求。"
         }
       },
       {
@@ -1631,8 +1697,8 @@
           "zh": "怎样确认上线的是预期版本？"
         },
         "answer": {
-          "en": "Check the deployment result and the URL that serves the intended environment. Compare the revision and representative page behavior; a completed upload alone does not prove that production traffic uses it.",
-          "zh": "检查部署结果及对应环境的访问地址，核对版本和代表页面行为。文件上传成功本身不能证明生产流量已切换到这次版本。"
+          "en": "The release owner can check the revision and target environment in Vercel and test the page separately. The agent does not visit the deployed site.",
+          "zh": "发布负责人可在 Vercel 中核对版本和目标环境，再单独测试页面。Agent 不访问部署站点。"
         }
       },
       {
@@ -1644,6 +1710,16 @@
           "en": "The source’s linked-Git deployment path explicitly requires approval before pushing. Review the target branch and project first, since a push may trigger the repository’s configured deployment workflow.",
           "zh": "原始说明中的已关联 Git 部署路径要求推送前获得授权。应先核对目标分支和项目，因为推送可能触发仓库已配置的部署流程。"
         }
+      },
+      {
+        "question": {
+          "en": "What if CLI login is unavailable?",
+          "zh": "无法登录 CLI 时怎么办？"
+        },
+        "answer": {
+          "en": "Outside CI, an unlinked directory can use vercel deploy --temporary without login. The temporary production URL expires unless claimed. Keep the claim URL private and check the expiry printed by the CLI.",
+          "zh": "在 CI 之外，未关联的目录可免登录使用 vercel deploy --temporary。临时生产地址未认领就会到期。请保密认领链接，并核对 CLI 显示的到期时间。"
+        }
       }
     ],
     "cardDescription": {
@@ -1654,14 +1730,25 @@
       "en": {
         "title": "About Deploy to Vercel",
         "paragraphs": [
-          "Deploy to Vercel is a Vercel Labs Skill that guides an agent through selecting and carrying out a deployment workflow. It starts by checking the Git remote, local Vercel project linkage, CLI authentication, and available teams. Those checks establish the intended destination before the agent chooses a linked Git or another supported deployment route. The source defaults to preview deployments unless production is explicitly requested and requires approval before pushing code through its Git path. Installing the Skill supplies workflow instructions; a deployable project and the required account access are still needed. After deployment, verify the returned URL and project rather than treating an upload as proof of the intended result."
+          "Deploy to Vercel checks the Git remote, project link, CLI login and team before choosing a deployment route. The default goal is a preview. On a linked Git project, pushing to the production branch (often main) triggers production, so select a different branch for previews. Ask before pushing and require an explicit production request for a release. Without an account, an unlinked local project outside CI can use a temporary production URL. The agent returns deployment details without fetching the site. For temporary deployments, keep the claim link private and note the expiry."
         ]
       },
       "zh": {
         "title": "关于 Deploy to Vercel",
         "paragraphs": [
-          "Deploy to Vercel 是 Vercel Labs 发布的部署流程 Skill，指导 Agent 根据项目当前状态选择并执行 Vercel 部署。流程先检查 Git 远端、本地 Vercel 关联、CLI 认证和可用团队，确认目标后再选择已关联 Git 或其他受支持的部署路径。原始说明默认创建预览，只有用户明确要求时才进行生产部署；走 Git 推送路径时，也需要先获得授权。安装 Skill 提供的是流程指引，实际部署仍需可构建项目及相应账户访问。完成后应核对返回地址、所属项目和页面表现，确认得到的是预期环境与版本。"
+          "Deploy to Vercel 先检查 Git 远端、项目关联、CLI 登录状态和团队，再选择部署方式。默认目标是预览。关联 Git 的项目一旦推送到生产分支（通常为 main）就会触发生产部署，因此预览应选其他分支。推送前要征得同意，生产发布还需明确请求。没有账号时，未关联的本地项目可在 CI 之外使用临时生产地址。Agent 返回部署信息，不主动访问站点。临时部署还要留意到期时间，并妥善保管认领链接。"
         ]
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
       }
     }
   },
@@ -1703,13 +1790,13 @@
         "zh": "Vercel CLI with Tokens by Vercel Labs"
       },
       "description": {
-        "en": "Use Vercel CLI with Tokens by Vercel Labs to guide deployment and project management with token-based authentication. Identify the approved credential source, confirm the project and team, and carry out the requested CLI task without depending on an interactive login or exposing token values in reports.",
+        "en": "Use Vercel CLI with Tokens by Vercel Labs to manage deployments without interactive login. Confirm the approved credential source, project and team before running a command, and keep token values out of reports.",
         "zh": "使用 Vercel Labs 的 Vercel CLI with Tokens，通过令牌认证指导部署与项目管理。先确认已授权的凭据来源和目标项目、团队，再执行对应 CLI 任务，适用于不依赖交互登录的工作环境，并避免在报告中暴露令牌值。"
       }
     },
     "summary": {
-      "en": "The source first checks where the token and project identifiers come from. It warns against placing tokens in command-line arguments and distinguishes authentication from knowing which project and organization a command will affect.",
-      "zh": "原始流程先确认令牌和项目标识的来源，明确警告不要把令牌写在命令行参数中，并区分“已认证”和“知道命令会影响哪个项目及组织”。"
+      "en": "Confirm the token source, organization and project separately. Keep credentials out of command arguments and reports when using Vercel CLI without interactive login.",
+      "zh": "分别核对令牌来源、组织和项目。使用 Vercel CLI 免交互登录时，不要把令牌写入命令行参数或报告。"
     },
     "upstreamInstall": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens",
     "sectionTitles": {
@@ -1718,14 +1805,14 @@
         "zh": "如何使用令牌操作 Vercel CLI"
       },
       "howDescription": {
-        "en": "Token-based CLI work requires an approved credential reference and a verified project identity. The sequence below establishes that context before invoking Vercel commands, then checks results without placing token values in copied commands or reports.",
-        "zh": "认证成功不等于项目选择正确。Vercel 命令需要同时对应已批准的凭据引用和目标组织，执行后检查作用范围与结果，并保证 token 值不出现在复制命令或报告里。"
+        "en": "Confirm the approved credential source and match both organization and project IDs to the intended target. Resolve any mismatch before running the CLI, then check the result without exposing the token.",
+        "zh": "先核实获准使用的凭据来源，再把组织和项目标识与预期目标逐一对应。标识不一致时先排查，确认后再运行 CLI，核对结果时不要泄露令牌。"
       }
     },
     "useCases": {
       "title": {
         "en": "Use Cases for Vercel CLI with Tokens Skill",
-        "zh": "Vercel CLI with Tokens Skill的使用场景"
+        "zh": "Vercel CLI with Tokens Skill 的使用场景"
       },
       "description": {
         "en": "Background tasks, broad token access, and existing scripts need explicit credential boundaries. Explore how Vercel CLI with Tokens separates authentication from project selection and avoids exposing secret values through commands, logs, or review material.",
@@ -1748,8 +1835,8 @@
             "zh": "一个令牌可访问多个项目"
           },
           "description": {
-            "en": "A token that reaches several projects does not determine which one a change should affect. Verify the project and organization identifiers before editing environment variables or deploying, and compare the result with that target. Broad credential access must not substitute for an explicit project-level decision.",
-            "zh": "token 能访问多个项目，并不能决定本次应该修改哪一个。调整环境变量或部署前，先核对项目和组织标识，再将结果与目标对照。凭据拥有较广范围，不代表可以省略明确的项目选择。"
+            "en": "A CI job copied from another project may retain its old project ID. Compare the job’s organization and project pair with the destination before changing environment variables. If they differ, correct the job configuration and recheck it before any write.",
+            "zh": "从其他项目复制的 CI 作业可能保留旧项目标识。修改环境变量前，把作业中的组织和项目标识与目标逐一比对。发现不符时先修正作业配置，复核通过后再写入。"
           }
         },
         {
@@ -1797,8 +1884,8 @@
           "zh": "确定项目与组织"
         },
         "description": {
-          "en": "Check project identifiers and team scope before any change. Compare them with the Vercel project the user intends to manage.",
-          "zh": "任何变更前先核对项目标识与团队范围。将其与用户希望管理的 Vercel 项目对应。"
+          "en": "For vercel link, check orgId and projectId in .vercel/project.json. For vercel link --repo, match orgId, remoteName and the target entry in the projects map in .vercel/repo.json. Environment overrides take precedence and require both VERCEL_ORG_ID and VERCEL_PROJECT_ID. Stop if either is missing from an override.",
+          "zh": "使用 vercel link 时，核对 .vercel/project.json 的 orgId 和 projectId。使用 vercel link --repo 时，核对 .vercel/repo.json 的 orgId、remoteName 和 projects 映射中的目标项目。环境变量覆盖优先，必须同时提供 VERCEL_ORG_ID 和 VERCEL_PROJECT_ID。只设置一个时先停止操作。"
         }
       },
       {
@@ -1901,6 +1988,17 @@
           "Vercel CLI with Tokens 是 Vercel Labs 面向令牌式 Vercel CLI 操作发布的 Agent Skill。它指导 Agent 确认已有凭据来源，解析项目与组织标识，再在目标范围内完成部署或管理任务，适用于非交互环境或通过密钥管理系统提供访问的工作流程。认证成功并不能单独确定操作对象，因此项目与团队需要分别核对。原始说明也提醒不要将令牌放进命令行参数。安装 Skill 不会生成令牌或授予账户访问；这些仍是账户与环境的前提，具体使用应避免在聊天、日志和报告中暴露凭据值。"
         ]
       }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
+      }
     }
   },
   {
@@ -1946,14 +2044,14 @@
       }
     },
     "summary": {
-      "en": "The source prescribes an observability-first audit, not a repository-wide optimization sweep. Its scripts collect and merge Vercel signals, gate investigations, and produce ranked recommendations; route-level advice depends on access and observability prerequisites.",
-      "zh": "原始流程强调可观测性优先，而非全仓库随意扫一遍。它用脚本汇总 Vercel 信号、筛选调查对象并排序建议；路由级结论依赖相应权限和可观测性前提。"
+      "en": "Collect Vercel signals first. Investigate routes only when metrics justify a closer look, then rank recommendations by evidence and flag missing observability data.",
+      "zh": "先汇总 Vercel 信号，只深入调查指标指向的路由。依据证据为建议排序，并注明缺失的可观测性数据。"
     },
     "upstreamInstall": "npx skills add vercel-labs/agent-skills --skill vercel-optimize",
     "sectionTitles": {
       "how": {
         "en": "How to Audit a Project with Vercel Optimize",
-        "zh": "如何使用 Vercel Optimize"
+        "zh": "如何用 Vercel Optimize 审计项目"
       },
       "howDescription": {
         "en": "Optimization begins with the measured usage or route behavior that needs an explanation. Follow the evidence into relevant source and settings, compare proposed changes with freshness constraints, and repeat the measurements before accepting a cost or latency improvement.",
@@ -1963,7 +2061,7 @@
     "useCases": {
       "title": {
         "en": "Use Cases for Vercel Optimize Skill",
-        "zh": "Vercel Optimize Skill的使用场景"
+        "zh": "Vercel Optimize Skill 的使用场景"
       },
       "description": {
         "en": "Usage increases, costly routes, and cache proposals need measured evidence before an optimization choice. Compare how Vercel Optimize links billing periods and route signals to source changes while retaining content-freshness and invalidation requirements.",
@@ -2053,12 +2151,12 @@
     "faq": [
       {
         "question": {
-          "en": "Does Vercel Optimize scan the entire repository first?",
-          "zh": "Vercel Optimize 会先扫描整个仓库吗？"
+          "en": "When does Vercel Optimize inspect source code?",
+          "zh": "Vercel Optimize 什么时候检查源码？"
         },
         "answer": {
-          "en": "No. Its documented doctrine collects production signals first and gates code investigation to metric-backed candidates.",
-          "zh": "不会。原始原则先收集生产信号，再把代码调查限定在有指标支持的候选项。"
+          "en": "The scan-codebase.mjs script scans the repository during collection. The agent waits for the merged signals.json and a matching investigation rule before reading individual files in depth.",
+          "zh": "采集阶段由 scan-codebase.mjs 脚本扫描仓库。合并生成 signals.json 后，只有信号命中调查规则，Agent 才会深入阅读对应文件。"
         }
       },
       {
@@ -2138,6 +2236,17 @@
         "paragraphs": [
           "Vercel Optimize 是 Vercel Labs 面向已部署项目成本与性能调查发布的 Skill，强调先看生产证据，再阅读相关源码。它附带收集信号和筛选候选项的脚本，让建议对应到有指标支持的路由或设置，避免仅凭可疑代码推断优化收益。原始说明列出了 Next.js、SvelteKit、Nuxt 与有限的 Astro 支持，并要求项目关联、合适的 CLI 和 Node 版本及正确账户范围；路由级指标建议还需要 Observability Plus。流程最终形成按优先级整理的建议，实施后仍应在相同负载下比较表现与正确性。"
         ]
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
       }
     }
   }

@@ -55,6 +55,9 @@ export function isMarketplaceRepository(source: string, kind: "project" | "skill
   if (!review || review.fork || review.archived || review.private) return false;
   if (kind === "project") return Boolean(review.projectApproval && !review.projectBackgroundReason);
   if (!skillId) return false;
-  const skillReview = getVerifiedSkillReview(skillId, source);
+  return hasSkillApproval(key, getVerifiedSkillReview(skillId, source));
+}
+
+export function hasSkillApproval(key: string, skillReview: ReturnType<typeof getVerifiedSkillReview>) {
   return Boolean(skillReview?.catalogApproval && skillReview.repository.toLowerCase() === key);
 }

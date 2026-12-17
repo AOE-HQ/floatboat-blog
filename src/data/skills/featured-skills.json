@@ -42,8 +42,8 @@
       }
     },
     "summary": {
-      "en": "This Vercel Labs skill is useful when you know the job but not the name of the agent capability you need. Its instructions call for identifying the domain and task, checking the skills.sh leaderboard, then searching more narrowly and presenting a shortlist for the user to choose from.",
-      "zh": "当你知道要完成什么工作，却不知道该找哪一个 Skill 时，可以使用 Vercel Labs 的 Find Skills。它先识别任务和领域，再查看 skills.sh 榜单或进一步搜索，最后把候选项交给你选择。"
+      "en": "Start with the task and domain, check the skills.sh leaderboard, then narrow the search and compare candidates before installing anything.",
+      "zh": "先明确任务和领域，再查 skills.sh 榜单。需要时缩小搜索范围，比较候选 Skill 后再决定是否安装。"
     },
     "upstreamInstall": "npx skills add vercel-labs/skills --skill find-skills",
     "sectionTitles": {
@@ -59,7 +59,7 @@
     "useCases": {
       "title": {
         "en": "Use Cases for Find Skills",
-        "zh": "Find Skills的使用场景"
+        "zh": "Find Skills 的使用场景"
       },
       "description": {
         "en": "Development reviews, release checks, and document work need different reusable instructions. Compare how Find Skills uses the actual deliverable, available agent, and tool requirements to narrow candidates and preserve their original sources.",
@@ -131,8 +131,8 @@
           "zh": "查找并比较 Skills"
         },
         "description": {
-          "en": "Ask Find Skills to search for relevant options. Compare what each candidate covers, who maintains it, and where its original instructions live.",
-          "zh": "让 Find Skills 搜索相关选项，比较各自的适用范围、维护者和原始说明，选出与当前任务匹配的候选项。"
+          "en": "Check the skills.sh leaderboard, then search by task. Compare install counts, publisher reputation and repository stars. Read each manifest to confirm the workflow fits before proposing a shortlist.",
+          "zh": "先查 skills.sh 榜单，再按任务搜索。比较安装量、发布者信誉和仓库星标数，阅读每份清单核对实际流程后再提出候选名单。"
         }
       },
       {
@@ -224,6 +224,17 @@
         "paragraphs": [
           "Find Skills is a Skill published by Vercel Labs that helps an agent discover other Skills for a specific task. It addresses the gap between knowing the job and knowing whether a reusable instruction already exists. It does not perform every specialist task itself. For a design, testing, coding, or deployment request, it guides the agent to identify the domain and action, check established options, and search with focused keywords. The resulting shortlist explains what each candidate does, where it comes from, and how to install it. Find Skills provides the instructions; the Skills CLI supplies search and installation commands; skills.sh provides a browsing entry point. They work together, but have different roles."
         ]
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Install with Node.js 22.20 or later and npx. Review the selected Skill and its permissions before running it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。运行前请核对所选 Skill 的说明与权限。"
       }
     }
   }

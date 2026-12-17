@@ -1538,204 +1538,220 @@
       "anomalyco/opencode"
     ],
     "en": {
-      "seoTitle": "ZCode: Coding Workbench, Harness Layers, and Human Review",
-      "description": "Study ZCode’s workbench and agent-runtime design to improve your own workflows. Use its interface separation and public source as references for organizing task context, execution feedback, and human review around work in Floatboat.",
-      "kind": "Coding Workbench and Harness",
+      "seoTitle": "ZCode: AI Coding Workspace, Agent CLI, and Runtime Architecture",
+      "description": "Trace a change from the ZCode Web client to the backend and Agent CLI. Test interactive UI plugins separately in a local ZCode Desktop workspace.",
+      "kind": "AI Coding Workspace",
       "overviewTitle": "About ZCode",
       "overview": [
-        "ZCode is Z.ai’s coding-agent harness and development workbench. The official repository describes desktop, browser, and terminal experiences, and includes client code, backend services, shared UI, and the agent CLI and runtime. It is broader than an editor plugin or a single task instruction.",
-        "Its value as a workflow reference is the relationship between the interface, backend services, and agent execution. A Floatboat user can study those boundaries to decide where context should enter, how a task’s progress should be presented, and when the user should review a proposed action. Actual reuse requires a separately verified integration.",
-        "The public source uses Apache-2.0 and the repository also provides a project notice covering additional operational and third-party matters. Source availability does not settle model access, hosted service terms, or every application behavior. Review the official notice and release documentation for the version you choose."
+        "ZCode is an open-source AI coding workspace published under zai-org/ZCode providing desktop, browser, and terminal interfaces. The official repository contains client code, backend services, shared UI, UI Plugin extension support, and the Agent CLI and runtime source under `apps/zcode-cli/`.",
+        "For workflow builders, ZCode’s value lies in how a single CLI distribution unifies TUI (`zcode`) and Web (`zcode --web`) modes while `pnpm dev:web` keeps Web/backend iteration separate from CLI rebuilds. You can trace workspace scoping (`--workspace`), `UI_PLUGIN.en.md`, and local vs non-local Web authentication directly in the repo.",
+        "Public source code is released under Apache-2.0 alongside `NOTICE.md` covering project and third-party declarations. Model provider APIs, hosted services, and platform packaging/signing conditions remain separate concerns documented in the repository."
       ],
       "capabilitiesTitle": "Workflow Mechanisms to Learn From",
-      "capabilitiesIntro": "ZCode separates interface presentation from execution while making task progress available for review. Compare the project material, current activity, and surrounding system responsibilities before borrowing its structure, so a visible status does not replace evidence about the resulting work.",
+      "capabilitiesIntro": "ZCode divides UI surfaces, backend services, and Agent runtime responsibilities across explicit packages and startup flags. Review its repository structure, workspace scoping, and token rules before borrowing patterns for your own multi-surface workflows.",
       "capabilities": [
         {
-          "title": "Separate interface and execution",
-          "description": "Study the workbench’s layers when deciding which part of a workflow should collect context and which part should execute the task."
+          "title": "Separate interface and runtime layers",
+          "description": "Separates desktop (`pnpm dev:desktop`), browser (`pnpm dev:web` / `zcode --web`), and TUI clients from backend services and the `apps/zcode-cli/` Agent runtime."
         },
         {
-          "title": "Make task progress reviewable",
-          "description": "Use the application structure as a reference for presenting agent activity alongside the context a person needs to judge it."
+          "title": "Workspace selection and Web authentication",
+          "description": "Selects the project directory via `--workspace` or `ZCODE_SERVER_WORKSPACE`, keeps loopback `127.0.0.1` tokenless by default, auto-generates tokens on `--host 0.0.0.0` (`--token` / `--no-token`), and uses `ZCODE_SERVER_AUTH_TOKEN` when booting the generic HTTP server."
         },
         {
-          "title": "Inspect the complete system",
-          "description": "Read client, backend, CLI, and runtime source together when evaluating a workflow pattern rather than copying an isolated interface."
+          "title": "Full-stack source and UI Plugin extension model",
+          "description": "ZCode contains the host and UI_PLUGIN.en.md. Develop and build plugins in the separate zcode-plugins repository, then test interactive panels in a local ZCode Desktop workspace."
         }
       ],
       "useCases": {
-        "title": "Use Cases for ZCode",
-        "description": "Long-running projects, human approval, and multiple interfaces need a clear owner for task state. Use ZCode to examine how materials, current activity, and proposed results remain connected without confusing a visible execution log with an understandable review artifact.",
+        "title": "ZCode use cases",
+        "description": "Choose the coding or customization job first, from running a browser workspace without Electron to adding a plugin or checking network boundaries.",
         "items": [
           {
-            "title": "A task-centered workspace",
-            "description": "Long-running work needs source material, working directories, and expected deliverables to stay connected. Describe how the current activity relates to those inputs and how task state is retained as work progresses. The workspace design should make it possible to trace a result back through the activity that produced it."
+            "title": "Work in a browser on a headless or lightweight machine",
+            "description": "When you do not want to install or launch the Electron desktop app, point the unified command-line distribution at a single repository folder in Web mode. Inspect the session in a local browser while switching to the terminal UI against the same directory when needed."
           },
           {
-            "title": "A human review point",
-            "description": "A person reviewing an agent's proposed edit or external operation needs more than an execution log. Identify the relevant context, the change being proposed, and the evidence that supports accepting it. Build those artifacts into the review point so approval rests on an understandable result."
+            "title": "Test an Agent CLI change without rebuilding the desktop app",
+            "description": "During backend or Web interface iteration, run the local Web development server against a sample project. After editing Agent runtime code under apps/zcode-cli/, rebuild only the CLI workspace package and restart the backend so runtime regressions stay isolated from UI edits."
           },
           {
-            "title": "A workflow across interfaces",
-            "description": "When a task appears through desktop, web, and terminal interfaces, decide which layer owns state and which performs execution. Map the shared task information and the responsibilities of each entry point, then check consistency between them. Multiple views should not silently become competing versions of the same work."
+            "title": "Test the Excalidraw panel in ZCode Desktop",
+            "description": "Open a new session in a local ZCode Desktop workspace after enabling Excalidraw. Follow UI_PLUGIN.en.md to check the canvas and page API. Web (including CLI --web), mobile and remote workspaces show ordinary MCP tool records only."
           },
           {
-            "title": "Map where task information is processed",
-            "description": "A desktop interface can present work whose data or execution crosses another service boundary. Use ZCode's project notice and source as references to identify what is local, what is remote, and which component receives each piece of context. Apply that map to your own workspace design before providing sensitive material or deciding how approvals should accompany the execution path."
+            "title": "Prepare a workspace for remote or shared team testing",
+            "description": "Before opening Web access beyond localhost or testing SSH/WSL workflows, isolate local application data under a dedicated base directory. Confirm the auto-generated access token or server auth token, and review NOTICE.md for licensing and third-party boundaries."
           }
         ]
       },
       "faq": [
         {
-          "question": "Does ZCode include a real agent harness?",
-          "answer": "Yes. The official project identifies ZCode as a coding-agent harness, and the repository includes the agent CLI and runtime alongside its application code. It is not merely a third-party skin around a model API."
+          "question": "What components does ZCode include in its repository?",
+          "answer": "ZCode provides desktop, browser, and terminal interfaces alongside backend services, shared UI, `UI_PLUGIN.en.md`, and the Agent CLI/runtime source under `apps/zcode-cli/`."
         },
         {
           "question": "Is ZCode only a desktop application?",
-          "answer": "No. The repository documents desktop, browser, and terminal interfaces. Check the selected interface’s requirements rather than assuming a configuration for one entry point works unchanged in another."
+          "answer": "No. The repository documents desktop (`pnpm dev:desktop`), browser development (`pnpm dev:web`), and the unified `zcode` CLI supporting both TUI and `--web` modes without Electron."
         },
         {
           "question": "Who publishes the official ZCode repository?",
-          "answer": "The official repository is zai-org/ZCode under Z.ai. Community forks, including similarly named workbenches, should be identified by their own maintainers and changes rather than treated as the same official release."
+          "answer": "The official repository is `zai-org/ZCode`. Community forks or similarly named tools should be checked against their own maintainers and release notes."
         },
         {
           "question": "What does the source license cover?",
-          "answer": "The repository is Apache-2.0 licensed. Third-party notices, model APIs, hosted services, and distribution-specific conditions still need separate review; the repository includes NOTICE.md for relevant project declarations."
+          "answer": "The repository is Apache-2.0 licensed and includes `NOTICE.md` plus `third-party/README.md` for notice verification. Model provider terms, hosted services, and platform signing remain separate."
         },
         {
-          "question": "Can model quality alone explain ZCode results?",
-          "answer": "No. Tool configuration, context assembly, the execution environment, and how changes are reviewed also affect the outcome. Compare the complete workflow for the task rather than treating the model name as the result."
+          "question": "How does Web mode handle authentication on loopback vs LAN?",
+          "answer": "Loopback `--web` on `127.0.0.1` disables token auth by default, whereas binding `--host 0.0.0.0` auto-generates an access token unless overridden by `--token` or `--no-token`; generic HTTP launches use `ZCODE_SERVER_AUTH_TOKEN`."
         },
         {
-          "question": "Must I switch products to use these workflow ideas?",
-          "answer": "No. You can first use ZCode as a reference for task structure, tool boundaries, and result review in your existing workflow. Reusing software is a separate choice that requires compatibility, permissions, and license checks; applying the design ideas does not automatically connect the software to Floatboat."
+          "question": "Must I replace my current tools to learn from ZCode?",
+          "answer": "No. You can inspect ZCode’s workspace scoping, CLI/Web bundling, and `UI_PLUGIN.en.md` design as reference patterns independently of your existing workflow or Floatboat setup."
         }
       ],
       "prerequisites": {
-        "title": "Check ZCode’s data boundaries",
-        "description": "Local and remote execution can expose task information to different recipients. Use ZCode's source and project notice to identify those boundaries before supplying material, with the actual service path checked separately from what the desktop interface appears to contain.",
+        "title": "Prepare ZCode’s toolchain and boundary checks",
+        "description": "Align local tool versions with `mise.toml` and verify workspace, environment, and notice boundaries before building or exposing a local Web session.",
         "items": [
           {
-            "title": "Check data and execution boundaries",
-            "description": "Use the project notice and source to assess what is local, what is remote, and which service receives task information."
+            "title": "Confirm toolchain and workspace config",
+            "description": "Install Git, Node.js 24.14.0, and pnpm 10.33.2 (per mise.toml), copy .env.example to .env as needed (placing local overrides in .env.local), and run `pnpm bootstrap` before building CLI packages."
+          },
+          {
+            "title": "Review data directory and authentication settings",
+            "description": "Inspect `NOTICE.md`, set `ZCODE_DATA_BASE_DIR` if you want an isolated `.zcode/` directory, and keep `--web` bound to `127.0.0.1` until non-local token settings are verified."
           }
         ]
       },
       "howTo": {
-        "title": "Prototype a ZCode review loop",
-        "description": "A workflow spanning task context, interaction, and tools needs those responsibilities assigned before expansion. Test one complete, reviewable result first, then use its evidence to decide where another interface or tool would add value without splitting the task state.",
+        "title": "Verify the built ZCode CLI and local Web chain",
+        "description": "Follow the documented package-to-loopback flow once in a test workspace to confirm the single local backend serves both Web and Agent entrypoints.",
         "items": [
           {
-            "title": "Map the layers of the task",
-            "description": "Separate business context, user interaction, execution tools, and the result that must be reviewed."
+            "title": "Build and extract the unified CLI bundle",
+            "description": "After `pnpm bootstrap`, pass `--base-url` (or set `ZCODE_DIST_BASE_URL`), run `pnpm build:zcode`, and unpack `dist/zcode/releases/<version>/zcode-<version>.tar.gz` into `dist/zcode/debug`."
           },
           {
-            "title": "Prototype the review loop",
-            "description": "Test one task from input to a reviewable result before expanding the workflow across more tools or interfaces."
+            "title": "Start Web mode in the selected directory on loopback",
+            "description": "From the ZCode checkout, run `node dist/zcode/debug/zcode/bin/zcode.mjs --web --workspace \"$PWD\" --port 3030 --no-open`. The default bind is 127.0.0.1. The workspace flag selects the project directory."
+          },
+          {
+            "title": "Confirm `127.0.0.1:3030` serves Web + Agent end-to-end",
+            "description": "Open `http://127.0.0.1:3030` to verify the Web interface reaches the local backend and Agent runtime chain as documented."
           }
         ]
       },
-      "seoDescription": "Explore ZCode’s coding workbench and runtime layers. Connect task context, tool execution, and human review while keeping interface, harness, and model-provider roles clear."
+      "seoDescription": "Compare ZCode Web development with the packaged CLI, check loopback access and rebuild the Agent runtime. Interactive plugins require a local Desktop workspace."
     },
     "zh": {
-      "seoTitle": "ZCode：编程工作台、Harness 分层与人工审阅",
-      "description": "参考 ZCode 的工作台与 Agent 运行时设计，优化自己工作流中的任务背景、执行反馈和人工审阅。结合公开源码与不同交互入口，评估适合 Floatboat 工作方式的组织机制。",
-      "kind": "编程工作台与 Harness",
+      "seoTitle": "ZCode：AI 编程工作台、Agent CLI 与运行时分层",
+      "description": "从 ZCode 浏览器端追踪一次改动经过的后端服务和 Agent CLI。需要验证交互式 UI 插件时，单独在 ZCode Desktop 本地工作区测试。",
+      "kind": "AI 编程工作台",
       "overviewTitle": "关于 ZCode",
       "overview": [
-        "ZCode 是 Z.ai 的编程 Agent Harness 与开发工作台。官方仓库介绍桌面、浏览器和终端体验，包含客户端、后端服务、共享 UI、Agent CLI 与运行时源码，范围大于单个编辑器插件或任务指令。",
-        "它作为工作流参考的价值，在于界面、后端服务与 Agent 执行之间的关系。Floatboat 用户可以据此思考上下文从哪里进入、任务过程如何呈现，以及何时需要人工审阅操作；实际复用仍需单独验证集成方式。",
-        "公开源码采用 Apache-2.0，仓库另有项目声明说明运行和第三方事项。源码公开不能代替模型访问、托管服务条款或应用行为的具体判断，应结合所选版本阅读官方声明和发行说明。"
+        "ZCode 是发布于 zai-org/ZCode 的开源 AI 编程工作台，提供桌面应用、浏览器界面与终端体验。官方仓库包含客户端、后端服务、共享 UI、UI Plugin 扩展支持，以及位于 `apps/zcode-cli/` 的 Agent CLI 与运行时源码。",
+        "对工作流设计者而言，ZCode 的关键在于同一套命令行发行包即可分发 TUI（`zcode`）与 Web（`zcode --web`），同时保留 `pnpm dev:web` 独立迭代 Web 与后端的能力。你可以直接在仓库中对照工作区绑定（`--workspace`）、`UI_PLUGIN.md` 与本地/非本机鉴权规则。",
+        "公开源码采用 Apache-2.0 协议，仓库内附带 `NOTICE.md` 与第三方声明说明。模型接口、托管产品服务及桌面端签名的适用条件仍需结合具体版本单独核对。"
       ],
       "capabilitiesTitle": "值得借鉴的工作流机制",
-      "capabilitiesIntro": "可见进度需要与项目资料和实际执行对应，才足以支持审阅。ZCode 对界面和运行职责的划分提供系统参考；状态正在变化，并不等于交付结果已经达到要求。",
+      "capabilitiesIntro": "ZCode 通过明确的包结构与启动参数划分交互入口、后端服务与 Agent 运行时职责。在借鉴其多入口组织方式前，应先对照源码目录、工作区范围与 Web 鉴权机制。",
       "capabilities": [
         {
-          "title": "区分界面与执行",
-          "description": "研究工作台的层次，明确流程中哪些部分负责收集背景，哪些负责执行任务。"
+          "title": "分离界面与运行时层级",
+          "description": "将桌面端（`pnpm dev:desktop`）、浏览器模式（`pnpm dev:web` / `zcode --web`）和 TUI 入口与后端服务及 `apps/zcode-cli/` Agent 运行时拆分管理。"
         },
         {
-          "title": "让任务过程可审阅",
-          "description": "参考应用组织方式，将 Agent 活动与用户作出判断所需的上下文一起呈现。"
+          "title": "工作目录选择与 Web 鉴权",
+          "description": "通过 `--workspace` 或 `ZCODE_SERVER_WORKSPACE` 选择项目目录；`--web` 在 `127.0.0.1` 默认不设令牌，使用 `--host 0.0.0.0` 时默认生成令牌（可通过 `--token` / `--no-token` 控制），直接启动通用 HTTP 服务则配置 `ZCODE_SERVER_AUTH_TOKEN`。"
         },
         {
-          "title": "研究完整系统关系",
-          "description": "评估流程模式时结合客户端、后端、CLI 与运行层理解，避免只复制孤立界面。"
+          "title": "全栈源码与 UI Plugin 扩展参照",
+          "description": "ZCode 主仓库提供宿主源码和 UI_PLUGIN.md。插件在独立的 zcode-plugins 仓库开发和构建，交互面板需在 ZCode Desktop 本地工作区测试。"
         }
       ],
       "useCases": {
-        "title": "ZCode的使用场景",
-        "description": "长任务需要让资料、当前活动和结果始终关联，人工批准又依赖清楚的审阅材料。ZCode 可供研究这些连接及多界面职责，使用户知道正在接受什么，而不只看到执行日志。",
+        "title": "ZCode 使用场景",
+        "description": "先确定具体开发或定制任务，从无需 Electron 的本地浏览器运行，到调试画布插件或核对远程共享边界，再确认具体的启动方式与检查项。",
         "items": [
           {
-            "title": "以任务为中心的工作区",
-            "description": "较长任务中，原始资料、工作目录和目标交付物需要始终保持关联。说明当前活动如何使用这些输入，以及推进过程中怎样保留任务状态。工作空间设计应能够从最终结果追溯到产生它的操作，而不是只展示当前正在发生的动作。"
+            "title": "在无桌面或轻量环境中使用浏览器界面",
+            "description": "无需安装或启动 Electron 桌面应用，直接将统一命令行发行包的 Web 模式指向单个项目目录。在本地浏览器中查看会话，需要时也可在同一目录下切换到终端 TUI。"
           },
           {
-            "title": "人工审阅节点",
-            "description": "审阅 Agent 提出的修改或外部操作时，使用者需要的不只是执行日志。应明确相关上下文、拟议变更及支持接受它的证据，并将这些材料组织到审阅节点中。批准行为建立在能够理解的结果上，而不是一串难以判断含义的运行记录。"
+            "title": "在不重打桌面包的情况下验证 Agent CLI 改动",
+            "description": "迭代 Web 前端或后端接口时，用本地开发服务指向示例项目。修改 apps/zcode-cli/ 下的 Agent 运行时源码后，仅重建 `@zcode/cli` 相关包并重启后端，将运行时回归与界面改动隔离开。"
           },
           {
-            "title": "跨入口的工作流",
-            "description": "同一任务同时出现在桌面、网页或终端时，需要明确状态由哪一层维护、执行由哪一层负责。梳理不同入口共享的任务信息和各自职责，并核对它们的一致性，避免多个界面逐渐维护出互相冲突的工作版本。"
+            "title": "在 ZCode Desktop 验证 Excalidraw 画布",
+            "description": "在 ZCode Desktop 本地工作区启用 Excalidraw 后新建会话，按 UI_PLUGIN.md 核对画布交互和页面 API。Web（包括 CLI 的 --web 模式）、手机和远程工作区只保留普通 MCP 工具记录。"
           },
           {
-            "title": "梳理任务信息的处理位置",
-            "description": "桌面界面展示的工作，可能涉及另一个服务边界中的数据或执行。参考 ZCode 项目说明和源码，区分哪些在本地、哪些在远端，以及各部分背景由哪个组件接收。将这张路径图用于自己的工作空间设计，再决定资料范围和批准怎样伴随执行过程。"
+            "title": "为远程或团队共享测试准备隔离环境",
+            "description": "在开放非本机 Web 访问或测试 SSH/WSL 远程工作区前，先为本地应用数据指定独立的基础目录。核对自动生成的访问令牌或通用 HTTP 服务的鉴权令牌，并结合 NOTICE.md 确认许可与第三方声明边界。"
           }
         ]
       },
       "faq": [
         {
-          "question": "ZCode 是否包含 Agent Harness？",
-          "answer": "包含。官方将 ZCode 定位为编程 Agent Harness，仓库除应用代码外也包含 Agent CLI 与运行时，并非仅用于展示模型接口的界面。"
+          "question": "ZCode 仓库具体包含哪些组件？",
+          "answer": "官方仓库包含桌面、浏览器与终端客户端代码，以及后端服务、共享 UI、`UI_PLUGIN.md` 和位于 `apps/zcode-cli/` 的 Agent CLI 与运行时源码。"
         },
         {
           "question": "ZCode 只有桌面应用吗？",
-          "answer": "不是。仓库介绍桌面、浏览器和终端入口。应分别核对所选入口的要求，不能假设一种入口的配置可以原样应用到另一种。"
+          "answer": "不是。仓库同时提供桌面开发入口（`pnpm dev:desktop`）、Web 开发模式（`pnpm dev:web`），以及无需 Electron、统一支持 TUI 与 `--web` 的 `zcode` 命令行发行包。"
         },
         {
           "question": "ZCode 官方仓库属于谁？",
-          "answer": "官方仓库为 Z.ai 组织下的 zai-org/ZCode。同名工作台或社区分支应注明各自维护者与改动，不能当作同一官方发行版。"
+          "answer": "官方仓库为 `zai-org/ZCode`。同名工作台或社区分支应结合各自维护者与发行说明识别，不能当作同一官方发行版。"
         },
         {
-          "question": "源码许可覆盖哪些内容？",
-          "answer": "仓库采用 Apache-2.0。第三方声明、模型 API、托管服务和发行版相关条件仍需单独核对，仓库的 NOTICE.md 提供了相关项目声明。"
+          "question": "源码许可与第三方声明覆盖哪些内容？",
+          "answer": "仓库采用 Apache-2.0，并随附 `NOTICE.md` 与 `third-party/README.md` 声明生成与校验流程。模型 API、托管服务与桌面包签名条件仍需另行核对。"
         },
         {
-          "question": "只看模型能力就能判断 ZCode 效果吗？",
-          "answer": "不能。工具配置、上下文组织、执行环境和修改审阅方式都会影响结果，应结合完整任务流程比较，不能以模型名称代替实际效果。"
+          "question": "Web 模式在本机与局域网监听下的鉴权有什么区别？",
+          "answer": "`zcode --web` 默认监听 `127.0.0.1` 且不启用访问令牌；若使用 `--host 0.0.0.0` 监听非本机地址会默认生成令牌（可通过 `--token` / `--no-token` 控制），直接启动通用 HTTP 服务入口则使用 `ZCODE_SERVER_AUTH_TOKEN`。"
         },
         {
-          "question": "借鉴这些机制是否需要更换工作工具？",
-          "answer": "不需要。可以先将 ZCode 作为任务结构、工具边界和结果审阅的设计参考，在已有工作流中验证思路。软件复用是另一项选择，需要核对兼容性、权限与许可；借鉴设计思路不会自动完成软件与 Floatboat 的连接。"
+          "question": "借鉴 ZCode 设计是否需要更换现有工作工具？",
+          "answer": "不需要。你可以独立将 ZCode 的工作区绑定、CLI/Web 分包或 `UI_PLUGIN.md` 机制作为架构参考，而不必改动现有 Floatboat 工作流或替换工具栈。"
         }
       ],
       "prerequisites": {
-        "title": "核对 ZCode 数据边界",
-        "description": "本地与远程执行可能将任务信息交给不同接收方。以下条件结合 ZCode 源码和项目说明确认这些边界，再提供材料；实际服务路径需要单独核对，不能只根据桌面界面判断。",
+        "title": "准备工具链与运行边界",
+        "description": "先按 `mise.toml` 对齐本地工具版本，并确认环境变量、数据目录和项目声明，再构建 CLI 或启动本地 Web 服务。",
         "items": [
           {
-            "title": "检查数据与执行边界",
-            "description": "结合项目声明与源码评估本地、远程以及接收任务资料的服务边界。"
+            "title": "准备工具链与本地配置",
+            "description": "按 mise.toml 安装 Git、Node.js 24.14.0 与 pnpm 10.33.2，按需从 .env.example 复制到 .env（本地覆盖放入 .env.local），并先执行 `pnpm bootstrap`。"
+          },
+          {
+            "title": "核对数据目录与 Web 鉴权设置",
+            "description": "结合 NOTICE.md 确认项目声明，如需隔离本地状态可设置 `ZCODE_DATA_BASE_DIR`，并在确认非本机令牌规则前保持 `--web` 仅监听 `127.0.0.1`。"
           }
         ]
       },
       "howTo": {
-        "title": "用 ZCode 验证一条审阅流程",
-        "description": "同一任务跨越界面和工具时，上下文与执行职责需要保持清楚。先验证一个完整、可审阅的结果，再判断哪里值得增加入口或能力，避免扩展过程把任务状态拆散。",
+        "title": "验证构建后的 ZCode CLI 与本地 Web 链路",
+        "description": "先在单个测试工作区跑通打包解压到本地回环访问链路，确认同一后端同时服务 Web 页面与 Agent 运行时。",
         "items": [
           {
-            "title": "梳理任务层次",
-            "description": "区分业务背景、用户交互、执行工具和需要审阅的结果。"
+            "title": "构建并解压统一 CLI 发行包",
+            "description": "在 `pnpm bootstrap` 后通过 `--base-url`（或 `ZCODE_DIST_BASE_URL`）运行 `pnpm build:zcode`，并将 `dist/zcode/releases/<version>/zcode-<version>.tar.gz` 解压至 `dist/zcode/debug`。"
           },
           {
-            "title": "验证审阅循环",
-            "description": "先验证一个任务从输入到可审阅结果的完整过程，再扩展工具与交互入口。"
+            "title": "选择工作目录，在本机回环地址启动 Web 模式",
+            "description": "在 ZCode 源码目录运行 `node dist/zcode/debug/zcode/bin/zcode.mjs --web --workspace \"$PWD\" --port 3030 --no-open`。默认监听 127.0.0.1。工作区参数选择项目目录。"
+          },
+          {
+            "title": "确认 `127.0.0.1:3030` 正常贯通 Web 与 Agent",
+            "description": "访问 `http://127.0.0.1:3030`，验证同一本地后端托管 Web 页面与 Agent 的完整链路正常运行。"
           }
         ]
       },
-      "seoDescription": "了解 ZCode 编程工作台与运行层的分工，研究任务背景、工具执行和人工审阅怎样衔接，区分交互界面、Harness 与模型服务，为多步骤工作流选择可参考的机制。"
+      "seoDescription": "对照 ZCode Web 开发服务与打包后的 CLI，核对本机访问方式和 Agent 运行时的重建范围。交互式插件仅适用于桌面端本地工作区。"
     },
     "licenseUrl": "https://github.com/zai-org/ZCode/blob/main/LICENSE"
   },

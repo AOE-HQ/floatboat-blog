@@ -817,10 +817,40 @@
       "private": false
     },
     "zai-org/zcode": {
-      "stars": 8500,
+      "stars": 9214,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Official repository zai-org/ZCode (AI coding workspace, CLI, and runtime) under Apache-2.0 with NOTICE.md.",
+        "maintenance": "Active repository pushed on 2026-12-07 (v4.2.0, main branch, non-fork, non-archived).",
+        "taskValue": "Separates desktop, Web (`--web` / `pnpm dev:web`), and TUI interfaces from backend services and the `apps/zcode-cli/` Agent CLI & runtime behind a scoped `--workspace` and a loopback-default Web server (token-protected on non-local binds via `--host 0.0.0.0` or `ZCODE_SERVER_AUTH_TOKEN`).",
+        "executionPath": [
+          {
+            "host": "zcode-cli",
+            "documentationUrl": "https://github.com/zai-org/zcode/blob/main/README.en.md",
+            "sourceUrl": "https://github.com/zai-org/zcode/blob/main/README.md",
+            "setup": "Prepare Node.js 24.14.0 and pnpm 10.33.2 (per `mise.toml`), run `pnpm bootstrap`, and either build/unpack CLI (`pnpm build:zcode --base-url ...` then unpack `dist/zcode/releases/<ver>/zcode-<ver>.tar.gz`) or run `pnpm dev:web` for source Web/backend dev.",
+            "dependencies": "Git, Node.js 24.14.0, and pnpm 10.33.2 (per mise.toml).",
+            "permissions": "Local workspace read/write; non-local Web mode (--host 0.0.0.0) auto-generates an access token by default (override via --token or --no-token), while ZCODE_SERVER_AUTH_TOKEN configures direct generic HTTP web-server launches.",
+            "input": "A local project workspace (`--workspace <dir>`) and reviewable coding task.",
+            "invocation": "Run unpacked `node dist/zcode/debug/zcode/bin/zcode.mjs --web --workspace \"$PWD\" --port 3030 --no-open` (or installed `zcode --web`) for browser mode.",
+            "expectedOutput": "Web UI served over loopback HTTP (`127.0.0.1`) connected to the local backend and Agent CLI/runtime chain, or TUI output inside the target workspace.",
+            "verification": "Run `node dist/zcode/debug/zcode/bin/zcode.mjs --help` / `zcode --web --help` and confirm `http://127.0.0.1:3030` serves the Web UI backed by the same local backend and Agent chain."
+          }
+        ],
+        "searchDemand": "Developer interest in open-source Apache-2.0 agent workbenches combining Electron desktop, web UI, and CLI.",
+        "reason": "Official repository with transparent architecture and executable CLI/Web paths; low star threshold removed per 2026-12-17 policy.",
+        "evidence": [
+          "https://github.com/zai-org/zcode/blob/main/README.md",
+          "https://github.com/zai-org/zcode/blob/main/README.en.md"
+        ],
+        "hosts": [
+          "zcode-cli"
+        ]
+      }
     },
     "karpathy/autoresearch": {
       "stars": 99300,

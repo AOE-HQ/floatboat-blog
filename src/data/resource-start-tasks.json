@@ -114,17 +114,17 @@
   "vercel-labs/deploy-to-vercel": {
     "en": {
       "title": "Prepare a preview for a specific branch",
-      "description": "Describe the branch and project you want reviewed before any deployment proceeds. The prepared task can verify Vercel links and team scope, then propose a preview and its page checks within the authorization you actually provide.",
+      "description": "Identify the branch and target team. Ask for a preview plan based on the Git remote and Vercel project link. Require approval before a push and reserve browser checks for the reviewer.",
       "inputLabel": "What should be previewed?",
       "inputHint": "Identify the branch, Vercel project and team, and the checks required before publishing.",
-      "outcome": "A confirmed preview plan and verification checklist; deployment proceeds only within the scope you authorize."
+      "outcome": "A deployment route for the selected branch and, after an authorized preview deployment, its URL."
     },
     "zh": {
       "title": "为指定分支准备可检查的预览",
-      "description": "部署前说明准备审阅的分支与项目，让任务先核对 Vercel 关联和团队范围。请求可以提出预览方案及页面检查，但实际执行仍以你提供的授权为边界，不默认直接面向生产。",
+      "description": "指定分支与目标团队，请 Agent 根据 Git 远端和 Vercel 项目关联制定预览方案。推送前须征得同意，浏览器检查留给评审者。",
       "inputLabel": "这次要预览什么改动？",
       "inputHint": "写明分支、Vercel 项目和团队，以及发布前必须完成的检查。",
-      "outcome": "已核对的预览方案与验证清单，部署仅按你授权的范围执行。"
+      "outcome": "目标分支的部署路径，以及获准执行预览部署后返回的预览地址。"
     }
   },
   "vercel-labs/vercel-cli-with-tokens": {
@@ -577,20 +577,20 @@
   },
   "zai-org/zcode": {
     "en": {
-      "title": "Keep a diagram task connected to its workspace",
-      "description": "Describe a long task whose material, progress, and review decisions need to stay connected. Use ZCode as a reference for interface and execution responsibilities, then ask for a bounded design that makes the proposed outcome understandable before expanding tools or views.",
-      "inputLabel": "Which diagram should accompany the task?",
-      "inputHint": "Describe the diagram format, workspace inputs, allowed edits, and export target.",
-      "outcome": "A plugin interaction sketch with data boundaries and a small compatibility test.",
-      "example": "Study ZCode’s UI Plugin documentation and Excalidraw example. Design a workflow that turns my project notes into an editable process diagram, keeps revisions linked to the source notes, and exports a reviewable result. Check APIs before proposing integration."
+      "title": "Plan a local ZCode runtime test",
+      "description": "Separate a change under apps/zcode-cli/ from a browser edit so the team can tell which package to rebuild and which process to restart.",
+      "inputLabel": "Which customization or team setup are you planning?",
+      "inputHint": "Give the checkout path, changed files and a disposable test directory.",
+      "outcome": "A test plan with rebuild commands, an isolated data directory and separate checks for the development server and packaged CLI.",
+      "example": "Review README.en.md for a change under apps/zcode-cli/ in ./demo-repo. Compare pnpm dev:web on 5173 with the unpacked CLI on 3030. List rebuild and restart steps, set aside a ZCODE_DATA_BASE_DIR and specify how to verify loopback access. Do not start services or expose ports."
     },
     "zh": {
-      "title": "让图示任务与工作空间保持关联",
-      "description": "说明一项需要连接资料、进展和审阅决定的长任务，以 ZCode 为参考区分界面与执行职责。请求先形成范围明确、结果易于判断的设计，再考虑扩展工具或增加其他界面。",
-      "inputLabel": "哪种图示需要随任务协作？",
-      "inputHint": "说明图示格式、工作空间输入、允许修改范围和导出目标。",
-      "outcome": "包含数据边界的插件交互草图，以及小规模兼容性测试。",
-      "example": "研究 ZCode 的 UI Plugin 文档和 Excalidraw 示例，为项目笔记设计可编辑流程图工作流，保留修改与来源笔记的关联并导出可审阅结果。核对 API 后再提出集成方案。"
+      "title": "规划 ZCode 运行时的本机测试",
+      "description": "区分 apps/zcode-cli/ 运行时改动与浏览器界面改动，判断分别需要重建哪个包、重启哪个进程。",
+      "inputLabel": "你计划试点的定制开发或团队协作范围是什么？",
+      "inputHint": "填写源码路径、改动文件和可用于测试的临时目录。",
+      "outcome": "一份列明重建命令、独立数据目录、开发服务与打包版 CLI 各自检查项的测试计划。",
+      "example": "请对照 README.md，为 ./demo-repo 中 apps/zcode-cli/ 的改动规划测试。比较 5173 端口的 pnpm dev:web 与 3030 端口的解压版 CLI，列出重建和重启步骤，单独指定 ZCODE_DATA_BASE_DIR，并说明如何核实仅限本机访问。不要启动服务或开放端口。"
     }
   },
   "dietrichgebert/ponytail": {

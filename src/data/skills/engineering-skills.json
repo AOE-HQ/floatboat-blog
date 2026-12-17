@@ -2761,11 +2761,16 @@
       "en": "Keep a task plan, findings, and verification log on disk so a coding agent can pick up long-running work.",
       "zh": "把任务计划、发现和验证记录写入文件，便于编程 Agent 恢复多阶段工作。"
     },
-    "upstreamInstall": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -g",
+    "upstreamInstall": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files",
     "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
       "note": {
-        "en": "This upstream command installs the Skill bundle. Automatic plan recovery and hook behavior depend on the host, installation route and project trust. Consult the upstream installation matrix for your host.",
-        "zh": "上游命令安装 Skill 包。计划是否自动恢复、钩子何时触发，取决于宿主、安装方式及项目信任设置。按对应宿主查看上游安装矩阵。"
+        "en": "Use Node.js 22.20 or later and npx. This installs the standalone Skill. Automatic recovery depends on host hooks, installation method and project trust. Check the upstream host guide before relying on it.",
+        "zh": "使用 Node.js 22.20 或更高版本和 npx 安装。此命令安装独立 Skill。自动恢复取决于宿主钩子、安装方式及项目信任设置，请按上游对应宿主指南核对。"
       }
     },
     "overview": {

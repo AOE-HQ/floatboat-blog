@@ -1,20 +1,9 @@
 {
   "policy": {
     "appliesTo": "Public Skills require individual review. Repository stars and skills.sh installs only inform prioritization.",
-    "updatedAt": "2026-12-17",
+    "updatedAt": "2026-12-18",
     "starAttribution": "Stars belong to the actual source repository, not each Skill or a different repository under the same publisher.",
-    "legacyReferences": [
-      "vercel-labs/find-skills",
-      "vercel-labs/vercel-react-best-practices",
-      "vercel-labs/vercel-composition-patterns",
-      "vercel-labs/vercel-react-native-skills",
-      "vercel-labs/vercel-react-view-transitions",
-      "vercel-labs/web-design-guidelines",
-      "vercel-labs/writing-guidelines",
-      "vercel-labs/deploy-to-vercel",
-      "vercel-labs/vercel-cli-with-tokens",
-      "vercel-labs/vercel-optimize"
-    ]
+    "legacyReferences": []
   },
   "skills": {
     "anthropics/frontend-design": {
@@ -338,17 +327,60 @@
     },
     "othmanadi/planning-with-files": {
       "repository": "OthmanAdi/planning-with-files",
-      "stars": 27892,
+      "stars": 28640,
       "fork": false,
       "archived": false,
       "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
       "sourceHttpStatus": 200,
       "sourceNameMatches": true,
-      "sourceSha": "dbdaf6ac0e13ea034fa648daa278cc2242a236e7",
       "evidenceUrl": "https://api.github.com/repos/OthmanAdi/planning-with-files",
-      "checkedAt": "2026-11-05",
+      "checkedAt": "2026-12-18",
       "status": "approved",
-      "ownerRequest": "Owner explicitly requested Planning with Files as a reference for file-backed task recovery on 2026-11-05. This is a named exception, not a popular Skill selection."
+      "catalogApproval": {
+        "sourceTrust": "OthmanAdi/planning-with-files publishes the matching planning-with-files manifest. MIT per upstream README and LICENSE.",
+        "taskValue": "Keep a task plan, findings, and verification log on disk so a coding agent can pick up long-running work.",
+        "maintenance": "Public, non-archived master branch. Repository last pushed 2026-12-17T04:56:50Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
+            "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+            "setup": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a project directory and a multi-session task.",
+            "permissions": "Write only the agreed planning files in the selected project.",
+            "input": "a project directory and a multi-session task",
+            "invocation": "Ask claude-code to use planning-with-files with a project directory and a multi-session task.",
+            "expectedOutput": "a task plan, findings and progress log",
+            "verification": "Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
+            "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+            "setup": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a project directory and a multi-session task.",
+            "permissions": "Write only the agreed planning files in the selected project.",
+            "input": "a project directory and a multi-session task",
+            "invocation": "Ask codex to use planning-with-files with a project directory and a multi-session task.",
+            "expectedOutput": "a task plan, findings and progress log",
+            "verification": "Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
+            "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+            "setup": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a project directory and a multi-session task.",
+            "permissions": "Write only the agreed planning files in the selected project.",
+            "input": "a project directory and a multi-session task",
+            "invocation": "Ask cursor to use planning-with-files with a project directory and a multi-session task.",
+            "expectedOutput": "a task plan, findings and progress log",
+            "verification": "Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+          }
+        ],
+        "searchDemand": "Query intent: planning-with-files for a project directory and a multi-session task. Volume unknown.",
+        "reason": "Use this guide for a task plan, findings and progress log. Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+      }
     },
     "mattpocock/setup-matt-pocock-skills": {
       "repository": "mattpocock/skills",
@@ -932,6 +964,576 @@
         ],
         "searchDemand": "Strong engineering demand for AI-assisted PR security auditing from an established security firm (`security-review` category).",
         "reason": "Native Claude Code + Codex marketplace Skill directly thickening the thin `security-review` category."
+      }
+    },
+    "vercel-labs/find-skills": {
+      "repository": "vercel-labs/skills",
+      "stars": 44022,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/skills publishes the matching find-skills manifest. MIT per upstream README and LICENSE.",
+        "taskValue": "Find Agent Skills for a specific task by searching the ecosystem and comparing a shortlist of relevant options.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-17T05:11:03Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/skills --skill find-skills -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a task and optional GitHub owner.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a task and optional GitHub owner",
+            "invocation": "Ask claude-code to use find-skills with a task and optional GitHub owner.",
+            "expectedOutput": "a shortlist with source links and install commands",
+            "verification": "Check each manifest against the requested task. Ask before installation."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/skills --skill find-skills -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a task and optional GitHub owner.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a task and optional GitHub owner",
+            "invocation": "Ask codex to use find-skills with a task and optional GitHub owner.",
+            "expectedOutput": "a shortlist with source links and install commands",
+            "verification": "Check each manifest against the requested task. Ask before installation."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/skills --skill find-skills -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a task and optional GitHub owner.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a task and optional GitHub owner",
+            "invocation": "Ask cursor to use find-skills with a task and optional GitHub owner.",
+            "expectedOutput": "a shortlist with source links and install commands",
+            "verification": "Check each manifest against the requested task. Ask before installation."
+          }
+        ],
+        "searchDemand": "Query intent: find-skills for a task and optional GitHub owner. Volume unknown.",
+        "reason": "Use this guide for a shortlist with source links and install commands. Check each manifest against the requested task. Ask before installation."
+      }
+    },
+    "vercel-labs/vercel-react-best-practices": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-react-best-practices manifest. MIT per upstream README.",
+        "taskValue": "Review React and Next.js code against prioritized rules for data fetching, bundle size, rendering, and runtime performance.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a slow React route and baseline timings.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a slow React route and baseline timings",
+            "invocation": "Ask claude-code to use vercel-react-best-practices with a slow React route and baseline timings.",
+            "expectedOutput": "prioritized findings on waterfalls, bundles and rendering",
+            "verification": "Compare network traces and render timings before and after a focused change."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a slow React route and baseline timings.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a slow React route and baseline timings",
+            "invocation": "Ask codex to use vercel-react-best-practices with a slow React route and baseline timings.",
+            "expectedOutput": "prioritized findings on waterfalls, bundles and rendering",
+            "verification": "Compare network traces and render timings before and after a focused change."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a slow React route and baseline timings.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a slow React route and baseline timings",
+            "invocation": "Ask cursor to use vercel-react-best-practices with a slow React route and baseline timings.",
+            "expectedOutput": "prioritized findings on waterfalls, bundles and rendering",
+            "verification": "Compare network traces and render timings before and after a focused change."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-react-best-practices for a slow React route and baseline timings. Volume unknown.",
+        "reason": "Use this guide for prioritized findings on waterfalls, bundles and rendering. Compare network traces and render timings before and after a focused change."
+      }
+    },
+    "vercel-labs/vercel-composition-patterns": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-composition-patterns manifest. MIT per upstream README.",
+        "taskValue": "Design clearer React component APIs using compound components, composition, and provider-managed state instead of growing prop combinations.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a component with conflicting boolean props.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a component with conflicting boolean props",
+            "invocation": "Ask claude-code to use vercel-composition-patterns with a component with conflicting boolean props.",
+            "expectedOutput": "a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks",
+            "verification": "Check that existing variants still work at the call sites."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a component with conflicting boolean props.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a component with conflicting boolean props",
+            "invocation": "Ask codex to use vercel-composition-patterns with a component with conflicting boolean props.",
+            "expectedOutput": "a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks",
+            "verification": "Check that existing variants still work at the call sites."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a component with conflicting boolean props.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a component with conflicting boolean props",
+            "invocation": "Ask cursor to use vercel-composition-patterns with a component with conflicting boolean props.",
+            "expectedOutput": "a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks",
+            "verification": "Check that existing variants still work at the call sites."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-composition-patterns for a component with conflicting boolean props. Volume unknown.",
+        "reason": "Use this guide for a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks. Check that existing variants still work at the call sites."
+      }
+    },
+    "vercel-labs/vercel-react-native-skills": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-react-native-skills manifest. MIT per upstream README.",
+        "taskValue": "Apply React Native guidance for mobile lists, gestures, images, and safe areas when building or reviewing native interfaces.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a React Native list and device profile.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a React Native list and device profile",
+            "invocation": "Ask claude-code to use vercel-react-native-skills with a React Native list and device profile.",
+            "expectedOutput": "a list virtualization and gesture review",
+            "verification": "Replay scrolling and gestures on the target device."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a React Native list and device profile.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a React Native list and device profile",
+            "invocation": "Ask codex to use vercel-react-native-skills with a React Native list and device profile.",
+            "expectedOutput": "a list virtualization and gesture review",
+            "verification": "Replay scrolling and gestures on the target device."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a React Native list and device profile.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a React Native list and device profile",
+            "invocation": "Ask cursor to use vercel-react-native-skills with a React Native list and device profile.",
+            "expectedOutput": "a list virtualization and gesture review",
+            "verification": "Replay scrolling and gestures on the target device."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-react-native-skills for a React Native list and device profile. Volume unknown.",
+        "reason": "Use this guide for a list virtualization and gesture review. Replay scrolling and gestures on the target device."
+      }
+    },
+    "vercel-labs/vercel-react-view-transitions": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-react-view-transitions manifest. MIT per upstream README.",
+        "taskValue": "Choose React view-transition patterns that connect animation to navigation, shared elements, and meaningful changes in interface state.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and React and framework versions plus a list-to-detail route.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "React and framework versions plus a list-to-detail route",
+            "invocation": "Ask claude-code to use vercel-react-view-transitions with React and framework versions plus a list-to-detail route.",
+            "expectedOutput": "a shared element transition plan with fallback behavior",
+            "verification": "Check navigation direction, reduced motion and background refresh behavior."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and React and framework versions plus a list-to-detail route.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "React and framework versions plus a list-to-detail route",
+            "invocation": "Ask codex to use vercel-react-view-transitions with React and framework versions plus a list-to-detail route.",
+            "expectedOutput": "a shared element transition plan with fallback behavior",
+            "verification": "Check navigation direction, reduced motion and background refresh behavior."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and React and framework versions plus a list-to-detail route.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "React and framework versions plus a list-to-detail route",
+            "invocation": "Ask cursor to use vercel-react-view-transitions with React and framework versions plus a list-to-detail route.",
+            "expectedOutput": "a shared element transition plan with fallback behavior",
+            "verification": "Check navigation direction, reduced motion and background refresh behavior."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-react-view-transitions for React and framework versions plus a list-to-detail route. Volume unknown.",
+        "reason": "Use this guide for a shared element transition plan with fallback behavior. Check navigation direction, reduced motion and background refresh behavior."
+      }
+    },
+    "vercel-labs/web-design-guidelines": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching web-design-guidelines manifest. MIT per upstream README.",
+        "taskValue": "Review interface files against bundled web design guidelines and return focused findings tied to the relevant code.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code, bundled references/command.md snapshot.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "UI file paths or a matching pattern",
+            "invocation": "Ask claude-code to use web-design-guidelines on the specified files.",
+            "expectedOutput": "file and line references for interface violations",
+            "verification": "Match each location to a bundled rule."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex, bundled references/command.md snapshot.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "UI file paths or a matching pattern",
+            "invocation": "Ask codex to use web-design-guidelines on the specified files.",
+            "expectedOutput": "file and line references for interface violations",
+            "verification": "Match each location to a bundled rule."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor, bundled references/command.md snapshot.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "UI file paths or a matching pattern",
+            "invocation": "Ask cursor to use web-design-guidelines on the specified files.",
+            "expectedOutput": "file and line references for interface violations",
+            "verification": "Match each location to a bundled rule."
+          }
+        ],
+        "searchDemand": "Query intent: web-design-guidelines for UI file paths and the bundled references/command.md snapshot. Volume unknown.",
+        "reason": "Use this guide for file and line references for interface violations. Match each location to a bundled rule."
+      }
+    },
+    "vercel-labs/writing-guidelines": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching writing-guidelines manifest. MIT per upstream README.",
+        "taskValue": "Check documentation and interface copy against current writing guidelines, with concise findings linked to files and lines.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill writing-guidelines -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and documentation paths and access to the live writing rules.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "documentation paths and access to the live writing rules",
+            "invocation": "Ask claude-code to use writing-guidelines with documentation paths and access to the live writing rules.",
+            "expectedOutput": "line-specific editorial findings",
+            "verification": "Verify the rule and original sentence at each line."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill writing-guidelines -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and documentation paths and access to the live writing rules.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "documentation paths and access to the live writing rules",
+            "invocation": "Ask codex to use writing-guidelines with documentation paths and access to the live writing rules.",
+            "expectedOutput": "line-specific editorial findings",
+            "verification": "Verify the rule and original sentence at each line."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill writing-guidelines -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and documentation paths and access to the live writing rules.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "documentation paths and access to the live writing rules",
+            "invocation": "Ask cursor to use writing-guidelines with documentation paths and access to the live writing rules.",
+            "expectedOutput": "line-specific editorial findings",
+            "verification": "Verify the rule and original sentence at each line."
+          }
+        ],
+        "searchDemand": "Query intent: writing-guidelines for documentation paths and access to the live writing rules. Volume unknown.",
+        "reason": "Use this guide for line-specific editorial findings. Verify the rule and original sentence at each line."
+      }
+    },
+    "vercel-labs/deploy-to-vercel": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching deploy-to-vercel manifest. MIT per upstream README.",
+        "taskValue": "Prepare a Vercel deployment by checking project linkage, CLI access, and team context before choosing an authorized deployment route.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a deployable project with optional Git remote and team access where applicable.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployable project with optional Git remote and team access where applicable",
+            "invocation": "Ask claude-code to use deploy-to-vercel with a deployable project with optional Git remote and team access where applicable.",
+            "expectedOutput": "a preview deployment route and its authorization requirements",
+            "verification": "Confirm the branch and environment before any push. Return the preview URL without fetching it."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a deployable project with optional Git remote and team access where applicable.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployable project with optional Git remote and team access where applicable",
+            "invocation": "Ask codex to use deploy-to-vercel with a deployable project with optional Git remote and team access where applicable.",
+            "expectedOutput": "a preview deployment route and its authorization requirements",
+            "verification": "Confirm the branch and environment before any push. Return the preview URL without fetching it."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a deployable project with optional Git remote and team access where applicable.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployable project with optional Git remote and team access where applicable",
+            "invocation": "Ask cursor to use deploy-to-vercel with a deployable project with optional Git remote and team access where applicable.",
+            "expectedOutput": "a preview deployment route and its authorization requirements",
+            "verification": "Confirm the branch and environment before any push. Return the preview URL without fetching it."
+          }
+        ],
+        "searchDemand": "Query intent: deploy-to-vercel for a deployable project with optional Git remote and team access where applicable. Volume unknown.",
+        "reason": "Use this guide for a preview deployment route and its authorization requirements. Confirm the branch and environment before any push. Return the preview URL without fetching it."
+      }
+    },
+    "vercel-labs/vercel-cli-with-tokens": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-cli-with-tokens manifest. MIT per upstream README.",
+        "taskValue": "Use Vercel CLI token workflows with explicit project context and careful handling of credentials and organization identifiers.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and an approved token source and target project and team identifiers. Requires Vercel CLI.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "an approved token source and target project and team identifiers",
+            "invocation": "Ask claude-code to use vercel-cli-with-tokens with an approved token source and target project and team identifiers.",
+            "expectedOutput": "a scoped Vercel CLI operation plan without credential values",
+            "verification": "Check the organization and project IDs and redact credentials from all output."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and an approved token source and target project and team identifiers. Requires Vercel CLI.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "an approved token source and target project and team identifiers",
+            "invocation": "Ask codex to use vercel-cli-with-tokens with an approved token source and target project and team identifiers.",
+            "expectedOutput": "a scoped Vercel CLI operation plan without credential values",
+            "verification": "Check the organization and project IDs and redact credentials from all output."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and an approved token source and target project and team identifiers. Requires Vercel CLI.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "an approved token source and target project and team identifiers",
+            "invocation": "Ask cursor to use vercel-cli-with-tokens with an approved token source and target project and team identifiers.",
+            "expectedOutput": "a scoped Vercel CLI operation plan without credential values",
+            "verification": "Check the organization and project IDs and redact credentials from all output."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-cli-with-tokens for an approved token source and target project and team identifiers. Volume unknown.",
+        "reason": "Use this guide for a scoped Vercel CLI operation plan without credential values. Check the organization and project IDs and redact credentials from all output."
+      }
+    },
+    "vercel-labs/vercel-optimize": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-optimize manifest. MIT per upstream README.",
+        "taskValue": "Investigate Vercel performance using observability signals, scoped checks, and prioritized recommendations grounded in available project data.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-optimize -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a deployed project with authorized Vercel metrics and configuration. Vercel CLI v53+, login, linked directory and Observability Plus for route-level recommendations.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployed project with authorized Vercel metrics and configuration",
+            "invocation": "Ask claude-code to use vercel-optimize with a deployed project with authorized Vercel metrics and configuration.",
+            "expectedOutput": "a ranked cost and performance report linked to signals.json",
+            "verification": "Trace each proposed change to a gated signal and a verified file or setting."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-optimize -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a deployed project with authorized Vercel metrics and configuration. Vercel CLI v53+, login, linked directory and Observability Plus for route-level recommendations.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployed project with authorized Vercel metrics and configuration",
+            "invocation": "Ask codex to use vercel-optimize with a deployed project with authorized Vercel metrics and configuration.",
+            "expectedOutput": "a ranked cost and performance report linked to signals.json",
+            "verification": "Trace each proposed change to a gated signal and a verified file or setting."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-optimize -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a deployed project with authorized Vercel metrics and configuration. Vercel CLI v53+, login, linked directory and Observability Plus for route-level recommendations.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployed project with authorized Vercel metrics and configuration",
+            "invocation": "Ask cursor to use vercel-optimize with a deployed project with authorized Vercel metrics and configuration.",
+            "expectedOutput": "a ranked cost and performance report linked to signals.json",
+            "verification": "Trace each proposed change to a gated signal and a verified file or setting."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-optimize for a deployed project with authorized Vercel metrics and configuration. Volume unknown.",
+        "reason": "Use this guide for a ranked cost and performance report linked to signals.json. Trace each proposed change to a gated signal and a verified file or setting."
       }
     }
   }
