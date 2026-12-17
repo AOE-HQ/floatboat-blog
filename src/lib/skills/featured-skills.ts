@@ -1,3 +1,4 @@
+import { validateExecutionPaths } from "./execution-review";
 import type { LocalizedHowStep } from "@/lib/marketing/how-to";
 import type { LocalizedUseCases } from "@/lib/marketing/use-cases";
 import featuredSkills from "@/data/skills/featured-skills.json";
@@ -64,6 +65,9 @@ for (const skill of ALL_FEATURED_SKILLS) {
   if (!review && legacyReferences.has(id)) continue;
   if (!review || skill.repositoryUrl !== `https://github.com/${review.repository}`) {
     throw new Error(`Skill ${id} needs a verified source for this repository`);
+  }
+  if (typeof review.catalogApproval === "object") {
+    validateExecutionPaths(review.repository, review.catalogApproval.executionPath, skill.installation?.supportedAgents);
   }
   if (review.catalogApproval && !skill.installation?.supportedAgents?.some((host) => host !== "auto")) {
     throw new Error(`Public Skill ${id} needs a verified host`);

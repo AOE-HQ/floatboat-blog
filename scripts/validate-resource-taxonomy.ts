@@ -4,9 +4,27 @@ import { getCatalogInventory, getStoreCatalog, getCategoryResources, SKILL_CATEG
 import { getResourceLabels, projectResourceId, RESOURCE_TAXONOMY_IDS } from "../src/lib/skills/resource-taxonomy";
 import { buildCombinedSitemapXml } from "../src/lib/sitemap";
 
+import { executionPaths, validateExecutionPaths } from "../src/lib/skills/execution-review";
 import { githubRepositoryUrl } from "../src/lib/skills/github-repository";
 import repositoryData from "../src/data/skills/marketplace-repository-review.json";
 import { isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
+
+// A documented workflow may be approved without claiming a local run.
+const workflow = {
+  host: "codex", documentationUrl: "https://example.org/docs",
+  sourceUrl: "https://github.com/example/tool/blob/main/cli.ts",
+  setup: "Install the CLI", dependencies: "Node.js", permissions: "Read local files",
+  input: "report.csv", invocation: "tool report.csv", expectedOutput: "Row count",
+  verification: "Compare the reported count with the input rows",
+};
+const pathsWithoutRun = executionPaths.parse([workflow]);
+validateExecutionPaths("example/tool", pathsWithoutRun, ["codex"]);
+assert(!executionPaths.safeParse([]).success);
+assert(!executionPaths.safeParse([{ ...workflow, dependencies: " " }]).success);
+assert(!executionPaths.safeParse([{ ...workflow, host: "auto" }]).success);
+assert(!executionPaths.safeParse([{ ...workflow, testRun: { result: "OK" } }]).success);
+assert.throws(() => validateExecutionPaths("other/tool", pathsWithoutRun));
+assert.throws(() => validateExecutionPaths("example/tool", pathsWithoutRun, ["cursor"]));
 
 // A matching repository path on another host is not proof of provenance.
 for (const host of ["gitlab.com", "skills.sh", "github.com.example.org"]) {

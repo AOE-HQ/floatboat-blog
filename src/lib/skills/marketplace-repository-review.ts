@@ -1,3 +1,4 @@
+import { executionPaths, validateExecutionPaths } from "./execution-review";
 import { getVerifiedSkillReview } from "./skill-source-review";
 import data from "@/data/skills/marketplace-repository-review.json";
 import { z } from "zod";
@@ -27,7 +28,7 @@ const repositoryReview = z.object({
         officialIdentity: text,
         maintenance: text,
         taskValue: text,
-        executionPath: text,
+        executionPath: executionPaths,
         searchDemand: text,
         reason: text,
         evidence: z.array(z.string().url()).min(1),
@@ -36,6 +37,13 @@ const repositoryReview = z.object({
     ]).optional(),
   })),
 }).parse(data);
+
+for (const [repository, review] of Object.entries(repositoryReview.repositories)) {
+  const approval = review.projectApproval;
+  if (approval?.scope === "reviewed-project") {
+    validateExecutionPaths(repository, approval.executionPath, approval.hosts);
+  }
+}
 
 /** Review the resource's own repository, never its publisher's representative repository. */
 export function isMarketplaceRepository(source: string, kind: "project" | "skill", skillId?: string) {

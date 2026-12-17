@@ -1,3 +1,4 @@
+import { executionPaths } from "./execution-review";
 import data from "@/data/skills/skill-source-review.json";
 import { z } from "zod";
 
@@ -18,7 +19,7 @@ const sourceSchema = z.object({
       sourceTrust: text,
       taskValue: text,
       maintenance: text,
-      executionPath: text,
+      executionPath: executionPaths,
       searchDemand: text,
       reason: text,
     }),
