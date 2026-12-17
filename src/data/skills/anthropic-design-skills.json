@@ -2843,8 +2843,8 @@
           "zh": "周报里两条记录互相矛盾怎么办？"
         },
         "answer": {
-          "en": "Keep both claims with their timestamps and ask who can confirm the current status. Follow the [weekly status report walkthrough](https://floatboat.ai/blog/how-to-write-a-weekly-status-report-with-ai) to turn project notes into a reviewable draft.",
-          "zh": "保留两条记录和各自的时间，找能确认现状的人核实。可参考[项目周报示例](https://floatboat.ai/zh/blog/how-to-write-a-weekly-status-report-with-ai)，把项目记录整理成可逐项复核的草稿。"
+          "en": "Keep both claims with their timestamps and ask who can confirm the current status. Until then, mark the status as unconfirmed.",
+          "zh": "保留两条记录和各自的时间，找能确认现状的人核实。核实前，在草稿中标明“状态待确认”。"
         }
       },
       {

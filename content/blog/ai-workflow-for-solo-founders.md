@@ -137,8 +137,6 @@ Do not clone a workflow across the business before assigning an owner, review in
 
 For a concrete reporting workflow, follow the [weekly sales report guide](/blog/how-to-create-a-weekly-sales-report-with-ai): start with exported orders, verify the figures, then save the tested steps for reuse.
 
-For delivery work, a closed ticket can hide a missed handoff. Use a [weekly project status report](/blog/how-to-write-a-weekly-status-report-with-ai) to check what reached customers and which decision still needs an owner.
-
 For each live workflow, review:
 
 - failed, escalated, and sampled successful runs;
