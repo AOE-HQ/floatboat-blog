@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { RESOURCE_AGENTS, type NativeAgentId } from "@/lib/resource-agents";
+import { isVerifiedAgentSetup, RESOURCE_AGENTS, type NativeAgentId } from "@/lib/resource-agents";
 import { CopyTextButton } from "@/components/conversion/copy-text-button";
 import type { SkillInstallation, SkillLocale } from "@/lib/skills/featured-skills";
 
@@ -22,7 +22,7 @@ export function SkillInstallPanel({ locale, upstreamInstall, installation, agent
     : context === "agent" ? (zh ? `在 ${agent.name} 对话中运行` : `Run inside a ${agent.name} conversation`)
     : (zh ? "在终端运行" : "Run in your terminal");
 
-  if ((installation?.supportedAgents && !installation.supportedAgents.includes(agentId)) || (agentId === "codex-app" && !nativeCommand)) return <p className="mt-3 text-xs leading-6 text-[var(--ob-color-muted)]">{zh ? `本页暂无 ${agent.name} 的已核验安装步骤。可复制任务请求，先核对原始说明与当前环境。` : `This page has no verified native setup for ${agent.name}. Copy the task request to check the original documentation and current environment first.`}</p>;
+  if (!isVerifiedAgentSetup(installation, agentId)) return <p className="mt-3 text-xs leading-6 text-[var(--ob-color-muted)]">{zh ? `本页暂无 ${agent.name} 的已核验安装步骤。可复制任务请求，先核对原始说明与当前环境。` : `This page has no verified native setup for ${agent.name}. Copy the task request to check the original documentation and current environment first.`}</p>;
   return <div id="installation">
     <div className="mb-3 mt-6 flex flex-wrap items-center justify-between gap-3">
       <h3 className="text-sm font-semibold">{location}</h3>

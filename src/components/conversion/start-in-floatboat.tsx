@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { RESOURCE_AGENTS, type ResourceAgentId } from "@/lib/resource-agents";
+import { isVerifiedAgentSetup, RESOURCE_AGENTS, type ResourceAgentId } from "@/lib/resource-agents";
 import { SkillInstallPanel } from "@/components/skills/skill-install-panel";
 import type { SkillInstallation } from "@/lib/skills/featured-skills";
 import { CopyTextButton } from "./copy-text-button";
@@ -34,7 +34,7 @@ export function StartInFloatboat(props: StartInFloatboatProps) {
   const [agentId, setAgentId] = useState<ResourceAgentId>("floatboat");
   const agent = RESOURCE_AGENTS.find((item) => item.id === agentId)!;
   const floatboat = agentId === "floatboat";
-  const agents = RESOURCE_AGENTS.filter((item) => item.id !== "auto" || (nativeInstallation && (!nativeInstallation.installation?.supportedAgents || nativeInstallation.installation.supportedAgents.includes("auto"))));
+  const agents = RESOURCE_AGENTS.filter((item) => item.id !== "auto" || Boolean(nativeInstallation && isVerifiedAgentSetup(nativeInstallation.installation, "auto")));
   const agentName = agentId === "auto" ? (zh ? "所用 Agent" : "your agent") : agent.name;
   const inputId = "floatboat-task-input";
   const ready = task.trim().length > 0;
