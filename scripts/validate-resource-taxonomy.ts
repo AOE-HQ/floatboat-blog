@@ -4,7 +4,15 @@ import { getCatalogInventory, getStoreCatalog, getCategoryResources, SKILL_CATEG
 import { getResourceLabels, projectResourceId, RESOURCE_TAXONOMY_IDS } from "../src/lib/skills/resource-taxonomy";
 import { buildCombinedSitemapXml } from "../src/lib/sitemap";
 
+import repositoryData from "../src/data/skills/marketplace-repository-review.json";
 import { isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
+
+// Popularity alone never qualifies a project. Keep project and Skill reviews separate.
+for (const [repo, review] of Object.entries(repositoryData.repositories)) {
+  const eligible = "projectApproval" in review && !("projectBackgroundReason" in review)
+    && !review.fork && !review.archived && !review.private;
+  assert.equal(isMarketplaceRepository(`https://github.com/${repo}`, "project"), eligible, repo);
+}
 
 // Vertical project approvals must not admit the same repository as a Skill.
 for (const repo of ["browserbase/stagehand", "BrowserMCP/mcp", "pinchtab/pinchtab", "steel-dev/steel-browser"]) {

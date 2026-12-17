@@ -1,12 +1,15 @@
 {
   "checkedAt": "2026-11-05",
-  "minimumStars": 50000,
+  "minimumSkillStars": 50000,
   "repositories": {
     "anomalyco/opencode": {
       "stars": 224685,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "anthropics/claude-code": {
       "stars": 154605,
@@ -38,7 +41,10 @@
       "stars": 76823,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "cli/cli": {
       "stars": 46884,
@@ -74,7 +80,10 @@
       "stars": 145132,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "coreyhaines31/marketingskills": {
       "stars": 58659,
@@ -98,7 +107,10 @@
       "stars": 273264,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "deepseek-ai/dsh-superagent-prototype": {
       "stars": 19109,
@@ -110,13 +122,19 @@
       "stars": 184824,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "earendil-works/pi": {
       "stars": 120199,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "emilkowalski/skills": {
       "stars": 53751,
@@ -146,7 +164,10 @@
       "stars": 198883,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "github/awesome-copilot": {
       "stars": 40817,
@@ -170,7 +191,10 @@
       "stars": 142662,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "heygen-com/heygen-cli": {
       "stars": 170,
@@ -182,13 +206,19 @@
       "stars": 79374,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "juliusbrussee/caveman": {
       "stars": 117687,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "juliusbrussee/revu-swift": {
       "stars": 385,
@@ -298,19 +328,28 @@
       "stars": 433415,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "nexu-io/open-design": {
       "stars": 106027,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "nousresearch/hermes-agent": {
       "stars": 260714,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "nvidia/auto-ontology": {
       "stars": 6150,
@@ -328,7 +367,10 @@
       "stars": 312841,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "obra/youtube2webpage": {
       "stars": 1459,
@@ -340,7 +382,10 @@
       "stars": 133277,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "opencut-app/opencut": {
       "stars": 97386,
@@ -365,7 +410,10 @@
       "stars": 103288,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "pbakaus/radiant": {
       "stars": 1031,
@@ -390,7 +438,10 @@
       "stars": 116003,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "storytold/craft-anything": {
       "stars": 13544,
@@ -414,13 +465,19 @@
       "stars": 114570,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "thedotmack/claude-mem": {
       "stars": 113224,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "trailofbits/skills": {
       "stars": 8015,
@@ -482,31 +539,46 @@
       "stars": 99300,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "sherlock-project/sherlock": {
       "stars": 96293,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "k-dense-ai/scientific-agent-skills": {
       "stars": 56205,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "openclaw/openclaw": {
       "stars": 393967,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "affaan-m/ecc": {
       "stars": 297670,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "existing-listing"
+      }
     },
     "garrytan/gstack": {
       "stars": 139751,
