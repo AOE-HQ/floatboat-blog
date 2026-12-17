@@ -2626,5 +2626,269 @@
         }
       }
     ]
+  },
+  {
+    "slug": "internal-comms",
+    "authorHandle": "anthropics",
+    "name": "Internal Comms",
+    "publisher": "Anthropic",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/anthropics/skills/blob/main/skills/internal-comms/SKILL.md",
+    "repositoryUrl": "https://github.com/anthropics/skills",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Skill license",
+          "zh": "Skill 许可"
+        },
+        "href": "https://github.com/anthropics/skills/blob/main/skills/internal-comms/LICENSE.txt"
+      },
+      {
+        "label": {
+          "en": "Claude Code plugin manifest",
+          "zh": "Claude Code 插件清单"
+        },
+        "href": "https://github.com/anthropics/skills/blob/main/.claude-plugin/marketplace.json"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Internal Comms for Claude Code",
+        "zh": "Internal Comms 团队沟通指南"
+      },
+      "description": {
+        "en": "Turn a pilot result into a short update your manager can act on. Use the same source notes to answer employee questions without promising a rollout date.",
+        "zh": "试点结束后，负责人想知道能否推广，员工关心什么时候能用。用同一组记录分别起草进度简报和员工问答，保留尚未确定的事项。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How Internal Comms chooses a format",
+        "paragraphs": [
+          "Anthropic’s internal-comms Skill directs Claude to a different example file for a team update, a company newsletter or employee FAQs. Ask for a 3P update when a manager needs to see progress, plans and problems at a glance. For a decision memo, the general guide instead asks about the audience, purpose, tone and layout. The distinction matters when your notes mix feedback with decisions. A request for a larger pilot can go in a manager’s brief while an employee FAQ should describe who has access today. Supply the approved wording and dates if the sources disagree."
+        ]
+      },
+      "zh": {
+        "title": "同一批材料，怎么选沟通格式",
+        "paragraphs": [
+          "Anthropic 的 internal-comms Skill 会根据沟通任务读取不同的示例文件。负责人只想快速掌握进展时，可以指定 3P 简报，分开写进展、计划和问题。面向全员的简讯和员工问答各有专门指引。遇到需要管理层拍板的提案，通用指引则会先确认受众、目的、语气和格式。比如，一线团队希望扩大试点，这条建议可以写进决策材料。员工问答里应说明当前哪些人有权限。若两份记录说法不同，先提供获批的措辞和生效日期。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Write team updates, company newsletters and employee FAQs from approved notes using Anthropic’s communication formats.",
+      "zh": "用 Anthropic 的沟通格式将已确认的记录整理成团队简报、全员简讯和员工问答。"
+    },
+    "cardDescription": {
+      "en": "Draft a 3P update or answer recurring employee questions with the right level of detail for each audience.",
+      "zh": "起草 3P 简报，或按员工反复提出的问题整理答复。"
+    },
+    "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+      },
+      "note": {
+        "en": "Run both commands in Claude Code. The example-skills plugin bundles Internal Comms with other examples. Review the bundle before installing it.",
+        "zh": "在 Claude Code 中依次运行这两条命令。example-skills 会一并安装其他示例，请先检查插件内容。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to Draft a 3P Update in Claude Code",
+        "zh": "如何在 Claude Code 中起草 3P 简报"
+      },
+      "howDescription": {
+        "en": "Compare enrollment with completion in a training pilot. Give the manager a clear count of people who need a makeup session and flag the date the instructor still needs to confirm.",
+        "zh": "用一个培训班的记录核对报名和结业人数。让主管看清有多少人需要补课、下周准备做什么，以及哪项安排还在等讲师确认。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Use Cases for Internal Comms",
+        "zh": "Internal Comms 的使用场景"
+      },
+      "description": {
+        "en": "Choose a format by asking what the reader needs to do next. A blocker, a policy question and a company announcement each call for different evidence.",
+        "zh": "先确定读者下一步要做什么，再挑选材料。需要协调人手、核对政策、了解公司动态和批准方案的读者，各自需要看到不同的证据。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Flag a staffing gap",
+            "zh": "说明下一班缺谁"
+          },
+          "description": {
+            "en": "A training lead has a completion log for the first cohort and a tentative calendar invite for the second. Ask for a 3P update that reports the first group’s results and flags the missing instructor. The date stays tentative until someone accepts the assignment.",
+            "zh": "培训负责人手里有第一班的结业记录和第二班的暂定日程。用 3P 简报汇报首班结果，把讲师尚未落实列入问题。即使日历里已有邀请，也要等讲师确认后再公布开课日期。"
+          }
+        },
+        {
+          "title": {
+            "en": "Build an employee access FAQ",
+            "zh": "回答员工权限问题"
+          },
+          "description": {
+            "en": "Support keeps hearing “Can contractors join?” and “Does my team qualify?” Compare the current eligibility notice with anonymized questions. Group repeated questions, quote the applicable criteria in plain language and send any uncovered case back to the policy owner before circulation.",
+            "zh": "员工反复询问外包同事能否参加、哪些团队符合条件。提供脱敏后的提问和现行通知，合并同义问题，用通俗语言写清适用条件。通知没覆盖的情况先交给政策负责人确认。"
+          }
+        },
+        {
+          "title": {
+            "en": "Edit a company newsletter",
+            "zh": "编排全员简讯"
+          },
+          "description": {
+            "en": "Three teams announce the same release in separate channels. Give Claude their approved notes and the release page. Ask for one item describing what changed for staff, with the original link, and reserve separate entries for teams with different actions or deadlines.",
+            "zh": "三个团队在不同渠道宣布同一次更新。提供各团队确认过的公告和发布页，把员工需要了解的变化合成一条，附上原始链接。只有操作要求或截止时间确实不同的团队才单独列出。"
+          }
+        },
+        {
+          "title": {
+            "en": "Request a decision on a pilot",
+            "zh": "请负责人选择试点方案"
+          },
+          "description": {
+            "en": "A sponsor can fund an extra session or extend the current pilot. Supply both costs, the capacity limit and the decision deadline. Use the general communication guide for a short memo that puts the choice first and spells out what each option would delay.",
+            "zh": "项目负责人可以批一场加课，也可以延长现有试点。提供两种方案的成本、名额上限和决策期限，用通用沟通指引起草短笺。开头列明需要决定的事项，再写出各自会推迟哪项工作。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use internal-comms to draft a 3P update for the Training team, June 1–5, for our manager. Use only these notes. Of 12 enrolled, 10 completed the course and two need a makeup session. Next week we plan to arrange it. The instructor has not confirmed a date. Keep each section to one sentence. Do not contact anyone or send the draft.",
+        "zh": "请用 internal-comms 给主管起草培训团队 6 月 1 日至 5 日的 3P 简报。只用以下记录。12 人报名，10 人结业，2 人需要补课。下周计划安排补课，讲师还没确认日期。每项只写一句，不联系他人，也不发送草稿。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Check that the Skill is available",
+          "zh": "确认指令已加载"
+        },
+        "description": {
+          "en": "After installing example-skills, type / in Claude Code and look for example-skills:internal-comms. If it is missing, check that the plugin is enabled for this session and reload plugins before sharing any notes.",
+          "zh": "安装 example-skills 后，在 Claude Code 输入 /，查找 example-skills:internal-comms。若未出现，检查当前会话是否启用该插件，重新加载插件后再提供记录。"
+        }
+      },
+      {
+        "title": {
+          "en": "Give the team and reporting period",
+          "zh": "指定团队和汇报周期"
+        },
+        "description": {
+          "en": "Invoke /example-skills:internal-comms with the sample request. Specify a 3P update for the Training team and limit the source to the supplied notes. Include the next week’s intended action separately from completed work.",
+          "zh": "调用 /example-skills:internal-comms，附上示例请求。写明是培训团队的 3P 简报，限定只使用提供的记录。把下周打算做的事和本周已经完成的工作分开交代。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check the three lines against the record",
+          "zh": "逐行核对人数和安排"
+        },
+        "description": {
+          "en": "Check that the first line has an emoji, the team name and the reporting dates. Progress should say 10 of 12 completed training. Plans should mention arranging a makeup session for two people. Problems should flag the unconfirmed date. If the draft names a day, remove it and request confirmation separately.",
+          "zh": "核对首行的表情符号、团队名称和汇报周期。进展应为 12 人中 10 人结业，计划是安排 2 人补课，问题是讲师还没确认时间。若稿件出现具体补课日期，先删掉，再单独找讲师确认。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Which plugin contains Internal Comms?",
+          "zh": "应该装哪个插件？"
+        },
+        "answer": {
+          "en": "Install example-skills from Anthropic’s marketplace. The similarly named document-skills bundle is for file tasks such as editing Word or spreadsheet files.",
+          "zh": "选择 Anthropic 插件市场中的 example-skills。另一个 document-skills 套件处理 Word、电子表格等文件任务。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I use it without Slack or Google Drive?",
+          "zh": "没有接入 Slack 或 Google Drive 也能用吗？"
+        },
+        "answer": {
+          "en": "Yes. Paste a permitted excerpt and restrict the draft to it. Installing the Skill does not connect those services or grant access to private channels.",
+          "zh": "可以。粘贴允许使用的摘录，并要求只根据摘录起草。安装 Skill 不会自动连接这些服务，也不会授予私有频道的访问权限。"
+        }
+      },
+      {
+        "question": {
+          "en": "How short should a 3P update be?",
+          "zh": "3P 简报多长合适？"
+        },
+        "answer": {
+          "en": "The example aims for a 30–60 second read. Write one to three sentences per section and put the team name and reporting period at the top. Keep the supporting log available for follow-up.",
+          "zh": "上游示例建议在 30 至 60 秒内读完。开头标注团队和时间段，每项写一到三句。详细记录另存，留给需要追问的读者。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if nobody reported problems?",
+          "zh": "没人提到问题时怎么写？"
+        },
+        "answer": {
+          "en": "Keep the Problems heading. Say that the notes contain no reported blockers and ask the team lead to confirm. An empty issue list alone cannot establish that every dependency is clear.",
+          "zh": "保留问题一栏，写明本次记录中未提及阻碍，请负责人确认。不能仅凭问题清单为空就断言所有依赖都已落实。"
+        }
+      },
+      {
+        "question": {
+          "en": "How do I reconcile conflicting project notes?",
+          "zh": "周报里两条记录互相矛盾怎么办？"
+        },
+        "answer": {
+          "en": "Keep both claims with their timestamps and ask who can confirm the current status. Until then, mark the status as unconfirmed.",
+          "zh": "保留两条记录和各自的时间，找能确认现状的人核实。核实前，在草稿中标明“状态待确认”。"
+        }
+      },
+      {
+        "question": {
+          "en": "What can I take into Floatboat?",
+          "zh": "怎样把这套方法用到 Floatboat？"
+        },
+        "answer": {
+          "en": "Copy the sample request and replace the example numbers with approved facts. Use the three headings to review the result. The installation commands here target Claude Code and do not install a plugin in Floatboat.",
+          "zh": "复制示例请求，换成已经确认的事实，用三项标题核对输出。本页安装命令适用于 Claude Code，不会在 Floatboat 中安装插件。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I adapt the format for my team?",
+          "zh": "可以改成团队自己的格式吗？"
+        },
+        "answer": {
+          "en": "The Skill directory includes an Apache 2.0 license. For a house template with different headings, provide a blank copy and ask Claude to follow the general guide rather than the strict 3P layout.",
+          "zh": "该 Skill 目录附有 Apache 2.0 许可。若团队模板的栏目不同，提供空白样表，请 Claude 采用通用沟通指引，以免强行套用固定的 3P 版式。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Internal Comms Skill: 3P Updates and Employee FAQs",
+        "zh": "Internal Comms Skill：起草 3P 团队简报和员工问答"
+      },
+      "description": {
+        "en": "Install Anthropic’s Internal Comms Skill in Claude Code. Draft a 3P update from training records, check the numbers and flag a missing instructor confirmation.",
+        "zh": "在 Claude Code 安装 Anthropic 的 Internal Comms Skill，用培训记录起草 3P 简报，核对结业人数和待确认的补课时间，再根据读者需要选择员工问答、全员简讯或决策短笺。"
+      },
+      "keywords": {
+        "en": [
+          "Internal Comms Skill",
+          "Anthropic internal-comms",
+          "3P update"
+        ],
+        "zh": [
+          "Internal Comms Skill",
+          "团队周报",
+          "员工问答"
+        ]
+      }
+    }
   }
 ]

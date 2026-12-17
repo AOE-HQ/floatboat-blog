@@ -1,3 +1,4 @@
+import { githubRepositoryUrl } from "./github-repository";
 import { localizedHowStepSchema } from "@/lib/marketing/how-to";
 import { localizedUseCasesSchema } from "@/lib/marketing/use-cases";
 import { z } from "zod";
@@ -24,7 +25,7 @@ const skill = z.object({
   publisher: text,
   publisherType: z.enum(["Organization", "Person"]),
   sourceUrl: url,
-  repositoryUrl: url,
+  repositoryUrl: githubRepositoryUrl,
   sourceLinks: z.array(z.object({ label: localized, href: url })).optional(),
   seo: z.object({ title: localized, description: localized, keywords: z.object({ en: z.array(text).min(1), zh: z.array(text).min(1) }) }),
   hero: z.object({ title: localized, description: localized }),
@@ -45,6 +46,11 @@ const skill = z.object({
   steps: z.array(localizedHowStepSchema).min(1),
   faq: z.array(z.object({ question: localized, answer: localized })).min(6),
 }).superRefine((entry, ctx) => {
+  const root = entry.repositoryUrl.replace(/\/$/, "");
+  const source = URL.canParse(entry.sourceUrl) ? new URL(entry.sourceUrl) : null;
+  if (!source || !source.href.startsWith(root + "/blob/") || !source.pathname.endsWith("/SKILL.md")) {
+    ctx.addIssue({ code: "custom", path: ["sourceUrl"], message: "Link to SKILL.md in the declared GitHub repository" });
+  }
   for (const locale of ["en", "zh"] as const) {
     const questions = entry.faq.map((item) => item.question[locale]);
     if (new Set(questions).size !== questions.length) ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["faq"], message: `Duplicate ${locale} FAQ question` });

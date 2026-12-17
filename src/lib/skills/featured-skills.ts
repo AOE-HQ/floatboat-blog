@@ -1,3 +1,4 @@
+import { validateExecutionPaths } from "./execution-review";
 import type { LocalizedHowStep } from "@/lib/marketing/how-to";
 import type { LocalizedUseCases } from "@/lib/marketing/use-cases";
 import featuredSkills from "@/data/skills/featured-skills.json";
@@ -5,7 +6,7 @@ import vercelLabsSkills from "@/data/skills/vercel-labs-skills.json";
 import anthropicDesignSkills from "@/data/skills/anthropic-design-skills.json";
 import engineeringSkills from "@/data/skills/engineering-skills.json";
 import videoOfficeSkills from "@/data/skills/video-office-skills.json";
-import sourceReview from "@/data/skills/skill-source-review.json";
+import { getVerifiedSkillReview, legacyReferences } from "./skill-source-review";
 import { featuredSkillsSchema, type SkillInstallation } from "./featured-skill-schema";
 import { isPublisherApproved } from "./publisher-profiles";
 
@@ -50,21 +51,28 @@ export type FeaturedSkill = {
   faq: Array<{ question: LocalizedText; answer: LocalizedText }>;
 };
 
-const reviewedAdditions = [...anthropicDesignSkills, ...engineeringSkills, ...videoOfficeSkills];
-for (const skill of reviewedAdditions) {
-  const id = `${skill.authorHandle}/${skill.slug}`;
-  const review = sourceReview.skills[id as keyof typeof sourceReview.skills];
-  const ownerRequested = review && "ownerRequest" in review && typeof review.ownerRequest === "string" && review.ownerRequest.trim().length > 0;
-  if (!review || review.status !== "approved" || (!ownerRequested && review.stars < sourceReview.policy.minimumSourceRepositoryStars) || review.fork || review.archived || review.sourceHttpStatus !== 200 || !review.sourceNameMatches || review.sourceUrl !== skill.sourceUrl || skill.repositoryUrl !== `https://github.com/${review.repository}`) {
-    throw new Error(`New popular Skill ${id} does not meet its verified source-repository policy`);
-  }
-}
-
 export const ALL_FEATURED_SKILLS: FeaturedSkill[] = featuredSkillsSchema.parse([
   ...featuredSkills,
   ...vercelLabsSkills,
-  ...reviewedAdditions,
+  ...anthropicDesignSkills,
+  ...engineeringSkills,
+  ...videoOfficeSkills,
 ]);
+
+for (const skill of ALL_FEATURED_SKILLS) {
+  const id = `${skill.authorHandle}/${skill.slug}`;
+  const review = getVerifiedSkillReview(id, skill.sourceUrl);
+  if (!review && legacyReferences.has(id)) continue;
+  if (!review || skill.repositoryUrl !== `https://github.com/${review.repository}`) {
+    throw new Error(`Skill ${id} needs a verified source for this repository`);
+  }
+  if (typeof review.catalogApproval === "object") {
+    validateExecutionPaths(review.repository, review.catalogApproval.executionPath, skill.installation?.supportedAgents);
+  }
+  if (review.catalogApproval && !skill.installation?.supportedAgents?.some((host) => host !== "auto")) {
+    throw new Error(`Public Skill ${id} needs a verified host`);
+  }
+}
 
 /** Every consumer uses the same reviewed live set. */
 export const FEATURED_SKILLS = ALL_FEATURED_SKILLS.filter((skill) => isPublisherApproved(skill.authorHandle));

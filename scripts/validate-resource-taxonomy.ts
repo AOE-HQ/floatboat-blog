@@ -4,7 +4,44 @@ import { getCatalogInventory, getStoreCatalog, getCategoryResources, SKILL_CATEG
 import { getResourceLabels, projectResourceId, RESOURCE_TAXONOMY_IDS } from "../src/lib/skills/resource-taxonomy";
 import { buildCombinedSitemapXml } from "../src/lib/sitemap";
 
-import { isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
+import { executionPaths, validateExecutionPaths } from "../src/lib/skills/execution-review";
+import { githubRepositoryUrl } from "../src/lib/skills/github-repository";
+import repositoryData from "../src/data/skills/marketplace-repository-review.json";
+import { getVerifiedSkillReview } from "../src/lib/skills/skill-source-review";
+import { hasSkillApproval, isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
+
+// A documented workflow may be approved without claiming a local run.
+const workflow = {
+  host: "codex", documentationUrl: "https://example.org/docs",
+  sourceUrl: "https://github.com/example/tool/blob/main/cli.ts",
+  setup: "Install the CLI", dependencies: "Node.js", permissions: "Read local files",
+  input: "report.csv", invocation: "tool report.csv", expectedOutput: "Row count",
+  verification: "Compare the reported count with the input rows",
+};
+const pathsWithoutRun = executionPaths.parse([workflow]);
+validateExecutionPaths("example/tool", pathsWithoutRun, ["codex"]);
+assert(!executionPaths.safeParse([]).success);
+assert(!executionPaths.safeParse([{ ...workflow, dependencies: " " }]).success);
+assert(!executionPaths.safeParse([{ ...workflow, host: "auto" }]).success);
+assert(!executionPaths.safeParse([{ ...workflow, testRun: { result: "OK" } }]).success);
+assert.throws(() => validateExecutionPaths("other/tool", pathsWithoutRun));
+assert.throws(() => validateExecutionPaths("example/tool", pathsWithoutRun, ["cursor"]));
+
+// A matching repository path on another host is not proof of provenance.
+for (const host of ["gitlab.com", "skills.sh", "github.com.example.org"]) {
+  const source = `https://${host}/openai/codex`;
+  assert(!githubRepositoryUrl.safeParse(source).success);
+  assert(!isMarketplaceRepository(source, "project"));
+}
+assert(githubRepositoryUrl.safeParse("https://github.com/openai/codex").success);
+assert(!githubRepositoryUrl.safeParse("https://github.com/openai").success);
+
+// Popularity alone never qualifies a project. Keep project and Skill reviews separate.
+for (const [repo, review] of Object.entries(repositoryData.repositories)) {
+  const eligible = "projectApproval" in review && !("projectBackgroundReason" in review)
+    && !review.fork && !review.archived && !review.private;
+  assert.equal(isMarketplaceRepository(`https://github.com/${repo}`, "project"), eligible, repo);
+}
 
 // Vertical project approvals must not admit the same repository as a Skill.
 for (const repo of ["browserbase/stagehand", "BrowserMCP/mcp", "pinchtab/pinchtab", "steel-dev/steel-browser"]) {
@@ -12,6 +49,20 @@ for (const repo of ["browserbase/stagehand", "BrowserMCP/mcp", "pinchtab/pinchta
   assert(!isMarketplaceRepository(`https://github.com/${repo}`, "skill"), `Project approval leaked into Skills: ${repo}`);
 }
 assert(!isMarketplaceRepository("https://github.com/unreviewed-owner/unreviewed-project", "project"));
+
+// Even a popular repository cannot grant approval to an unreviewed sibling.
+const popular = getCatalogInventory("en").find((entry) => entry.id === "anthropics/frontend-design");
+assert(popular);
+assert(isMarketplaceRepository(popular.sourceUrl, "skill", popular.id));
+assert(!isMarketplaceRepository(popular.sourceUrl, "skill", "anthropics/unreviewed"));
+assert(!isMarketplaceRepository(popular.sourceUrl.replace("/SKILL.md", "/other.md"), "skill", popular.id));
+const reference = getCatalogInventory("en").find((entry) => entry.id === "othmanadi/planning-with-files");
+assert(reference);
+const reviewed = getVerifiedSkillReview(reference.id, reference.sourceUrl);
+assert(reviewed);
+assert(isMarketplaceRepository(reference.sourceUrl, "skill", reference.id));
+assert(!hasSkillApproval(reviewed.repository.toLowerCase(), { ...reviewed, catalogApproval: undefined }),
+  "Source verification alone is not catalog approval");
 
 const lowStarSkill = getCatalogInventory("en").find((entry) => entry.id === "jakubkrehel/interface-review");
 assert(lowStarSkill, "Reviewed Interface Review guide missing");

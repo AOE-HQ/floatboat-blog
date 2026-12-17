@@ -114,17 +114,17 @@
   "vercel-labs/deploy-to-vercel": {
     "en": {
       "title": "Prepare a preview for a specific branch",
-      "description": "Describe the branch and project you want reviewed before any deployment proceeds. The prepared task can verify Vercel links and team scope, then propose a preview and its page checks within the authorization you actually provide.",
+      "description": "Identify the branch and target team. Ask for a preview plan based on the Git remote and Vercel project link. Require approval before a push and reserve browser checks for the reviewer.",
       "inputLabel": "What should be previewed?",
       "inputHint": "Identify the branch, Vercel project and team, and the checks required before publishing.",
-      "outcome": "A confirmed preview plan and verification checklist; deployment proceeds only within the scope you authorize."
+      "outcome": "A deployment route for the selected branch and, after an authorized preview deployment, its URL."
     },
     "zh": {
       "title": "为指定分支准备可检查的预览",
-      "description": "部署前说明准备审阅的分支与项目，让任务先核对 Vercel 关联和团队范围。请求可以提出预览方案及页面检查，但实际执行仍以你提供的授权为边界，不默认直接面向生产。",
+      "description": "指定分支与目标团队，请 Agent 根据 Git 远端和 Vercel 项目关联制定预览方案。推送前须征得同意，浏览器检查留给评审者。",
       "inputLabel": "这次要预览什么改动？",
       "inputHint": "写明分支、Vercel 项目和团队，以及发布前必须完成的检查。",
-      "outcome": "已核对的预览方案与验证清单，部署仅按你授权的范围执行。"
+      "outcome": "目标分支的部署路径，以及获准执行预览部署后返回的预览地址。"
     }
   },
   "vercel-labs/vercel-cli-with-tokens": {
@@ -577,20 +577,20 @@
   },
   "zai-org/zcode": {
     "en": {
-      "title": "Keep a diagram task connected to its workspace",
-      "description": "Describe a long task whose material, progress, and review decisions need to stay connected. Use ZCode as a reference for interface and execution responsibilities, then ask for a bounded design that makes the proposed outcome understandable before expanding tools or views.",
-      "inputLabel": "Which diagram should accompany the task?",
-      "inputHint": "Describe the diagram format, workspace inputs, allowed edits, and export target.",
-      "outcome": "A plugin interaction sketch with data boundaries and a small compatibility test.",
-      "example": "Study ZCode’s UI Plugin documentation and Excalidraw example. Design a workflow that turns my project notes into an editable process diagram, keeps revisions linked to the source notes, and exports a reviewable result. Check APIs before proposing integration."
+      "title": "Plan a local ZCode runtime test",
+      "description": "Separate a change under apps/zcode-cli/ from a browser edit so the team can tell which package to rebuild and which process to restart.",
+      "inputLabel": "Which customization or team setup are you planning?",
+      "inputHint": "Give the checkout path, changed files and a disposable test directory.",
+      "outcome": "A test plan with rebuild commands, an isolated data directory and separate checks for the development server and packaged CLI.",
+      "example": "Review README.en.md for a change under apps/zcode-cli/ in ./demo-repo. Compare pnpm dev:web on 5173 with the unpacked CLI on 3030. List rebuild and restart steps, set aside a ZCODE_DATA_BASE_DIR and specify how to verify loopback access. Do not start services or expose ports."
     },
     "zh": {
-      "title": "让图示任务与工作空间保持关联",
-      "description": "说明一项需要连接资料、进展和审阅决定的长任务，以 ZCode 为参考区分界面与执行职责。请求先形成范围明确、结果易于判断的设计，再考虑扩展工具或增加其他界面。",
-      "inputLabel": "哪种图示需要随任务协作？",
-      "inputHint": "说明图示格式、工作空间输入、允许修改范围和导出目标。",
-      "outcome": "包含数据边界的插件交互草图，以及小规模兼容性测试。",
-      "example": "研究 ZCode 的 UI Plugin 文档和 Excalidraw 示例，为项目笔记设计可编辑流程图工作流，保留修改与来源笔记的关联并导出可审阅结果。核对 API 后再提出集成方案。"
+      "title": "规划 ZCode 运行时的本机测试",
+      "description": "区分 apps/zcode-cli/ 运行时改动与浏览器界面改动，判断分别需要重建哪个包、重启哪个进程。",
+      "inputLabel": "你计划试点的定制开发或团队协作范围是什么？",
+      "inputHint": "填写源码路径、改动文件和可用于测试的临时目录。",
+      "outcome": "一份列明重建命令、独立数据目录、开发服务与打包版 CLI 各自检查项的测试计划。",
+      "example": "请对照 README.md，为 ./demo-repo 中 apps/zcode-cli/ 的改动规划测试。比较 5173 端口的 pnpm dev:web 与 3030 端口的解压版 CLI，列出重建和重启步骤，单独指定 ZCODE_DATA_BASE_DIR，并说明如何核实仅限本机访问。不要启动服务或开放端口。"
     }
   },
   "dietrichgebert/ponytail": {
@@ -966,17 +966,17 @@
   "k-dense-ai/exploratory-data-analysis": {
     "en": {
       "title": "Inspect a local dataset before analysis",
-      "description": "Record the allowed input and check aggregate structure and missingness before choosing an analysis.",
+      "description": "Profiling one approved CSV with the standard-library core script proves whether missingness, prefix bounds, and leakage signals answer your modeling question without touching raw rows.",
       "inputLabel": "Which dataset should be profiled?",
       "inputHint": "Provide the approved folder, filename, and the decision this inspection will inform.",
-      "outcome": "A redacted aggregate report with explicit coverage and data-quality checks."
+      "outcome": "A redacted aggregate profile covering missingness, sampling bounds, and concrete pre-modeling checks."
     },
     "zh": {
       "title": "分析前检查本地数据",
-      "description": "根据获准的输入范围，先核对数据结构和缺失情况，再选择分析方法。",
+      "description": "先用标准库核心脚本探查单个获准 CSV，能检验缺失率、抽样边界和泄露提示是否足以支撑决策，且全程不暴露原始数据行。",
       "inputLabel": "要检查哪份数据？",
       "inputHint": "提供获准访问的目录、文件名和本次需要支持的决定。",
-      "outcome": "一份带覆盖范围和数据质量检查项的去敏汇总。"
+      "outcome": "一份脱敏汇总报告，写清缺失情况、抽样限制与进入建模前的具体核查项。"
     }
   },
   "morluto/rea": {
@@ -1018,177 +1018,177 @@
   "garrytan/qa-only": {
     "en": {
       "title": "Produce a report-only QA handoff",
-      "description": "Specify the surface, reproduction scope, and evidence to collect before anyone changes the product.",
+      "description": "Keep bug discovery separate from fixes. Run qa-only on one failing CLI import with synthetic inputs to confirm it records exit status and stderr without touching source files.",
       "inputLabel": "Which approved behavior needs checking?",
       "inputHint": "Provide a local or staging target, synthetic fixture, expected behavior, and report location.",
-      "outcome": "A QA report with replayable steps, evidence, and explicit gaps."
+      "outcome": "A saved QA report directory containing exact invocation, sanitized output, replay steps, and explicit coverage gaps."
     },
     "zh": {
       "title": "生成可交接的 QA 报告",
-      "description": "在修改产品前，明确测试对象、复现范围和需要保留的证据。",
+      "description": "把缺陷取证与改代码彻底分开。用合成样本对一条失败的 CLI 导入命令跑 qa-only，确认其能在不碰源码的情况下留存退出码与脱敏错误。",
       "inputLabel": "哪个获准的行为需要核验？",
       "inputHint": "提供本地或测试环境、合成数据、预期行为和输出目录。",
-      "outcome": "一份含可复现步骤、证据和覆盖缺口的 QA 报告。"
+      "outcome": "一份写入指定目录的 QA 报告，包含完整调用命令、脱敏输出、复现步骤与明确覆盖缺口。"
     }
   },
   "addyosmani/browser-testing-with-devtools": {
     "en": {
       "title": "Capture browser evidence for a failed interaction",
-      "description": "Give the agent a test page and a single interaction to inspect in an isolated Chrome profile.",
+      "description": "Reproducing one failing quote request first proves your chrome-devtools-mcp profile isolation, network capture, and secret redaction work before running broader browser checks.",
       "inputLabel": "What interaction should the browser reproduce?",
       "inputHint": "Provide an approved URL, synthetic data, expected behavior, and the evidence needed.",
-      "outcome": "A sanitized record of the action, visible state, and relevant runtime evidence."
+      "outcome": "A redacted DevTools report comparing baseline and retry console errors, HTTP statuses, and visible UI states."
     },
     "zh": {
       "title": "收集失败交互的浏览器证据",
-      "description": "提供测试页面和一个明确交互，让 Agent 在隔离的 Chrome 配置中检查。",
+      "description": "先复现一次失败的运费报价请求，能验证当前 chrome-devtools-mcp 的档案隔离、网络抓包与敏感信息脱敏是否可靠，再展开更大范围排查。",
       "inputLabel": "需要复现哪个交互？",
       "inputHint": "填写获准的测试地址、测试数据、预期行为和所需证据。",
-      "outcome": "一份脱敏的操作记录，包含界面状态和相关运行时证据。"
+      "outcome": "一份已脱敏的 DevTools 对比记录，包含基线与重试的控制台报错、HTTP 状态和可见界面状态。"
     }
   },
   "anthropics/webapp-testing": {
     "en": {
       "title": "Reproduce a local UI failure with Playwright",
-      "description": "Give the agent an approved local page and one visible expected result. Save a script and evidence another developer can rerun.",
+      "description": "Your unit suite cannot see hydration races or missing browser alerts. Drive one local validation route with Playwright to verify startup scripts, selectors, and console capture.",
       "inputLabel": "Which local interaction should be tested?",
       "inputHint": "Provide the local route, expected behavior and synthetic inputs.",
-      "outcome": "A repeatable script and a short report with actual results."
+      "outcome": "A passing or failing Playwright check with screenshot, synthetic test inputs, and captured browser console logs."
     },
     "zh": {
       "title": "用 Playwright 复现一处本地界面故障",
-      "description": "给出获准的本地页面和一个可观察的预期结果，保留其他开发者能复跑的脚本与证据。",
+      "description": "单元测试看不到水合竞态与浏览器弹窗缺失。用 Playwright 实跑一条本地表单校验路径，确认启动脚本、选择器与控制台抓取链路可靠。",
       "inputLabel": "要检查哪个本地交互？",
       "inputHint": "给出本地路由、预期行为与模拟输入。",
-      "outcome": "可重跑的脚本与包含实际结果的简报。"
+      "outcome": "一条可复现的 Playwright 检查记录，含页面截图、模拟输入与捕获到的浏览器控制台输出。"
     }
   },
   "leonxlnx/taste-skill": {
     "en": {
       "title": "Redesign a landing page against a visual brief",
-      "description": "Use a real brief, existing component constraints and approved imagery. Review the result in a browser at representative widths.",
+      "description": "Revising one live landing route with preserved copy tests whether the Skill respects your existing Tailwind/React constraints and multi-viewport checks before you redesign an entire site.",
       "inputLabel": "Which page and sections should change?",
       "inputHint": "Provide the route, target audience, approved assets and preserved sections.",
-      "outcome": "A working page and a viewport review with evidence."
+      "outcome": "An updated landing route with preserved navigation/copy and viewport check findings across 1440, 1024, 768, and 390."
     },
     "zh": {
       "title": "根据视觉简报调整落地页",
-      "description": "让 Agent 使用真实简报、现有组件和获准素材，并在代表性屏幕宽度下检查。",
+      "description": "先挑一条保留现有文案的落地页做局部改版，能检验该 Skill 能否严守现有组件约束并通过多视口检查，避免整站大改后返工。",
       "inputLabel": "要改哪个页面和区域？",
       "inputHint": "提供路由、目标受众、已批准素材与须保留的区域。",
-      "outcome": "可运行的页面和带依据的多宽度复核记录。"
+      "outcome": "保留既有导航与文案的落地页改版，附带 1440、1024、768、390 四档视口实测报告。"
     }
   },
   "juliusbrussee/caveman": {
     "en": {
       "title": "Compare a terse reply with its source",
-      "description": "Check that shortening the visible response preserves the exact error and verification status.",
+      "description": "Trimming words is worthless if a missing negation flips a bug report. Summarize one saved test log to verify terse replies keep errors, commands, and caveats exact.",
       "inputLabel": "Which technical reply should be shortened?",
       "inputHint": "Provide a saved log, diff or handoff with facts that must stay.",
-      "outcome": "A shorter reply with the same technical evidence."
+      "outcome": "An answer-first summary retaining exact test names, verbatim errors, commands, and explicit non-rerun boundaries."
     },
     "zh": {
       "title": "核对短回复是否保留了技术依据",
-      "description": "让 Agent 精简可见回复，并核对错误原文和实际验证状态。",
+      "description": "如果省字把否定词也省没了，精简反而会误导排错。直接拿一份保存的测试日志试跑摘要，检验短句是否完整保留报错、命令与未重跑限制。",
       "inputLabel": "哪份技术回复需要缩短？",
       "inputHint": "提供已有日志、差异或交接材料，指出必须保留的事实。",
-      "outcome": "一份更短但保留相同技术证据的回复。"
+      "outcome": "一份结论置顶的精简摘要，完整保留失败用例名、报错原文、命令以及未重新运行的边界说明。"
     }
   },
   "heygen-com/slideshow": {
     "en": {
       "title": "Prepare a rehearsable live deck",
-      "description": "Translate the talk outline into slides, reveals and presenter notes. Verify the local audience and presenter views.",
+      "description": "Building one small workshop deck with a reveal and branch tests whether your static JSON island and absolute fragment timestamps seek cleanly before you convert a full keynote.",
       "inputLabel": "What is the presentation outline?",
       "inputHint": "Provide approved assets, slides, reveals, and any branching paths.",
-      "outcome": "A locally served HTML deck and a rehearsal checklist."
+      "outcome": "A runnable HyperFrames deck directory with verified fragment seeks, hotspot branching, and presenter notes."
     },
     "zh": {
       "title": "准备可排练的现场幻灯片",
-      "description": "把提纲拆成幻灯片、逐步展示项和演讲者备注，复核本地观众与演讲者视图。",
+      "description": "先搭一个带分步揭示和分支的小型工作坊卡组，可以提前验证静态 JSON 岛与全局绝对时间戳能否准确 seek 定格，避免整套大会课件返工。",
       "inputLabel": "本次演示有哪些内容？",
       "inputHint": "给出提纲、获准素材、揭示顺序及分支。",
-      "outcome": "可在本地打开的 HTML 演示和一份排练清单。"
+      "outcome": "一套可运行的工作坊 HyperFrames 演示目录，附带分步揭示、分支跳转与演讲者备注实测记录。"
     }
   },
   "coreyhaines31/seo-audit": {
     "en": {
       "title": "Prioritize an SEO repair queue",
-      "description": "Give the agent approved URLs and search artifacts, then ask for evidence and a retest for each finding.",
+      "description": "Templates often share one canonical or title helper, so checking a small URL slice exposes systemic mistakes before you edit dozens of routes or misread normal drops as crawl failures.",
       "inputLabel": "Which URLs need checking?",
       "inputHint": "Provide sample routes, target index state and any authorized search export.",
-      "outcome": "A ranked audit report with URL-level evidence."
+      "outcome": "A prioritized Audit Report listing observed versus expected tags, confirmed issues, and a retest step per URL."
     },
     "zh": {
       "title": "排列 SEO 修复清单",
-      "description": "给 Agent 获准 URL 与搜索资料，为每个问题保留依据和复验方式。",
+      "description": "网站模板往往共用同一套 canonical 或标题生成逻辑，先抽查一小批页面能在批量改动前揪出系统性错误，避免把正常波动误当成抓取故障。",
       "inputLabel": "要检查哪些 URL？",
       "inputHint": "提供样本路由、预期索引状态和获准的搜索数据。",
-      "outcome": "包含 URL 级证据的优先级报告。"
+      "outcome": "一份按影响排序的审计报告，列出每个 URL 的实际标签、预期目标、已证实问题与复验方法。"
     }
   },
   "coreyhaines31/copywriting": {
     "en": {
       "title": "Draft a landing-page message",
-      "description": "Use audience evidence and a real offer to draft copy with a clear next action.",
+      "description": "Weak product claims show up fastest in a hero headline. Draft three options from verified positioning first to see where evidence holds before writing the rest of the page.",
       "inputLabel": "Which page and action are you drafting for?",
       "inputHint": "Provide approved claims, reader objections and a desired CTA.",
-      "outcome": "A page draft with claims tied to evidence."
+      "outcome": "Three proof-backed hero variants, clean of AI tells, plus a short list of claims held for missing evidence."
     },
     "zh": {
       "title": "起草一份落地页卖点文案",
-      "description": "根据受众、真实提案和可引用证据写出有明确行动的文案。",
+      "description": "产品卖点虚实与否往往在首屏标题最先露馅。直接基于已核实定位起草三版首屏，整页动笔前就能看清哪些宣称仍缺实证。",
       "inputLabel": "要为哪个页面和行动起草？",
       "inputHint": "提供已核实卖点、受众疑虑与目标按钮。",
-      "outcome": "一份可以逐条核对承诺依据的页面草稿。"
+      "outcome": "三版有证据支撑、无 AI 套话的首屏文案，以及需要补齐证明的待核清单。"
     }
   },
   "coreyhaines31/content-strategy": {
     "en": {
-      "title": "Plan a small editorial roadmap",
-      "description": "Combine audience questions and existing coverage to rank a feasible set of topics.",
+      "title": "Plan an actionable editorial roadmap",
+      "description": "Raw customer notes, sales objections, and a backlog of blog ideas rarely sort themselves by search demand or business value. Turn recent customer research and existing content inventory into a scored queue where every searchable topic clears the one-sentence information-gain gate before anyone drafts an outline.",
       "inputLabel": "What audience and timeframe are in scope?",
-      "inputHint": "Provide questions, inventory, output goals and team capacity.",
-      "outcome": "A prioritized content queue with first-batch briefs."
+      "inputHint": "Share product marketing context (if available), target audience, top questions from recent customer or sales calls, current content inventory, what already converts, and available formats/resources.",
+      "outcome": "3–5 Content Pillars, weighted Priority Topics (40% customer impact, 30% fit, 20% search potential, 10% resource requirements; tagged searchable, shareable, or both with buyer stage and research backing), and a Topic Cluster Map—plus optional 60/30/10 calendar mix and distribution notes."
     },
     "zh": {
       "title": "制定一份可执行的编辑路线图",
-      "description": "把受众问题和当前内容覆盖结合起来，给选题排出能执行的先后顺序。",
+      "description": "零散的客户访谈、销售异议与选题池很难自动按搜索需求或业务价值排好顺序。结合近期客户调研与现有内容清单输出打分排期，确保每篇可搜索选题在动笔前都通过一句话信息增量门槛。",
       "inputLabel": "面向哪个受众、计划多久？",
-      "inputHint": "提供受众问题、内容清单、目标和团队产能。",
-      "outcome": "一份有优先级的选题队列和首批简报。"
+      "inputHint": "提供产品营销上下文（如有）、目标受众、近期客户/销售沟通中的高频问题、现有内容清单、已带来转化的篇目，以及可用体裁与资源条件。",
+      "outcome": "3–5 个内容支柱、按权重（客户影响 40%、匹配度 30%、搜索潜力 20%、资源需求 10%）打分的优先级选题表（标注可搜索/可传播/二者兼备、买家阶段与调研依据）及主题集群图，并可附 60/30/10 排期配比与二次分发建议。"
     }
   },
   "emilkowalski/review-animations": {
     "en": {
       "title": "Review motion before merging",
-      "description": "Give the agent changed files and a motion scenario, then ask for evidence-backed findings.",
+      "description": "Motion bugs slip into shared UI when transitions are judged by feel alone. Put a single popover or dropdown transition through STANDARDS.md checks to catch easing and trigger-origin faults early.",
       "inputLabel": "Which interaction should be reviewed?",
       "inputHint": "Provide files, reproduction steps, browser and accessibility states.",
-      "outcome": "A prioritized critique with reproduction and follow-up checks."
+      "outcome": "A Part 1 Before | After | Why Findings table using STANDARDS.md values and a clear Part 2 Verdict."
     },
     "zh": {
       "title": "合并前复核一次界面动效",
-      "description": "向 Agent 提供变更文件与动效场景，要求按证据输出审查发现。",
+      "description": "只凭手感验收动效很容易把问题带进公共组件。拿一个真实气泡或下拉菜单过渡对照 STANDARDS.md 跑一遍只读审查，提前拦下曲线与触发器缩放原点缺陷。",
       "inputLabel": "要复核哪个交互？",
       "inputHint": "给出文件、复现步骤、浏览器与可访问性状态。",
-      "outcome": "一份带复现方法和复验条件的优先级审查。"
+      "outcome": "一份按 Before | After | Why 列出并引用 STANDARDS.md 整改值的 Part 1 问题表，以及明确的 Part 2 裁决。"
     }
   },
   "emilkowalski/apple-design": {
     "en": {
       "title": "Build and verify a web gesture",
-      "description": "Provide the component and expected states, then exercise the gesture and an accessible alternative.",
+      "description": "Implementing drag-to-dismiss on one real sheet surfaces velocity-handoff glitches, pointer-capture leaks, and keyboard gaps in a single component before spreading patterns across the UI.",
       "inputLabel": "Which gesture needs implementation?",
       "inputHint": "Give the component, target inputs, expected release behavior and access requirements.",
-      "outcome": "An implemented interaction with explicit state checks."
+      "outcome": "An updated sheet component with interruptible spring behavior, keyboard parity, and a log of verified interaction states."
     },
     "zh": {
       "title": "实现并核对网页手势",
-      "description": "提供目标组件与预期状态，让 Agent 验证手势和可访问的替代路径。",
+      "description": "先拿一个真实弹层做可打断拖拽改造，能在全站推广前把速度交接抖动、指针捕获遗漏和键盘无障碍缺口集中暴露出来。",
       "inputLabel": "要实现哪个交互手势？",
       "inputHint": "给出组件、输入方式、松手后的表现和可访问性要求。",
-      "outcome": "可运行的交互及明确的状态检查记录。"
+      "outcome": "一套具备可打断弹簧交互、完整键盘关闭路径及实测状态记录的弹层组件改动。"
     }
   },
   "firecrawl/firecrawl": {
@@ -1641,6 +1641,102 @@
       "inputHint": "附上截图，并说明访客应该怎样比较各个套餐。",
       "outcome": "按优先级排列、回指界面元素的发现，以及单列的运行时验证项。",
       "example": "用 Anthropic Design Plugin 的 /critique 检查这张定价页的套餐对比。对能在截图验证的问题排序，另外列出必须在运行界面检查的项目。"
+    }
+  },
+  "anthropics/internal-comms": {
+    "en": {
+      "title": "Check a training update before it goes to a manager",
+      "description": "A manager may reserve a room as soon as a date appears in a report. Draft from one cohort’s records first and see whether a tentative plan survives the rewrite without turning into a booking.",
+      "inputLabel": "Which course results and dates are confirmed?",
+      "inputHint": "Give the team, dates, audience, enrollment and completion counts, next action and outstanding confirmation.",
+      "outcome": "A draft with team and dates, one sentence per 3P heading and no invented makeup date. Hold it for review."
+    },
+    "zh": {
+      "title": "给主管过目之前，先核对培训简报",
+      "description": "一旦简报写出日期，主管可能马上预订教室。先拿一个班的记录试写，检查草稿是否把暂定计划误写成已经敲定的安排。",
+      "inputLabel": "哪些培训结果和时间已经确认？",
+      "inputHint": "写明团队、周期、读者、报名和结业人数、后续计划以及仍需谁确认。",
+      "outcome": "交付待审简报，列明团队与周期，3P 每项一句，注明补课日期待定，不直接发送。"
+    }
+  },
+  "supabase/supabase-postgres-best-practices": {
+    "en": {
+      "title": "Review a Postgres migration and slow query before shipping",
+      "description": "Measure a proposed SQL migration, RLS policy change, or slow query against Supabase’s 8 impact-ranked Postgres rule groups and EXPLAIN checks before applying it.",
+      "inputLabel": "Which migration, RLS policy, or query needs review?",
+      "inputHint": "Paste the SQL/migration diff, RLS rule, table sizes, and any safe EXPLAIN output from staging.",
+      "outcome": "Priority-tagged findings (`query-`, `conn-`, `security-`, `schema-`, `lock-`) with before/after SQL examples and verification checks."
+    },
+    "zh": {
+      "title": "在合入前审查一条 Postgres 迁移与慢查询",
+      "description": "结合实际 SQL 迁移、RLS 策略调整或慢查询与测试库 EXPLAIN 输出，对照 Supabase 按影响分级的 8 类 Postgres 规则提前暴露索引、锁竞争与跨租户隐患。",
+      "inputLabel": "你需要审查哪段 SQL、迁移或 RLS 策略？",
+      "inputHint": "提供待审 SQL 或迁移变更、表规模以及测试库可共享的 EXPLAIN 计划。",
+      "outcome": "按前缀分级（`query-`、`conn-`、`security-`、`schema-`、`lock-`）的问题清单、改写前后 SQL 与复验测试建议。"
+    }
+  },
+  "coreyhaines31/ai-seo": {
+    "en": {
+      "title": "Audit AI citations and crawler rules for a core page set",
+      "description": "Check whether target pricing and documentation URLs are indexed, accessible to AI discovery bots, and structured for citation across multiple prompt runs.",
+      "inputLabel": "Which URLs and buyer prompts are you auditing?",
+      "inputHint": "List 3–5 public URLs (such as pricing, docs, comparisons), top buyer queries, and your `robots.txt` URL.",
+      "outcome": "A multi-run citation sheet (`n=5`), bot-access table separating search vs. training bots, and extractability edits without writing \"for AI\" spam."
+    },
+    "zh": {
+      "title": "审计核心页面的 AI 引用率与爬虫访问规则",
+      "description": "核对定价页、文档页是否被底层搜索索引收录、是否被 `robots.txt` 或 WAF 误伤 AI 检索爬虫，并在多轮提示词抽样中记录引用现状。",
+      "inputLabel": "你要检查哪些页面 URL 与买方问题？",
+      "inputHint": "提供 3–5 个公开 URL（定价页、文档或对比页）、核心买方提问与 `robots.txt` 地址。",
+      "outcome": "多轮抽样引用记录（`n=5`）、区分检索与训练爬虫的权限对照表，以及可提取块与 `/pricing.md` 改进清单。"
+    }
+  },
+  "coreyhaines31/schema": {
+    "en": {
+      "title": "Audit JSON-LD `@graph` markup and Google eligibility",
+      "description": "Check an existing or planned structured-data template against visible page fields, active Google rich-result eligibility, and Schema.org syntax before deployment.",
+      "inputLabel": "Which page type and visible data should the JSON-LD reflect?",
+      "inputHint": "Share the page URL or HTML template, visible fields (price, author, dates), and which rich results or semantic consumers you target.",
+      "outcome": "An eligibility check screening out retired rich results (`FAQPage` May 2026 / `HowTo` 2023), a valid `@graph` JSON-LD snippet, and a two-tool validation checklist."
+    },
+    "zh": {
+      "title": "核验 JSON-LD `@graph` 代码与 Google 现行支持资格",
+      "description": "对照页面可见内容检查结构化数据模板，先排除 Google 已退役的富媒体类型，再组装完整的 JSON-LD `@graph` 并列出双工具验证项。",
+      "inputLabel": "你需要为哪类页面与可见字段编写 JSON-LD？",
+      "inputHint": "提供页面类型或模板代码、实际可见字段（作者、日期、价格等）以及目标消费方。",
+      "outcome": "现行 Google 支持情况核验、匹配可见内容的 JSON-LD `@graph` 代码片段，以及 Schema.org Validator 与 Rich Results Test 检查清单。"
+    }
+  },
+  "coreyhaines31/programmatic-seo": {
+    "en": {
+      "title": "Design a non-thin programmatic page blueprint from real data",
+      "description": "Score your dataset defensibility, choose an appropriate playbook, lock subfolder routing and hub-and-spoke internal links, and set pre-launch indexation gates.",
+      "inputLabel": "What page pattern and dataset are you scaling?",
+      "inputHint": "Describe the `[X] for [Y]` or integration pattern, estimated page count, underlying data source, and current CMS/SSR stack.",
+      "outcome": "A playbook & data-tier brief, subfolder URL map, conditional block spec, `noindex` rules for very thin variations, and pre-launch checklist."
+    },
+    "zh": {
+      "title": "基于真实数据规划防薄页的规模化落地页蓝图",
+      "description": "先评估数据资产在五层壁垒中的位置，选定建页范式与主站子目录路径，并敲定每页差异化区块、Hub-and-Spoke 内链与 `noindex` 门槛。",
+      "inputLabel": "你准备批量构建哪类页面与数据源？",
+      "inputHint": "说明目标查询规律（如集成页或对比页）、预计规模、可用数据源及现有 SSR/CMS 架构。",
+      "outcome": "包含数据壁垒评分、子目录路由规划、条件差异化模板大纲、薄页 `noindex` 规则及上线前核查清单的设计文档。"
+    }
+  },
+  "trailofbits/differential-review": {
+    "en": {
+      "title": "Run a risk-first security audit on a PR or commit range",
+      "description": "Audit code changes by risk trigger, inspect git blame on removed checks, quantify caller blast radius, check test gaps, and output a line-cited Markdown report.",
+      "inputLabel": "Which PR, branch diff, or commit range needs review?",
+      "inputHint": "Give the repo size estimate, target commit/PR diff, auth/crypto/external-call changes, and note which modified code already has tests covering it.",
+      "outcome": "A written Markdown audit file (`DIFFERENTIAL_REVIEW_REPORT.md`) citing commit hashes, line numbers, blast radius, untested changes, and coverage limits."
+    },
+    "zh": {
+      "title": "对指定 PR 或提交区间执行风险优先的安全差异审计",
+      "description": "按风险触发条件（鉴权、密码学、外部调用、删改校验等）审查 diff，回溯 git blame、统计调用方影响面并检查测试覆盖率，落盘为行号可溯的报告。",
+      "inputLabel": "你需要审计哪个 PR、分支差异或提交范围？",
+      "inputHint": "写明仓库文件规模估算、目标 commit/PR 差异、涉及的鉴权/密码学/外部调用变更，以及修改代码当前是否已有测试覆盖。",
+      "outcome": "附有精确行号、历史 commit 引用、调用方影响面计数、测试缺口评级与覆盖局限声明的 Markdown 报告文件（`DIFFERENTIAL_REVIEW_REPORT.md`）。"
     }
   }
 }

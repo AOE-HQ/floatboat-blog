@@ -1429,12 +1429,14 @@
     },
     "trailofbits/differential-review": {
       "categories": [
+        "security-review",
         "coding",
         "development"
       ],
       "tags": [
         "security",
-        "code-review"
+        "code-review",
+        "testing"
       ]
     },
     "trailofbits/property-based-testing": {
@@ -1557,18 +1559,21 @@
     },
     "supabase/supabase-postgres-best-practices": {
       "categories": [
+        "databases",
         "coding",
         "development"
       ],
       "tags": [
-        "supabase",
+        "databases",
         "postgres",
+        "supabase",
         "performance"
       ]
     },
     "project:github.com/nvidia/auto-ontology": {
       "categories": [
-        "development"
+        "development",
+        "databases"
       ],
       "tags": [
         "databases",
@@ -1981,6 +1986,51 @@
         "interface-design",
         "accessibility",
         "handoffs",
+        "writing"
+      ]
+    },
+    "anthropics/internal-comms": {
+      "categories": [
+        "writing-marketing",
+        "documents"
+      ],
+      "tags": [
+        "writing",
+        "planning"
+      ]
+    },
+    "coreyhaines31/ai-seo": {
+      "categories": [
+        "seo",
+        "writing-marketing"
+      ],
+      "tags": [
+        "seo",
+        "marketing",
+        "writing",
+        "web-research"
+      ]
+    },
+    "coreyhaines31/schema": {
+      "categories": [
+        "seo",
+        "development"
+      ],
+      "tags": [
+        "seo",
+        "architecture",
+        "marketing"
+      ]
+    },
+    "coreyhaines31/programmatic-seo": {
+      "categories": [
+        "seo",
+        "writing-marketing"
+      ],
+      "tags": [
+        "seo",
+        "marketing",
+        "architecture",
         "writing"
       ]
     }

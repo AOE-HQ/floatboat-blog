@@ -9,12 +9,23 @@ const scenario = String.raw`
 const assert = require("node:assert/strict");
 const held = JSON.parse(process.env.WITHDRAWN_PUBLISHERS);
 const review = require("./src/data/skills/publisher-review.json");
+// Neither zero stars nor missing popularity data should hide an approved publisher.
+review.publishers.anthropics.stars = 0;
+review.publishers.obra.stars = null;
 for (const handle of held) {
   review.publishers[handle].status = "held";
 }
 const publishers = require("./src/lib/skills/publisher-profiles.ts");
 const { ALL_FEATURED_SKILLS, FEATURED_SKILLS, getFeaturedSkill } = require("./src/lib/skills/featured-skills.ts");
 const catalog = require("./src/lib/skills/skill-categories.ts");
+const activeWorks = new Set(catalog.getStoreCatalog("en").map((entry) => entry.authorHandle));
+for (const handle of ["anthropics", "obra"]) {
+  if (held.includes(handle)) continue;
+  assert(activeWorks.has(handle));
+  const withoutWork = new Set(activeWorks);
+  withoutWork.delete(handle);
+  assert.throws(() => publishers.validatePublisherWorks(withoutWork), /needs a public Skill or Project/);
+}
 const { getRelatedPages } = require("./src/lib/related-pages.ts");
 const { buildCombinedSitemapXml } = require("./src/lib/sitemap.ts");
 const { ALL_PROJECTS, PROJECTS, getProject } = require("./src/lib/projects/project-pages.ts");

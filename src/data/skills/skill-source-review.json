@@ -1,9 +1,9 @@
 {
   "policy": {
-    "minimumSourceRepositoryStars": 50000,
-    "appliesTo": "New popular Skill guides. Pre-existing guides are retained; explicitly owner-requested references may be approved below the threshold with a recorded reason.",
-    "checkedAt": "2026-10-27",
-    "starAttribution": "Stars belong to the actual source repository, not each Skill or a different repository under the same publisher."
+    "appliesTo": "Public Skills require individual review. Repository stars and skills.sh installs only inform prioritization.",
+    "updatedAt": "2026-12-18",
+    "starAttribution": "Stars belong to the actual source repository, not each Skill or a different repository under the same publisher.",
+    "legacyReferences": []
   },
   "skills": {
     "anthropics/frontend-design": {
@@ -16,7 +16,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:22.429462+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/skill-creator": {
       "repository": "anthropics/skills",
@@ -28,7 +29,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:22.624396+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/pdf": {
       "repository": "anthropics/skills",
@@ -40,7 +42,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:22.446946+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/docx": {
       "repository": "anthropics/skills",
@@ -52,7 +55,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:23.578133+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/pptx": {
       "repository": "anthropics/skills",
@@ -64,7 +68,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:23.655901+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/xlsx": {
       "repository": "anthropics/skills",
@@ -76,7 +81,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:23.721576+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "pbakaus/impeccable": {
       "repository": "pbakaus/impeccable",
@@ -100,7 +106,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/cloudflare/security-audit-skill",
       "checkedAt": "2026-11-03",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/grill-me": {
       "repository": "mattpocock/skills",
@@ -112,7 +119,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:17.660030+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/tdd": {
       "repository": "mattpocock/skills",
@@ -124,7 +132,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:17.737859+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/improve-codebase-architecture": {
       "repository": "mattpocock/skills",
@@ -136,7 +145,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:17.763434+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/diagnosing-bugs": {
       "repository": "mattpocock/skills",
@@ -148,7 +158,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:19.894137+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/code-review": {
       "repository": "mattpocock/skills",
@@ -160,7 +171,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:19.955917+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/handoff": {
       "repository": "mattpocock/skills",
@@ -172,7 +184,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:19.890906+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/grill-with-docs": {
       "repository": "mattpocock/skills",
@@ -197,7 +210,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/obra/superpowers",
       "checkedAt": "2026-10-27T10:19:22.674862+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "obra/systematic-debugging": {
       "repository": "obra/superpowers",
@@ -209,7 +223,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/obra/superpowers",
       "checkedAt": "2026-10-27T10:19:23.930549+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "remotion-dev/remotion-best-practices": {
       "repository": "remotion-dev/skills",
@@ -307,21 +322,65 @@
       "sourceSha": "6c42757ffae37e442adfb52fbba2a8609f1cff00",
       "evidenceUrl": "https://api.github.com/repos/ayghri/i-have-adhd",
       "checkedAt": "2026-11-05",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "othmanadi/planning-with-files": {
       "repository": "OthmanAdi/planning-with-files",
-      "stars": 27892,
+      "stars": 28640,
       "fork": false,
       "archived": false,
       "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
       "sourceHttpStatus": 200,
       "sourceNameMatches": true,
-      "sourceSha": "dbdaf6ac0e13ea034fa648daa278cc2242a236e7",
       "evidenceUrl": "https://api.github.com/repos/OthmanAdi/planning-with-files",
-      "checkedAt": "2026-11-05",
+      "checkedAt": "2026-12-18",
       "status": "approved",
-      "ownerRequest": "Owner explicitly requested Planning with Files as a reference for file-backed task recovery on 2026-11-05. This is a named exception, not a popular Skill selection."
+      "catalogApproval": {
+        "sourceTrust": "OthmanAdi/planning-with-files publishes the matching planning-with-files manifest. MIT per upstream README and LICENSE.",
+        "taskValue": "Keep a task plan, findings, and verification log on disk so a coding agent can pick up long-running work.",
+        "maintenance": "Public, non-archived master branch. Repository last pushed 2026-12-17T04:56:50Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
+            "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+            "setup": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a project directory and a multi-session task.",
+            "permissions": "Write only the agreed planning files in the selected project.",
+            "input": "a project directory and a multi-session task",
+            "invocation": "Ask claude-code to use planning-with-files with a project directory and a multi-session task.",
+            "expectedOutput": "a task plan, findings and progress log",
+            "verification": "Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
+            "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+            "setup": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a project directory and a multi-session task.",
+            "permissions": "Write only the agreed planning files in the selected project.",
+            "input": "a project directory and a multi-session task",
+            "invocation": "Ask codex to use planning-with-files with a project directory and a multi-session task.",
+            "expectedOutput": "a task plan, findings and progress log",
+            "verification": "Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/README.md",
+            "sourceUrl": "https://github.com/OthmanAdi/planning-with-files/blob/master/skills/planning-with-files/SKILL.md",
+            "setup": "npx skills add OthmanAdi/planning-with-files --skill planning-with-files -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a project directory and a multi-session task.",
+            "permissions": "Write only the agreed planning files in the selected project.",
+            "input": "a project directory and a multi-session task",
+            "invocation": "Ask cursor to use planning-with-files with a project directory and a multi-session task.",
+            "expectedOutput": "a task plan, findings and progress log",
+            "verification": "Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+          }
+        ],
+        "searchDemand": "Query intent: planning-with-files for a project directory and a multi-session task. Volume unknown.",
+        "reason": "Use this guide for a task plan, findings and progress log. Reopen the files in a fresh session and identify the next action without assuming hooks ran."
+      }
     },
     "mattpocock/setup-matt-pocock-skills": {
       "repository": "mattpocock/skills",
@@ -334,7 +393,8 @@
       "sourceSha": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-11-05",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/triage": {
       "repository": "mattpocock/skills",
@@ -347,7 +407,8 @@
       "sourceSha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-11-05",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "k-dense-ai/exploratory-data-analysis": {
       "repository": "K-Dense-AI/scientific-agent-skills",
@@ -359,7 +420,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/K-Dense-AI/scientific-agent-skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "garrytan/qa-only": {
       "repository": "garrytan/gstack",
@@ -371,7 +433,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/garrytan/gstack",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "addyosmani/browser-testing-with-devtools": {
       "repository": "addyosmani/agent-skills",
@@ -383,7 +446,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/addyosmani/agent-skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/webapp-testing": {
       "repository": "anthropics/skills",
@@ -395,7 +459,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "leonxlnx/taste-skill": {
       "repository": "Leonxlnx/taste-skill",
@@ -407,7 +472,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/Leonxlnx/taste-skill",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "juliusbrussee/caveman": {
       "repository": "JuliusBrussee/caveman",
@@ -419,7 +485,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/JuliusBrussee/caveman",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "heygen-com/slideshow": {
       "repository": "heygen-com/hyperframes",
@@ -431,7 +498,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/heygen-com/hyperframes",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "coreyhaines31/seo-audit": {
       "repository": "coreyhaines31/marketingskills",
@@ -443,7 +511,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "coreyhaines31/copywriting": {
       "repository": "coreyhaines31/marketingskills",
@@ -455,7 +524,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "coreyhaines31/content-strategy": {
       "repository": "coreyhaines31/marketingskills",
@@ -467,7 +537,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/review-animations": {
       "repository": "emilkowalski/skills",
@@ -479,7 +550,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/apple-design": {
       "repository": "emilkowalski/skills",
@@ -491,7 +563,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/animate": {
       "repository": "emilkowalski/skills",
@@ -503,7 +576,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-27",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/emil-design-eng": {
       "repository": "emilkowalski/skills",
@@ -515,7 +589,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-27",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mengto/build-awwwards-quality-sites": {
       "repository": "MengTo/Skills",
@@ -529,7 +604,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27 用户明确选入本批，并在说明低星例外后确认开始创建。",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "jakubkrehel/interface-review": {
       "repository": "jakubkrehel/skills",
@@ -543,7 +619,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27 用户明确选入本批，并在说明低星例外后确认开始创建。",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "openai/figma-design-to-code": {
       "repository": "openai/plugins",
@@ -557,7 +634,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27: The owner selected the official design resources and explicitly asked to begin creating the batch.",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "openai/figma-use": {
       "repository": "openai/plugins",
@@ -571,7 +649,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27: The owner selected the official design resources and explicitly asked to begin creating the batch.",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "google-labs-code/design-md": {
       "repository": "google-labs-code/stitch-skills",
@@ -585,7 +664,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27: The owner selected the official design resources and explicitly asked to begin creating the batch.",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "shadcn-ui/shadcn": {
       "repository": "shadcn-ui/ui",
@@ -597,7 +677,864 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/shadcn-ui/ui",
       "checkedAt": "2026-11-27",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
+    },
+    "anthropics/internal-comms": {
+      "repository": "anthropics/skills",
+      "stars": 208911,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/anthropics/skills/blob/main/skills/internal-comms/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
+      "checkedAt": "2026-12-17T12:08:25.222621+00:00",
+      "status": "approved",
+      "catalogApproval": "existing-listing"
+    },
+    "supabase/supabase-postgres-best-practices": {
+      "repository": "supabase/agent-skills",
+      "stars": 3248,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/supabase/agent-skills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Official Supabase MIT-licensed `supabase/agent-skills` repository with matching `metadata.author: supabase`.",
+        "taskValue": "Turns SQL tuning, schema migrations, connection pooling, locking, and RLS policy checks into 8 Postgres categories across 6 impact levels.",
+        "maintenance": "Active repository pushed on 2026-12-13 (main branch, v1.1.1 metadata, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/supabase/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+            "setup": "Run `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` or `claude plugin marketplace add supabase/agent-skills` then `claude plugin install postgres-best-practices@supabase-agent-skills`.",
+            "dependencies": "Node.js (`npx` for Skills CLI) or Claude Code CLI, plus a target Postgres schema, query, or migration.",
+            "permissions": "Read access to SQL/migration files; read-only EXPLAIN diagnostics only against an approved test database.",
+            "input": "Slow SQL queries, EXPLAIN plans, schema migrations, or RLS policies to inspect.",
+            "invocation": "Trigger `supabase-postgres-best-practices` on a schema/query task and load relevant `references/*.md` rule files.",
+            "expectedOutput": "Concrete SQL/schema/RLS findings citing rule categories (`query-`, `conn-`, `security-`, etc.) and before/after SQL.",
+            "verification": "Confirm altered queries/policies with EXPLAIN plans and RLS visibility tests before deploying."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/supabase/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+            "setup": "Run `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` and install into Cursor.",
+            "dependencies": "Node.js (`npx` for Skills CLI), Cursor IDE, and a target Postgres schema, query, or migration.",
+            "permissions": "Workspace read access to SQL/migration files; read-only EXPLAIN against an approved test database.",
+            "input": "Slow SQL queries, EXPLAIN plans, schema migrations, or RLS policies to inspect.",
+            "invocation": "Ask Cursor Agent to inspect SQL or migrations using `supabase-postgres-best-practices` and its `references/*.md` files.",
+            "expectedOutput": "Category-tagged SQL/schema/RLS findings with incorrect vs. correct SQL examples.",
+            "verification": "Confirm altered queries/policies with EXPLAIN plans and RLS visibility tests before deploying."
+          },
+          {
+            "host": "github-copilot",
+            "documentationUrl": "https://github.com/supabase/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+            "setup": "Run `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` and target GitHub Copilot.",
+            "dependencies": "Node.js (`npx` for Skills CLI), GitHub Copilot agent support, and target SQL/migration files.",
+            "permissions": "Workspace read access to SQL/migration files; read-only EXPLAIN against an approved test database.",
+            "input": "Slow SQL queries, EXPLAIN plans, schema migrations, or RLS policies to inspect.",
+            "invocation": "Ask GitHub Copilot agent to apply `supabase-postgres-best-practices` and load relevant `references/*.md` guides.",
+            "expectedOutput": "Category-tagged SQL/schema/RLS review notes with incorrect vs. correct SQL comparisons.",
+            "verification": "Confirm altered queries/policies with EXPLAIN plans and RLS visibility tests before deploying."
+          }
+        ],
+        "searchDemand": "Addresses high developer demand for Postgres performance, indexing, and Supabase RLS guidance in coding agents (`databases` category).",
+        "reason": "Official MIT Skill with grounded local `references/*.md` rules and multi-agent install paths, directly strengthening the thin `databases` category."
+      }
+    },
+    "coreyhaines31/ai-seo": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 66852,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Well-established MIT repository `coreyhaines31/marketingskills` (66.8k+ stars, already approved publisher).",
+        "taskValue": "Guides repeatable AI search visibility audits, discovery vs. training bot checks (`check-ai-crawlers.mjs`), and extractable page fixes.",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, Skill v2.14.2, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill ai-seo -a claude-code` (or `/plugin marketplace add coreyhaines31/marketingskills` followed by `/plugin install marketing-skills`).",
+            "dependencies": "Node.js (`npx` and optional `node <skill-dir>/scripts/check-ai-crawlers.mjs`) plus authorized target URLs.",
+            "permissions": "Read-only inspection for site URL/robots checks and `.agents/product-marketing.md`; workspace file write access only when explicitly authoring `/pricing.md`, `/llms.txt`, or page updates.",
+            "input": "Priority URLs, buyer queries, and public pricing/docs content to evaluate for AI visibility.",
+            "invocation": "Invoke `/ai-seo` (or trigger on AEO/GEO citation tasks) and run `check-ai-crawlers.mjs --probe` on approved domains.",
+            "expectedOutput": "Prompt mention-rate log (`n=5`), bot-access audit separating search vs. training bots, and extractability recommendations.",
+            "verification": "Confirm crawler access headers and repeat prompt sampling after publishing factual/structural updates."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill ai-seo` or `codex plugin marketplace add coreyhaines31/marketingskills` and install `marketing-skills` via `/plugins`.",
+            "dependencies": "Codex CLI / Node.js (`npx` and optional `check-ai-crawlers.mjs`) plus authorized target URLs.",
+            "permissions": "Read-only inspection for site URL/robots checks and `.agents/product-marketing.md`; workspace file write access only when explicitly authoring `/pricing.md`, `/llms.txt`, or page updates.",
+            "input": "Priority URLs, buyer queries, and pricing/docs pages to evaluate for AI citations.",
+            "invocation": "Invoke `ai-seo` in Codex and run `check-ai-crawlers.mjs --probe` on approved domains.",
+            "expectedOutput": "Repeatable mention-rate sheet (`n=5`), crawler rule audit, and extractability edits.",
+            "verification": "Confirm crawler access headers and repeat prompt sampling after publishing updates."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill ai-seo` and install for Cursor.",
+            "dependencies": "Cursor IDE, Node.js (`npx` / `check-ai-crawlers.mjs`), and authorized target URLs.",
+            "permissions": "Read-only inspection for site URL/robots checks and `.agents/product-marketing.md`; workspace file write access only when explicitly authoring `/pricing.md`, `/llms.txt`, or page updates.",
+            "input": "Priority URLs, buyer queries, and public pricing/docs content.",
+            "invocation": "Trigger `ai-seo` in Cursor Agent and consult bundled `references/*.md` files.",
+            "expectedOutput": "Prompt mention-rate log (`n=5`), bot-access table, and structured page edits.",
+            "verification": "Confirm crawler rules and re-sample prompts after updates."
+          }
+        ],
+        "searchDemand": "Strong organic demand for AEO / GEO / AI search visibility optimization alongside traditional SEO (`seo` + `writing-marketing`).",
+        "reason": "MIT-licensed v2.14.2 flagship Skill in `coreyhaines31/marketingskills` strengthening both `seo` and `writing-marketing`."
+      }
+    },
+    "coreyhaines31/schema": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 66852,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Well-established MIT repository `coreyhaines31/marketingskills` (66.8k+ stars, already approved publisher).",
+        "taskValue": "Produces visible-content-matched JSON-LD (`@graph`) while screening out retired Google rich results (`FAQPage` May 2026, `HowTo` 2023, `SearchAction` 2024).",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, Skill v2.0.5, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill schema -a claude-code` (or `/plugin marketplace add coreyhaines31/marketingskills` followed by `/plugin install marketing-skills`).",
+            "dependencies": "Node.js (`npx` for Skills CLI) and page templates/URLs to inspect or update.",
+            "permissions": "Read access to HTML/SSR templates and `.agents/product-marketing.md`; manual review before template writes.",
+            "input": "Page type, visible entity data, and target search feature or consumer requirements.",
+            "invocation": "Trigger the `schema` Skill to evaluate Google eligibility and generate `@graph` JSON-LD using `references/schema-examples.md`.",
+            "expectedOutput": "Complete JSON-LD markup plus a verification checklist across Schema.org Validator and Rich Results Test.",
+            "verification": "Validate syntax on `validator.schema.org` and check supported Google features via Rich Results Test."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill schema` or `codex plugin marketplace add coreyhaines31/marketingskills` and install `marketing-skills` via `/plugins`.",
+            "dependencies": "Codex CLI / Node.js (`npx`) and page templates/URLs to inspect.",
+            "permissions": "Read access to templates and `.agents/product-marketing.md`; manual review before edits.",
+            "input": "Page type, visible entity data, and target consumers.",
+            "invocation": "Invoke `schema` in Codex and consult `references/schema-examples.md`.",
+            "expectedOutput": "Complete JSON-LD `@graph` markup and validation checklist.",
+            "verification": "Validate syntax on `validator.schema.org` and Google Rich Results Test."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill schema` and install for Cursor.",
+            "dependencies": "Cursor IDE, Node.js (`npx`), and page templates/URLs.",
+            "permissions": "Read access to templates and `.agents/product-marketing.md`; manual review before edits.",
+            "input": "Page type, visible entity data, and target search appearance.",
+            "invocation": "Trigger `schema` in Cursor Agent and follow Google feature-support screening rules.",
+            "expectedOutput": "Complete JSON-LD `@graph` snippet and verification checklist.",
+            "verification": "Validate on `validator.schema.org` and Rich Results Test."
+          }
+        ],
+        "searchDemand": "Consistent technical SEO search demand for JSON-LD `@graph` markup and rich-result eligibility (`seo` + `development`).",
+        "reason": "Current 2026 Google eligibility rules + concrete JSON-LD `@graph` workflow cleanly expand the thin `seo` category."
+      }
+    },
+    "coreyhaines31/programmatic-seo": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 66852,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Well-established MIT repository `coreyhaines31/marketingskills` (66.8k+ stars, already approved publisher).",
+        "taskValue": "Evaluates 12 programmatic SEO playbooks against data defensibility, subfolder architecture, and thin-content/cannibalization gates.",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, Skill v2.1.3, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill programmatic-seo -a claude-code` (or `/plugin marketplace add coreyhaines31/marketingskills` followed by `/plugin install marketing-skills`).",
+            "dependencies": "Node.js (`npx` for Skills CLI), candidate keyword pattern, and inventory of underlying datasets.",
+            "permissions": "Read access to `.agents/product-marketing.md`, sitemap/URL conventions, and dataset schemas.",
+            "input": "Target `[X] for [Y]` / comparison / integration page pattern, data sources, and planned page volume.",
+            "invocation": "Trigger `programmatic-seo` and consult `references/playbooks.md` plus `references/implementation-platforms.md`.",
+            "expectedOutput": "Strategy plan, subfolder URL structure, conditional page template outline, and pre-/post-launch quality checklist.",
+            "verification": "Audit sample URLs for unique per-page data, XML sitemap inclusion, zero orphan spokes, and `noindex` thin guards."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill programmatic-seo` or `codex plugin marketplace add coreyhaines31/marketingskills` and install `marketing-skills` via `/plugins`.",
+            "dependencies": "Codex CLI / Node.js (`npx`), candidate keyword pattern, and dataset inventory.",
+            "permissions": "Read access to `.agents/product-marketing.md`, sitemap/URL layout, and dataset schemas.",
+            "input": "Programmatic page pattern, data sources, and planned scale.",
+            "invocation": "Invoke `programmatic-seo` in Codex and consult `references/playbooks.md`.",
+            "expectedOutput": "Strategy document, subfolder routing, conditional template spec, and quality checklist.",
+            "verification": "Audit sample URLs for unique value, XML sitemaps, zero orphan spokes, and `noindex` rules."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill programmatic-seo` and install for Cursor.",
+            "dependencies": "Cursor IDE, Node.js (`npx`), keyword pattern, and dataset inventory.",
+            "permissions": "Read access to `.agents/product-marketing.md`, sitemap/URL layout, and dataset schemas.",
+            "input": "Programmatic page pattern, data sources, and planned page volume.",
+            "invocation": "Trigger `programmatic-seo` in Cursor Agent and consult bundled `references/*.md` files.",
+            "expectedOutput": "Strategy plan, subfolder URLs, conditional blocks, and pre-launch checklist.",
+            "verification": "Audit sample pages for unique value, XML sitemaps, and `noindex` rules."
+          }
+        ],
+        "searchDemand": "High builder search interest in designing scalable comparison, directory, and integration page sets without thin-content penalties.",
+        "reason": "MIT-licensed Skill pairing directly with `seo-audit`, `ai-seo`, and `schema` to deepen `seo` and `writing-marketing`."
+      }
+    },
+    "trailofbits/differential-review": {
+      "repository": "trailofbits/skills",
+      "stars": 8998,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/trailofbits/skills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Official Trail of Bits `trailofbits/skills` repository under CC-BY-SA-4.0 (already approved organization publisher).",
+        "taskValue": "Structured eight-stage (Pre-Analysis + Phases 0–6) security diff audit scaling strategy (`DEEP`/`FOCUSED`/`SURGICAL`) to codebase size, checking git blame history, caller blast radius, test gaps, and Phase 5/6 modeling and reporting.",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, 8.9k+ stars, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/trailofbits/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+            "setup": "Run `/plugin marketplace add trailofbits/skills` in Claude Code then install `differential-review` via `/plugin menu`.",
+            "dependencies": "Claude Code CLI with git history access plus Read, Write, Grep, Glob, and Bash permissions.",
+            "permissions": "Read-only inspection of PR diffs and git blame, plus Write permission for the output Markdown audit report.",
+            "input": "A PR, commit range, or diff with an existing codebase baseline (not greenfield or docs-only diffs).",
+            "invocation": "Trigger `differential-review` on a PR/commit diff and dispatch `differential-review:adversarial-modeler` on HIGH-risk changes.",
+            "expectedOutput": "Line-and-commit-cited `DIFFERENTIAL_REVIEW_REPORT.md` covering risk tier, blast radius, test coverage, and exploit scenarios.",
+            "verification": "Confirm all changed files were triaged, git blame ran on removed checks, and every finding cites commit/line evidence."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/trailofbits/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+            "setup": "Run `codex plugin marketplace add trailofbits/skills` and `codex plugin add differential-review@trailofbits`.",
+            "dependencies": "Codex CLI with git history access plus Read, Write, Grep, Glob, and Bash permissions.",
+            "permissions": "Read-only inspection of PR diffs and git blame, plus Write permission for the Markdown audit report.",
+            "input": "A PR, commit range, or diff with an existing baseline.",
+            "invocation": "Trigger `differential-review` on a PR/commit diff and follow the eight-stage (Pre-Analysis + Phases 0–6) risk-first audit through Phase 6: Report.",
+            "expectedOutput": "Line-and-commit-cited Markdown audit report (`DIFFERENTIAL_REVIEW_REPORT.md`).",
+            "verification": "Confirm all changed files were triaged, git blame ran on removed checks, and findings cite exact commits and lines."
+          }
+        ],
+        "searchDemand": "Strong engineering demand for AI-assisted PR security auditing from an established security firm (`security-review` category).",
+        "reason": "Native Claude Code + Codex marketplace Skill directly thickening the thin `security-review` category."
+      }
+    },
+    "vercel-labs/find-skills": {
+      "repository": "vercel-labs/skills",
+      "stars": 44022,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/skills publishes the matching find-skills manifest. MIT per upstream README and LICENSE.",
+        "taskValue": "Find Agent Skills for a specific task by searching the ecosystem and comparing a shortlist of relevant options.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-17T05:11:03Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/skills --skill find-skills -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a task and optional GitHub owner.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a task and optional GitHub owner",
+            "invocation": "Ask claude-code to use find-skills with a task and optional GitHub owner.",
+            "expectedOutput": "a shortlist with source links and install commands",
+            "verification": "Check each manifest against the requested task. Ask before installation."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/skills --skill find-skills -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a task and optional GitHub owner.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a task and optional GitHub owner",
+            "invocation": "Ask codex to use find-skills with a task and optional GitHub owner.",
+            "expectedOutput": "a shortlist with source links and install commands",
+            "verification": "Check each manifest against the requested task. Ask before installation."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/skills/blob/main/skills/find-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/skills --skill find-skills -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a task and optional GitHub owner.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a task and optional GitHub owner",
+            "invocation": "Ask cursor to use find-skills with a task and optional GitHub owner.",
+            "expectedOutput": "a shortlist with source links and install commands",
+            "verification": "Check each manifest against the requested task. Ask before installation."
+          }
+        ],
+        "searchDemand": "Query intent: find-skills for a task and optional GitHub owner. Volume unknown.",
+        "reason": "Use this guide for a shortlist with source links and install commands. Check each manifest against the requested task. Ask before installation."
+      }
+    },
+    "vercel-labs/vercel-react-best-practices": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-react-best-practices manifest. MIT per upstream README.",
+        "taskValue": "Review React and Next.js code against prioritized rules for data fetching, bundle size, rendering, and runtime performance.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a slow React route and baseline timings.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a slow React route and baseline timings",
+            "invocation": "Ask claude-code to use vercel-react-best-practices with a slow React route and baseline timings.",
+            "expectedOutput": "prioritized findings on waterfalls, bundles and rendering",
+            "verification": "Compare network traces and render timings before and after a focused change."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a slow React route and baseline timings.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a slow React route and baseline timings",
+            "invocation": "Ask codex to use vercel-react-best-practices with a slow React route and baseline timings.",
+            "expectedOutput": "prioritized findings on waterfalls, bundles and rendering",
+            "verification": "Compare network traces and render timings before and after a focused change."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-best-practices/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-best-practices -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a slow React route and baseline timings.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a slow React route and baseline timings",
+            "invocation": "Ask cursor to use vercel-react-best-practices with a slow React route and baseline timings.",
+            "expectedOutput": "prioritized findings on waterfalls, bundles and rendering",
+            "verification": "Compare network traces and render timings before and after a focused change."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-react-best-practices for a slow React route and baseline timings. Volume unknown.",
+        "reason": "Use this guide for prioritized findings on waterfalls, bundles and rendering. Compare network traces and render timings before and after a focused change."
+      }
+    },
+    "vercel-labs/vercel-composition-patterns": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-composition-patterns manifest. MIT per upstream README.",
+        "taskValue": "Design clearer React component APIs using compound components, composition, and provider-managed state instead of growing prop combinations.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a component with conflicting boolean props.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a component with conflicting boolean props",
+            "invocation": "Ask claude-code to use vercel-composition-patterns with a component with conflicting boolean props.",
+            "expectedOutput": "a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks",
+            "verification": "Check that existing variants still work at the call sites."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a component with conflicting boolean props.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a component with conflicting boolean props",
+            "invocation": "Ask codex to use vercel-composition-patterns with a component with conflicting boolean props.",
+            "expectedOutput": "a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks",
+            "verification": "Check that existing variants still work at the call sites."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/composition-patterns/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-composition-patterns -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a component with conflicting boolean props.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a component with conflicting boolean props",
+            "invocation": "Ask cursor to use vercel-composition-patterns with a component with conflicting boolean props.",
+            "expectedOutput": "a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks",
+            "verification": "Check that existing variants still work at the call sites."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-composition-patterns for a component with conflicting boolean props. Volume unknown.",
+        "reason": "Use this guide for a proposed API using compound parts, explicit variants or a shared-state provider as appropriate, with migration examples and behavior checks. Check that existing variants still work at the call sites."
+      }
+    },
+    "vercel-labs/vercel-react-native-skills": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-react-native-skills manifest. MIT per upstream README.",
+        "taskValue": "Apply React Native guidance for mobile lists, gestures, images, and safe areas when building or reviewing native interfaces.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a React Native list and device profile.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a React Native list and device profile",
+            "invocation": "Ask claude-code to use vercel-react-native-skills with a React Native list and device profile.",
+            "expectedOutput": "a list virtualization and gesture review",
+            "verification": "Replay scrolling and gestures on the target device."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a React Native list and device profile.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a React Native list and device profile",
+            "invocation": "Ask codex to use vercel-react-native-skills with a React Native list and device profile.",
+            "expectedOutput": "a list virtualization and gesture review",
+            "verification": "Replay scrolling and gestures on the target device."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-native-skills/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-native-skills -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a React Native list and device profile.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "a React Native list and device profile",
+            "invocation": "Ask cursor to use vercel-react-native-skills with a React Native list and device profile.",
+            "expectedOutput": "a list virtualization and gesture review",
+            "verification": "Replay scrolling and gestures on the target device."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-react-native-skills for a React Native list and device profile. Volume unknown.",
+        "reason": "Use this guide for a list virtualization and gesture review. Replay scrolling and gestures on the target device."
+      }
+    },
+    "vercel-labs/vercel-react-view-transitions": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-react-view-transitions manifest. MIT per upstream README.",
+        "taskValue": "Choose React view-transition patterns that connect animation to navigation, shared elements, and meaningful changes in interface state.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and React and framework versions plus a list-to-detail route.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "React and framework versions plus a list-to-detail route",
+            "invocation": "Ask claude-code to use vercel-react-view-transitions with React and framework versions plus a list-to-detail route.",
+            "expectedOutput": "a shared element transition plan with fallback behavior",
+            "verification": "Check navigation direction, reduced motion and background refresh behavior."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and React and framework versions plus a list-to-detail route.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "React and framework versions plus a list-to-detail route",
+            "invocation": "Ask codex to use vercel-react-view-transitions with React and framework versions plus a list-to-detail route.",
+            "expectedOutput": "a shared element transition plan with fallback behavior",
+            "verification": "Check navigation direction, reduced motion and background refresh behavior."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/react-view-transitions/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-react-view-transitions -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and React and framework versions plus a list-to-detail route.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "React and framework versions plus a list-to-detail route",
+            "invocation": "Ask cursor to use vercel-react-view-transitions with React and framework versions plus a list-to-detail route.",
+            "expectedOutput": "a shared element transition plan with fallback behavior",
+            "verification": "Check navigation direction, reduced motion and background refresh behavior."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-react-view-transitions for React and framework versions plus a list-to-detail route. Volume unknown.",
+        "reason": "Use this guide for a shared element transition plan with fallback behavior. Check navigation direction, reduced motion and background refresh behavior."
+      }
+    },
+    "vercel-labs/web-design-guidelines": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching web-design-guidelines manifest. MIT per upstream README.",
+        "taskValue": "Review interface files against bundled web design guidelines and return focused findings tied to the relevant code.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code, bundled references/command.md snapshot.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "UI file paths or a matching pattern",
+            "invocation": "Ask claude-code to use web-design-guidelines on the specified files.",
+            "expectedOutput": "file and line references for interface violations",
+            "verification": "Match each location to a bundled rule."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex, bundled references/command.md snapshot.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "UI file paths or a matching pattern",
+            "invocation": "Ask codex to use web-design-guidelines on the specified files.",
+            "expectedOutput": "file and line references for interface violations",
+            "verification": "Match each location to a bundled rule."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/web-design-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill web-design-guidelines -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor, bundled references/command.md snapshot.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "UI file paths or a matching pattern",
+            "invocation": "Ask cursor to use web-design-guidelines on the specified files.",
+            "expectedOutput": "file and line references for interface violations",
+            "verification": "Match each location to a bundled rule."
+          }
+        ],
+        "searchDemand": "Query intent: web-design-guidelines for UI file paths and the bundled references/command.md snapshot. Volume unknown.",
+        "reason": "Use this guide for file and line references for interface violations. Match each location to a bundled rule."
+      }
+    },
+    "vercel-labs/writing-guidelines": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching writing-guidelines manifest. MIT per upstream README.",
+        "taskValue": "Check documentation and interface copy against current writing guidelines, with concise findings linked to files and lines.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill writing-guidelines -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and documentation paths and access to the live writing rules.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "documentation paths and access to the live writing rules",
+            "invocation": "Ask claude-code to use writing-guidelines with documentation paths and access to the live writing rules.",
+            "expectedOutput": "line-specific editorial findings",
+            "verification": "Verify the rule and original sentence at each line."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill writing-guidelines -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and documentation paths and access to the live writing rules.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "documentation paths and access to the live writing rules",
+            "invocation": "Ask codex to use writing-guidelines with documentation paths and access to the live writing rules.",
+            "expectedOutput": "line-specific editorial findings",
+            "verification": "Verify the rule and original sentence at each line."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/writing-guidelines/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill writing-guidelines -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and documentation paths and access to the live writing rules.",
+            "permissions": "Read only the named inputs. Ask before edits or external actions.",
+            "input": "documentation paths and access to the live writing rules",
+            "invocation": "Ask cursor to use writing-guidelines with documentation paths and access to the live writing rules.",
+            "expectedOutput": "line-specific editorial findings",
+            "verification": "Verify the rule and original sentence at each line."
+          }
+        ],
+        "searchDemand": "Query intent: writing-guidelines for documentation paths and access to the live writing rules. Volume unknown.",
+        "reason": "Use this guide for line-specific editorial findings. Verify the rule and original sentence at each line."
+      }
+    },
+    "vercel-labs/deploy-to-vercel": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching deploy-to-vercel manifest. MIT per upstream README.",
+        "taskValue": "Prepare a Vercel deployment by checking project linkage, CLI access, and team context before choosing an authorized deployment route.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a deployable project with optional Git remote and team access where applicable.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployable project with optional Git remote and team access where applicable",
+            "invocation": "Ask claude-code to use deploy-to-vercel with a deployable project with optional Git remote and team access where applicable.",
+            "expectedOutput": "a preview deployment route and its authorization requirements",
+            "verification": "Confirm the branch and environment before any push. Return the preview URL without fetching it."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a deployable project with optional Git remote and team access where applicable.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployable project with optional Git remote and team access where applicable",
+            "invocation": "Ask codex to use deploy-to-vercel with a deployable project with optional Git remote and team access where applicable.",
+            "expectedOutput": "a preview deployment route and its authorization requirements",
+            "verification": "Confirm the branch and environment before any push. Return the preview URL without fetching it."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/deploy-to-vercel/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill deploy-to-vercel -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a deployable project with optional Git remote and team access where applicable.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployable project with optional Git remote and team access where applicable",
+            "invocation": "Ask cursor to use deploy-to-vercel with a deployable project with optional Git remote and team access where applicable.",
+            "expectedOutput": "a preview deployment route and its authorization requirements",
+            "verification": "Confirm the branch and environment before any push. Return the preview URL without fetching it."
+          }
+        ],
+        "searchDemand": "Query intent: deploy-to-vercel for a deployable project with optional Git remote and team access where applicable. Volume unknown.",
+        "reason": "Use this guide for a preview deployment route and its authorization requirements. Confirm the branch and environment before any push. Return the preview URL without fetching it."
+      }
+    },
+    "vercel-labs/vercel-cli-with-tokens": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-cli-with-tokens manifest. MIT per upstream README.",
+        "taskValue": "Use Vercel CLI token workflows with explicit project context and careful handling of credentials and organization identifiers.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and an approved token source and target project and team identifiers. Requires Vercel CLI.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "an approved token source and target project and team identifiers",
+            "invocation": "Ask claude-code to use vercel-cli-with-tokens with an approved token source and target project and team identifiers.",
+            "expectedOutput": "a scoped Vercel CLI operation plan without credential values",
+            "verification": "Check the organization and project IDs and redact credentials from all output."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and an approved token source and target project and team identifiers. Requires Vercel CLI.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "an approved token source and target project and team identifiers",
+            "invocation": "Ask codex to use vercel-cli-with-tokens with an approved token source and target project and team identifiers.",
+            "expectedOutput": "a scoped Vercel CLI operation plan without credential values",
+            "verification": "Check the organization and project IDs and redact credentials from all output."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-cli-with-tokens/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-cli-with-tokens -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and an approved token source and target project and team identifiers. Requires Vercel CLI.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "an approved token source and target project and team identifiers",
+            "invocation": "Ask cursor to use vercel-cli-with-tokens with an approved token source and target project and team identifiers.",
+            "expectedOutput": "a scoped Vercel CLI operation plan without credential values",
+            "verification": "Check the organization and project IDs and redact credentials from all output."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-cli-with-tokens for an approved token source and target project and team identifiers. Volume unknown.",
+        "reason": "Use this guide for a scoped Vercel CLI operation plan without credential values. Check the organization and project IDs and redact credentials from all output."
+      }
+    },
+    "vercel-labs/vercel-optimize": {
+      "repository": "vercel-labs/agent-skills",
+      "stars": 36038,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/vercel-labs/agent-skills",
+      "checkedAt": "2026-12-18",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "vercel-labs/agent-skills publishes the matching vercel-optimize manifest. MIT per upstream README.",
+        "taskValue": "Investigate Vercel performance using observability signals, scoped checks, and prioritized recommendations grounded in available project data.",
+        "maintenance": "Public, non-archived main branch. Repository last pushed 2026-12-11T12:34:38Z.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-optimize -a claude-code",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), claude-code and a deployed project with authorized Vercel metrics and configuration. Vercel CLI v53+, login, linked directory and Observability Plus for route-level recommendations.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployed project with authorized Vercel metrics and configuration",
+            "invocation": "Ask claude-code to use vercel-optimize with a deployed project with authorized Vercel metrics and configuration.",
+            "expectedOutput": "a ranked cost and performance report linked to signals.json",
+            "verification": "Trace each proposed change to a gated signal and a verified file or setting."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-optimize -a codex",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), codex and a deployed project with authorized Vercel metrics and configuration. Vercel CLI v53+, login, linked directory and Observability Plus for route-level recommendations.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployed project with authorized Vercel metrics and configuration",
+            "invocation": "Ask codex to use vercel-optimize with a deployed project with authorized Vercel metrics and configuration.",
+            "expectedOutput": "a ranked cost and performance report linked to signals.json",
+            "verification": "Trace each proposed change to a gated signal and a verified file or setting."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/vercel-labs/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/vercel-labs/agent-skills/blob/main/skills/vercel-optimize/SKILL.md",
+            "setup": "npx skills add vercel-labs/agent-skills --skill vercel-optimize -a cursor",
+            "dependencies": "Skills CLI via Node.js >=22.20 and npx (https://github.com/vercel-labs/skills/blob/main/README.md), cursor and a deployed project with authorized Vercel metrics and configuration. Vercel CLI v53+, login, linked directory and Observability Plus for route-level recommendations.",
+            "permissions": "Use authorized Vercel access only. Never print secrets. Obtain approval before pushes, deployments or configuration changes.",
+            "input": "a deployed project with authorized Vercel metrics and configuration",
+            "invocation": "Ask cursor to use vercel-optimize with a deployed project with authorized Vercel metrics and configuration.",
+            "expectedOutput": "a ranked cost and performance report linked to signals.json",
+            "verification": "Trace each proposed change to a gated signal and a verified file or setting."
+          }
+        ],
+        "searchDemand": "Query intent: vercel-optimize for a deployed project with authorized Vercel metrics and configuration. Volume unknown.",
+        "reason": "Use this guide for a ranked cost and performance report linked to signals.json. Trace each proposed change to a gated signal and a verified file or setting."
+      }
     }
   }
 }

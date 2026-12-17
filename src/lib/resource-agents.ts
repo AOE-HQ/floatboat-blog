@@ -15,3 +15,18 @@ export type ResourceAgentId = typeof RESOURCE_AGENTS[number]["id"];
 
 export type NativeAgentId = Exclude<ResourceAgentId, "floatboat">;
 export const NATIVE_AGENT_IDS = RESOURCE_AGENTS.filter((agent) => agent.id !== "floatboat").map((agent) => agent.id) as [NativeAgentId, ...NativeAgentId[]];
+
+/** True only when the selected host is explicitly listed and has required native instructions. */
+export function isVerifiedAgentSetup(
+  installation: {
+    supportedAgents?: readonly NativeAgentId[];
+    commands?: Partial<Record<NativeAgentId, string>>;
+  } | undefined,
+  agentId: NativeAgentId,
+): boolean {
+  const supported = installation?.supportedAgents;
+  if (!supported || !supported.includes(agentId)) return false;
+  if (agentId === "codex-app" && !installation.commands?.["codex-app"]) return false;
+  if (installation.commands && !installation.commands[agentId]) return false;
+  return true;
+}

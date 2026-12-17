@@ -3,7 +3,7 @@ import mergedSkills from "@/data/skills/merged-skills.json";
 import { FEATURED_SKILLS, skillPath, type SkillLocale } from "@/lib/skills/featured-skills";
 import { PUBLISHER_HANDLES, getPublisherDirectory } from "@/lib/skills/publisher-directories";
 import { getProjectForSource, projectPath } from "@/lib/projects/project-pages";
-import { getPublisherProfile, isOrganizationProfilePublisher, publisherProfilePath, PUBLISHER_PROFILE_HANDLES } from "@/lib/skills/publisher-profiles";
+import { getPublisherProfile, isOrganizationProfilePublisher, publisherProfilePath, PUBLISHER_PROFILE_HANDLES, validatePublisherWorks } from "@/lib/skills/publisher-profiles";
 import { isMarketplaceRepository } from "./marketplace-repository-review";
 
 import { getResourceTaxonomy, getResourceGuide, projectResourceId, resourceCategoryPath, RESOURCE_CATEGORY_SLUGS } from "./resource-taxonomy";
@@ -163,7 +163,9 @@ export function getStoreCatalog(locale: SkillLocale) {
     && isMarketplaceRepository(entry.sourceUrl, entry.entryType, entry.id)
   ));
   const projectTargets = new Set(entries.filter((entry) => entry.entryType === "project").map((entry) => entry.href));
-  return entries.filter((entry) => entry.entryType === "project" || !projectTargets.has(entry.href));
+  const listed = entries.filter((entry) => entry.entryType === "project" || !projectTargets.has(entry.href));
+  validatePublisherWorks(new Set(listed.map((entry) => entry.authorHandle)));
+  return listed;
 }
 
 /** Approved profiles with no current work in the public catalog. */

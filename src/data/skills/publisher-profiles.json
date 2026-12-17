@@ -89,8 +89,8 @@
           "answer": "Use the official Vercel Labs website for project stages and the vercel-labs GitHub organization for repositories. Follow each project’s README for installation, dependencies, and contribution guidance; this page is a selected introduction rather than a complete mirror."
         }
       ],
-      "ctaTitle": "Find an Earlier Vercel Labs Guide",
-      "ctaDescription": "Browse the retained guides and check their original sources before following older deployment or browser instructions.",
+      "ctaTitle": "Choose a Vercel Labs Skill",
+      "ctaDescription": "Compare React performance, interface review and deployment guides, then check the source and setup for your chosen Skill.",
       "overview": {
         "title": "About Vercel Labs",
         "paragraphs": [
@@ -104,8 +104,8 @@
       "relatedDescription": "Discover other teams and creators publishing developer tools, open-source projects, and Agent Skills. Explore their areas of focus, representative work, and technical approaches to find resources suited to your next task.",
       "faqTitle": "Vercel Labs FAQ",
       "ctaPrimary": {
-        "label": "Browse the reference guides",
-        "href": "/skills-marketplace/vercel-labs#publisher-references-title"
+        "label": "Browse Vercel Labs Skills",
+        "href": "/skills-marketplace/vercel-labs#publisher-skills-title"
       }
     },
     "zh": {
@@ -144,8 +144,8 @@
           "answer": "官网适合查看项目阶段，vercel-labs GitHub 组织适合查找仓库。安装、依赖和贡献方式以各项目 README 为准；这里是精选介绍，不是完整项目镜像。"
         }
       ],
-      "ctaTitle": "查找 Vercel Labs 的参考指南",
-      "ctaDescription": "从保留的指南里查找部署、前端和浏览器主题，并到原始来源核对当前版本。",
+      "ctaTitle": "选择 Vercel Labs 的 Skill",
+      "ctaDescription": "比较 React 性能、界面审查和部署指南，再核对所选 Skill 的来源与安装条件。",
       "overview": {
         "title": "关于 Vercel Labs",
         "paragraphs": [
@@ -159,8 +159,8 @@
       "relatedDescription": "发现更多开发者工具、开源项目与 Agent Skills 的发布者，了解不同团队和创作者的关注领域、代表作品与技术方向，从具体任务出发，继续探索适合自己的工具和实践方法。",
       "faqTitle": "Vercel Labs 常见问题",
       "ctaPrimary": {
-        "label": "查看参考指南",
-        "href": "/zh/skills-marketplace/vercel-labs#publisher-references-title"
+        "label": "查看 Vercel Labs 的 Skills",
+        "href": "/zh/skills-marketplace/vercel-labs#publisher-skills-title"
       }
     },
     "links": [

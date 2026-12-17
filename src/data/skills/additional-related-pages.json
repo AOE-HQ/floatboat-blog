@@ -74,7 +74,7 @@
     ],
     "mattpocock/handoff": [
       "mattpocock/grill-me",
-      "vercel-labs/writing-guidelines",
+      "anthropics/internal-comms",
       "anthropics/docx",
       "othmanadi/planning-with-files"
     ],
@@ -245,6 +245,42 @@
       "vercel-labs/web-design-guidelines",
       "pbakaus/impeccable",
       "vercel-labs/vercel-composition-patterns"
+    ],
+    "anthropics/internal-comms": [
+      "anthropics/docx",
+      "mattpocock/handoff",
+      "anthropics/pptx",
+      "coreyhaines31/copywriting"
+    ],
+    "supabase/supabase-postgres-best-practices": [
+      "cloudflare/security-audit",
+      "mattpocock/improve-codebase-architecture",
+      "mattpocock/diagnosing-bugs",
+      "mattpocock/code-review"
+    ],
+    "coreyhaines31/ai-seo": [
+      "coreyhaines31/seo-audit",
+      "coreyhaines31/schema",
+      "coreyhaines31/programmatic-seo",
+      "coreyhaines31/content-strategy"
+    ],
+    "coreyhaines31/schema": [
+      "coreyhaines31/seo-audit",
+      "coreyhaines31/ai-seo",
+      "coreyhaines31/programmatic-seo",
+      "anthropics/webapp-testing"
+    ],
+    "coreyhaines31/programmatic-seo": [
+      "coreyhaines31/seo-audit",
+      "coreyhaines31/ai-seo",
+      "coreyhaines31/schema",
+      "coreyhaines31/content-strategy"
+    ],
+    "trailofbits/differential-review": [
+      "cloudflare/security-audit",
+      "mattpocock/code-review",
+      "mattpocock/tdd",
+      "obra/systematic-debugging"
     ]
   },
   "publishers": {
