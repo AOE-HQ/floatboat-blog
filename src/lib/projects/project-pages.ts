@@ -1,3 +1,4 @@
+import { githubRepositoryUrl } from "@/lib/skills/github-repository";
 import { howToSchema } from "@/lib/marketing/how-to";
 import { useCasesSchema } from "@/lib/marketing/use-cases";
 import { z } from "zod";
@@ -32,7 +33,7 @@ const projectSchema = z.object({
   slug,
   name: text,
   logo: text.optional(),
-  repository: externalUrl,
+  repository: githubRepositoryUrl,
   website: externalUrl,
   documentation: externalUrl,
   license: text,

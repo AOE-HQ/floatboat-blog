@@ -4,8 +4,18 @@ import { getCatalogInventory, getStoreCatalog, getCategoryResources, SKILL_CATEG
 import { getResourceLabels, projectResourceId, RESOURCE_TAXONOMY_IDS } from "../src/lib/skills/resource-taxonomy";
 import { buildCombinedSitemapXml } from "../src/lib/sitemap";
 
+import { githubRepositoryUrl } from "../src/lib/skills/github-repository";
 import repositoryData from "../src/data/skills/marketplace-repository-review.json";
 import { isMarketplaceRepository } from "../src/lib/skills/marketplace-repository-review";
+
+// A matching repository path on another host is not proof of provenance.
+for (const host of ["gitlab.com", "skills.sh", "github.com.example.org"]) {
+  const source = `https://${host}/openai/codex`;
+  assert(!githubRepositoryUrl.safeParse(source).success);
+  assert(!isMarketplaceRepository(source, "project"));
+}
+assert(githubRepositoryUrl.safeParse("https://github.com/openai/codex").success);
+assert(!githubRepositoryUrl.safeParse("https://github.com/openai").success);
 
 // Popularity alone never qualifies a project. Keep project and Skill reviews separate.
 for (const [repo, review] of Object.entries(repositoryData.repositories)) {
