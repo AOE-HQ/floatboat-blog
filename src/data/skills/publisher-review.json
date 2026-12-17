@@ -1,10 +1,24 @@
 {
   "policy": {
-    "minimumRepresentativeRepositoryStars": 1000,
     "requireVerifiedOwnership": true,
     "excludeUnsubstantiatedRedistributors": true,
     "requireNotArchived": true,
-    "note": "本轮审核底线；按代表仓库判断提供者，不宣称旗下每个项目都达到门槛。Skill安装量不作为作者影响力证明。未知stars不得写为0。"
+    "note": "普通发布者须有公开收录的作品。获批的官方组织可独立建页。Stars 仅作参考，历史审核理由按原核对时间保留。",
+    "legacyReferences": [
+      "open.feishu.cn",
+      "remotion-dev",
+      "trailofbits",
+      "github",
+      "googleworkspace",
+      "moonshotai",
+      "zai-org",
+      "milind-soni",
+      "nvidia",
+      "storytold",
+      "opencut-app",
+      "mksglu",
+      "othmanadi"
+    ]
   },
   "publishers": {
     "vercel-labs": {

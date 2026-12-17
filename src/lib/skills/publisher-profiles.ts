@@ -55,7 +55,7 @@ export const PUBLISHER_PROFILE_HANDLES = Object.keys(PUBLISHER_PROFILES).filter(
     }
     return true;
   }
-  if (!entry.representativeRepository || entry.stars === null || entry.stars < review.policy.minimumRepresentativeRepositoryStars || entry.fork !== false || entry.archived !== false) {
+  if (!entry.representativeRepository || entry.fork !== false || entry.archived !== false) {
     throw new Error(`Publisher ${handle} does not meet the recorded inclusion policy`);
   }
   return true;
@@ -64,6 +64,16 @@ export const PUBLISHER_PROFILE_HANDLES = Object.keys(PUBLISHER_PROFILES).filter(
 /** Identity-page approval does not admit any Skills or projects into the resource catalog. */
 export function isOrganizationProfilePublisher(handle: string) {
   return PUBLISHER_PROFILE_HANDLES.includes(handle) && reviews[handle]?.approvalScope === "organization-profile";
+}
+
+// Check after resource review and canonical deduplication so a first work can ship with its publisher.
+const legacyReferences = new Set(review.policy.legacyReferences);
+export function validatePublisherWorks(active: ReadonlySet<string>) {
+  for (const handle of PUBLISHER_PROFILE_HANDLES) {
+    if (!active.has(handle) && !isOrganizationProfilePublisher(handle) && !legacyReferences.has(handle)) {
+      throw new Error(`Publisher ${handle} needs a public Skill or Project before publication`);
+    }
+  }
 }
 
 export function isPublisherApproved(handle: string) {

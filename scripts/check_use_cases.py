@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compare detailed Use Cases in a build with their owning content records."""
 import json
+import subprocess
 from collections import Counter
 from html.parser import HTMLParser
 from pathlib import Path
@@ -20,10 +21,8 @@ def localize(section, locale):
 
 def expected_sections():
     sections = {}
-    reviews = read(ROOT / 'skills/publisher-review.json')
-    def approved(author):
-        entry = reviews['publishers'].get(author, {})
-        return entry.get('status') == 'approved' and entry.get('stars', 0) >= reviews['policy']['minimumRepresentativeRepositoryStars'] and entry.get('fork') is False and entry.get('archived') is False
+    source = 'console.log(JSON.stringify(require("./src/lib/skills/publisher-profiles.ts").PUBLISHER_PROFILE_HANDLES))'
+    publishers = set(json.loads(subprocess.check_output(['node', '--import', 'tsx', '-e', source], text=True)))
     for locale, prefix in [('en', ''), ('zh', '/zh')]:
         for path in (ROOT / 'landing' / locale).glob('*.json'):
             data = read(path)
@@ -36,12 +35,12 @@ def expected_sections():
         for filename in ['featured-skills.json', 'vercel-labs-skills.json', 'anthropic-design-skills.json', 'engineering-skills.json', 'video-office-skills.json']:
             for data in read(ROOT / 'skills' / filename):
                 assert 'scenarios' not in data and 'useCases' not in data['sectionTitles'], filename
-                if approved(data['authorHandle']):
+                if data['authorHandle'] in publishers:
                     sections[f'{prefix}/skills-marketplace/{data["authorHandle"]}/{data["slug"]}'] = localize(data['useCases'], locale)
         for data in read(ROOT / 'projects/agent-projects.json'):
             copy = data[locale]
             assert not {'scenarios', 'scenariosTitle', 'scenariosIntro'} & copy.keys(), data['slug']
-            if approved(data['author']):
+            if data['author'] in publishers:
                 sections[f'{prefix}/skills-marketplace/{data["author"]}/{data["slug"]}'] = copy['useCases']
     for route, section in sections.items():
         assert set(section) == {'title', 'description', 'items'}, route
