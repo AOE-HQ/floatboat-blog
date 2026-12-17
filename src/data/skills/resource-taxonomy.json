@@ -1568,7 +1568,8 @@
     },
     "project:github.com/nvidia/auto-ontology": {
       "categories": [
-        "development"
+        "development",
+        "databases"
       ],
       "tags": [
         "databases",

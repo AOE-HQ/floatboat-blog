@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-11-05",
+  "checkedAt": "2026-12-17",
   "repositories": {
     "anomalyco/opencode": {
       "stars": 224685,
@@ -112,10 +112,40 @@
       }
     },
     "deepseek-ai/dsh-superagent-prototype": {
-      "stars": 19109,
+      "stars": 25584,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Official DeepSeek research prototype at deepseek-ai/dsh-superagent-prototype under MIT license (explicitly non-production).",
+        "maintenance": "Published by deepseek-ai (main branch, non-fork, non-archived, 25k+ stars).",
+        "taskValue": "Demonstrates policy-gated GitHub/Feishu task routing, ticket mandates, observe-vs-auto mode, and draft PR delivery on DeepSeek Harness.",
+        "executionPath": [
+          {
+            "host": "deepseek-harness",
+            "documentationUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/SETUP.md",
+            "sourceUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/README.md",
+            "setup": "Ask a DeepSeek Harness agent to follow `SETUP.md` (or follow manual `docs/006-deployment.md`) targeting one github.com repo.",
+            "dependencies": "Compatible DeepSeek Harness environment, configured model provider, and a dedicated GitHub user with write access.",
+            "permissions": "Dedicated OS user account recommended (no built-in OS sandbox) and GitHub repo write permissions.",
+            "input": "An authorized GitHub issue/comment or optional Feishu request targeting the configured repository.",
+            "invocation": "Run under DeepSeek Harness starting in default `observe` mode to log inferred-task decisions before `auto` acceptance.",
+            "expectedOutput": "Ticket mandate, isolated task directory/session execution, and reply or draft PR in the originating thread.",
+            "verification": "Run `pnpm check` for typecheck/tests/build and inspect observe-mode logs in the web panel."
+          }
+        ],
+        "searchDemand": "Significant developer curiosity (25.5k+ stars) around DeepSeek's autonomous repository superagent architecture.",
+        "reason": "Official MIT research prototype with clear non-production caveats, dedicated-account guidance, and documented DeepSeek Harness execution path.",
+        "evidence": [
+          "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/README.md",
+          "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/SETUP.md"
+        ],
+        "hosts": [
+          "deepseek-harness"
+        ]
+      }
     },
     "dietrichgebert/ponytail": {
       "stars": 184824,
@@ -294,22 +324,164 @@
       "projectBackgroundReason": "General editor and agent host."
     },
     "milind-soni/openmausbot": {
-      "stars": 12418,
+      "stars": 32653,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Open-source multi-agent desktop application at milind-soni/OpenMausBot (MausBot) under Apache-2.0 license.",
+        "maintenance": "Active repository pushed on 2026-12-17 (32.6k+ stars, main branch, non-fork, non-archived).",
+        "taskValue": "Coordinates role-based local `claude`/`codex`/Grok agents in channels with inline human approval cards and portable team Markdown playbooks.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md",
+            "sourceUrl": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md",
+            "setup": "Install OpenMausBot desktop app and point Settings -> Engines at your signed-in local `claude` CLI binary.",
+            "dependencies": "Installed local Claude Code CLI (with existing subscription/login) and macOS/Windows/Ubuntu desktop OS.",
+            "permissions": "Per-action Allow/Deny inline approvals; host computer control requires supported platform boundary (macOS, Windows x64, opt-in Xorg).",
+            "input": "A scoped channel folder, shared instructions, or portable team Markdown playbook without credentials.",
+            "invocation": "Run bots in the assigned channel on `127.0.0.1` local harness server and review surfaced shell/file approval cards.",
+            "expectedOutput": "Role-separated channel outputs and reviewable tool actions paused at risky steps for user consent.",
+            "verification": "Confirm local transcripts in `~/.openmausbot` and ensure imported routines remain paused until approved."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/milind-soni/OpenMausBot/blob/main/README.md",
+            "sourceUrl": "https://github.com/milind-soni/OpenMausBot/blob/main/AGENTS.md",
+            "setup": "Install OpenMausBot and configure Settings -> Engines with your local `codex` CLI binary.",
+            "dependencies": "Installed local Codex CLI with active user authentication.",
+            "permissions": "Inline permission broker approvals before shell, file, VM, or Composio app actions execute.",
+            "input": "Channel workspace and task instructions assigned to a Codex-backed bot role.",
+            "invocation": "Assign a Codex model/engine to a channel bot and inspect normalized event stream and approval prompts.",
+            "expectedOutput": "Channel conversation deliverables produced by the local Codex process under explicit consent gates.",
+            "verification": "Verify approvals trigger cleanly and no credentials enter portable team exports."
+          }
+        ],
+        "searchDemand": "High search interest (32.6k+ stars) in open-source local multi-agent chat workstations as a Grok Bot/Muse alternative.",
+        "reason": "Well-documented BYO-agent execution on local Claude/Codex CLIs, active updates, and strong approval/credential-isolation design.",
+        "evidence": [
+          "https://github.com/milind-soni/OpenMausBot/blob/main/README.md",
+          "https://github.com/milind-soni/OpenMausBot/blob/main/LICENSE"
+        ],
+        "hosts": [
+          "claude-code",
+          "codex"
+        ]
+      }
     },
     "mksglu/context-mode": {
-      "stars": 33523,
+      "stars": 42017,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Published by Mert Koseoglu at mksglu/context-mode with companion docs on contextmode.ai under Elastic License 2.0.",
+        "maintenance": "Active repository pushed on 2026-12-17 (main branch, non-fork, non-archived).",
+        "taskValue": "Keeps noisy command, test, and web-fetch outputs out of agent context using a local SQLite FTS5 index and compact excerpt queries.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/mksglu/context-mode/blob/main/README.md#install-claude-code",
+            "sourceUrl": "https://github.com/mksglu/context-mode/blob/main/README.md",
+            "setup": "Run `claude plugin marketplace add mksglu/context-mode` followed by `claude plugin install context-mode@context-mode`.",
+            "dependencies": "Node.js >= 24.15.0 (per package.json) and Git for Windows on Windows.",
+            "permissions": "Local filesystem write access for SQLite index storage under ~/.context-mode/.",
+            "input": "A noisy test suite, build log, or document batch inside an approved test workspace.",
+            "invocation": "Invoke Context Mode MCP tools inside Claude Code to execute commands in the local sandbox and query the project's SQLite index (one context.db per project under ~/.context-mode/).",
+            "expectedOutput": "Compact indexed excerpts and source citations returned to context instead of raw multi-thousand-line output.",
+            "verification": "Run `claude plugin list` and compare retrieved failure lines against the stored output."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/mksglu/context-mode/blob/main/README.md#install-codex",
+            "sourceUrl": "https://github.com/mksglu/context-mode/blob/main/package.json",
+            "setup": "Run `codex plugin marketplace add mksglu/context-mode`, `codex plugin add context-mode@context-mode`, `npm i -g context-mode`, and `context-mode setup --agents codex`.",
+            "dependencies": "Node.js >= 24.15.0 and Codex CLI.",
+            "permissions": "Trusted plugin hook consent in Codex and local ~/.context-mode index writes.",
+            "input": "A command or fetched-page batch whose raw output exceeds normal prompt budgets.",
+            "invocation": "Run `codex mcp list` to confirm MCP registration, then route noisy tool calls through Context Mode.",
+            "expectedOutput": "SQLite-indexed tool output queried on demand by test name, error text, or source name.",
+            "verification": "Verify `codex mcp list` status and confirm excerpt search returns exact failure lines."
+          },
+          {
+            "host": "gemini-cli",
+            "documentationUrl": "https://github.com/mksglu/context-mode/blob/main/README.md#install-gemini",
+            "sourceUrl": "https://github.com/mksglu/context-mode/blob/main/gemini-extension.json",
+            "setup": "Run `gemini extensions install https://github.com/mksglu/context-mode`.",
+            "dependencies": "Node.js >= 24.15.0 and Gemini CLI.",
+            "permissions": "Local extension hook and MCP execution permissions.",
+            "input": "Test or build commands generating multi-kilobyte output.",
+            "invocation": "Confirm with `GEMINI_CLI_TRUST_WORKSPACE=true gemini mcp list` and run indexed sandbox queries.",
+            "expectedOutput": "Focused search passages drawn from local SQLite FTS5 storage.",
+            "verification": "Confirm extension presence via `gemini mcp list` and inspect returned excerpt matches."
+          },
+          {
+            "host": "opencode",
+            "documentationUrl": "https://github.com/mksglu/context-mode/blob/main/README.md#install-opencode",
+            "sourceUrl": "https://github.com/mksglu/context-mode/blob/main/README.md",
+            "setup": "Run `opencode plugin add context-mode` (or `opencode plugin context-mode --global` for OpenCode 1.19).",
+            "dependencies": "Node.js >= 24.15.0 and OpenCode CLI.",
+            "permissions": "Local plugin and ~/.context-mode index storage permissions.",
+            "input": "Long command output or fetched reference pages to index locally.",
+            "invocation": "Run `opencode mcp list --standalone` (or `--pure` on OpenCode 1.19) and invoke indexed search tools.",
+            "expectedOutput": "Compact snippets with retained source identifiers.",
+            "verification": "Check `opencode mcp list` output and confirm stored passages match raw logs."
+          }
+        ],
+        "searchDemand": "High organic demand for reducing coding-agent context bloat from noisy CLI and test outputs across Claude Code, Codex, and OpenCode.",
+        "reason": "Clear local execution paths across multiple coding-agent hosts, active maintenance (42k+ stars), and explicit ELv2/Gateway boundaries.",
+        "evidence": [
+          "https://github.com/mksglu/context-mode/blob/main/README.md",
+          "https://github.com/mksglu/context-mode/blob/main/LICENSE"
+        ],
+        "hosts": [
+          "claude-code",
+          "codex",
+          "gemini-cli",
+          "opencode"
+        ]
+      }
     },
     "moonshotai/kimi-code": {
-      "stars": 8141,
+      "stars": 8459,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Official Moonshot AI terminal coding agent at MoonshotAI/kimi-code under MIT license (superseding archived kimi-cli).",
+        "maintenance": "Active repository pushed on 2026-12-17 (main branch, non-fork, non-archived).",
+        "taskValue": "Provides a single-binary TUI coding agent with subagents (`coder`, `explore`, `plan`), lifecycle hooks, MCP config, and ACP editor integration.",
+        "executionPath": [
+          {
+            "host": "kimi-cli",
+            "documentationUrl": "https://github.com/MoonshotAI/kimi-code/blob/main/README.md",
+            "sourceUrl": "https://github.com/MoonshotAI/kimi-code/blob/main/README.md",
+            "setup": "Install official binary (`install.sh` on macOS/Linux or `install.ps1` with Git for Windows on Windows) and authenticate via `/login`.",
+            "dependencies": "Git for Windows (on Windows) plus Kimi Code OAuth or Moonshot/compatible API key.",
+            "permissions": "Repository directory access and explicit hook/tool approvals.",
+            "input": "Project directory and coding, subagent, or repository exploration task.",
+            "invocation": "Run `kimi` in the project directory (or `kimi acp` from Zed/JetBrains over ACP).",
+            "expectedOutput": "Grounded code exploration, scoped edits, or delegated subagent findings returned to the main session.",
+            "verification": "Run `kimi --version` to verify install and inspect `/mcp-config` and subagent outputs in session."
+          }
+        ],
+        "searchDemand": "Search demand for Moonshot AI's current open-source coding CLI vs the archived Python kimi-cli.",
+        "reason": "Official MIT coding agent with verified single-binary CLI and ACP execution paths.",
+        "evidence": [
+          "https://github.com/MoonshotAI/kimi-code/blob/main/README.md",
+          "https://github.com/MoonshotAI/kimi-code/blob/main/LICENSE"
+        ],
+        "hosts": [
+          "kimi-cli"
+        ]
+      }
     },
     "morluto/flameox": {
       "stars": 233,
@@ -351,10 +523,40 @@
       }
     },
     "nvidia/auto-ontology": {
-      "stars": 6150,
+      "stars": 20413,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Official NVIDIA repository at nvidia/auto-ontology under Apache-2.0 with companion Apache Ossie support.",
+        "maintenance": "Active repository pushed on 2026-12-17 (main branch, non-fork, non-archived).",
+        "taskValue": "Compiles database schemas into a human-certified semantic ontology exposed via read-only MCP (`check_answerable`, `ask_question`), CLI, and API.",
+        "executionPath": [
+          {
+            "host": "mcp-client",
+            "documentationUrl": "https://github.com/nvidia/auto-ontology/blob/main/README.md",
+            "sourceUrl": "https://github.com/nvidia/auto-ontology/blob/main/mcp/README.md",
+            "setup": "Configure `.env`, run `docker compose up -d --wait postgres`, clone sibling `NVIDIA/auto-ontology-eval` (`../auto-ontology-eval`) to run `uv sync` + `uv run python scripts/seed/seed_wwi.py --database-name wideworldimporters --drop`, run `docker compose up -d --build`, turn on Semantic Compilation in Settings, and connect the MCP server.",
+            "dependencies": "Docker with Compose v2, `uv`, Postgres/pgvector stack, and configured model key (quickstart uses NVIDIA API key).",
+            "permissions": "The MCP config and server hold no credentials of their own; each caller signs in through Auto Ontology and every read-only MCP call runs under the signed-in user's permissions.",
+            "input": "A natural-language business metric or analytics question against the compiled ontology.",
+            "invocation": "Call `check_answerable` first to verify ontology term coverage, then call `ask_question` via MCP.",
+            "expectedOutput": "Answer plus resolved terms, join paths, validated SQL, and returned rows (or coverage gap report).",
+            "verification": "Compare returned SQL and row counts against an analyst-approved reference query."
+          }
+        ],
+        "searchDemand": "Strong enterprise/developer search interest (20k+ stars) in grounded text-to-SQL and semantic layers for AI agents.",
+        "reason": "Official NVIDIA Apache-2.0 project filling the thin `databases` category with read-only MCP answerability and SQL verification.",
+        "evidence": [
+          "https://github.com/nvidia/auto-ontology/blob/main/README.md",
+          "https://github.com/nvidia/auto-ontology/blob/main/mcp/README.md"
+        ],
+        "hosts": [
+          "mcp-client"
+        ]
+      }
     },
     "obra/private-journal-mcp": {
       "stars": 465,
@@ -443,10 +645,53 @@
       }
     },
     "storytold/craft-anything": {
-      "stars": 13544,
+      "stars": 53555,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Official repository storytold/craft-anything by ArtCraft (getartcraft.com) under dual MIT OR Apache-2.0 license.",
+        "maintenance": "Active early-alpha repository pushed on 2026-12-17 (main branch, non-fork, non-archived).",
+        "taskValue": "Turns clean-room UI captures (or authorized Deep inspection) into structured rebuild briefs and viewport/behavior comparison checks.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/storytold/craft-anything/blob/main/README.md#ai",
+            "sourceUrl": "https://github.com/storytold/craft-anything/blob/main/README.md",
+            "setup": "Build/install desktop app or `cargo install --path apps/craft-anything-cli` (Rust 1.97+) and ensure local `claude` CLI is signed in.",
+            "dependencies": "Rust 1.97+, signed-in Claude Code CLI (`craft-anything-cli doctor` checks prerequisites).",
+            "permissions": "Authorized target URL/app for inspection and isolated project output directory.",
+            "input": "A target URL or approved local app and a plain-language rebuild specification using owned assets.",
+            "invocation": "Run `craft-anything-cli rebuild <target> \"<request>\"` (staying in clean-room mode unless `--deep` is authorized).",
+            "expectedOutput": "Project folder artifacts containing `capture/`, `app/`, `checks/`, and evidence ledger `investigation.cany/`.",
+            "verification": "Run `craft-anything-cli doctor` before starting and inspect generated comparison checks across viewport widths."
+          },
+          {
+            "host": "mcp-client",
+            "documentationUrl": "https://github.com/storytold/craft-anything/blob/main/README.md#built-for-agents",
+            "sourceUrl": "https://github.com/storytold/craft-anything/blob/main/docs/tools.md",
+            "setup": "Install `craft-anything-cli` and connect any MCP client to `craft-anything-cli mcp` (or run `craft-anything-cli setup`).",
+            "dependencies": "Compiled `craft-anything-cli` binary.",
+            "permissions": "Host approval for MCP tool calls and target authorization boundaries.",
+            "input": "Structured inspection or comparison request for an authorized target.",
+            "invocation": "Call the exposed MCP inspection and rebuild engine tools over `craft-anything-cli mcp`.",
+            "expectedOutput": "Paged evidence records (`core_evidence_browse`) with confidence, coverage, and limitations.",
+            "verification": "Inspect summary evidence records and verify comparison checks against reference screenshots."
+          }
+        ],
+        "searchDemand": "Growing developer interest (53.5k+ stars) in clean-room software inspection and verified UI/app rebuilding.",
+        "reason": "Exceeds legacy star counts as well, active maintenance, and exposes explicit CLI + MCP + Claude Code execution paths.",
+        "evidence": [
+          "https://github.com/storytold/craft-anything/blob/main/README.md",
+          "https://github.com/storytold/craft-anything/blob/main/docs/tools.md"
+        ],
+        "hosts": [
+          "claude-code",
+          "mcp-client"
+        ]
+      }
     },
     "supabase/agent-skills": {
       "stars": 3006,
@@ -505,10 +750,53 @@
       }
     },
     "vercel-labs/agent-desktop": {
-      "stars": 16000,
+      "stars": 29191,
       "fork": false,
       "archived": false,
-      "private": false
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-17",
+        "officialIdentity": "Official Vercel Labs repository at vercel-labs/agent-desktop with companion documentation on agent-browser.dev/desktop under Apache-2.0.",
+        "maintenance": "Active repository pushed on 2026-12-17 (main branch, non-fork, non-archived).",
+        "taskValue": "Exposes macOS, Windows, and Linux desktop applications to coding agents via OS accessibility-tree JSON snapshots and element refs.",
+        "executionPath": [
+          {
+            "host": "mcp-client",
+            "documentationUrl": "https://github.com/vercel-labs/agent-desktop/blob/main/README.md#mcp",
+            "sourceUrl": "https://github.com/vercel-labs/agent-desktop/blob/main/README.md",
+            "setup": "Install globally with `npm install -g agent-desktop` (or Homebrew/release archive) and register `agent-desktop mcp` as an MCP stdio server.",
+            "dependencies": "Supported OS (macOS 13+, Windows 10 1809+, or Ubuntu 24.04+) and OS accessibility permissions (`agent-desktop permissions --guide` on macOS).",
+            "permissions": "OS Accessibility / UI Automation / AT-SPI session access scoped to an approved test window.",
+            "input": "Target desktop app name and reviewed text or element action to verify.",
+            "invocation": "Call `desktop_snapshot` to inspect JSON tree refs, `desktop_click` / input tools on a current snapshot ref, and re-run `desktop_snapshot`.",
+            "expectedOutput": "Structured JSON envelopes containing snapshot refs (`@snapshot:ref`) or explicit `STALE_REF` / `AMBIGUOUS_TARGET` diagnostics.",
+            "verification": "Run `agent-desktop status` first and verify saved UI values with a follow-up `desktop_snapshot` call."
+          },
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://agent-browser.dev/desktop/skills",
+            "sourceUrl": "https://github.com/vercel-labs/agent-desktop/blob/main/CONCEPTS.md",
+            "setup": "Install CLI (`npm install -g agent-desktop`) and optional companion skill via `npx skills add https://github.com/vercel-labs/agent-desktop --skill agent-desktop`.",
+            "dependencies": "Installed `agent-desktop` binary plus OS Accessibility permission checks.",
+            "permissions": "OS Accessibility permission and explicit user consent before mutating live desktop apps.",
+            "input": "A target application window and observation/input task.",
+            "invocation": "Run `agent-desktop snapshot --app <App> -i`, act on `@snapshot:ref`, and observe again.",
+            "expectedOutput": "JSON command envelopes confirming state changes or retry disposition (`error.disposition.retry`).",
+            "verification": "Re-snapshot the target control after any state transition to confirm saved UI text or state."
+          }
+        ],
+        "searchDemand": "Strong search intent around desktop computer-use tools via accessibility trees without brittle pixel matching.",
+        "reason": "Official Vercel Labs Apache-2.0 project with documented MCP and CLI workflows and clear OS security/permission boundaries.",
+        "evidence": [
+          "https://github.com/vercel-labs/agent-desktop/blob/main/README.md",
+          "https://agent-browser.dev/desktop"
+        ],
+        "hosts": [
+          "mcp-client",
+          "claude-code"
+        ]
+      }
     },
     "vercel-labs/agent-skills": {
       "stars": 33567,

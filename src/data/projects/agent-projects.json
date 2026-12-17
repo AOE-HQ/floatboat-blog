@@ -435,7 +435,7 @@
     "license": "MIT",
     "licenseUrl": "https://github.com/deepseek-ai/dsh-superagent-prototype/blob/main/LICENSE",
     "classification": "agent-system",
-    "reviewedAt": "2026-11-02",
+    "reviewedAt": "2026-12-17",
     "related": [
       "deepseek-ai/deepseek-harness",
       "openai/codex",
@@ -534,12 +534,20 @@
         ]
       },
       "howTo": {
-        "title": "Inspect DSH Superagent’s task decisions",
-        "description": "Observation helps assess inferred tasks before automatic acceptance is enabled, but explicit requests can still execute in observe mode. Review the steps with that distinction intact, checking permissions and task records rather than treating the mode as a universal execution block.",
+        "title": "Verify DSH Superagent in default observe mode first",
+        "description": "Follow SETUP.md and docs/006-deployment.md in an isolated environment so observe-mode decisions and OS-account boundaries are verified before enabling auto rules.",
         "items": [
           {
-            "title": "Inspect inferred work first",
-            "description": "The default observe mode records inferred tasks it would accept without starting them; explicit requests still execute. Review decisions before enabling automatic acceptance under written rules."
+            "title": "Prepare a dedicated OS user and superagent profile",
+            "description": "Create an isolated OS account (since documented presets run with danger-full-access) and a dedicated DeepSeek Harness `superagent` profile, then follow SETUP.md."
+          },
+          {
+            "title": "Run pnpm check before enabling live triggers",
+            "description": "Verify typecheck, tests, and build with `pnpm check`, keeping `observe` mode active and repository event switches restricted to test scope."
+          },
+          {
+            "title": "Audit Decision logs before switching to auto",
+            "description": "Inspect recorded positive assessments marked \"would accept\" and resulting Ticket mandates in the 127.0.0.1 panel before authorizing automatic acceptance."
           }
         ]
       },
@@ -636,12 +644,20 @@
         ]
       },
       "howTo": {
-        "title": "检查 DSH Superagent 的任务判断",
-        "description": "观察记录可帮助判断推断任务是否适合自动接受，但 observe 模式中的明确请求仍可能执行。核对权限和任务记录时必须保留这个区别，不能把该模式当作全面阻止执行的开关。",
+        "title": "先在默认 observe 模式验证 DSH Superagent 决策",
+        "description": "按 SETUP.md 与 docs/006-deployment.md 在隔离账号内验证测试，确认 observe 判定与系统权限边界后再决定是否开启 auto 规则。",
         "items": [
           {
-            "title": "先检查推断任务的判断",
-            "description": "默认 observe 模式只记录本来会接受的推断任务，显式请求仍可执行。先检查决策记录，再根据书面规则启用推断任务的自动接受。"
+            "title": "准备专用操作系统账号与 superagent 配置档",
+            "description": "由于预设拥有 danger-full-access 权限，先建仅含 Agent 凭据的专用 OS 账号与独立 DeepSeek Harness `superagent` 配置档，再按 SETUP.md 初始化。"
+          },
+          {
+            "title": "接入真实事件前先运行 pnpm check",
+            "description": "执行 pnpm check 验证类型检查、测试与构建，保持默认 observe 模式且仅在测试范围开启仓库事件监听。"
+          },
+          {
+            "title": "核对面板中的判定记录再评估 auto 模式",
+            "description": "在 127.0.0.1 面板查看标记为 \"would accept\" 的评估日志与对应 Ticket 授权范围，确认无误后再启用书面自动接受规则。"
           }
         ]
       },
@@ -1288,7 +1304,7 @@
     "documentation": "https://moonshotai.github.io/kimi-code/en/",
     "license": "MIT",
     "classification": "agent-system",
-    "reviewedAt": "2026-10-27",
+    "reviewedAt": "2026-12-17",
     "related": [
       "zai-org/zcode",
       "openai/codex",
@@ -1380,16 +1396,20 @@
         ]
       },
       "howTo": {
-        "title": "Verify delegated work in Kimi Code",
-        "description": "Delegated coding work should preserve enough context for the next role without passing unrelated history. Define the handoff contract and review point for each contribution, then verify that the receiving stage can use the actual material before extending the workflow.",
+        "title": "Run one scoped Kimi Code CLI and ACP handoff check",
+        "description": "Use the current MoonshotAI/kimi-code binary and ACP subcommand on one test project so session login, MCP config, and editor handoffs stay separated.",
         "items": [
           {
-            "title": "Define each role and checkpoint",
-            "description": "Specify what each delegated task receives, what it returns, and which operation must wait for review."
+            "title": "Install the current CLI binary and verify login",
+            "description": "Install via the official install.sh or install.ps1 script (with Git for Windows on Windows), confirm kimi --version, and sign in inside kimi using /login."
           },
           {
-            "title": "Test the context transfer",
-            "description": "Check whether each stage gets enough relevant information without carrying unrelated conversation history into every step."
+            "title": "Inspect /mcp-config and built-in subagents",
+            "description": "Run kimi inside your project folder, verify MCP connections with /mcp-config, and test bounded coder, explore, and plan delegation without passing unrelated files."
+          },
+          {
+            "title": "Test ACP integration from a compatible editor",
+            "description": "Point Zed or JetBrains ACP configuration at `kimi acp`, send one focused file-review task, and check whether findings return against code locations."
           }
         ]
       },
@@ -1480,16 +1500,20 @@
         ]
       },
       "howTo": {
-        "title": "验证 Kimi Code 中的委派任务",
-        "description": "下一角色既需要足够背景，也不应被无关历史淹没。为委派贡献约定输出和审阅节点，再检查接收阶段能否使用实际材料，确认交接有效后才扩展更多协作环节。",
+        "title": "跑通一次 Kimi Code CLI 与 ACP 交接验证",
+        "description": "基于当前维护的 MoonshotAI/kimi-code 单文件程序在测试项目中分步验证登录、MCP 配置及编辑器协议。",
         "items": [
           {
-            "title": "定义职责与检查点",
-            "description": "明确每个委派任务接收什么、返回什么，以及哪些操作必须等待审阅。"
+            "title": "安装新版程序并完成 /login 认证",
+            "description": "通过官方 install.sh 或 install.ps1（Windows 需先装 Git for Windows）安装，用 kimi --version 确认后运行 kimi 并执行 /login。"
           },
           {
-            "title": "验证上下文传递",
-            "description": "检查各阶段是否获得足够相关信息，同时避免每一步都携带无关对话历史。"
+            "title": "核对 /mcp-config 与内置子 Agent 分工",
+            "description": "在项目目录运行 kimi，通过 /mcp-config 检查 MCP 服务，测试 coder、explore 与 plan 子 Agent 在限定上下文下的产出边界。"
+          },
+          {
+            "title": "在兼容编辑器中验证 kimi acp",
+            "description": "在 Zed 或 JetBrains 中将自定义 Agent 指向 `kimi acp`，发起一次小范围文件审查任务，核对结果能否按代码位置准确回传。"
           }
         ]
       },
@@ -1943,7 +1967,7 @@
     "license": "Apache-2.0",
     "licenseUrl": "https://github.com/milind-soni/OpenMausBot/blob/main/LICENSE",
     "classification": "agent-system",
-    "reviewedAt": "2026-11-03",
+    "reviewedAt": "2026-12-17",
     "related": [
       "dietrichgebert/ponytail",
       "vercel-labs/agent-desktop",
@@ -1957,7 +1981,7 @@
       "overviewTitle": "About MausBot and OpenMausBot",
       "overview": [
         "MausBot is an open-source desktop application maintained in milind-soni/OpenMausBot. Its README also uses OpenMausBot and records the former OpenGrokBot name. It presents agents as chat contacts, with separate roles, model choices, conversations, and optional computer and application connections.",
-        "The interface talks to a local harness server that manages agent processes and converts provider events into a common stream. The documented engines include Claude, Codex, and Grok CLIs. Local transcripts and workspace data do not make every operation offline: model requests, connected services, and cloud computers have their own data paths and access terms.",
+        "The interface talks to a local harness server that manages agent processes and converts provider events into a common stream. The documented engines include locally installed Claude and Codex CLIs alongside built-in Grok Build. Local transcripts and workspace data do not make every operation offline: model requests, connected services, and cloud computers have their own data paths and access terms.",
         "For a Floatboat workflow, the useful design questions are how to divide responsibility, preserve shared context, and ask for approval at the right point. MausBot’s channels and portable team packages provide concrete examples. Studying that design does not establish an installed integration between the two applications."
       ],
       "capabilitiesTitle": "Coordinate Roles, Context, and Decisions",
@@ -2042,7 +2066,25 @@
           }
         ]
       },
-      "seoDescription": "Study MausBot’s desktop coordination of local agent engines, role-based bots, and shared channels. Examine execution events and approval before planning collaborative tasks."
+      "seoDescription": "Study MausBot’s desktop coordination of local agent engines, role-based bots, and shared channels. Examine execution events and approval before planning collaborative tasks.",
+      "howTo": {
+        "title": "Pilot one role-scoped channel with inline approvals",
+        "description": "Connect one local Claude Code binary inside a bounded channel so approval prompts and exported playbooks can be verified without credentials.",
+        "items": [
+          {
+            "title": "Bind a local Claude CLI in Settings -> Engines",
+            "description": "Open the OpenMausBot desktop app and configure Settings -> Engines to use your existing local claude installation without extra cloud proxies."
+          },
+          {
+            "title": "Create a test channel with shared instructions",
+            "description": "Assign a scratch working folder, role instructions, and paused routines to one channel without granting host-wide automation or external OAuth apps yet."
+          },
+          {
+            "title": "Review inline approvals and exported playbook scope",
+            "description": "Trigger a bounded draft task, test Allow/Deny on surfaced shell cards, and inspect any exported team Markdown file to confirm no secrets are included."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "MausBot：角色化本地 Agent、共享频道与人工审批",
@@ -2051,7 +2093,7 @@
       "overviewTitle": "关于 MausBot 与 OpenMausBot",
       "overview": [
         "MausBot 是在 milind-soni/OpenMausBot 仓库维护的开源桌面应用。README 同时使用 OpenMausBot 名称，并记录其曾用名 OpenGrokBot。它把 Agent 呈现为聊天联系人，各自拥有角色、模型选择、对话，以及可选的电脑和应用连接。",
-        "界面通过本地 harness 服务管理 Agent 进程，将不同供应方的事件转换为统一事件流。文档列出的引擎包括 Claude、Codex 和 Grok CLI。本地保存对话与工作区资料，并不代表所有任务都离线完成；模型请求、外部应用和云电脑仍有各自的数据流向与访问条件。",
+        "界面通过本地 harness 服务管理 Agent 进程，将不同供应方的事件转换为统一事件流。文档列出的引擎包括本机安装的 Claude、Codex CLI 与应用自带的 Grok Build。本地保存对话与工作区资料，并不代表所有任务都离线完成；模型请求、外部应用和云电脑仍有各自的数据流向与访问条件。",
         "对 Floatboat 用户，更值得借鉴的是如何划分角色、保留共享上下文，以及在正确的步骤请求审批。MausBot 的频道与可移植团队包提供了具体实现参考；研究这些机制，不代表两个应用之间已经完成安装或集成。"
       ],
       "capabilitiesTitle": "把角色、上下文与审批组织在一起",
@@ -2136,7 +2178,25 @@
           }
         ]
       },
-      "seoDescription": "研究 MausBot 桌面应用如何协调本地 Agent 引擎、角色与共享频道，查看执行事件和人工审批的作用，为协作任务安排职责与交接，而不是把聊天界面当作完整执行环境。"
+      "seoDescription": "研究 MausBot 桌面应用如何协调本地 Agent 引擎、角色与共享频道，查看执行事件和人工审批的作用，为协作任务安排职责与交接，而不是把聊天界面当作完整执行环境。",
+      "howTo": {
+        "title": "在受控频道里试跑单角色与人工审批",
+        "description": "沿本地 Claude CLI 引擎路径在单个测试频道中运行，重点核对审批卡拦截与不含凭据的团队包导出边界。",
+        "items": [
+          {
+            "title": "在 Settings -> Engines 绑定本地 Claude CLI",
+            "description": "启动 OpenMausBot 桌面应用，在引擎设置中指向本机已登录的 claude 可执行文件，不经过额外代理。"
+          },
+          {
+            "title": "创建隔离工作目录的测试频道",
+            "description": "为频道指定独立测试目录、角色指令并保持例行任务暂停，暂不开启全机控制或外部应用授权。"
+          },
+          {
+            "title": "核对行内审批卡与导出团队包内容",
+            "description": "发起一次起草任务验证 Allow/Deny 审批拦截，并在导出团队 Markdown 文件时确认未夹带任何密钥或对话记录。"
+          }
+        ]
+      }
     }
   },
   {
@@ -2149,7 +2209,7 @@
     "license": "Apache-2.0",
     "licenseUrl": "https://github.com/vercel-labs/agent-desktop/blob/main/LICENSE",
     "classification": "agent-tool",
-    "reviewedAt": "2026-11-03",
+    "reviewedAt": "2026-12-17",
     "related": [
       "milind-soni/mausbot",
       "dietrichgebert/ponytail",
@@ -2248,7 +2308,25 @@
           }
         ]
       },
-      "seoDescription": "Study Vercel Labs Agent Desktop’s accessibility-tree approach to reading and operating apps. Examine scoped element references and observe–act–verify loops for desktop tasks."
+      "seoDescription": "Study Vercel Labs Agent Desktop’s accessibility-tree approach to reading and operating apps. Examine scoped element references and observe–act–verify loops for desktop tasks.",
+      "howTo": {
+        "title": "Verify an observe–act–verify desktop loop",
+        "description": "Follow one CLI path on an approved test window to confirm Accessibility permissions and snapshot-scoped refs behave predictably.",
+        "items": [
+          {
+            "title": "Verify binary status and OS accessibility grant",
+            "description": "Run agent-desktop status (and agent-desktop permissions --guide on macOS) to confirm platform support and required OS grants."
+          },
+          {
+            "title": "Take a fresh interactive JSON snapshot",
+            "description": "Run agent-desktop snapshot --app <App> -i and read the snapshot_id and ref_id values returned for target controls."
+          },
+          {
+            "title": "Act on one snapshot ref and re-verify",
+            "description": "Pass the full snapshot-scoped ref (quoted in PowerShell) to click or set-value, then run snapshot again to confirm the saved state."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Agent Desktop：无障碍树、应用操作与结果验证",
@@ -2342,7 +2420,25 @@
           }
         ]
       },
-      "seoDescription": "研究 Vercel Labs Agent Desktop 通过无障碍树读取和操作应用的方法，了解元素引用范围及观察、操作、验证循环，为桌面任务安排可检查步骤，并核对平台与运行要求。"
+      "seoDescription": "研究 Vercel Labs Agent Desktop 通过无障碍树读取和操作应用的方法，了解元素引用范围及观察、操作、验证循环，为桌面任务安排可检查步骤，并核对平台与运行要求。",
+      "howTo": {
+        "title": "验证一次观察—操作—复核桌面闭环",
+        "description": "选定 CLI 路径在单个已授权测试窗口中运行，核对系统无障碍权限与快照作用域引用（ref）的稳定性。",
+        "items": [
+          {
+            "title": "检查运行状态与系统无障碍授权",
+            "description": "执行 agent-desktop status（在 macOS 上配合 agent-desktop permissions --guide）确认系统环境与无障碍权限就绪。"
+          },
+          {
+            "title": "采集一份交互控件 JSON 快照",
+            "description": "运行 agent-desktop snapshot --app <App> -i，记下目标控件的 snapshot_id 与完整 ref_id。"
+          },
+          {
+            "title": "按当前引用操作并二次取快照核对",
+            "description": "使用带快照前缀的完整引用执行 click 或 set-value（PowerShell 中须加引号），随后再取一次快照确认值已保存。"
+          }
+        ]
+      }
     }
   },
   {
@@ -3009,7 +3105,7 @@
     "license": "Apache-2.0",
     "licenseUrl": "https://github.com/NVIDIA/auto-ontology/blob/main/LICENSE",
     "classification": "agent-tool",
-    "reviewedAt": "2026-11-05",
+    "reviewedAt": "2026-12-17",
     "related": [
       "graphify-labs/graphify",
       "deepseek-ai/dsh-superagent",
@@ -3108,7 +3204,25 @@
           "question": "Does the sample setup need model credentials?",
           "answer": "Yes. NVIDIA documents an API key for the sample quickstart. Check the model endpoint and credential requirements when changing the configuration."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Compile and query the sample ontology via MCP",
+        "description": "Follow the documented Docker Compose and Wide World Importers flow once before connecting any private production schema.",
+        "items": [
+          {
+            "title": "Seed Wide World Importers and build the stack",
+            "description": "Configure unique passwords and your NVIDIA API key in .env, start Postgres with `docker compose up -d --wait postgres`, clone `NVIDIA/auto-ontology-eval` into `../auto-ontology-eval` to run `uv sync` and `uv run python scripts/seed/seed_wwi.py --database-name wideworldimporters --drop`, then run `docker compose up -d --build`."
+          },
+          {
+            "title": "Enable Semantic Compilation in Settings",
+            "description": "Open http://localhost:3000, sign in with AUTO_ONTOLOGY_ADMIN_EMAIL and AUTO_ONTOLOGY_ADMIN_PASSWORD from .env, turn on Semantic Compilation in Settings, and wait until the UI reports compilation is ready."
+          },
+          {
+            "title": "Check answerability and returned SQL over MCP",
+            "description": "Call check_answerable before ask_question on an authenticated read-only MCP client and compare generated SQL and rows with a reference query."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "NVIDIA Auto Ontology：企业数据语义层与可核验的文本转 SQL",
@@ -3202,7 +3316,25 @@
           "question": "运行官方示例需要模型凭据吗？",
           "answer": "需要。上游快速入门使用 NVIDIA API 密钥，改用其他端点时需核对相应的认证配置。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "用示例库编译语义层并通过 MCP 核对 SQL",
+        "description": "在接入任何真实业务库前，先按官方 Wide World Importers 示例与只读 MCP 路径跑通从编译到比对的完整过程。",
+        "items": [
+          {
+            "title": "准备环境变量并启动示例数据库与服务",
+            "description": "在 .env 中设置独立密码与 NVIDIA API 密钥，先运行 `docker compose up -d --wait postgres`，再克隆姊妹仓库 `NVIDIA/auto-ontology-eval` 至 `../auto-ontology-eval` 并运行 `uv sync` 与 `uv run python scripts/seed/seed_wwi.py --database-name wideworldimporters --drop` 导入示例库，最后执行 `docker compose up -d --build`。"
+          },
+          {
+            "title": "在设置页开启语义编译",
+            "description": "打开 http://localhost:3000，使用 `.env` 中的 AUTO_ONTOLOGY_ADMIN_EMAIL 与 AUTO_ONTOLOGY_ADMIN_PASSWORD 登录，进入 Settings 开启 Semantic Compilation，等待界面提示 Semantic compilation is ready。"
+          },
+          {
+            "title": "通过只读 MCP 检查可回答性与返回 SQL",
+            "description": "在完成认证的只读 MCP 客户端上先调用 check_answerable，再运行 ask_question，并将返回的 SQL 与行结果和参考查询对照。"
+          }
+        ]
+      }
     }
   },
   {
@@ -3215,7 +3347,7 @@
     "license": "MIT OR Apache-2.0",
     "licenseUrl": "https://github.com/storytold/craft-anything#license-and-credits",
     "classification": "agent-tool",
-    "reviewedAt": "2026-11-05",
+    "reviewedAt": "2026-12-17",
     "related": [
       "vercel-labs/agent-desktop",
       "nexu-io/open-design",
@@ -3314,7 +3446,25 @@
           "question": "Does the source license cover the target’s assets?",
           "answer": "Craft Anything is offered under MIT or Apache-2.0. A target's logos, text, images and other materials keep their own rights."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Run one bounded clean-room rebuild check",
+        "description": "Use the CLI workflow on one public page in default clean-room mode so visual capture, agent setup, and viewport diffs stay separated.",
+        "items": [
+          {
+            "title": "Check Rust prerequisites and Claude Code readiness",
+            "description": "Build apps/craft-anything-cli with Rust 1.97+ and run craft-anything-cli doctor to verify Claude Code and engine dependencies."
+          },
+          {
+            "title": "Launch one clean-room rebuild task",
+            "description": "Run craft-anything-cli rebuild with a target URL and owned assets request, keeping default clean-room mode active so target internals stay unread."
+          },
+          {
+            "title": "Inspect generated capture and comparison folders",
+            "description": "Review capture/, app/, and checks/ inside the new project directory to separate intentional design adjustments from unresolved viewport mismatches."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Craft Anything：软件界面取证、AI 重建与差异验收",
@@ -3408,7 +3558,25 @@
           "question": "项目开源许可包含参考软件的素材吗？",
           "answer": "Craft Anything 源码可选 MIT 或 Apache-2.0。参考软件的标志、文字、图片等仍有各自的权利边界。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "跑通一次洁净室原型重建与比对",
+        "description": "沿用 CLI 路径在默认洁净室模式下测试单个公开页面，保持外观取证、Agent 构建与多屏宽比对各自独立。",
+        "items": [
+          {
+            "title": "检查 Rust 环境与 Claude Code 就绪状态",
+            "description": "用 Rust 1.97+ 编译安装 apps/craft-anything-cli 后执行 craft-anything-cli doctor，确认本地 Claude Code 与依赖正常。"
+          },
+          {
+            "title": "在洁净室模式下发起一次重建任务",
+            "description": "运行 craft-anything-cli rebuild 传入目标 URL 与自有素材要求，保持默认洁净室模式不读取原目标内部源码。"
+          },
+          {
+            "title": "查看取证记录与多视口差异目录",
+            "description": "检查项目目录中的 capture/、app/ 与 checks/ 产出，分清主动设计调整与尚待修复的屏宽偏差。"
+          }
+        ]
+      }
     }
   },
   {
@@ -4448,7 +4616,7 @@
     "license": "Elastic License 2.0",
     "licenseUrl": "https://github.com/mksglu/context-mode/blob/main/LICENSE",
     "classification": "agent-tool",
-    "reviewedAt": "2026-11-05",
+    "reviewedAt": "2026-12-17",
     "related": [
       "juliusbrussee/caveman-engine",
       "thedotmack/claude-mem",
@@ -4547,7 +4715,25 @@
           "question": "Can I inspect an excerpt in context?",
           "answer": "Search the stored output by a source name, error message or test identifier, then retrieve surrounding lines when the excerpt is too narrow."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Run one noisy command through Context Mode",
+        "description": "Use one fixed Claude Code setup and test project so you can measure raw versus indexed output size on the same noisy log.",
+        "items": [
+          {
+            "title": "Install the plugin and check Node 24.15.0+",
+            "description": "Add the mksglu/context-mode marketplace and install context-mode@context-mode in Claude Code, then confirm with claude plugin list."
+          },
+          {
+            "title": "Execute one noisy test command inside the sandbox",
+            "description": "Run a verbose test or build command through Context Mode so full raw output is indexed in the project's own context.db under ~/.context-mode/ rather than entering chat."
+          },
+          {
+            "title": "Retrieve targeted failure lines by error string",
+            "description": "Search the indexed SQLite output for one assertion or filename, confirm the returned lines preserve stack context, and clear pilot index files afterward."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Context Mode：用本地索引减少 Agent 上下文中的工具输出",
@@ -4641,7 +4827,25 @@
           "question": "检索片段太短怎么办？",
           "answer": "按来源名、错误文本或测试标识找回周边行，让结论可以回到完整工具输出复核。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "用一条冗长命令验证 Context Mode 索引效果",
+        "description": "固定选用 Claude Code 接入路径与单个测试项目，在同一份冗长日志上对比索引前后的上下文占用和取证完整度。",
+        "items": [
+          {
+            "title": "安装插件并核对 Node 24.15.0+ 环境",
+            "description": "在 Claude Code 中添加 mksglu/context-mode 市场并安装 context-mode@context-mode，随后用 claude plugin list 确认加载成功。"
+          },
+          {
+            "title": "在本地沙盒中运行一条高噪声测试命令",
+            "description": "通过 Context Mode 执行输出较长的测试或构建命令，让原始日志按项目写入 ~/.context-mode/ 下各自的 context.db，而不直接灌入对话。"
+          },
+          {
+            "title": "按报错文本检索并复核上下文",
+            "description": "按精确断言或文件名检索本地 SQLite 索引，核对取回片段能否定位根因，并在试用结束后清理测试索引数据。"
+          }
+        ]
+      }
     }
   },
   {
