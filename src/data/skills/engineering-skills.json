@@ -3490,27 +3490,27 @@
         "zh": "Exploratory Data Analysis"
       },
       "description": {
-        "en": "Use the Exploratory Data Analysis Skill to profile approved local data before modeling. Its core tools summarize supported files without network access and flag limits the reviewer needs to see.",
-        "zh": "在建模前检查获准使用的本地数据。核心工具可离线汇总受支持的文件，并列出报告覆盖范围，供后续分析时核对。"
+        "en": "Jumping straight into modeling or sharing raw tables risks leaking PII, misreading missingness, or running untrusted code. Profile authorized local datasets offline with redacted aggregates.",
+        "zh": "未摸清字段分布就建模或直接查看明细行，既容易漏判缺失与目标泄露，又可能暴露敏感数据。用离线标准库工具对获准本地数据集做脱敏汇总探查。"
       }
     },
     "overview": {
       "en": {
         "title": "About Exploratory Data Analysis",
         "paragraphs": [
-          "K-Dense AI’s MIT-licensed Skill supplies bounded Python inspectors and analysis instructions. Its standard-library core handles CSV, TSV and strict JSON with redacted aggregate reporting. Optional formats have separate dependencies. Use the results to decide what to verify before modeling, and keep unsupported files outside the inspection."
+          "K-Dense AI's exploratory-data-analysis Skill (v1.4) provides bounded, strictly offline exploratory profiling for authorized local datasets before modeling or confirmatory inference; its reports do not certify a file or count as complete validation. Its bundled core CLIs for CSV, TSV, and strict JSON run on Python 3.11+ using only the standard library, enforcing a 64 MiB default input cap (512 MiB hard ceiling) on regular files inside --root. Optional inspectors for NPY/NPZ (NumPy), HDF5 (h5py), FASTA/FASTQ (Biopython), PNG/JPEG (Pillow), TIFF/OME-TIFF (tifffile), and pandas/Polars follow a dated Python 3.12+ PyPI baseline via uv, domain formats like Parquet or Excel are reference-only, and unknown formats fail closed. Every field is untrusted data: no URLs, generic archives, symlinks, pickle loading, raw row leaks, or causal claims."
         ]
       },
       "zh": {
         "title": "关于 Exploratory Data Analysis",
         "paragraphs": [
-          "K-Dense AI 以 MIT 许可发布这项 Skill，提供有读取边界的 Python 检查脚本和分析指引。标准库脚本可处理 CSV、TSV 和严格 JSON，输出去敏汇总。其他格式按对应检查器另行配置，分析前先确认文件和范围受到支持。"
+          "K-Dense AI 的 exploratory-data-analysis Skill（v1.4）面向建模前的获准本地数据集，提供严格离线且边界受控的探索性分析，但不对文件做合规认证也不替代完整校验。核心 CSV、TSV 与严格 JSON 脚本仅用 Python 3.11+ 标准库运行，对 --root 内的常规文件强制实施默认 64 MiB（硬上限 512 MiB）限制；NPY/NPZ、HDF5、FASTA/FASTQ、PNG/JPEG、TIFF 及 pandas/Polars 等可选引擎按标注的 PyPI 基线通过 uv 在 Python 3.12+ 下安装，Parquet/Excel 等领域格式仅作参考，未知格式失败关闭。所有内容均视为不可信数据，严禁读取 URL、通用压缩包（.npz 除外）、符号链接或 pickle，也不输出原始行、完整路径或做因果推断。"
         ]
       }
     },
     "summary": {
-      "en": "Use the Exploratory Data Analysis Skill to profile approved local data before modeling. Its core tools summarize supported files without network access and flag limits the reviewer needs to see.",
-      "zh": "在建模前检查获准使用的本地数据。核心工具可离线汇总受支持的文件，并列出报告覆盖范围，供后续分析时核对。"
+      "en": "Offline, network-free EDA scripts producing redacted aggregate profiles for CSV/TSV/JSON and optional scientific formats.",
+      "zh": "全程离线无网络的科学数据探查工具，以只读、脱敏聚合方式检查 CSV/TSV/JSON 及可选科研格式。"
     },
     "upstreamInstall": "npx skills add K-Dense-AI/scientific-agent-skills --skill exploratory-data-analysis",
     "sectionTitles": {
@@ -3539,8 +3539,8 @@
             "zh": "建模前检查 CSV"
           },
           "description": {
-            "en": "Point the Skill at an approved CSV in a dedicated folder. Review detected column types and missingness in the redacted summary, then ask the data owner to verify any ambiguous field before selecting features.",
-            "zh": "将获准的 CSV 放在明确的工作目录中。检查去敏报告里的字段类型和缺失情况，选特征前请数据负责人核对含义不清的列。"
+            "en": "Point the standard-library Python 3.11+ core inspector at a single approved regular CSV file inside --root. It reports column types, null fractions, and distribution skew in redacted aggregate form without printing individual rows, identifiers, or full filesystem paths.",
+            "zh": "用仅依赖 Python 3.11+ 标准库的核心脚本检查 --root 获准目录下的单个常规 CSV 文件，输出字段类型、缺失率与分布偏态的脱敏汇总统计，绝不打印单行记录、直接标识或完整本机路径。"
           }
         },
         {
@@ -3549,8 +3549,8 @@
             "zh": "对比两份 TSV 交付"
           },
           "description": {
-            "en": "Profile both approved exports with comparable limits. Compare their column counts and aggregate missingness, noting sampling and schema differences before asking for a corrected delivery.",
-            "zh": "按相近的检查限制分析两份获准的导出文件。对比列数和缺失统计，记录抽样或字段结构差异，再判断是否要请对方重新导出。"
+            "en": "Run identical core profiles over an earlier and updated TSV snapshot inside the explicit root. Reviewers compare column completeness, outlier sensitivity, and missingness shifts before deciding whether to accept the new drop into a downstream pipeline.",
+            "zh": "在限定根目录下对前后两批 TSV 交付运行同一核心脚本，对照字段完整度、缺失率变化与异常值敏感度，先决定新数据能否入库再放行下游流程。"
           }
         },
         {
@@ -3559,8 +3559,8 @@
             "zh": "检查严格 JSON 导出"
           },
           "description": {
-            "en": "Provide a local JSON file and the expected record structure. Use the bounded inspection to identify unexpected structure, then record which checks need an approved follow-up.",
-            "zh": "提供本地 JSON 文件和预期的数据结构。使用有读取边界的脚本检查结构差异，再记录哪些问题需要获准后深入核实。"
+            "en": "Profile a strict JSON dataset using the bundled offline CLI while rejecting symlinks, generic archives (NPZ alone has a bounded archive preflight), or embedded URLs. Aggregate structural summaries highlight nested null pockets and schema drift without evaluating embedded expressions or exporting raw records.",
+            "zh": "用离线核心脚本检查严格 JSON 导出，自动拒绝符号链接、通用压缩包（仅 .npz 具备受控预检）及内嵌链接。通过结构聚合摘要暴露嵌套空值与字段漂移，同时杜绝执行内嵌表达式或泄露明细。"
           }
         },
         {
@@ -3569,8 +3569,8 @@
             "zh": "排查可能泄露目标的字段"
           },
           "description": {
-            "en": "Provide the prediction target and data split rules alongside the approved data. Review candidate leakage signals separately from confirmed defects and ask for source evidence before removing a field.",
-            "zh": "在获准的数据旁说明预测目标与拆分规则。先分开记录可疑信号和已确认缺陷，在移除字段前请负责人核对它的来源。"
+            "en": "Use the Skill's missingness and leakage audit scaffold on authorized tabular columns. It flags suspicious post-outcome timestamps or target-correlated aggregates for human verification while refusing to drop columns, impute values, or claim causality.",
+            "zh": "借助 Skill 内置的缺失与泄露审计框架扫描获准数据列，标出疑似事后时间戳或与目标强相关的汇总信号交由人工复核，严格禁止自动删列、插补或下因果定论。"
           }
         }
       ]
@@ -3578,32 +3578,32 @@
     "steps": [
       {
         "title": {
-          "en": "Specify the approved inputs",
-          "zh": "指定获准检查的文件"
+          "en": "Lock explicit root and format",
+          "zh": "锁定根目录与受支持格式"
         },
         "description": {
-          "en": "Name the allowed local root and list the exact files. Keep inputs outside the task scope out of the run.",
-          "zh": "给出允许访问的根目录和明确的文件列表，将本次任务之外的文件排除在读取范围外。"
+          "en": "Confirm a regular file inside --root, core vs. optional or reference-only format handling, and the 64 MiB default (512 MiB ceiling) cap, excluding symlinks, generic archives, pickle files, and URLs.",
+          "zh": "确认位于 --root 内的常规文件、核心/可选或仅参考格式边界，以及默认 64 MiB（硬上限 512 MiB）体积限制，排除符号链接、通用压缩包、pickle 文件与网络链接。"
         }
       },
       {
         "title": {
-          "en": "Run the supported core inspector",
-          "zh": "调用对应的核心脚本"
+          "en": "Run offline redacted profiling",
+          "zh": "运行离线脱敏探查脚本"
         },
         "description": {
-          "en": "Use the Skill’s bundled script for the file type with Python 3.11 or later and preserve the aggregate output.",
-          "zh": "用 Python 3.11 或更高版本执行适合该文件类型的内置脚本，并保存汇总结果。"
+          "en": "Execute the standard-library core CLI (or isolated uv optional inspector) in read-only mode so raw rows, full paths, and identifiers never enter output.",
+          "zh": "以只读方式运行标准库核心脚本（或独立 uv 可选环境），确保原始数据行、完整路径与敏感标识绝不进入输出。"
         }
       },
       {
         "title": {
-          "en": "Review coverage and limitations",
-          "zh": "核对覆盖范围与限制"
+          "en": "Report limits and follow-up checks",
+          "zh": "交付汇总指标与验证边界"
         },
         "description": {
-          "en": "Compare the report with the file type, limits and next analysis decision. Keep the source files intact.",
-          "zh": "将报告与文件类型、读取限制和后续分析决定对照，保留原始文件。"
+          "en": "Deliver the redacted EDA report noting prefix or sample bounds, outlier sensitivity, and specific validation items before any modeling begins.",
+          "zh": "提交脱敏汇总报告，写明前缀/抽样边界、异常值影响以及进入建模前需要人工复查的具体问题。"
         }
       }
     ],
@@ -3676,8 +3676,8 @@
       }
     },
     "cardDescription": {
-      "en": "Check supported local files for structure and missingness, then record sample limits in a redacted aggregate report.",
-      "zh": "对受支持的本地数据检查结构和缺失情况，生成去敏汇总并记录抽样范围。"
+      "en": "Profile local tabular or scientific files offline while blocking raw row leaks and mutations.",
+      "zh": "在严格禁止输出原始行与篡改源文件的边界内，离线分析本地表格或科学数据。"
     },
     "installation": {
       "supportedAgents": [
@@ -3732,27 +3732,27 @@
         "zh": "QA Reporter"
       },
       "description": {
-        "en": "gstack QA Reporter runs approved checks and saves a report with reproducible evidence. Use it to investigate defects in a browser or on supported functional surfaces before deciding what to fix.",
-        "zh": "gstack QA Reporter 在获准范围内检查行为，并保存含复现证据的报告。可先查清浏览器或功能问题，再决定是否另行修复。"
+        "en": "When QA mixes bug hunting with ad-hoc code edits, regressions slip in unreviewed. Run report-only checks across browsers, APIs, CLIs, and workers without touching source files.",
+        "zh": "当测试排查和临时改代码混在一起时，很容易在未评审前引入新回归。在不修改任何业务源码与测试的前提下，独立输出带复现证据的 QA 报告。"
       }
     },
     "overview": {
       "en": {
         "title": "About gstack QA Reporter",
         "paragraphs": [
-          "QA Reporter is the report-only mode of gstack, maintained by Garry Tan. Give it a target, scope, and optional earlier baseline. It uses probes appropriate to that surface and records findings and evidence in a report directory. It can recommend regression tests while leaving product code and tests untouched."
+          "Garry Tan's qa-only Skill is the strictly report-only sibling of gstack's /qa fixer: it explores approved browser, API, CLI, job, worker, or webhook surfaces and writes only reports, evidence, and owned temporary fixtures without editing application code or product tests. Built on gstack's shared preamble (Claims Need Evidence), it runs gstack-skill-load start (falling back to gstack-skill-start) and applies safe degraded-mode defaults if SKILL_START_PROTO: 1 is absent, deferring telemetry and prompting ./setup or /gstack-upgrade. Across full, --quick, or --regression modes, it walks through Request Parameters, Test Plan Context, and Prior Learnings, runs conditional Browser Setup (never requesting credentials in chat), checks worst-case data, and writes a verified report."
         ]
       },
       "zh": {
         "title": "关于 gstack QA Reporter",
         "paragraphs": [
-          "QA Reporter 是 Garry Tan 的 gstack 中只出报告的 QA 模式。提供目标、测试范围和可选的上次基线后，它按目标选择探测方式，将发现和证据保存到报告目录。可以提出回归检查建议，产品代码和测试保持原样。"
+          "Garry Tan 的 qa-only 是 gstack 体系中严格仅出报告（report-only）的排查模式（需要改代码修复时改用 /qa）：它只写入报告、证据与本次自有临时样本，绝不改动产品源码或既有测试。该 Skill 基于“主张须有证据”共享前置规则，启动时调用 gstack-skill-load start（必要时回退 gstack-skill-start）；若缺失 SKILL_START_PROTO: 1 则进入安全降级模式，跳过遥测并提示运行 ./setup 或 /gstack-upgrade。它支持 full、--quick 与 --regression 模式，依次串联请求参数、测试计划与历史经验、条件浏览器准备（严禁在对话中索取凭据）及极端数据检查，最终输出核验报告。"
         ]
       }
     },
     "summary": {
-      "en": "gstack QA Reporter runs approved checks and saves a report with reproducible evidence. Use it to investigate defects in a browser or on supported functional surfaces before deciding what to fix.",
-      "zh": "gstack QA Reporter 在获准范围内检查行为，并保存含复现证据的报告。可先查清浏览器或功能问题，再决定是否另行修复。"
+      "en": "gstack's report-only QA reporter covering browser, API, CLI, job, worker, and webhook surfaces with degraded-mode safe defaults.",
+      "zh": "gstack 的仅出报告 QA 排查模式，覆盖浏览器、API、CLI、后台任务与 Webhook，在脚本异常时支持安全降级。"
     },
     "upstreamInstall": "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack\ncd ~/.claude/skills/gstack && ./setup --host claude",
     "sectionTitles": {
@@ -3781,8 +3781,8 @@
             "zh": "记录表单校验问题"
           },
           "description": {
-            "en": "Run the affected form in an approved staging or local environment with synthetic data. Collect the exact input, visible result, and a replayable sequence so an engineer can reproduce the defect without using a production account.",
-            "zh": "在获准使用的本地或测试环境，用合成数据触发表单异常。记录输入、页面结果和可重放的操作顺序，让开发者无需生产账号也能复现。"
+            "en": "Run qa-only in full mode with conditional Browser Setup against an isolated local or staging form using synthetic worst-case inputs and no chat credentials. The Skill saves console errors, screenshots, and replay steps inside the report directory while keeping validation code untouched for engineering review.",
+            "zh": "对本地或测试环境表单以 full 模式触发条件浏览器准备，使用合成极端数据且不在对话中索取凭据，只将控制台报错、截图与复现步骤写入报告目录，保持校验源码原样等待研发确认修复。"
           }
         },
         {
@@ -3791,8 +3791,8 @@
             "zh": "复核上次报告中的问题"
           },
           "description": {
-            "en": "Provide the earlier report and expected behavior. Replay the recorded steps, then document what changed and which nearby paths were checked. Record a missing fixture as a coverage gap.",
-            "zh": "提供旧报告和预期行为，重跑原有步骤，再说明变化和已核对的相邻路径。测试数据缺失时记录为覆盖缺口。"
+            "en": "Feed Prior Learnings and an earlier qa-only report alongside the updated staging target. Following Claims Need Evidence, the agent reruns only the listed reproduction probes and logs whether the defect closed, regressed, or remains blocked.",
+            "zh": "结合上次报告记录与更新后的测试目标做定点复测。遵循“主张须有证据”规则，只重跑相关复现探针，写明该缺陷已关闭、复现仍存在还是受前置阻塞。"
           }
         },
         {
@@ -3801,8 +3801,8 @@
             "zh": "检查一条失败的命令"
           },
           "description": {
-            "en": "Give the agent the CLI command, a local fixture, and the expected exit status. Capture the invocation and observed output with secrets omitted so a maintainer can distinguish the failure from environment setup problems.",
-            "zh": "提供 CLI 命令、本地测试数据和预期退出状态。保留可重跑的调用方式和已脱敏的实际输出，让维护者判断是程序故障还是环境问题。"
+            "en": "Point the Skill at an approved local CLI import script with a synthetic malformed fixture. It records the exact command invocation, exit status, and sanitized stderr output in the report artifacts without patching parser logic or fixture files.",
+            "zh": "针对本地 CLI 导入命令与合成异常测试文件开展仅出报告的排查，完整记下调用命令、退出码与脱敏后的错误输出，绝不顺手修改解析逻辑或原始测试样本。"
           }
         },
         {
@@ -3811,8 +3811,8 @@
             "zh": "核对隔离环境里的 API 流程"
           },
           "description": {
-            "en": "Use a development route and synthetic identity to exercise a specified request. Save response status and observed behavior, then propose a regression check the service owner can add separately.",
-            "zh": "用开发接口与测试身份执行指定请求，记录响应状态和观察到的行为。提出可复现的回归检查，交给服务负责人另行实施。"
+            "en": "Probe a staging API, background worker, or webhook endpoint under defined Request Parameters. The Skill compares observed HTTP responses and job states against expected failure contracts, notes untested edge cases as coverage gaps, and writes only the checked report.",
+            "zh": "按划定的请求参数探查测试环境 API、异步 Worker 或 Webhook 接口，对照预期报错契约记录实际响应与任务状态，并将未覆盖路径标明为缺口。"
           }
         }
       ]
@@ -3820,32 +3820,32 @@
     "steps": [
       {
         "title": {
-          "en": "Set up the supported host",
-          "zh": "准备受支持的宿主"
+          "en": "Initialize preamble and isolation scope",
+          "zh": "加载前置规则与隔离范围"
         },
         "description": {
-          "en": "Follow gstack’s install guide for Claude Code and confirm the report-only workflow is available. For browser checks verify the configured browser works with the approved target. Install Git and Bun first. On Windows use the documented Git Bash or WSL setup and check the Node.js requirement.",
-          "zh": "按 gstack 安装指南配置 Claude Code，确认报告模式可用。浏览器任务还需在获准的目标上核对所选测试浏览器。 先安装 Git 和 Bun。Windows 用户按文档使用 Git Bash 或 WSL，并检查 Node.js 要求。"
+          "en": "Run gstack-skill-load start (or gstack-skill-start fallback, applying degraded defaults if needed), lock approved mode, surfaces, and synthetic fixtures (never requesting chat credentials), and prepare an isolated report folder.",
+          "zh": "执行 gstack-skill-load start（或回退 gstack-skill-start，异常时按降级模式继续），锁定运行模式、获准表面与合成数据（不在对话中索取凭据），并建好独立报告目录。"
         }
       },
       {
         "title": {
-          "en": "Define the allowed checks",
-          "zh": "划定可执行的检查"
+          "en": "Execute report-only surface probes",
+          "zh": "执行仅出报告的表面探针"
         },
         "description": {
-          "en": "Give QA Reporter a local or staging target, the expected behavior, and the actions it may take. Use a test identity and avoid real purchases, sends, or account changes.",
-          "zh": "提供本地或测试目标、预期行为和允许的操作。使用测试身份，避开真实购买、消息发送或账号变更。"
+          "en": "Run the agreed browser, CLI, or API checks against baseline and worst-case inputs, capturing exit codes, logs, and screenshots without modifying product files.",
+          "zh": "按约定针对正常与极端合成输入运行浏览器、CLI 或 API 探针，抓取退出码、日志和截图，全程不改业务代码。"
         }
       },
       {
         "title": {
-          "en": "Review the saved evidence",
-          "zh": "复核已保存的证据"
+          "en": "Assemble and check the report",
+          "zh": "汇总并复核证据报告"
         },
         "description": {
-          "en": "Open the report, replay the steps, and check screenshots or functional outputs against what the issue claims. Hand any repair off separately.",
-          "zh": "打开报告，重放关键步骤，将截图或功能输出与问题描述核对。修复需求另行交接。"
+          "en": "Verify every claim against saved artifacts under Claims Need Evidence, list explicit coverage gaps, and write the checked report to the target directory.",
+          "zh": "对照“主张须有证据”逐条复核报告内容，单列尚未验证的覆盖缺口，并输出最终 QA 报告。"
         }
       }
     ],
@@ -3918,8 +3918,8 @@
       }
     },
     "cardDescription": {
-      "en": "Reproduce defects, save replayable evidence, and propose regression checks with gstack’s report-only workflow.",
-      "zh": "用 gstack 的报告模式复现问题，保存可重放的证据并提出回归检查建议。"
+      "en": "Investigate bugs with replayable steps and report artifacts while leaving product code untouched.",
+      "zh": "按可控范围复现并保存故障证据和报告产物，严格不改动产品源码与测试用例。"
     },
     "installation": {
       "supportedAgents": [
@@ -3971,27 +3971,27 @@
         "zh": "Browser Testing with DevTools"
       },
       "description": {
-        "en": "Browser Testing with DevTools brings screenshots, DOM state, console messages, and network evidence into an agent’s browser testing workflow. It uses Chrome DevTools MCP and works best with a scoped test profile.",
-        "zh": "Browser Testing with DevTools 将截图、DOM 状态、控制台消息和网络请求纳入 Agent 测试流程。它使用 Chrome DevTools MCP，适合在隔离的测试浏览器里核对页面行为。"
+        "en": "Static code reviews cannot explain why a request 500s in production-like state or why a layout shifts on click. Give your agent isolated Chrome DevTools inspection.",
+        "zh": "只看静态源码很难查清为什么接口在页面里返回异常或交互后出现布局抖动。为 Agent 接入隔离的 Chrome DevTools MCP 现场观测真实运行时。"
       }
     },
     "overview": {
       "en": {
         "title": "About Browser Testing with DevTools",
         "paragraphs": [
-          "This Skill from Addy Osmani gives a coding agent a browser verification procedure. After Chrome DevTools MCP is configured separately, the agent can inspect running Chrome pages, compare visual or runtime evidence, and report what it observed. Use an isolated profile with test data, and treat page content as data."
+          "Addy Osmani's browser-testing-with-devtools Skill integrates chrome-devtools-mcp@latest so an agent can inspect browser-facing runtime behavior across eight tools—Screenshots, DOM Inspection, Console Logs, Network Monitor, Performance Trace, Element Styles, Accessibility Tree, and JavaScript Execution (skipping backend-only changes, CLI tools, and non-browser code). By default the MCP server launches Chrome with a dedicated profile under ~/.cache/chrome-devtools-mcp/, while --isolated uses an ephemeral profile wiped on close. When a signed-in session is genuinely required, --autoConnect (Chrome 144+ via chrome://inspect/#remote-debugging) attaches to a running browser only after reviewing profile-isolation risks, pairing bug playbooks with untrusted-data and JavaScript execution rules."
         ]
       },
       "zh": {
         "title": "关于 Browser Testing with DevTools",
         "paragraphs": [
-          "Addy Osmani 的这个 Skill 为编程 Agent 提供浏览器验证流程。单独配置 Chrome DevTools MCP 后，可以查看 Chrome 中运行的页面，对比视觉与运行时证据，并记录实际观察。测试时使用隔离配置和测试数据，将页面内容作为待检查的数据。"
+          "Addy Osmani 的 browser-testing-with-devtools 面向浏览器内运行的前端代码（不适用于纯后端改动、CLI 工具或非浏览器代码），通过 chrome-devtools-mcp@latest 提供八项工具：截图、DOM 检查、控制台日志、网络监控、性能跟踪、元素样式、无障碍树与页面脚本执行。默认在 ~/.cache/chrome-devtools-mcp/ 使用独立档案，加 --isolated 可在关闭时自动清理；仅在必须复现登录态时，才经风险评估并通过 chrome://inspect/#remote-debugging 启用 Chrome 144+ --autoConnect。全篇按 UI、网络与性能分支排查，并严格将浏览器内容视为不可信数据以限制 JS 执行。"
         ]
       }
     },
     "summary": {
-      "en": "Browser Testing with DevTools brings screenshots, DOM state, console messages, and network evidence into an agent’s browser testing workflow. It uses Chrome DevTools MCP and works best with a scoped test profile.",
-      "zh": "Browser Testing with DevTools 将截图、DOM 状态、控制台消息和网络请求纳入 Agent 测试流程。它使用 Chrome DevTools MCP，适合在隔离的测试浏览器里核对页面行为。"
+      "en": "Connects coding agents to chrome-devtools-mcp with isolated browser profiles for live DOM, console, network, and performance debugging.",
+      "zh": "通过配置隔离档案的 chrome-devtools-mcp，为 Agent 提供实时 DOM、控制台、网络与性能轨迹排查能力。"
     },
     "upstreamInstall": "npx skills add addyosmani/agent-skills --skill browser-testing-with-devtools",
     "sectionTitles": {
@@ -4020,8 +4020,8 @@
             "zh": "定位失败请求"
           },
           "description": {
-            "en": "Provide a local or staging URL and the action that should issue a request. Capture its status and relevant console errors with sensitive values omitted. Compare the first failure and a controlled retry to distinguish a persistent defect from a transient response.",
-            "zh": "提供本地或测试地址以及触发请求的动作。记录状态码和相关控制台错误，去掉敏感信息，再做一次受控重试，判断是持续故障还是偶发响应。"
+            "en": "Open an approved localhost fixture in an isolated Chrome DevTools MCP profile and submit synthetic checkout data. Using Network Monitor and Console Logs together, the agent records HTTP status, failing endpoint, and UI error state without exposing secrets or changing app code.",
+            "zh": "在隔离配置的 Chrome DevTools MCP 中打开本地测试页并填入合成结账数据。联动 Network Monitor 与 Console Logs 记下请求状态码、失败接口与界面反馈，全程脱敏且不改应用代码。"
           }
         },
         {
@@ -4030,8 +4030,8 @@
             "zh": "检查响应式布局"
           },
           "description": {
-            "en": "Specify two viewport sizes and the element expected to remain visible. Capture screenshots and inspect computed styles at both sizes. Keep the comparison focused on the component you changed.",
-            "zh": "指定两个视口尺寸和应当可见的元素。分别保存截图并检查计算样式，将对比限定在本次改动的组件。"
+            "en": "Follow the UI debugging workflow to inspect rendered DOM bounding boxes and take screenshots across mobile and desktop widths. The agent spots clipped buttons, overlapping sticky headers, or unexpected scrollbars directly from live computed styles.",
+            "zh": "按 UI 排查流程在桌面与手机视口下读取实时 DOM 尺寸并截图，依据浏览器实际计算样式精准定位按钮裁切、吸顶遮挡或横向溢出问题。"
           }
         },
         {
@@ -4040,8 +4040,8 @@
             "zh": "核对交互的状态变化"
           },
           "description": {
-            "en": "Choose a non-production interaction with synthetic data, then record what the UI shows before and after the action. Inspect the DOM and console to tell a rendering problem apart from a missing state change.",
-            "zh": "选择一项使用测试数据的非生产操作，记录操作前后的页面状态。检查 DOM 和控制台，区分渲染问题与状态未更新。"
+            "en": "Trigger a dropdown, drawer, or multi-step form transition while watching DOM Inspection and Console Logs. Comparing before-and-after snapshots reveals ARIA attribute mismatches, stale loading flags, or uncaught exceptions during state updates.",
+            "zh": "在触发下拉菜单、抽屉或多步表单切换时同步观测 DOM Inspection 与 Console Logs，通过前后快照比对揪出 ARIA 属性未同步、加载态卡死或隐藏的脚本报错。"
           }
         },
         {
@@ -4050,8 +4050,8 @@
             "zh": "比较性能跟踪"
           },
           "description": {
-            "en": "Measure the same page and interaction before and after the change under comparable conditions. For private test URLs, disable CrUX lookups with --no-performance-crux. Record relevant timing or long tasks and the test conditions so a teammate can repeat the comparison.",
-            "zh": "在可比条件下，对相同页面与操作分别记录改动前后的性能跟踪。私有测试地址用 --no-performance-crux 关闭 CrUX 查询。保留相关耗时、长任务或测试条件，方便同事再次核验。"
+            "en": "Run a Performance Trace on baseline and candidate builds over the same interaction path. Guided by the performance workflow, the agent isolates long main-thread tasks, layout shifts, or waterfall bottlenecks so optimization choices rest on measured numbers.",
+            "zh": "在相同操作路径上分别对基线版与修改版录制 Performance Trace，按性能排查流程拆解主线程长任务、布局偏移和资源瀑布流瓶颈，用实测指标支撑优化判断。"
           }
         }
       ]
@@ -4059,32 +4059,32 @@
     "steps": [
       {
         "title": {
-          "en": "Configure isolated browser access",
-          "zh": "配置隔离浏览器"
+          "en": "Confirm isolated DevTools MCP setup",
+          "zh": "确认隔离 DevTools MCP 配置"
         },
         "description": {
-          "en": "Install the Skill for the chosen host. With supported Chrome, Node.js LTS, and npm available, configure Chrome DevTools MCP separately with --isolated and confirm it can start the test browser.",
-          "zh": "在所选宿主中安装 Skill。准备受支持的 Chrome、Node.js LTS 和 npm，再单独配置带 --isolated 参数的 Chrome DevTools MCP，确认测试浏览器能启动。"
+          "en": "Ensure chrome-devtools-mcp runs with --isolated or a dedicated test profile, avoiding --autoConnect unless an approved logged-in session is strictly required.",
+          "zh": "确认 chrome-devtools-mcp 以 --isolated 或专用测试档案启动，除非必须复现登录态否则不启用 --autoConnect。"
         }
       },
       {
         "title": {
-          "en": "Capture a focused baseline",
-          "zh": "采集有范围的基线"
+          "en": "Capture live runtime signals",
+          "zh": "采集实时运行时现场数据"
         },
         "description": {
-          "en": "Open the approved test URL, reproduce the selected behavior, and collect only the relevant DOM, console, network, or screenshot evidence.",
-          "zh": "打开获准的测试地址，复现指定行为，仅保留需要的 DOM、控制台、网络或截图证据。"
+          "en": "Reproduce the target flow with synthetic data while gathering Screenshots, DOM Inspection, Console Logs, or Network Monitor payloads under untrusted-content rules.",
+          "zh": "用模拟数据复现目标操作，在遵守不可信内容边界的前提下同步收集截图、DOM 状态、控制台与网络载荷。"
         }
       },
       {
         "title": {
-          "en": "Verify the change or retry",
-          "zh": "核验改动或重试结果"
+          "en": "Compare baseline and report findings",
+          "zh": "对照基线输出诊断报告"
         },
         "description": {
-          "en": "Repeat the same interaction under comparable conditions. Record what changed, what stayed unresolved, and where the sanitized evidence is saved.",
-          "zh": "在可比条件下重复同一操作。记录发生了什么变化、还有哪些问题，以及脱敏证据保存在哪里。"
+          "en": "Contrast observed console, network, or trace records against expected behavior, redact secrets, and summarize verified findings before applying any fix.",
+          "zh": "将采集到的控制台、网络或性能轨迹与预期表现对照，脱敏敏感字段后整理实测结论，再决定是否跟进修复。"
         }
       }
     ],
@@ -4157,8 +4157,8 @@
       }
     },
     "cardDescription": {
-      "en": "Collect DOM, console, request, and screenshot evidence from an isolated browser session.",
-      "zh": "在隔离浏览器会话中采集 DOM、控制台、网络请求和截图证据。"
+      "en": "Inspect live DOM trees, console errors, network payloads, and traces via Chrome DevTools MCP.",
+      "zh": "借由 Chrome DevTools MCP 读取实时 DOM 树、控制台报错、网络请求与性能轨迹。"
     },
     "installation": {
       "supportedAgents": [
@@ -4210,27 +4210,27 @@
         "zh": "Webapp Testing"
       },
       "description": {
-        "en": "Run targeted browser checks on a local web app with Python Playwright. Capture the failing interaction and relevant browser evidence so another developer can repeat it.",
-        "zh": "用 Python Playwright 在本地网页应用复现具体交互，保存脚本和浏览器证据，方便其他开发者重跑。"
+        "en": "Broken forms, hydration races, and missing console errors hide behind passing unit tests. Exercise local web apps in headless Chromium using Playwright scripts and managed dev servers.",
+        "zh": "单元测试全绿仍可能漏掉表单校验失效、异步渲染竞态和控制台报错。用无头 Chromium、Playwright 脚本与托管本地服务实测网页真实状态。"
       }
     },
     "overview": {
       "en": {
         "title": "About Webapp Testing",
         "paragraphs": [
-          "Anthropic’s Apache-2.0 Webapp Testing Skill directs a coding agent to write native Python Playwright scripts. It supports static HTML and local web apps, and includes a helper to manage approved development servers. A screenshot records visible state while an assertion determines whether the behavior passed."
+          "Anthropic's webapp-testing Skill supplies a native Python Playwright workflow for testing local web applications in headless Chromium, debugging UI regressions, capturing full-page screenshots, and inspecting browser logs. Its Decision Tree picks the lightest path: read static HTML files directly for selectors, wrap dynamic apps in the bundled scripts/with_server.py helper to start and stop single or multi-server stacks (such as backend plus frontend), or attach to an already running dev server. Instead of reading with_server.py source into the context window, the Skill instructs the agent to run --help first and call it as a black box. For dynamic pages it enforces a Reconnaissance-Then-Action pattern: navigate, wait_for_load_state('networkidle'), inspect DOM and screenshots, then drive discovered selectors."
         ]
       },
       "zh": {
         "title": "关于 Webapp Testing",
         "paragraphs": [
-          "Anthropic 的 Webapp Testing Skill 采用 Apache-2.0，指导编程 Agent 编写原生 Python Playwright 脚本。它能检查静态 HTML 或本地应用，也提供启动获准开发服务的辅助脚本。截图记录可见状态，断言用来判断行为是否符合预期。"
+          "Anthropic 的 webapp-testing 提供面向本地网页的原生 Python Playwright 测试流程，用于在无头 Chromium 中校验交互、截图与收集控制台日志。决策树按对象分流：静态 HTML 直接读文件取选择器；需拉起单/多服务的动态应用交给 scripts/with_server.py 自动启停（先跑 --help 黑盒调用，避免长源码占上下文）；已运行服务则按先侦察后操作模式等待 networkidle 并查看 DOM 后再写断言。"
         ]
       }
     },
     "summary": {
-      "en": "Run targeted browser checks on a local web app with Python Playwright. Capture the failing interaction and relevant browser evidence so another developer can repeat it.",
-      "zh": "用 Python Playwright 在本地网页应用复现具体交互，保存脚本和浏览器证据，方便其他开发者重跑。"
+      "en": "Pairs black-box scripts/with_server.py lifecycle management with a Reconnaissance-Then-Action Playwright flow for local web apps.",
+      "zh": "结合黑盒脚本 scripts/with_server.py 管理服务生命周期，并按先侦察后操作流程编写 Playwright 浏览器检查。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
     "sectionTitles": {
@@ -4259,8 +4259,8 @@
             "zh": "复现表单校验错误"
           },
           "description": {
-            "en": "Give the agent a local URL, synthetic form values and the error message you expect. It can submit the fixture, capture the actual UI state and retain an assertion for the missing message.",
-            "zh": "提供本地地址、模拟表单值和预期错误提示。让 Agent 提交测试数据，记录页面实际状态，并把缺失提示写成可重复的断言。"
+            "en": "Point Playwright at a local settings route via your approved start command or with_server.py. After waiting for networkidle, the script fills synthetic boundary inputs, submits, asserts the required-field notice, and saves a failure screenshot plus console trace.",
+            "zh": "用确认过的启动命令或 with_server.py 拉起本地设置页，等待 networkidle 后填入边界模拟值提交，断言必填提示并保存截图与控制台报错。"
           }
         },
         {
@@ -4269,8 +4269,8 @@
             "zh": "检查加载结束后的交互"
           },
           "description": {
-            "en": "Start with a page whose data arrives after initial render. Wait for the relevant state, inspect the rendered DOM and record whether the final control becomes usable.",
-            "zh": "选一个首屏渲染后才返回数据的页面。等待相关状态出现，再查看实际 DOM，并确认目标控件能否按预期使用。"
+            "en": "Test dynamic React or Next.js views where buttons stay disabled or flicker before client hydration settles. Using Reconnaissance-Then-Action, the agent waits for networkidle, inspects rendered locator states, and tests click behavior without guessing selectors.",
+            "zh": "针对水合未完成前按钮闪烁或不可点的动态视图，按“先侦察后操作”模式等待 networkidle 后再抓取真实 DOM 定位器，消除盲猜选择器造成的假阳性。"
           }
         },
         {
@@ -4279,8 +4279,8 @@
             "zh": "给失效路由保留现场"
           },
           "description": {
-            "en": "Use a test session to open the route that fails. Save the navigation sequence, screenshot and relevant console error together so a developer can locate the failure.",
-            "zh": "在测试会话打开有问题的路由，将导航顺序、截图和相关控制台错误放在同一份记录里，方便开发者定位故障。"
+            "en": "When a multi-service local stack crashes on one screen, pass both backend and frontend start commands to scripts/with_server.py. The helper tears down servers automatically after capturing the broken DOM snapshot, console errors, and full-page screenshot.",
+            "zh": "遇到需前后端联调才会出错的页面时，用 scripts/with_server.py 一次托管双服务端口，抓完报错 DOM、控制台日志和整页截图后自动回收进程。"
           }
         },
         {
@@ -4289,8 +4289,8 @@
             "zh": "复核一处静态 HTML 改动"
           },
           "description": {
-            "en": "Open the approved local HTML fixture and check a keyboard or click interaction. Leave a small script with the exact assertion so the same behavior can be retested later.",
-            "zh": "打开获准的本地 HTML 测试文件，验证键盘操作或点击结果。留下包含具体断言的短脚本，便于后续回归检查。"
+            "en": "Follow the Decision Tree's static HTML branch to read the local file directly for exact selectors before opening headless Chromium. A focused Playwright assertion confirms the updated link or banner renders without spinning up unnecessary servers.",
+            "zh": "按静态 HTML 分支先读本地文件确定选择器，再用轻量 Playwright 脚本验证更新后的链接或横幅，省去多余服务启停。"
           }
         }
       ]
@@ -4298,32 +4298,32 @@
     "steps": [
       {
         "title": {
-          "en": "Set the test boundary",
-          "zh": "限定测试范围"
+          "en": "Follow Decision Tree and server check",
+          "zh": "按决策树确认服务方式"
         },
         "description": {
-          "en": "Give the agent a local URL or HTML file, approved fixtures and one observable success condition. Configure Python Playwright and the required browser.",
-          "zh": "给出本地地址或 HTML 文件、获准使用的测试数据和一个可观察的验收条件。准备好 Python Playwright 和所需浏览器。"
+          "en": "Decide between static HTML inspection, an already-running localhost port, or calling python scripts/with_server.py --help to manage approved local servers.",
+          "zh": "区分静态 HTML、已运行本地端口或托管服务，需要启停服务时先运行 python scripts/with_server.py --help 查看参数。"
         }
       },
       {
         "title": {
-          "en": "Exercise the interaction",
-          "zh": "执行指定交互"
+          "en": "Run browser reconnaissance first",
+          "zh": "先做浏览器侦察再写动作"
         },
         "description": {
-          "en": "Use the running local app or an approved server command with the bundled helper. Wait for the expected state and inspect the DOM before choosing locators.",
-          "zh": "使用正在运行的本地应用，或通过辅助脚本运行已审查的启动命令。等页面进入目标状态后查看 DOM，再选择定位方式。"
+          "en": "Launch headless Chromium, navigate to the target route, wait for networkidle, and inspect the rendered DOM, buttons, and initial screenshot before writing actions.",
+          "zh": "启动无头 Chromium 打开目标路由，等待 networkidle 后抓取 DOM 与初始截图，确认实际选择器后再编写交互逻辑。"
         }
       },
       {
         "title": {
-          "en": "Hand off reproducible evidence",
-          "zh": "交接可复现证据"
+          "en": "Save assertions and runtime logs",
+          "zh": "保存断言、截图与报错日志"
         },
         "description": {
-          "en": "Save the script, actual assertion result and any necessary screenshot or console output. Record the command and local route used.",
-          "zh": "保存测试脚本、断言结果和必要截图或控制台输出。记下命令与检查的本地路由。"
+          "en": "Execute the Playwright assertion with synthetic inputs, let with_server.py clean up processes, and deliver screenshots alongside exact console output.",
+          "zh": "用模拟输入执行 Playwright 断言，由 with_server.py 自动回收服务，交付截图及原始控制台日志。"
         }
       }
     ],
@@ -4396,8 +4396,8 @@
       }
     },
     "cardDescription": {
-      "en": "Run targeted browser checks on a local web app with Python Playwright. Capture the failing interaction and relevant browser evidence so another developer can repeat it.",
-      "zh": "用 Python Playwright 在本地网页应用复现具体交互，保存脚本和浏览器证据，方便其他开发者重跑。"
+      "en": "Verify local routes, capture screenshots, and read console logs via headless Python Playwright.",
+      "zh": "使用无头 Python Playwright 验证本地页面交互、抓取截图并收集浏览器控制台日志。"
     },
     "installation": {
       "supportedAgents": [
@@ -4449,27 +4449,27 @@
         "zh": "Design Taste Frontend"
       },
       "description": {
-        "en": "Take a landing page from audience and product brief through visual decisions, implementation and a real-browser review. Use the existing stack and preserve the content the page needs to communicate.",
-        "zh": "从受众与产品简报出发，确定落地页的视觉方向、实现方式和浏览器验收条件。使用原有技术栈，保留页面必须传达的产品信息。"
+        "en": "AI-generated marketing pages often feel like generic templates with broken images, cramped copy, and unverified mobile layouts. Build cohesive product sites enforced by a browser gate.",
+        "zh": "AI 生成的官网很容易落入千篇一律的模板感，甚至出现空图框、拥挤文案与未实测的移动端错位。借助真实浏览器卡点，按企业级水准设计、改造并验收落地页。"
       }
     },
     "overview": {
       "en": {
         "title": "About Design Taste Frontend",
         "paragraphs": [
-          "This MIT-licensed Skill describes a frontend workflow for building or redesigning websites. It uses project-local working files, approved visual references and browser checks to turn a brief into a rendered page. The current main Skill also covers redesign."
+          "Leon's taste-skill (tasteskill 2.5 / design-taste-frontend) is an anti-slop frontend Skill targeting company, SaaS, AI, developer-tool, and studio websites modeled on the visual bar of figma.com and x.ai in layout-v4.md. It works across static HTML/CSS or existing React, Next.js, Vue, Svelte, Astro, and Tailwind codebases using Node 22+ and Chrome, Edge, or Chromium. Nine House rules override generic defaults: never place captions under images (license credits belong in one footer line), keep one focused section per screen, restrict shaders to tech/gaming/software pages (never on a local cafe, bakery, guesthouse, or shop), and ensure every visual renders without empty grounds across 1440, 1024, 768, and 390 viewports. State lives in .taste-skill/, guarded by a Stop finish gate calling scripts/gate.mjs."
         ]
       },
       "zh": {
         "title": "关于 Design Taste Frontend",
         "paragraphs": [
-          "这项 MIT 许可的 Skill 为新建或重设计网站提供前端流程。它使用项目内工作文件、获准参考图和浏览器检查，把简报落实成可验收的页面。现行主 Skill 同时覆盖改版场景。"
+          "Leon 的 taste-skill（tasteskill 2.5 / design-taste-frontend）主打反模板化前端构建，以 layout-v4.md 中 figma.com 与 x.ai 官网水准为标杆，支持静态 HTML 或 React、Next.js、Vue、Svelte、Astro、Tailwind（需 Node 22+ 与 Chrome、Edge 或 Chromium）。九条铁律规定图下禁放说明（版权归页脚单行）、每屏单一重点、着色器限科技/游戏/软件页（严禁用于本地咖啡馆、面包店、民宿或实体小店），且所有视觉在 1440/1024/768/390 四档视口真实出图；状态存 .taste-skill/，收尾由 Stop hook 触发 scripts/gate.mjs 做真实浏览器验收。"
         ]
       }
     },
     "summary": {
-      "en": "Take a landing page from audience and product brief through visual decisions, implementation and a real-browser review. Use the existing stack and preserve the content the page needs to communicate.",
-      "zh": "从受众与产品简报出发，确定落地页的视觉方向、实现方式和浏览器验收条件。使用原有技术栈，保留页面必须传达的产品信息。"
+      "en": "Enforces nine anti-slop House rules, 1440/1024/768/390 rendering checks, and a scripts/gate.mjs browser finish gate.",
+      "zh": "以九条反模板铁律、四档视口全渲染标准和 scripts/gate.mjs 真实浏览器验收门禁打造产品官网。"
     },
     "upstreamInstall": "npx skills add https://github.com/Leonxlnx/taste-skill --skill design-taste-frontend",
     "sectionTitles": {
@@ -4498,8 +4498,8 @@
             "zh": "设计产品落地页"
           },
           "description": {
-            "en": "Share a real product brief, one buyer group and approved screenshots. Have the agent establish visual hierarchy, build the page and show where the main message reads clearly on narrow and wide screens.",
-            "zh": "提供真实的产品简报、目标受众和获准截图。让 Agent 建立信息层级并实现页面，再检查核心信息在宽屏和窄屏是否都能读清。"
+            "en": "Supply a product brief, business category, and real screenshots inside your Next.js or Tailwind repo. Following section 1 and 2, the business type locks the page plan, hero framing, and quiet micro-interactions while keeping image captions strictly off.",
+            "zh": "在现有 Next.js 或 Tailwind 仓库中提供产品简报、业务类型与真实截图。依据业务类型锁定页面结构、首屏布局与克制微交互，并严格遵守视觉下方不加说明文字的规则。"
           }
         },
         {
@@ -4508,8 +4508,8 @@
             "zh": "改版过时的首页"
           },
           "description": {
-            "en": "Provide the existing page and identify which content and navigation must survive. Ask for a scoped redesign that improves one weak section, then review a before-and-after render.",
-            "zh": "标出必须保留的内容与导航，在已有页面中挑一个需要改进的区域。对比改版前后渲染结果，检查新布局是否仍然符合原有信息结构。"
+            "en": "Use the Skill when an existing homepage looks templated or AI-made while navigation and approved copy must stay intact. It reorganizes screen pacing to one section per screen, swaps placeholder boxes for approved imagery, and validates 1440 to 390 breakpoints.",
+            "zh": "针对须保留导航与获批文案、但外观过于模板化的首页，重排为“每屏一节”节奏，用真实产品图替代占位框并在 1440 至 390 宽度复测渲染。"
           }
         },
         {
@@ -4518,8 +4518,8 @@
             "zh": "打磨响应式作品集"
           },
           "description": {
-            "en": "Give the agent the image assets and existing layout. It can check edge alignment and visual crops at representative widths, then keep a record of fixes that affect legibility.",
-            "zh": "提供现有布局与图片，检查代表性屏幕宽度下的边线对齐和裁切情况。记录具体影响阅读或图像识别的问题及修正结果。"
+            "en": "Run the layout checklist on a studio or developer showcase suffering from uneven margins or broken mobile stacks. Enforcing equal edges, plain copy, and non-empty visual rendering across 1440, 1024, 768, and 390 fixes cramped cards and clipped assets.",
+            "zh": "对边距失衡或手机端堆叠错位的工作室/个人作品集执行规范检查，统一两侧留白与简洁文案，并保证 1440、1024、768、390 四档视口下所有视觉区正常出图。"
           }
         },
         {
@@ -4528,8 +4528,8 @@
             "zh": "交接前复核网页"
           },
           "description": {
-            "en": "Start the real page locally and compare it with the approved art direction. Ask the agent to flag missing assets and layout regressions with screenshots tied to specific viewports.",
-            "zh": "在本地打开实现页面，对照已批准的视觉方向。让 Agent 标出遗漏素材或布局回归，并附上对应屏幕宽度的截图。"
+            "en": "Run the Skill's checker and scripts/gate.mjs Stop finish gate against .taste-skill/build.json in a real Chrome or Chromium browser at handoff. The finish gate catches missing images, broken viewport spacing, or unauthorized captions with concrete screenshot evidence before delivery.",
+            "zh": "在收尾交付时通过 Chrome 或 Chromium 运行 checker 与 Stop hook 触发的 scripts/gate.mjs，对照 .taste-skill/build.json 输出四档视口截图证据，在完成交付前揪出缺图或违规图注。"
           }
         }
       ]
@@ -4537,32 +4537,32 @@
     "steps": [
       {
         "title": {
-          "en": "Establish the design constraints",
-          "zh": "说明设计边界"
+          "en": "Lock business kind and assets",
+          "zh": "确定业务类型与获批素材"
         },
         "description": {
-          "en": "Provide the route, audience, existing stack, approved imagery and sections that must remain. Use Node.js 22 or later and an installed Chrome, Edge, or Chromium for the bundled checks.",
-          "zh": "给出页面路径、目标读者、技术栈、获准素材和必须保留的章节。 内置检查脚本需要 Node.js 22 或更高版本，以及已安装的 Chrome、Edge 或 Chromium。"
+          "en": "Classify the business type to pick the page plan from references/sections.md, gather approved copy and real product visuals, and record preserved routes.",
+          "zh": "根据业务类型从 references/sections.md 选定页面结构方案，收齐已批准文案与真实产品图，并标明须保留的现有路由。"
         }
       },
       {
         "title": {
-          "en": "Implement one coherent direction",
-          "zh": "落实一个视觉方向"
+          "en": "Implement under the House rules",
+          "zh": "按九条铁律完成页面实现"
         },
         "description": {
-          "en": "Use the existing components and design decisions where they fit. Keep draft material in the project and avoid replacing missing assets without approval.",
-          "zh": "适用时复用项目组件和已有设计决策。把草稿放在项目内，替换缺失素材之前先核对许可和用途。"
+          "en": "Build one section per screen inside the existing stack with equal edges, plain voice, no captions under visuals, and restrained motion.",
+          "zh": "在现有技术栈内按每屏一节、等距边距、直白文案、图下无注与克制微交互的要求完成页面搭建。"
         }
       },
       {
         "title": {
-          "en": "Check the real render",
-          "zh": "验证真实渲染"
+          "en": "Pass the four-viewport gate",
+          "zh": "通过四档视口浏览器门禁"
         },
         "description": {
-          "en": "Open the approved local page in a browser and inspect desktop and narrow layouts. Record any issues the available checker cannot evaluate.",
-          "zh": "在浏览器打开获准页面，检查桌面和窄屏布局，并标记当前检查工具无法覆盖的问题。"
+          "en": "Inspect the rendered build in Chromium at 1440, 1024, 768, and 390 widths via the checker and gate.mjs, fixing visible regressions before handoff.",
+          "zh": "在 Chromium 中逐一检查 1440、1024、768、390 四档宽度的实机渲染并通过 checker 与 gate.mjs 校验，清零回归后交接。"
         }
       }
     ],
@@ -4635,8 +4635,8 @@
       }
     },
     "cardDescription": {
-      "en": "Take a landing page from audience and product brief through visual decisions, implementation and a real-browser review. Use the existing stack and preserve the content the page needs to communicate.",
-      "zh": "从受众与产品简报出发，确定落地页的视觉方向、实现方式和浏览器验收条件。使用原有技术栈，保留页面必须传达的产品信息。"
+      "en": "Design or restyle company and SaaS landing pages with cohesive visual direction and multi-viewport verification.",
+      "zh": "从视觉方向定调到四档视口实测，构建或重塑高完成度产品与品牌落地页。"
     },
     "installation": {
       "supportedAgents": [
@@ -4683,27 +4683,27 @@
         "zh": "Caveman"
       },
       "description": {
-        "en": "Use Caveman to shorten a coding agent’s visible replies while keeping exact errors, commands and outcomes. Compare the same task before and after enabling the style.",
-        "zh": "用 Caveman 缩短编程 Agent 的可见回复，保留准确的错误、命令和结果。用同一个任务比较启用前后的输出。"
+        "en": "Verbose agent replies burn terminal space and extra output tokens while burying the actual bug behind polite filler. Cut response padding while keeping commands, paths, numbers, and negations verbatim.",
+        "zh": "冗长的客套话和铺垫会淹没终端里的关键报错，多花数倍阅读与 token 成本。删掉多余寒暄，同时一字不差地保留命令、路径、数字与否定词。"
       }
     },
     "overview": {
       "en": {
         "title": "About the Caveman Skill",
         "paragraphs": [
-          "Caveman changes how an agent writes its replies. It cuts filler and puts the answer first while retaining technical facts and explicit language requirements. The repository licenses the Skill under Apache-2.0 from version 3.0.0 onward. Engine compression serves a separate input-side workflow. Its companion instructions cover investigation before editing and bounded refactoring. Use those for changes to the code itself."
+          "Julius Brussee's caveman Skill switches a coding agent into a terse, answer-first communication voice while keeping technical statements grammatical. Once enabled it persists across turns until 'stop caveman' or 'normal mode'; /caveman status reports active mode (noting '(not tracked by this host)' without hooks), while /caveman ultra and /caveman wenyan route to ultracave and megacave. Nine rules keep clarity first: answer first, drop filler, cap sentences at 20 words, reply in the user's language, emit no text between routine tool calls, keep code/commands/paths/errors verbatim, and preserve every not/never/no/only. Under 'When to break the rules', it automatically drops back to plain prose for security warnings, irreversible confirmations, and anything persisted outside chat—code, comments, commits, docs, PRs, issues, or memory (/caveman-compress exempt)."
         ]
       },
       "zh": {
         "title": "关于 Caveman Skill",
         "paragraphs": [
-          "Caveman 调整 Agent 的回复方式，把结论提前并删去冗余，同时保留技术事实和用户明确指定的回复语言。从 3.0.0 起，仓库以 Apache-2.0 发布该 Skill。Engine 处理的是另一类输入压缩任务。 同仓的 Investigate First 与 Safe Refactor 分别处理改动前的调查和有边界的重构。需要修改代码时，可按任务查阅这些指引。"
+          "Julius Brussee 的 caveman 将编程 Agent 回复切为“结论置顶、极度精简”，删掉寒暄并维持清晰语法。开启后整个会话持续生效，直到用户说 stop caveman 或 normal mode；/caveman status 仅查状态（无钩子时注明未由当前宿主追踪），/caveman ultra 与 /caveman wenyan 分别路由至 ultracave 与 megacave。九条规则规定先答结论、禁造缩略语、单句不超 20 词、按用户语言回复、常规工具调用间不废话、代码/命令/路径/报错逐字保真且严禁漏掉否定词。“例外规则”要求在安全警告、不可逆确认及任何写入对话外持久文件（代码、注释、提交、文档、PR、工单或记忆，仅 /caveman-compress 豁免）时自动切回正常行文。"
         ]
       }
     },
     "summary": {
-      "en": "Use Caveman to shorten a coding agent’s visible replies while keeping exact errors, commands and outcomes. Compare the same task before and after enabling the style.",
-      "zh": "用 Caveman 缩短编程 Agent 的可见回复，保留准确的错误、命令和结果。用同一个任务比较启用前后的输出。"
+      "en": "Persistent terse-reply voice enforcing answer-first 20-word sentences and verbatim technical payloads without dropping negations.",
+      "zh": "持久生效的极简回复模式：结论置顶、单句不超 20 词、严禁漏掉否定词，技术载荷逐字保真。"
     },
     "upstreamInstall": "npx skills add JuliusBrussee/caveman --skill caveman",
     "sectionTitles": {
@@ -4732,8 +4732,8 @@
             "zh": "汇总一次测试失败"
           },
           "description": {
-            "en": "Provide one saved test result and ask for the failing test, error and next check. Compare the normal and terse replies against the log to make sure neither omits the exact failure.",
-            "zh": "提供一份已有测试结果，让 Agent 列出失败用例、错误和下一项检查。对照原始日志检查正常与简短两份回复是否都保留了准确的失败信息。"
+            "en": "Feed a long saved CI log into Caveman. Following Rules 1 and 6, the reply opens directly with the failing test name, reproduces the exact assertion error and command verbatim, and keeps missing-rerun caveats intact instead of padding paragraphs.",
+            "zh": "把冗长的保存版测试日志交给 Caveman。遵循先结论与载荷原样规则，回复首句直接给出失败用例名，原封不动保留报错原文与命令，并如实注明未重跑的局限。"
           }
         },
         {
@@ -4742,8 +4742,8 @@
             "zh": "交接一次小改动"
           },
           "description": {
-            "en": "Give the agent the same diff and acceptance checks in two modes. Keep the shorter handoff if the affected files, observed results and remaining uncertainty are still easy to find.",
-            "zh": "在两种模式下提供相同的 diff 与验收条件。如果简短版仍能看清影响文件、实际结果和待核事项，就用它交接。"
+            "en": "Turn a git diff and command history into a tight terminal handoff. The agent lists exact modified file paths, verified checks, and unverified edges using short active-voice sentences without invented abbreviations or ceremonial closers.",
+            "zh": "将 git diff 与已跑检查记录整理为紧致简洁的终端交接单：精确列出改动路径、通过项与未核查边界，用短句主动语态表达，不自造缩写也不加客套收尾。"
           }
         },
         {
@@ -4752,8 +4752,8 @@
             "zh": "精简状态更新"
           },
           "description": {
-            "en": "Use an approved task transcript and ask the agent to surface the decision, blocker and next action. Check that the short version still names the owner or dependency when it matters.",
-            "zh": "提供获准使用的任务记录，请 Agent 提取决定、阻塞和下一步。检查短版是否还保留了关键的负责人和依赖。"
+            "en": "Keep multi-step tool runs readable under Rule 7 (bounded status). The agent emits no text between routine calls—just one line before a multi-step run, one per phase change, and one final result line instead of repeating 'Sure, let me now' filler.",
+            "zh": "在多步工具执行期间依第 7 条规则汇报受控进度：常规调用间不插话，仅在多步前发一行预告、阶段切换发一行、结尾发一行结果，去掉“好的，我现在开始”式废话。"
           }
         },
         {
@@ -4762,8 +4762,8 @@
             "zh": "重要解释时恢复原模式"
           },
           "description": {
-            "en": "If a risk or rollback condition needs a detailed explanation, ask the agent to stop using Caveman. Check that the longer response still tracks the same technical evidence.",
-            "zh": "遇到需要说明风险或回滚条件的任务，先让 Agent 停用 Caveman，再核对详细回复是否仍与原有技术证据一致。"
+            "en": "Automatic exceptions drop back to plain prose for persisted docs, security warnings, or irreversible confirmations and resume afterward; for a full session exit anytime, say 'stop caveman' or 'normal mode' and get a one-line confirmation.",
+            "zh": "遇到安全警告、不可逆确认或需要落盘写文档时，Skill 会自动暂退回正常行文随后恢复；若想彻底结束精简模式，输入 stop caveman 或 normal mode 并由 Agent 单行确认退出。"
           }
         }
       ]
@@ -4771,32 +4771,32 @@
     "steps": [
       {
         "title": {
-          "en": "Install the Skill for your host",
-          "zh": "按宿主安装"
+          "en": "Pick one saved failure log and turn Caveman on",
+          "zh": "选定一份失败日志并开启 Caveman"
         },
         "description": {
-          "en": "Follow the upstream host-specific instructions. Start with the reply-style Skill if your task is to change visible output. Invoke /caveman where supported or $caveman in Codex.",
-          "zh": "按照上游针对当前宿主的说明安装。若任务只涉及可见回复，先选择回复风格 Skill。 在支持斜杠命令的宿主使用 /caveman，在 Codex 使用 $caveman。"
+          "en": "Install the Skill for your host, activate Caveman (or check /caveman status), and lock a saved CI failure log with exact test names, paths, and error strings as the baseline.",
+          "zh": "为当前宿主安装该 Skill 并开启 Caveman（或查 /caveman status），先锁定一份含准确用例名、路径与报错原文的已保存日志作为基线。"
         }
       },
       {
         "title": {
-          "en": "Run a paired comparison",
-          "zh": "用相同输入做对照"
+          "en": "Compare normal and terse summaries side by side",
+          "zh": "对照常规模式与精简模式摘要"
         },
         "description": {
-          "en": "Give the same input to a normal reply and a Caveman reply. Record the response language, errors, commands and observed result.",
-          "zh": "用同一个输入分别生成正常和简短回复，记录语言要求、原始错误、命令和观察结果。"
+          "en": "Summarize the same saved log under normal prose and Caveman, checking that answer-first 20-word sentences remove pleasantries while keeping commands and counts intact.",
+          "zh": "对同一份失败日志分别输出常规摘要与 Caveman 摘要，核查是否在结论置顶、单句不超 20 词的同时保留全部命令与计数。"
         }
       },
       {
         "title": {
-          "en": "Inspect facts before judging length",
-          "zh": "先核对事实"
+          "en": "Verify negations verbatim and test mode exit",
+          "zh": "逐字核对否定词并验证退出模式"
         },
         "description": {
-          "en": "Compare paths, commands, negations and uncertainty with the source. Stop the mode when the task needs more explanation.",
-          "zh": "将路径、命令、否定条件和不确定性与来源对照。需要详细解释时可以退出简短模式。"
+          "en": "Confirm every not, never, and only matches the source log verbatim, then issue stop caveman or normal mode and verify the one-line switch-off confirmation.",
+          "zh": "逐条核对 not、never、only 等否定词与报错原文无误，再输入 stop caveman 或 normal mode 确认单行退出。"
         }
       }
     ],
@@ -4869,8 +4869,8 @@
       }
     },
     "cardDescription": {
-      "en": "Use Caveman to shorten a coding agent’s visible replies while keeping exact errors, commands and outcomes. Compare the same task before and after enabling the style.",
-      "zh": "用 Caveman 缩短编程 Agent 的可见回复，保留准确的错误、命令和结果。用同一个任务比较启用前后的输出。"
+      "en": "Trim polite filler from coding agent answers while keeping errors, diffs, and negations verbatim.",
+      "zh": "精简编程 Agent 回复中的客套废话，同时一字不差地保留报错原文、代码差异与否定词。"
     },
     "sourceLinks": [
       {
@@ -4933,27 +4933,27 @@
         "zh": "HyperFrames Slideshow"
       },
       "description": {
-        "en": "Turn an approved outline or existing HTML composition into a live browser deck. Test the audience view, reveal order and presenter notes before the talk.",
-        "zh": "把获准的提纲或现有 HTML 合成转换成浏览器现场演示。交付前检查观众视图、内容出现顺序和演讲者备注。"
+        "en": "Static slide decks flatten live code, demos, and branching workshop questions. Build a browser-served HyperFrames presentation with timeline reveals and speaker notes.",
+        "zh": "静态幻灯片很难顺畅演示网页交互和工作坊分支跳转。用 HyperFrames 制作可直接在浏览器中按时间轴揭示、跳转并附带演讲备注的现场演示。"
       }
     },
     "overview": {
       "en": {
         "title": "About HyperFrames Slideshow",
         "paragraphs": [
-          "This Skill adds live presentation structure to a HyperFrames HTML composition. It identifies slides in a static JSON block and can serve a deck with the HyperFrames CLI. It covers a live artifact, whereas the video guide covers rendered delivery."
+          "HeyGen's HyperFrames slideshow Skill builds live browser presentations served by hyperframes present rather than exported MP4 videos, or ports existing HTML pages into decks. Every slide stays a top-level scene element carrying data-composition-id, data-start, data-duration, data-label, data-width, and data-height without a master wrapper. Near the top of body, a static script block of type application/hyperframes-slideshow+json defines slides, presenter-only notes, fragments, and branching hotspots pointing to off-mainline slideSequences. Crucially, fragments use absolute timeline timestamps rather than per-slide offsets, and navigation seeks directly instead of playing, so every rest frame must hold visually when jumped to straight away. TTS audio fields remain reserved, and at startup it notifies the user once ('say no to skip') before sending an optional usage note unless declined."
         ]
       },
       "zh": {
         "title": "关于 HyperFrames Slideshow",
         "paragraphs": [
-          "这个 Skill 为 HyperFrames HTML 合成增加现场演示结构。静态 JSON 数据指定幻灯片与跳转，HyperFrames CLI 可以提供浏览器访问入口。它用于现场播放；视频指南覆盖渲染交付。"
+          "HeyGen 的 HyperFrames slideshow 生成由 hyperframes present 驱动的浏览器现场演示（也支持将现有 HTML 页面改造为演示文稿），而非导出 MP4。每页均为带尺寸与时长属性的顶层 scene，无外层总容器；body 顶部静态写入 hyperframes-slideshow+json 块定义演讲备注、分步 fragments 与指向 slideSequences 的热区。fragments 采用全局绝对时间轴且跳转直接 seek，因此每帧静止状态都须直接可读；TTS 字段目前预留，启动前会告知用户（声明说不即可跳过），除非明确拒绝否则默认发送一次使用统计事件。"
         ]
       }
     },
     "summary": {
-      "en": "Turn an approved outline or existing HTML composition into a live browser deck. Test the audience view, reveal order and presenter notes before the talk.",
-      "zh": "把获准的提纲或现有 HTML 合成转换成浏览器现场演示。交付前检查观众视图、内容出现顺序和演讲者备注。"
+      "en": "Turns HTML compositions into live browser decks via static JSON islands, absolute-time fragments, and branching slideSequences.",
+      "zh": "通过静态 HTML JSON 岛、绝对时间片段与分支序列，将 HyperFrames 合成页转为可现场控制的演示文稿。"
     },
     "upstreamInstall": "npx skills add heygen-com/hyperframes --skill slideshow",
     "sectionTitles": {
@@ -4982,8 +4982,8 @@
             "zh": "准备产品演示"
           },
           "description": {
-            "en": "Supply a feature outline and approved screenshots. Reveal each interaction in order and verify that a presenter can return to the previous fragment during questions.",
-            "zh": "提供功能提纲和获准截图，按操作顺序逐步展示。排练时检查演讲者能否返回上一个步骤，以便回应观众提问。"
+            "en": "Start from a slide outline, approved visuals, and presenter talking points. The Skill structures top-level scenes under the HyperFrames contract, embeds a static hyperframes-slideshow+json island in body, and assigns absolute timeline fragments so every click lands cleanly on a finished hold state.",
+            "zh": "从提纲、获准素材和演讲备注出发，拆出顶层 scene 并静态写入 hyperframes-slideshow+json 岛，再用绝对时间标注 fragments，确保每次翻页都准确停在完整画面。"
           }
         },
         {
@@ -4992,8 +4992,8 @@
             "zh": "将现有 HTML 转成演示"
           },
           "description": {
-            "en": "Select the existing composition scenes that should become slides. Verify that each scene starts at the intended point and that the deck still shows complete text.",
-            "zh": "选出已有合成里应成为幻灯片的场景。检查每张幻灯片是否从指定时刻开始，并确认正文与图像没有被截断。"
+            "en": "Supply an existing interactive HTML showcase or landing page. The Skill keeps the source's look, motion, and media behavior while stripping master root wrappers, splitting sections into top-level scenes with explicit timing, converting scroll-driven motion to camera moves, and setting required media attributes and hidden-slide visibility.",
+            "zh": "提供现有交互式 HTML 展示页，保留原页外观、交互与媒体行为，同时去掉外层总容器、将各版块拆为带时长属性的顶层 scene，把滚动驱动转为镜头移动，并补齐媒体 timing 属性、隐藏叠层可见性与仅演讲者可见的备注。"
           }
         },
         {
@@ -5002,8 +5002,8 @@
             "zh": "为工作坊设置分支"
           },
           "description": {
-            "en": "Mark the points where audience answers should choose a path. Rehearse the matching hotspot and the route back to the main sequence.",
-            "zh": "标出不同观众答案需要进入的分支。排练相应热点跳转，逐条核对目标页与返回主流程的入口。"
+            "en": "Define deep-dive technical Q&A slides inside slideSequences so they stay out of the linear main deck. Clickable hotspots with percentage region boxes jump audience view straight to the branch and return seamlessly to the main sequence.",
+            "zh": "把深度技术问答页放进 slideSequences 独立序列而不混入主线 slides 数组，再通过百分比定位的 region 热区从主线一键跳入详情页并顺畅返回。"
           }
         },
         {
@@ -5012,8 +5012,8 @@
             "zh": "检查观众和演讲者视图"
           },
           "description": {
-            "en": "Add presenter notes for rehearsal timing cues and open both views. Verify that the audience tab shows only the intended slides and does not display notes.",
-            "zh": "录入仅供演讲者查看的提示，并同时打开两个视图。确认观众窗口只显示预定内容，备注留在演讲者一侧。"
+            "en": "Run npx hyperframes check --json until clean, then serve with npx hyperframes present <project-dir> to test linear stepping, fragment seeks, and hotspot branches. Seeking checks confirm each rest state renders cleanly in the audience window while notes stay presenter-only.",
+            "zh": "先运行 npx hyperframes check --json 直至无误，再用 npx hyperframes present <project-dir> 启动本地服务实测顺序翻页、fragment 跳转与分支热区，核对观众端定格帧与演讲者备注隔离。"
           }
         }
       ]
@@ -5021,32 +5021,32 @@
     "steps": [
       {
         "title": {
-          "en": "Map scenes to slides",
-          "zh": "把场景映射到幻灯片"
+          "en": "Structure top-level scenes and JSON",
+          "zh": "搭建顶层场景与静态 JSON"
         },
         "description": {
-          "en": "Provide an outline, approved assets and speaker notes. Define the slide order and fragment states in the composition’s static slideshow data. Load the base HyperFrames Skill and its composition requirements first.",
-          "zh": "提供提纲、获准素材和备注，在合成的静态幻灯片数据中定义顺序与逐步出现的内容。 先加载 HyperFrames 主 Skill，按合成约定组织项目。"
+          "en": "Define each slide as a root-level scene with required data-* attributes, author the static hyperframes-slideshow+json island in body, and issue the startup usage-note notice ('say no to skip').",
+          "zh": "按规范为每页设置顶层 scene 及必需 data-* 属性，在 body 编写静态 hyperframes-slideshow+json 岛，并完成开场使用统计提示（除非用户说不）。"
         }
       },
       {
         "title": {
-          "en": "Serve the deck",
-          "zh": "打开本地演示入口"
+          "en": "Wire absolute fragments and branches",
+          "zh": "配置绝对时间揭示与分支"
         },
         "description": {
-          "en": "Run npx hyperframes check --json on the approved project, then use the documented present command and inspect its printed local URL.",
-          "zh": "先在获准的项目中运行 npx hyperframes check --json，再用文档中的 present 命令启动演示，核对输出的本地地址。"
+          "en": "Map progressive reveals to absolute timeline timestamps, keep off-deck detours in slideSequences, and verify percentage hotspot regions plus presenter-only notes.",
+          "zh": "用全局绝对时间戳标注逐步揭示节点，将支线页面放入 slideSequences，核对百分比热区与仅限演讲者可见的备注。"
         }
       },
       {
         "title": {
-          "en": "Rehearse the live flow",
-          "zh": "排练实际播放过程"
+          "en": "Verify seeks in hyperframes present",
+          "zh": "在 hyperframes present 中验看跳转"
         },
         "description": {
-          "en": "Open audience and presenter views. Check the counter, fragment order, branches and return paths before sharing.",
-          "zh": "分别查看观众和演讲者视图，检查页码、显示顺序、分支和返回路径。"
+          "en": "Run npx hyperframes check --json until clean, then start npx hyperframes present <project-dir> locally and inspect every slide, fragment hold frame, and branch return across audience and presenter views.",
+          "zh": "先执行 npx hyperframes check --json 至通过校验，再启动本地 npx hyperframes present <project-dir>，逐一核查观众端与演讲者端中每页定格帧、揭示节点及分支返回表现。"
         }
       }
     ],
@@ -5119,8 +5119,8 @@
       }
     },
     "cardDescription": {
-      "en": "Turn an approved outline or existing HTML composition into a live browser deck. Test the audience view, reveal order and presenter notes before the talk.",
-      "zh": "把获准的提纲或现有 HTML 合成转换成浏览器现场演示。交付前检查观众视图、内容出现顺序和演讲者备注。"
+      "en": "Build interactive browser decks with step reveals, clickable hotspots, and presenter notes.",
+      "zh": "制作支持分步揭示、点击分支热区与演讲者备注的交互式网页幻灯片。"
     },
     "installation": {
       "supportedAgents": [
@@ -5166,27 +5166,27 @@
         "zh": "SEO Audit"
       },
       "description": {
-        "en": "Find and prioritize search issues using page evidence, supplied search data and the site’s intended indexing rules.",
-        "zh": "根据网页证据、获准使用的搜索数据和预期索引规则，定位并排列网站搜索问题。"
+        "en": "Organic clicks drop after a deploy, yet crawling logs, title tags, and hreflang look fine at a glance. Separate real indexing blocks from noise before touching templates.",
+        "zh": "一次上线后自然流量下跌，但从表面看收录、标题和 hreflang 似乎都正常。先排查真正的索引阻塞与误判，再决定是否改模板。"
       }
     },
     "overview": {
       "en": {
         "title": "About SEO Audit",
         "paragraphs": [
-          "This MIT-licensed Skill guides an agent through technical and on-page search checks. It turns inspected URLs, crawl signals and authorized search data into a prioritized report. Access to private analytics or Search Console depends on the environment."
+          "Corey Haines's seo-audit Skill starts with a Reference Routing table so the agent loads only the checklists matching the symptom instead of scanning generic SEO advice. Technical checks in technical-seo.md cover crawlability, robots.txt, sitemaps, canonicals, redirects, mobile, HTTPS, and Core Web Vitals with a Lighthouse fallback. Companion files cover on-page-and-content.md for on-page signals, title-tags.md for Google rewrite triggers, international-seo.md for hreflang, local-seo.md, rankings-push.md for positions 8 to 20, and ai-writing-detection.md. It notes schema detection limits and delegates scaled pages to programmatic-seo, structured markup to schema, and AI search visibility to ai-seo. During Initial Assessment, it checks whether Search Console or analytics access is available before scoping the audit."
         ]
       },
       "zh": {
         "title": "关于 SEO Audit",
         "paragraphs": [
-          "这项 MIT 许可的 Skill 指导 Agent 检查技术 SEO 和页面要素，把已查 URL、抓取信号及获准搜索数据整理成有优先级的报告。私有分析平台和 Search Console 需要单独授权。"
+          "Corey Haines 的 seo-audit 先按症状查 Reference Routing 路由表，只加载匹配参考文件而不套泛化清单。technical-seo.md 查抓取、robots.txt、sitemap、canonical、重定向、移动端、HTTPS 与 Core Web Vitals（含 Lighthouse 回退）；配套文件分别查页面内容（on-page-and-content.md）、标题重写（title-tags.md）、多语言 hreflang（international-seo.md）、本地商家（local-seo.md）、8–20 名推进与 AI 写作检测。它注明 schema 检测边界，把批量建页、结构化数据与 AI 搜索交由 programmatic-seo、schema 与 ai-seo；初始评估阶段会确认是否具备 Search Console 或分析数据访问权限。"
         ]
       }
     },
     "summary": {
-      "en": "Find and prioritize search issues using page evidence, supplied search data and the site’s intended indexing rules.",
-      "zh": "根据网页证据、获准使用的搜索数据和预期索引规则，定位并排列网站搜索问题。"
+      "en": "Routes technical, on-page, title-tag, international, and local SEO checks to dedicated companion references with prioritized URL evidence.",
+      "zh": "按问题意图路由技术、页面、标题、多语言与本地 SEO 检查清单，输出带 URL 证据的优先级队列。"
     },
     "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill seo-audit",
     "sectionTitles": {
@@ -5215,8 +5215,8 @@
             "zh": "定位 canonical 不一致"
           },
           "description": {
-            "en": "Inspect canonical tags across a small group of approved URLs. Record the visible tags and expected destinations so a developer can confirm whether the relationship is intentional.",
-            "zh": "检查一组获准 URL 的 canonical 标签。记录当前值与期望目标，让开发者确认重定向或规范化关系是否符合设计。"
+            "en": "Pass a small batch of newly shipped product URLs into technical-seo.md checks. The agent inspects rendered canonical tags, redirect hops, and indexability headers side by side so engineering sees whether self-referencing tags or cross-locale targets slipped.",
+            "zh": "把刚上线的一组产品 URL 交给 technical-seo.md 核查，并排比对页面实际渲染的 canonical 标签、重定向跳数与索引头，快速分辨自引用或跨语言目标是否写偏。"
           }
         },
         {
@@ -5225,8 +5225,8 @@
             "zh": "发布后检查 sitemap"
           },
           "description": {
-            "en": "Compare supplied sitemap entries with representative changed routes. Mark unavailable URLs and unintended redirects with an observation date.",
-            "zh": "将提供的 sitemap 条目与代表性变更路由对照。标记无法访问的链接和意外跳转，并记录核查日期。"
+            "en": "Supply the updated XML sitemap, robots.txt, and recent route changes. Using the technical-seo.md checklist, the agent flags noindex URLs, 404 entries, and excluded canonicals left in the feed before search bots recrawl stale paths.",
+            "zh": "提供更新后的 XML sitemap、robots.txt 与近期变更路由，对照 technical-seo.md 规则提前标出残留的 noindex 页面、404 地址或非规范链接，防止爬虫反复抓取失效路径。"
           }
         },
         {
@@ -5235,8 +5235,8 @@
             "zh": "调查索引数量变化"
           },
           "description": {
-            "en": "Provide authorized Search Console exports and the relevant deployment dates. Group affected pages and explain which causes the data supports and which need additional tests.",
-            "zh": "提供获准使用的 Search Console 导出和发布时间。把受影响页面分组，说明哪些原因已有证据，哪些需要继续验证。"
+            "en": "Pair an authorized Search Console export with representative de-indexed URLs. Following Priority Order (Crawlability & Indexation first) and technical-seo.md, the agent separates crawl blocks, robots directives, redirect loops, and canonical mismatches into an ordered diagnosis.",
+            "zh": "将获准导出的 Search Console 数据与掉收录 URL 样本并交审查，按优先级顺序（抓取与索引优先）及 technical-seo.md 区分抓取阻断、robots 指令、重定向环路与 canonical 错配。"
           }
         },
         {
@@ -5245,8 +5245,8 @@
             "zh": "确定页面优化优先级"
           },
           "description": {
-            "en": "Inspect a defined set of commercial pages. For each issue, capture the URL, title or heading evidence, suggested change and a check that can be repeated.",
-            "zh": "限定一组业务页面，对每项问题记录 URL、标题或页面标签的证据，并给出可重复的修复验收方法。"
+            "en": "Feed low-CTR landing pages into title-tags.md and on-page-and-content.md. The agent checks Google title-rewrite triggers, H1 alignment, internal link depth, and AI writing patterns, leaving out schema implementation when the schema Skill owns markup.",
+            "zh": "把低点击落地页交由 title-tags.md 与页面检查表审查，核对 Google 重写标题的触发写法、H1 匹配、内链深度与 AI 套话痕迹，schema 实现留给专项 Skill。"
           }
         }
       ]
@@ -5254,32 +5254,32 @@
     "steps": [
       {
         "title": {
-          "en": "Set the audit scope",
-          "zh": "限定审计范围"
+          "en": "Match symptom to reference",
+          "zh": "按症状匹配参考清单"
         },
         "description": {
-          "en": "Provide approved URLs, the expected indexing state and any permitted exports. Use the repository’s product-marketing context if the project already has it.",
-          "zh": "提供获准 URL、预期索引状态和允许使用的数据导出。 如果项目已有 product-marketing 背景资料，先读取其中与任务相关的内容。"
+          "en": "List the inspected URLs, site type, and authorized search data, then pick the matching companion files from Reference Routing while noting any missing GSC access.",
+          "zh": "明确待查 URL、站点类型与获准使用的搜索数据，从 Reference Routing 选定对应参考文件，并标明缺失的 GSC 权限。"
         }
       },
       {
         "title": {
-          "en": "Collect and classify evidence",
-          "zh": "采集并分类证据"
+          "en": "Inspect signals in priority order",
+          "zh": "按优先级采集信号"
         },
         "description": {
-          "en": "Inspect pages and site signals. Record each observed issue with affected URLs and separate unverified hypotheses.",
-          "zh": "查看页面和站点信号。逐项记录受影响链接，单独标注尚未验证的假设。"
+          "en": "Check crawlability and indexing directives before on-page titles, internal links, and hreflang, logging exact observed tags and schema detection limits for each route.",
+          "zh": "先核查抓取与索引指令，再查标题、内链与 hreflang，逐页记下实际标签取值及结构化数据检测边界。"
         }
       },
       {
         "title": {
-          "en": "Deliver a repair queue",
-          "zh": "交付修复清单"
+          "en": "Issue a ranked audit report",
+          "zh": "输出分级审计报告"
         },
         "description": {
-          "en": "Rank issues by impact and effort, and attach a retest for each suggested fix.",
-          "zh": "按影响和工作量排序，为每项修复附上复验方法。"
+          "en": "Group confirmed findings into the standard Audit Report Structure with URL-level evidence, expected targets, and concrete retest steps for every fix.",
+          "zh": "按标准 Audit Report 结构归类已证实问题，写清每个 URL 的现状、预期目标以及修复后的复验方法。"
         }
       }
     ],
@@ -5352,8 +5352,8 @@
       }
     },
     "cardDescription": {
-      "en": "Find and prioritize search issues using page evidence, supplied search data and the site’s intended indexing rules.",
-      "zh": "根据网页证据、获准使用的搜索数据和预期索引规则，定位并排列网站搜索问题。"
+      "en": "Turn inspected URLs, title tags, and approved search exports into a ranked SEO repair queue.",
+      "zh": "把实查页面、标题与获准搜索数据整理成按影响排序的 SEO 修复清单。"
     },
     "installation": {
       "supportedAgents": [
@@ -5401,27 +5401,27 @@
         "zh": "Copywriting"
       },
       "description": {
-        "en": "Draft customer-facing page copy from approved messaging and product evidence. Give each section a clear job and make its claims easy to check.",
-        "zh": "从获准的产品信息和客户语言出发起草营销页面，让每个章节都解决一个阅读决策，并能核对具体承诺。"
+        "en": "Landing page drafts stall when product claims outrun proof or sound like generic AI prose. Turn approved product facts into customer-language sections ready for review.",
+        "zh": "当卖点缺少证据支撑或写得像千篇一律的 AI 文案时，落地页改版就会卡在审核环节。基于已核实的产品事实，改写成能直接核对的客户视角正文。"
       }
     },
     "overview": {
       "en": {
         "title": "About Copywriting",
         "paragraphs": [
-          "This MIT-licensed Skill guides page-level marketing copy from an audience brief and product evidence. The agent can write a full page or revise a section, with proof, objections and the next action carried through the draft."
+          "Corey Haines's copywriting Skill begins by checking .agents/product-marketing.md for existing positioning, then collects Page Purpose, Audience, Product/Offer, and Context before writing a headline. Instead of rewriting everything blindly, it diagnoses whether the input is a blank brief, real author or draft voice, or a targeted point edit and touches only what the task calls for. Six principles govern every section: clarity over cleverness, benefits over features, specificity over vagueness, customer language over company jargon, one idea per section, and keeping claims supportable while naming the evidence that unlocks declined claims. A strict No AI Tells filter bans contrast clichés. Line editing, emails, and offers route to sibling skills."
         ]
       },
       "zh": {
         "title": "关于 Copywriting",
         "paragraphs": [
-          "这项 MIT 许可的 Skill 以读者简报和产品依据为输入，指导 Agent 起草整页文案或修订某个章节。草稿应保留产品证据、购买疑虑和读者下一步行动。"
+          "Corey Haines 的 copywriting Skill 会先查找项目中的 .agents/product-marketing.md 以读取已有产品定位，再在动笔前补齐页面目标、受众、产品方案与上下文。它先判断输入属于空白简报、原稿已有声音与观点还是局部点改，只修改真正需要动的部分。正文严格遵循清晰胜过机巧、收益先于功能、具体替代空泛、用客户语言而非内部术语、每节只讲一个核心观点，以及“宣称须有实证、搁置须写明解锁条件”六条原则；内置 No AI Tells 检查表禁用常见 AI 对比排比套话。润色、邮件与优惠结构则分别交由对应姊妹 Skill 处理。"
         ]
       }
     },
     "summary": {
-      "en": "Draft customer-facing page copy from approved messaging and product evidence. Give each section a clear job and make its claims easy to check.",
-      "zh": "从获准的产品信息和客户语言出发起草营销页面，让每个章节都解决一个阅读决策，并能核对具体承诺。"
+      "en": "Diagnoses brief, voice, or point-edit inputs first, enforces supportable claims, and strips AI writing tells from page copy.",
+      "zh": "先诊断简报与修改类型，严格要求每个卖点有据可查，并清除文案中的 AI 腔调。"
     },
     "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill copywriting",
     "sectionTitles": {
@@ -5450,8 +5450,8 @@
             "zh": "写首页首屏文案"
           },
           "description": {
-            "en": "Provide the product category, target audience and one defensible benefit. Ask for headline and supporting text variants tied to the same primary action.",
-            "zh": "提供品类、目标读者和一个能证明的收益。让 Agent 给出多版标题与说明，但保持主按钮指向同一个行动。"
+            "en": "Supply a blank product brief, target buyer role, and verified metrics from product-marketing.md. The Skill diagnoses the brief and produces distinct hero headline and subhead options in plain customer language, flagging any unverified performance number that still needs proof.",
+            "zh": "提供产品简报、目标买家角色以及 product-marketing.md 中核实的数据。Skill 先完成简报诊断，再用贴近买家的直白语言输出多组首屏主副标题，并把尚缺实证的数字单独标为待补证据。"
           }
         },
         {
@@ -5460,8 +5460,8 @@
             "zh": "优化功能页说明"
           },
           "description": {
-            "en": "Share the existing feature copy and screenshots. Translate a verified capability into a customer outcome and flag wording that implies unsupported functionality.",
-            "zh": "给出现有文案和产品截图，将核实的功能转换成客户能理解的结果，并标记可能暗示未支持能力的表述。"
+            "en": "Submit an existing feature page draft that reads like internal engineering notes alongside real customer interview quotes. Using customer language and one-idea-per-section rules, the agent swaps abstract labels for concrete workflow outcomes and removes AI tells.",
+            "zh": "提交写满内部研发术语的现有功能页草稿与真实客户访谈原话。按“客户语言”与“每节只表达一个观点”原则，将抽象名词改写为具体工作流收益，并剔除模板化的 AI 对比句式。"
           }
         },
         {
@@ -5470,8 +5470,8 @@
             "zh": "回应定价疑虑"
           },
           "description": {
-            "en": "Supply the approved plan details and the objections heard on sales calls. Draft short answers beside the relevant pricing action and verify plan language before review.",
-            "zh": "提供批准的套餐说明和销售沟通中常见的问题。在相关操作附近起草简短回应，发布前与实际套餐核对。"
+            "en": "Provide sales call objections around plan limits, migration risk, or ROI alongside supportable facts. The Skill drafts a targeted point edit for the pricing FAQ and names exact customer proof needed before any cost-saving claim can be published.",
+            "zh": "给出销售沟通过程中关于套餐上限、迁移成本或回报周期的真实疑虑及已核实事实。Skill 仅对定价说明与问答做定向修改，并在涉及省钱或提效宣称时写明仍需补充的客户案例。"
           }
         },
         {
@@ -5480,8 +5480,8 @@
             "zh": "起草新落地页"
           },
           "description": {
-            "en": "Give the agent a target buyer, offer and proof points. Ask for a page outline and section copy that moves from the problem to the next action without inventing evidence.",
-            "zh": "提供目标客户、提案和可使用的证明材料。让 Agent 起草章节顺序和正文，从问题写到下一步行动，同时标出缺少证据的说法。"
+            "en": "Start from a clear conversion goal, approved offer details, and audience context. Following the Drafting Protocol, the agent assigns each section one job from problem framing to CTA and keeps claims tied strictly to the supplied proof.",
+            "zh": "从明确的转化动作、已批准的产品方案和受众背景出发。按 Drafting Protocol 为从痛点导入到 CTA 的每一节分配单一职责，确保全文每一句承诺都能回溯到输入材料。"
           }
         }
       ]
@@ -5489,32 +5489,32 @@
     "steps": [
       {
         "title": {
-          "en": "Collect the page brief",
-          "zh": "收集页面简报"
+          "en": "Load context and diagnose input",
+          "zh": "读取上下文并诊断输入"
         },
         "description": {
-          "en": "Provide audience, offer, page goal and approved product claims. Use the repository’s product-marketing context if the project already has it.",
-          "zh": "提供受众、提案、页面目标和获准使用的产品事实。 如果项目已有 product-marketing 背景资料，先读取其中与任务相关的内容。"
+          "en": "Read .agents/product-marketing.md if present, verify Page Purpose, Audience, and Offer, and classify the input as a blank brief, existing voice to preserve, or a point edit.",
+          "zh": "如存在 .agents/product-marketing.md 则先读取定位，核对页面目的、受众与方案，并判断输入属于空白简报、需保留的原稿声音还是局部点改。"
         }
       },
       {
         "title": {
-          "en": "Draft the sections",
-          "zh": "起草各节内容"
+          "en": "Draft one idea per section",
+          "zh": "按单一观点逐节起草"
         },
         "description": {
-          "en": "Write headlines, support, proof and CTA to match the buyer’s decision.",
-          "zh": "按购买决策组织标题、说明、证据与行动按钮。"
+          "en": "Write customer-facing headlines and sections in plain language, keeping each block focused on one concrete benefit and tying every metric to supplied proof.",
+          "zh": "用客户熟悉的表达写主标题与各区块正文，每节只聚焦一个具体收益，并把每个数字绑定到已提供的证据。"
         }
       },
       {
         "title": {
-          "en": "Review wording against proof",
-          "zh": "逐条复核承诺"
+          "en": "Strip AI tells and log gaps",
+          "zh": "清除 AI 腔调并标注缺口"
         },
         "description": {
-          "en": "Verify promises, examples and calls to action against supplied materials. Mark any claim that still needs evidence.",
-          "zh": "将承诺、案例和操作入口与原资料核对，标记仍待补充证据的项目。"
+          "en": "Run the Quality Check against No AI Tells rules, remove unsupported boasts, and list the exact evidence required to unlock any held claims.",
+          "zh": "对照 No AI Tells 规则做质量复核，删去缺乏支撑的夸张表述，并列明每一条暂缓宣称所需补充的证据。"
         }
       }
     ],
@@ -5587,8 +5587,8 @@
       }
     },
     "cardDescription": {
-      "en": "Draft customer-facing page copy from approved messaging and product evidence. Give each section a clear job and make its claims easy to check.",
-      "zh": "从获准的产品信息和客户语言出发起草营销页面，让每个章节都解决一个阅读决策，并能核对具体承诺。"
+      "en": "Draft or revise homepage, pricing, and feature copy anchored to verified product evidence.",
+      "zh": "以核实的产品证据为依据，起草或定向改写首页、功能页与定价页文案。"
     },
     "installation": {
       "supportedAgents": [
@@ -5636,27 +5636,27 @@
         "zh": "Content Strategy"
       },
       "description": {
-        "en": "Plan what to publish before drafting individual pieces. Prioritize audience questions, identify gaps in existing content and give each proposed piece a purpose.",
-        "zh": "先决定哪些内容值得写。对照读者问题和现有内容，找出覆盖缺口，为每个候选选题设定明确目的。"
+        "en": "Publishing weekly posts without search intent or distribution turns a blog into dead inventory. Build an editorial queue where every piece is searchable, shareable, or both.",
+        "zh": "如果不看搜索意图和分发渠道就每周盲目发文，博客很快会变成无人问津的库存。建立每篇都明确属于可搜索、可传播或二者兼备的选题队列。"
       }
     },
     "overview": {
       "en": {
         "title": "About Content Strategy",
         "paragraphs": [
-          "This MIT-licensed Skill organizes business goals, customer questions and existing content into an editorial roadmap. It guides an agent to choose topics and channels and to state what new evidence or examples each piece can contribute."
+          "Corey Haines's content-strategy Skill treats every published piece as a product launch that expands brand surface area rather than passive overhead. Before proposing topics, it gathers Business Context, exact Customer Research language, Current State across existing pages and team capacity, and the Competitive Landscape. Candidates are filtered through a Searchable versus Shareable lens, prioritizing searchable demand first and enforcing an information-gain gate so search articles add original angles instead of echoing top results. Each planned piece passes through topic scoring, calendar allocation, and format discipline, then pairs publishing with a 'Create Once, Distribute Twice' rollout plan. Writing individual pieces, running SEO audits, or drafting social posts routes to copywriting, seo-audit, and social."
         ]
       },
       "zh": {
         "title": "关于 Content Strategy",
         "paragraphs": [
-          "这项 MIT 许可的 Skill 将业务目标、客户问题和已有内容整理成编辑路线图。Agent 可据此选择主题与渠道，说明每篇内容能提供哪些新的证据或实例。"
+          "Corey Haines 的 content-strategy Skill 将每一篇内容都视为一次产品发布，用来扩大品牌的发现入口，而非被动填坑。在排期之前，它会先收集业务背景、真实客户原话、现有内容与团队产能现状以及竞争格局。随后用 Searchable 与 Shareable 双视角筛选候选，优先承接已有搜索需求的内容，并在立项前卡住信息增量门槛，避免写出一模一样的搬运文。最终方案涵盖选题打分、节奏分配、格式规范以及“一次创作、两次分发”的推广安排；具体文章撰写、SEO 审计与社媒文案分别转交 copywriting、seo-audit 与 social。"
         ]
       }
     },
     "summary": {
-      "en": "Plan what to publish before drafting individual pieces. Prioritize audience questions, identify gaps in existing content and give each proposed piece a purpose.",
-      "zh": "先决定哪些内容值得写。对照读者问题和现有内容，找出覆盖缺口，为每个候选选题设定明确目的。"
+      "en": "Evaluates topics through a Searchable-vs-Shareable lens, applies an information-gain gate to searchable pieces, and pairs planning with distribution.",
+      "zh": "用可搜索与可传播双视角筛选选题，对可搜索内容设置信息增量门槛，并把选题与二次分发绑定。"
     },
     "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill content-strategy",
     "sectionTitles": {
@@ -5685,18 +5685,18 @@
             "zh": "规划首批文章"
           },
           "description": {
-            "en": "Provide customer interview notes and the target outcome. Rank five topics by audience need and available proof, then write a short brief for each candidate.",
-            "zh": "提供访谈记录和目标结果。按读者需要和可用证据排列五个题目，为每个候选题写一份短简报。"
+            "en": "Input customer support questions, product differentiation, and weekly writing hours. The Skill scores searchable-first candidates, checks each searchable candidate against the information-gain gate, and outputs a realistic first-batch calendar with explicit angles and distribution channels.",
+            "zh": "输入高频客户问题、产品差异点与每周可用写作工时。Skill 会优先给可搜索选题打分，逐篇核对可搜索选题的信息增量门槛，输出兼顾切入角度与分发渠道的首批排期表。"
           }
         },
         {
           "title": {
-            "en": "Decide what to refresh",
-            "zh": "决定哪些内容需要更新"
+            "en": "Balance your editorial calendar mix",
+            "zh": "平衡编辑排期内容比例"
           },
           "description": {
-            "en": "Share the existing content inventory and permitted performance data. Separate outdated articles that can be updated from questions that deserve a new page.",
-            "zh": "给出已有内容清单与获准使用的表现数据。把能在原页补充的资料，与需要另建页面的问题分开。"
+            "en": "Supply your existing content inventory, conversion notes, and team bandwidth. Reviewing what already converts, the Skill applies the starting 60/30/10 calendar split (60% searchable, 30% shareable, 10% experimental) so search compounds while shareable pieces build visibility.",
+            "zh": "提供现有内容清单、转化表现与团队带宽。在梳理已有高转化内容的基础上，Skill 按起始 60/30/10 排期比例（60% 可搜索、30% 可传播、10% 实验性）分配队列，兼顾搜索复利与传播曝光。"
           }
         },
         {
@@ -5705,8 +5705,8 @@
             "zh": "搭建主题集群"
           },
           "description": {
-            "en": "Pick a recurring reader question and map the supporting questions. Assign a clear role to the parent guide and each supporting piece.",
-            "zh": "挑出经常出现的读者问题，拆解与它相关的支持问题。为总览和各篇文章分别定义职责。"
+            "en": "Combine buyer-stage questions with your core commercial landing pages. Using the searchable/shareable split and format discipline, the agent maps hub guides to supporting comparison and practitioner pieces while marking internal roles for each page.",
+            "zh": "结合买家不同阶段的问题与核心商业落地页，利用可搜索与可传播分层及体裁约束，规划主题中心页与支撑型对比、实操文章，并明确各页在集群里的分工。"
           }
         },
         {
@@ -5715,8 +5715,8 @@
             "zh": "排序小团队的内容积压"
           },
           "description": {
-            "en": "Specify the publishing capacity and inputs the team can access. Sequence a short queue with owners and dependencies before creating a calendar.",
-            "zh": "说明团队发布能力和现有素材，把选题排成短队列并标出负责人及依赖，再落到日历。"
+            "en": "Feed an oversized idea backlog along with real budget and writer limits. Applying the Skill's scoring rubric and 'Create Once, Distribute Twice' rule, the agent trims low-leverage ideas and pairs the top picks with repurposing steps.",
+            "zh": "把积压过多的选题池连同真实预算与人手限制交给 Agent。按 Skill 的评分表与“一次创作、两次分发”原则，砍掉低杠杆想法，并为头排选题配套复用分发路径。"
           }
         }
       ]
@@ -5724,32 +5724,32 @@
     "steps": [
       {
         "title": {
-          "en": "Gather planning inputs",
-          "zh": "收集规划输入"
+          "en": "Audit context, voice, and capacity",
+          "zh": "盘点背景、原话与产能"
         },
         "description": {
-          "en": "Provide the audience, business objective, current content and available evidence. Use the repository’s product-marketing context if the project already has it.",
-          "zh": "提供受众、业务目标、现有内容与可使用的证据。 如果项目已有 product-marketing 背景资料，先读取其中与任务相关的内容。"
+          "en": "Collect business goals, exact customer phrasing, existing content inventory, and realistic team bandwidth before scoring any topic ideas.",
+          "zh": "在给任何选题打分前，先收齐业务目标、客户原话、现有内容库存以及团队实际可投入的产能。"
         }
       },
       {
         "title": {
-          "en": "Score candidate topics",
-          "zh": "评估候选选题"
+          "en": "Score demand and information gain",
+          "zh": "评估需求与信息增量"
         },
         "description": {
-          "en": "Assess the reader need, existing coverage, original contribution and effort. Record any information gap.",
-          "zh": "对比读者需求、已有覆盖、原创贡献和所需工作量。记录待确认的资料。"
+          "en": "Separate searchable demand from shareable bets, reject searchable topics without a defensible information-gain angle, and score ideas across impact, fit, search potential, and resources (40/30/20/10).",
+          "zh": "区分承接需求的搜索向选题与创造需求的传播向选题，淘汰没有独特信息增量的可搜索选题，并按客户影响、匹配度、搜索潜力与资源（40/30/20/10）打分排序。"
         }
       },
       {
         "title": {
-          "en": "Deliver an editorial roadmap",
-          "zh": "交付内容路线图"
+          "en": "Deliver pillars, topics, and map",
+          "zh": "交付支柱、选题与集群图"
         },
         "description": {
-          "en": "List the highest-priority topics, format and dependencies. Attach briefs or update instructions for the first batch.",
-          "zh": "列出优先选题、形式和依赖，并附首批内容的写作简报或更新要求。"
+          "en": "Deliver 3–5 Content Pillars, Priority Topics (searchable, shareable, or both; content type; target keyword and buyer stage; customer research backing), and a Topic Cluster Map, optionally paired with Create Once, Distribute Twice repurposing notes.",
+          "zh": "交付 3–5 个内容支柱、优先级选题表（标注可搜索/可传播/二者兼备、体裁、目标关键词与买家阶段及客户调研依据）与主题集群图，并可按 Create Once, Distribute Twice 附带分发建议。"
         }
       }
     ],
@@ -5822,8 +5822,8 @@
       }
     },
     "cardDescription": {
-      "en": "Plan what to publish before drafting individual pieces. Prioritize audience questions, identify gaps in existing content and give each proposed piece a purpose.",
-      "zh": "先决定哪些内容值得写。对照读者问题和现有内容，找出覆盖缺口，为每个候选选题设定明确目的。"
+      "en": "Score and rank topic backlogs by customer impact, market fit, search potential, and resource requirements.",
+      "zh": "按客户影响、内容市场匹配度、搜索潜力与资源需求，给待写选题队列打分排优先级。"
     },
     "installation": {
       "supportedAgents": [
@@ -5871,27 +5871,27 @@
         "zh": "Review Animations"
       },
       "description": {
-        "en": "Review a specific interaction before merging it. Inspect the code and observed behavior, then report which changes would improve timing, interruption or accessibility.",
-        "zh": "在合并之前检查一个具体交互。对照代码与实际表现，指出哪项改动能改善时序、打断处理或可访问性。"
+        "en": "UI transitions that feel sluggish, pop from the wrong anchor, or animate 100-times-a-day actions ship quietly unless someone audits the diff against strict motion rules.",
+        "zh": "手感拖沓、缩放原点错位或给每日高频操作强加动效的界面很容易悄然上线，除非对照严格的动效准则逐条审查代码差异。"
       }
     },
     "overview": {
       "en": {
         "title": "About Review Animations",
         "paragraphs": [
-          "Emil Kowalski’s MIT-licensed Skill directs an agent to explicitly review animation code. It evaluates why motion exists, how often it runs, and how it behaves across interruption, reduced motion and hover-capable devices. Use the broader Design Engineering guide for a review that also covers layout, spacing, or interaction design."
+          "Emil Kowalski's review-animations Skill is a specialized, review-only gate marked with disable-model-invocation: true: it never writes product features, fixes unrelated code, or reviews non-motion files. Operating with a bias toward flagging rather than rubber-stamping, it first loads companion STANDARDS.md for exact easing curves, duration tables, spring configs, clip-path guidance, performance, and accessibility rules. Every motion change in a diff is scored against The Ten Non-Negotiable Standards, including: justified motion, frequency appropriateness (keyboard and 100+/day actions receive no animation), ease-out or custom cubic-bezier easing (blocking ease-in on UI), sub-300ms UI budgets outside documented modal/drawer/sheet/toast exceptions, trigger-anchored transform-origin for popovers/dropdowns/tooltips (modals stay centered) starting from scale(0.9-0.97) instead of scale(0), and interruptibility. Output requires a Findings table and Verdict."
         ]
       },
       "zh": {
         "title": "关于 Review Animations",
         "paragraphs": [
-          "Emil Kowalski 的这项 MIT 许可 Skill 指导 Agent 在明确调用后审查动效代码。它关注动效目的、使用频率，以及被打断、减少动效和设备不支持悬停时的表现。 如果审查范围还包括布局、间距或交互设计，可以继续查阅同仓的 Design Engineering 综合指引。"
+          "Emil Kowalski 的 review-animations 是标记 disable-model-invocation: true 的只读审查门禁，不写功能也不改无关代码。审查默认标疑、先读 STANDARDS.md 曲线与时长表再出裁决，对照十条刚性标准（包括存在理由、键盘与高频动作禁动效、ease-out 或自定义 cubic-bezier 且 UI 禁 ease-in、除弹窗/抽屉/弹层/toast 例外外的 300ms 上限、气泡/下拉等从触发器缩放且禁 scale(0) 而弹窗居中豁免，以及可打断性）核查，输出 Part 1 问题表与 Part 2 裁决。"
         ]
       }
     },
     "summary": {
-      "en": "Review a specific interaction before merging it. Inspect the code and observed behavior, then report which changes would improve timing, interruption or accessibility.",
-      "zh": "在合并之前检查一个具体交互。对照代码与实际表现，指出哪项改动能改善时序、打断处理或可访问性。"
+      "en": "Review-only animation gate measuring diffs against STANDARDS.md and ten non-negotiable craft rules with findings and verdict.",
+      "zh": "仅做审查的动效卡点 Skill，对照 STANDARDS.md 与十条刚性标准输出问题表与放行裁决。"
     },
     "upstreamInstall": "npx skills add emilkowalski/skills --skill review-animations",
     "sectionTitles": {
@@ -5920,8 +5920,8 @@
             "zh": "检查高频动作的动效"
           },
           "description": {
-            "en": "Show an interaction users repeat many times, such as choosing rows. Check whether animation delays the action and flag motion whose purpose no longer justifies its frequency.",
-            "zh": "选择用户反复执行的交互，例如选中多行。检查动画是否拖慢操作，记录已无法用实际反馈目的解释的动效。"
+            "en": "Submit a PR diff adding bounce or delay to command-palette rows, table filters, or keyboard shortcuts. Under Standard 2 (frequency-appropriate) and Standard 4 (sub-300ms UI), the reviewer flags 100+/day and keyboard transitions for removal.",
+            "zh": "提交为命令面板列表、筛选切换或快捷键加动效的 PR 差异。依频率适配与 300ms 上限标准，键盘触发与日均百次以上操作的多余动画会被直接标为阻塞。"
           }
         },
         {
@@ -5930,8 +5930,8 @@
             "zh": "复现弹层被打断"
           },
           "description": {
-            "en": "Reproduce opening and dismissing a sheet in quick succession. Inspect the transition code and report any jump when a new animation begins before the previous one settles.",
-            "zh": "快速打开、关闭再打开一个弹层。核对过渡代码，说明上一个动画尚未结束时，新动画是否导致位置突跳。"
+            "en": "Inspect a popover, dropdown, or tooltip implementation alongside rapid-reopen reproduction steps. Under Standards 3, 5, and 6, the Skill rejects ease-in curves, checks trigger-anchored transform-origin (modals stay centered), blocks scale(0) keyframes, and verifies mid-flight reversal.",
+            "zh": "结合快速重开步骤审查气泡、下拉菜单或提示框代码（弹窗居中豁免触发锚点）。依第 3、5、6 条标准拦截 ease-in 曲线与 scale(0) 放大、核对触发器缩放原点，并检查半途反转表现。"
           }
         },
         {
@@ -5940,8 +5940,8 @@
             "zh": "检查减少动效模式"
           },
           "description": {
-            "en": "Enable the operating system or browser preference for reduced motion. Compare visible movement and preserved state feedback, and note the exact component that needs a fallback.",
-            "zh": "在系统或浏览器启用减少动效。对照界面移动与保留下来的状态反馈，指出需要替代方案的组件。"
+            "en": "Feed CSS and React motion files plus the reduced-motion browser state. Pulling accessibility budgets from STANDARDS.md, the reviewer verifies that spatial transforms collapse safely while state feedback and focus visibility remain intact.",
+            "zh": "提供 CSS/React 动效文件与减少动效状态，对照 STANDARDS.md 核查位移动画是否安全降级，同时保证焦点可见性与操作反馈完整。"
           }
         },
         {
@@ -5950,8 +5950,8 @@
             "zh": "调查动效卡顿"
           },
           "description": {
-            "en": "Provide a representative device and the transition to inspect. Use code or browser evidence to separate a suspected layout cost from a measured frame-rate issue.",
-            "zh": "提供代表设备和需要检查的过渡效果。用代码和浏览器证据区分可能的布局开销与实际测得的帧率问题。"
+            "en": "Share sluggish drawer or list animations and frame-drop notes. Reading STANDARDS.md performance rules, the reviewer pinpoints layout-thrashing properties, missing GPU compositing boundaries, and oversized durations, then issues a Part 1 Findings table and Part 2 Verdict.",
+            "zh": "提交掉帧的抽屉或列表源码与卡顿现象，依据 STANDARDS.md 定位触发布局重排的属性或超预算时长，按规范输出 Part 1 问题表与 Part 2 裁决。"
           }
         }
       ]
@@ -5959,32 +5959,32 @@
     "steps": [
       {
         "title": {
-          "en": "Invoke the review explicitly",
-          "zh": "主动调用审查 Skill"
+          "en": "Load STANDARDS.md and diff scope",
+          "zh": "读取 STANDARDS.md 与差异范围"
         },
         "description": {
-          "en": "Name the Skill and supply the animation code, component state and intended audience.",
-          "zh": "在支持显式调用的宿主中指定 Skill，提供动效代码、组件状态和目标设备。"
+          "en": "Read companion STANDARDS.md first and gather only the animation files, easing definitions, and reproduction states needed for the review.",
+          "zh": "先读取配套 STANDARDS.md，收齐待审动效文件、曲线配置以及关键交互复现条件。"
         }
       },
       {
         "title": {
-          "en": "Inspect code and reproduction",
-          "zh": "对照代码与复现"
+          "en": "Score against the ten standards",
+          "zh": "对照十条刚性标准逐项打分"
         },
         "description": {
-          "en": "Check purpose, timing, repeated use, interruption, motion preferences and any available performance evidence.",
-          "zh": "检查动效目的、时序、重复使用、打断、减少动效和现有性能证据。"
+          "en": "Check justification, daily frequency, ease-out curves, sub-300ms budgets, trigger-anchored origins, scale(0.9-0.97) bounds, interruptibility, and reduced motion.",
+          "zh": "逐项核查动效必要性、频率档位、ease-out 曲线、300ms 预算、触发锚点、scale(0.9–0.97) 下界、可打断性与减少动效。"
         }
       },
       {
         "title": {
-          "en": "Deliver scoped findings",
-          "zh": "交付有范围的发现"
+          "en": "Return Findings table and Verdict",
+          "zh": "输出问题表与裁决结论"
         },
         "description": {
-          "en": "Rank each issue, cite the code or reproduction and describe how a developer can verify the correction.",
-          "zh": "为每项问题排序，附代码或复现依据，并写明怎样确认修复。"
+          "en": "Produce the required two-part report—Part 1 Before | After | Why Findings table citing remedies from STANDARDS.md, followed by Part 2 Verdict.",
+          "zh": "按规定格式输出两部分报告：Part 1 为包含 Before | After | Why 三列与 STANDARDS.md 整改建议的问题表，Part 2 为分级裁决。"
         }
       }
     ],
@@ -6057,8 +6057,8 @@
       }
     },
     "cardDescription": {
-      "en": "Review a specific interaction before merging it. Inspect the code and observed behavior, then report which changes would improve timing, interruption or accessibility.",
-      "zh": "在合并之前检查一个具体交互。对照代码与实际表现，指出哪项改动能改善时序、打断处理或可访问性。"
+      "en": "Audit motion diffs for easing, origin, sub-300ms budgets, frequency, and interruptibility.",
+      "zh": "按曲线、原点、300ms 时长上限、触发频率与可打断性，对动效代码做只读审查。"
     },
     "sourceLinks": [
       {
@@ -6114,27 +6114,27 @@
         "zh": "Apple Design"
       },
       "description": {
-        "en": "Translate a drag, swipe or sheet interaction into a responsive web implementation. Verify what happens mid-gesture, on release and when reduced motion is enabled.",
-        "zh": "将拖动、滑动或弹层动作实现为响应及时的网页交互。分别验证手势进行中、松手后和启用减少动效时的状态。"
+        "en": "Duration-based CSS transitions snap awkwardly when a user grabs, reverses, or flicks a drawer mid-flight. Build web gestures that inherit pointer velocity and stay interruptible.",
+        "zh": "当用户在拖动途中突然抓取、反向滑动或甩出抽屉时，固定时长的 CSS 过渡往往会生硬卡顿。实现能继承手势速度且随时可打断的网页交互。"
       }
     },
     "overview": {
       "en": {
         "title": "About Apple Design",
         "paragraphs": [
-          "Emil Kowalski’s MIT-licensed Skill translates principles from Apple design talks to the web. It guides interaction design for gestures, spring behavior, live interruption and accessible alternatives. The implementation uses web primitives and the project’s motion library where appropriate."
+          "Emil Kowalski's apple-design Skill adapts Apple WWDC design talks, chiefly Designing Fluid Interfaces, to CSS, Pointer Events, requestAnimationFrame, and spring libraries such as Motion. Its central idea is that motion must start from the element's current on-screen value, carry the user's release velocity via velocity handoff, project momentum forward, resist gently at soft edges through rubber-banding, and remain interruptible at any instant. Across 17 areas it emphasizes instant, latency-free feedback on pointer-down rather than release, eliminating ~300ms tap delays, preferring springs over fixed durations, anchoring origins symmetrically, tuning optical typography, and honoring reduced-motion accessibility. For a strict review-only diff gate, pair with review-animations."
         ]
       },
       "zh": {
         "title": "关于 Apple Design",
         "paragraphs": [
-          "Emil Kowalski 的这项 MIT 许可 Skill 将 Apple 设计演讲中的原则用于网页。它提供手势、弹簧动效、交互打断与可访问替代方式的指引。实现时使用现有的网页组件与适用的动效库。"
+          "Emil Kowalski 的 apple-design 将 Apple 流体界面演讲原则落到 CSS、Pointer Events、requestAnimationFrame 与 Motion 等弹簧库。动画须从当前屏幕值出发，经速度交接继承松手速度、预测动量、软边界回弹且全程可打断。全篇 17 节强调 pointer-down 即时响应、消除 300ms 点击延迟、用弹簧替代固定时长、空间锚点对称、光学字号/字距/行距调优及减少动效支持；若需纯只读代码差异门禁，可配合 review-animations 使用。"
         ]
       }
     },
     "summary": {
-      "en": "Translate a drag, swipe or sheet interaction into a responsive web implementation. Verify what happens mid-gesture, on release and when reduced motion is enabled.",
-      "zh": "将拖动、滑动或弹层动作实现为响应及时的网页交互。分别验证手势进行中、松手后和启用减少动效时的状态。"
+      "en": "Translates Apple's fluid interface principles into velocity-aware springs, 1:1 pointer tracking, and interruptible web motion.",
+      "zh": "将 Apple 流体交互原则落到网页端，主打即时响应、1:1 跟随、速度交接与随时可打断的弹簧物理。"
     },
     "upstreamInstall": "npx skills add emilkowalski/skills --skill apple-design",
     "sectionTitles": {
@@ -6163,8 +6163,8 @@
             "zh": "实现可拖动关闭的弹层"
           },
           "description": {
-            "en": "Give the agent the existing sheet component and supported inputs. Define where the sheet follows the pointer, when it closes and how keyboard users dismiss it.",
-            "zh": "提供现有弹层组件与支持的输入方式。明确组件怎样跟随指针、何时关闭，以及键盘用户怎样完成同一操作。"
+            "en": "Hand the agent an existing bottom sheet component and Pointer Events target. It wires 1:1 pointer tracking during drag, applies rubber-banding past the top edge, and hands release velocity into a spring that settles open or dismissed without snapping.",
+            "zh": "把现有底部弹层组件和 Pointer Events 目标交给 Agent，实现拖拽期 1:1 跟随指针、顶部越界橡皮筋阻尼，并在松手时把实时速度交接给弹簧物理，避免生硬跳变。"
           }
         },
         {
@@ -6173,8 +6173,8 @@
             "zh": "调整可中断的过渡"
           },
           "description": {
-            "en": "Reproduce a navigation change before the previous motion finishes. Implement a transition from the visible position and check whether reversal feels continuous.",
-            "zh": "在上一个过渡尚未完成时触发导航变更。从元素当前可见位置开始反向移动，并验证反转时没有明显突跳。"
+            "en": "Fix a modal or drawer that locks input or jumps back to zero when toggled twice quickly. Replacing CSS keyframe durations with a spring anchored to the current rendered transform lets a user catch and reverse motion mid-flight.",
+            "zh": "修复快速连点开关时锁死输入或从头闪跳的抽屉/弹窗。用锚定当前渲染位置的弹簧替代固定时长的 CSS 关键帧，让用户能在动画飞到一半时直接接住并拉回。"
           }
         },
         {
@@ -6183,8 +6183,8 @@
             "zh": "增加滑动操作"
           },
           "description": {
-            "en": "Provide a row component and the intended action. Verify the gesture threshold and feedback while preserving an equivalent click or keyboard control.",
-            "zh": "提供列表行组件与预期动作。验证手势阈值和反馈，并保留功能等价的点击或键盘入口。"
+            "en": "Turn a static list row or card into a directional swipe gesture with pointer-down feedback and momentum projection. The Skill aligns gesture hints with movement direction and verifies both threshold snap and full-flick outcomes.",
+            "zh": "为静态列表项或卡片增加带 pointer-down 即时按压反馈和动量预测的方向滑动。Skill 会让提示跟随手势方向移动，并分别验证慢拉过阈值和快速轻甩两种松手分支。"
           }
         },
         {
@@ -6193,8 +6193,8 @@
             "zh": "适配减少动效设置"
           },
           "description": {
-            "en": "Choose a movement-heavy animation and specify the information it communicates. Build an alternate state that preserves feedback with less movement, then test both preferences.",
-            "zh": "选择移动幅度较大的动画，说明其传递的关键信息。实现减少移动的替代状态，再分别验证两种设置下的反馈。"
+            "en": "Audit a gesture-heavy component under prefers-reduced-motion, keyboard navigation, and screen readers. The implementation swaps large spatial translations for subtle opacity or instant state shifts while preserving identical Escape and button controls.",
+            "zh": "在 prefers-reduced-motion、键盘与辅助技术条件下检查高交互组件。将大幅位移动画降级为克制的透明度切换或即时状态变化，同时保证 Escape 键与按钮关闭路径完整一致。"
           }
         }
       ]
@@ -6202,32 +6202,32 @@
     "steps": [
       {
         "title": {
-          "en": "Describe states and inputs",
-          "zh": "定义状态和输入"
+          "en": "Map states, velocity, and bounds",
+          "zh": "梳理状态、速度与边界"
         },
         "description": {
-          "en": "List the resting, dragged, released and interrupted states alongside supported pointer and keyboard paths.",
-          "zh": "列出静止、拖动、松手和打断状态，以及支持的指针与键盘路径。"
+          "en": "List pointer-down feedback, 1:1 drag limits, release velocity thresholds, keyboard escapes, and reduced-motion fallbacks before editing the component.",
+          "zh": "修改组件前先明确 pointer-down 反馈、1:1 拖拽边界、松手速度判定、键盘退出和减少动效降级方案。"
         }
       },
       {
         "title": {
-          "en": "Implement inside the existing component",
-          "zh": "在现有组件实现"
+          "en": "Implement interruptible spring motion",
+          "zh": "实现可打断弹簧动效"
         },
         "description": {
-          "en": "Use the current web stack and motion primitives. Keep feedback aligned with pointer input and preserve a usable alternative.",
-          "zh": "沿用现有技术栈与动效工具。让反馈跟随实际输入，并保留可用的替代操作。"
+          "en": "Use the project's existing motion primitives or Pointer Events with springs and rubber-banding so active animations read current values and respond instantly.",
+          "zh": "基于项目现有动效库或 Pointer Events 接入弹簧物理与橡皮筋阻尼，确保动效从当前位置接续且消除延迟。"
         }
       },
       {
         "title": {
-          "en": "Check release, reversal and access",
-          "zh": "验证松手、反转和可访问性"
+          "en": "Exercise mid-gesture reversals",
+          "zh": "实测中途打断与反转"
         },
         "description": {
-          "en": "Test interruption and reduced motion on a representative device. Record the states checked and any follow-up work.",
-          "zh": "在代表设备上检查中途打断与减少动效。记录已经执行的状态和待核事项。"
+          "en": "Test slow drags, fast flicks, rapid open-close interruptions, and reduced-motion toggles, logging every verified state and any remaining browser edge case.",
+          "zh": "分别验证慢拖、快甩、动画中途快速反向打断及减少动效开关，记录实测状态与残留边界情况。"
         }
       }
     ],
@@ -6300,8 +6300,8 @@
       }
     },
     "cardDescription": {
-      "en": "Translate a drag, swipe or sheet interaction into a responsive web implementation. Verify what happens mid-gesture, on release and when reduced motion is enabled.",
-      "zh": "将拖动、滑动或弹层动作实现为响应及时的网页交互。分别验证手势进行中、松手后和启用减少动效时的状态。"
+      "en": "Implement fluid drags, swipe sheets, and rubber-banding gestures with springs and reduced-motion fallbacks.",
+      "zh": "用弹簧物理与减少动效降级，构建丝滑的拖拽、滑动弹层与边界回弹交互。"
     },
     "installation": {
       "supportedAgents": [
