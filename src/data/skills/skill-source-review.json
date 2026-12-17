@@ -1,9 +1,20 @@
 {
   "policy": {
-    "minimumSourceRepositoryStars": 50000,
-    "appliesTo": "New popular Skill guides. Pre-existing guides are retained; explicitly owner-requested references may be approved below the threshold with a recorded reason.",
-    "checkedAt": "2026-10-27",
-    "starAttribution": "Stars belong to the actual source repository, not each Skill or a different repository under the same publisher."
+    "appliesTo": "Public Skills require individual review. Repository stars and skills.sh installs only inform prioritization.",
+    "updatedAt": "2026-12-17",
+    "starAttribution": "Stars belong to the actual source repository, not each Skill or a different repository under the same publisher.",
+    "legacyReferences": [
+      "vercel-labs/find-skills",
+      "vercel-labs/vercel-react-best-practices",
+      "vercel-labs/vercel-composition-patterns",
+      "vercel-labs/vercel-react-native-skills",
+      "vercel-labs/vercel-react-view-transitions",
+      "vercel-labs/web-design-guidelines",
+      "vercel-labs/writing-guidelines",
+      "vercel-labs/deploy-to-vercel",
+      "vercel-labs/vercel-cli-with-tokens",
+      "vercel-labs/vercel-optimize"
+    ]
   },
   "skills": {
     "anthropics/frontend-design": {
@@ -16,7 +27,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:22.429462+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/skill-creator": {
       "repository": "anthropics/skills",
@@ -28,7 +40,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:22.624396+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/pdf": {
       "repository": "anthropics/skills",
@@ -40,7 +53,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:22.446946+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/docx": {
       "repository": "anthropics/skills",
@@ -52,7 +66,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:23.578133+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/pptx": {
       "repository": "anthropics/skills",
@@ -64,7 +79,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:23.655901+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/xlsx": {
       "repository": "anthropics/skills",
@@ -76,7 +92,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-10-27T10:18:23.721576+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "pbakaus/impeccable": {
       "repository": "pbakaus/impeccable",
@@ -100,7 +117,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/cloudflare/security-audit-skill",
       "checkedAt": "2026-11-03",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/grill-me": {
       "repository": "mattpocock/skills",
@@ -112,7 +130,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:17.660030+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/tdd": {
       "repository": "mattpocock/skills",
@@ -124,7 +143,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:17.737859+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/improve-codebase-architecture": {
       "repository": "mattpocock/skills",
@@ -136,7 +156,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:17.763434+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/diagnosing-bugs": {
       "repository": "mattpocock/skills",
@@ -148,7 +169,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:19.894137+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/code-review": {
       "repository": "mattpocock/skills",
@@ -160,7 +182,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:19.955917+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/handoff": {
       "repository": "mattpocock/skills",
@@ -172,7 +195,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-10-27T10:19:19.890906+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/grill-with-docs": {
       "repository": "mattpocock/skills",
@@ -197,7 +221,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/obra/superpowers",
       "checkedAt": "2026-10-27T10:19:22.674862+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "obra/systematic-debugging": {
       "repository": "obra/superpowers",
@@ -209,7 +234,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/obra/superpowers",
       "checkedAt": "2026-10-27T10:19:23.930549+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "remotion-dev/remotion-best-practices": {
       "repository": "remotion-dev/skills",
@@ -307,7 +333,8 @@
       "sourceSha": "6c42757ffae37e442adfb52fbba2a8609f1cff00",
       "evidenceUrl": "https://api.github.com/repos/ayghri/i-have-adhd",
       "checkedAt": "2026-11-05",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "othmanadi/planning-with-files": {
       "repository": "OthmanAdi/planning-with-files",
@@ -334,7 +361,8 @@
       "sourceSha": "2df0b07981718fa5d9a51526dfbcaee87e3a543d",
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-11-05",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mattpocock/triage": {
       "repository": "mattpocock/skills",
@@ -347,7 +375,8 @@
       "sourceSha": "3fd5617e906cf9b71a6b17424791adb905fc248b",
       "evidenceUrl": "https://api.github.com/repos/mattpocock/skills",
       "checkedAt": "2026-11-05",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "k-dense-ai/exploratory-data-analysis": {
       "repository": "K-Dense-AI/scientific-agent-skills",
@@ -359,7 +388,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/K-Dense-AI/scientific-agent-skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "garrytan/qa-only": {
       "repository": "garrytan/gstack",
@@ -371,7 +401,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/garrytan/gstack",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "addyosmani/browser-testing-with-devtools": {
       "repository": "addyosmani/agent-skills",
@@ -383,7 +414,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/addyosmani/agent-skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/webapp-testing": {
       "repository": "anthropics/skills",
@@ -395,7 +427,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "leonxlnx/taste-skill": {
       "repository": "Leonxlnx/taste-skill",
@@ -407,7 +440,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/Leonxlnx/taste-skill",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "juliusbrussee/caveman": {
       "repository": "JuliusBrussee/caveman",
@@ -419,7 +453,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/JuliusBrussee/caveman",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "heygen-com/slideshow": {
       "repository": "heygen-com/hyperframes",
@@ -431,7 +466,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/heygen-com/hyperframes",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "coreyhaines31/seo-audit": {
       "repository": "coreyhaines31/marketingskills",
@@ -443,7 +479,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "coreyhaines31/copywriting": {
       "repository": "coreyhaines31/marketingskills",
@@ -455,7 +492,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "coreyhaines31/content-strategy": {
       "repository": "coreyhaines31/marketingskills",
@@ -467,7 +505,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/review-animations": {
       "repository": "emilkowalski/skills",
@@ -479,7 +518,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/apple-design": {
       "repository": "emilkowalski/skills",
@@ -491,7 +531,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-06",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/animate": {
       "repository": "emilkowalski/skills",
@@ -503,7 +544,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-27",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "emilkowalski/emil-design-eng": {
       "repository": "emilkowalski/skills",
@@ -515,7 +557,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
       "checkedAt": "2026-11-27",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "mengto/build-awwwards-quality-sites": {
       "repository": "MengTo/Skills",
@@ -529,7 +572,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27 用户明确选入本批，并在说明低星例外后确认开始创建。",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "jakubkrehel/interface-review": {
       "repository": "jakubkrehel/skills",
@@ -543,7 +587,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27 用户明确选入本批，并在说明低星例外后确认开始创建。",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "openai/figma-design-to-code": {
       "repository": "openai/plugins",
@@ -557,7 +602,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27: The owner selected the official design resources and explicitly asked to begin creating the batch.",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "openai/figma-use": {
       "repository": "openai/plugins",
@@ -571,7 +617,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27: The owner selected the official design resources and explicitly asked to begin creating the batch.",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "google-labs-code/design-md": {
       "repository": "google-labs-code/stitch-skills",
@@ -585,7 +632,8 @@
       "checkedAt": "2026-11-27",
       "status": "approved",
       "ownerRequest": "2026-11-27: The owner selected the official design resources and explicitly asked to begin creating the batch.",
-      "publicCatalogException": true
+      "publicCatalogException": true,
+      "catalogApproval": "existing-listing"
     },
     "shadcn-ui/shadcn": {
       "repository": "shadcn-ui/ui",
@@ -597,7 +645,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/shadcn-ui/ui",
       "checkedAt": "2026-11-27",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     },
     "anthropics/internal-comms": {
       "repository": "anthropics/skills",
@@ -609,7 +658,8 @@
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
       "checkedAt": "2026-12-17T12:08:25.222621+00:00",
-      "status": "approved"
+      "status": "approved",
+      "catalogApproval": "existing-listing"
     }
   }
 }

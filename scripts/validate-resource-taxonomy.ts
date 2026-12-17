@@ -21,6 +21,16 @@ for (const repo of ["browserbase/stagehand", "BrowserMCP/mcp", "pinchtab/pinchta
 }
 assert(!isMarketplaceRepository("https://github.com/unreviewed-owner/unreviewed-project", "project"));
 
+// Even a popular repository cannot grant approval to an unreviewed sibling.
+const popular = getCatalogInventory("en").find((entry) => entry.id === "anthropics/frontend-design");
+assert(popular);
+assert(isMarketplaceRepository(popular.sourceUrl, "skill", popular.id));
+assert(!isMarketplaceRepository(popular.sourceUrl, "skill", "anthropics/unreviewed"));
+assert(!isMarketplaceRepository(popular.sourceUrl.replace("/SKILL.md", "/other.md"), "skill", popular.id));
+const reference = getCatalogInventory("en").find((entry) => entry.id === "othmanadi/planning-with-files");
+assert(reference);
+assert(!isMarketplaceRepository(reference.sourceUrl, "skill", reference.id), "Source verification alone is not catalog approval");
+
 const lowStarSkill = getCatalogInventory("en").find((entry) => entry.id === "jakubkrehel/interface-review");
 assert(lowStarSkill, "Reviewed Interface Review guide missing");
 assert(isMarketplaceRepository(lowStarSkill.sourceUrl, "skill", lowStarSkill.id), "Explicit public Skill approval was ignored");

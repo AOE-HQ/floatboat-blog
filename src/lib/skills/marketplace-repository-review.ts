@@ -1,11 +1,10 @@
-import sourceReview from "@/data/skills/skill-source-review.json";
+import { getVerifiedSkillReview } from "./skill-source-review";
 import data from "@/data/skills/marketplace-repository-review.json";
 import { z } from "zod";
 
 const text = z.string().trim().min(1);
 const repositoryReview = z.object({
   checkedAt: z.string().date(),
-  minimumSkillStars: z.number().int().positive(),
   repositories: z.record(z.object({
     stars: z.number().int().nonnegative(),
     fork: z.boolean(),
@@ -47,15 +46,7 @@ export function isMarketplaceRepository(source: string, kind: "project" | "skill
   const review = repositoryReview.repositories[key];
   if (!review || review.fork || review.archived || review.private) return false;
   if (kind === "project") return Boolean(review.projectApproval && !review.projectBackgroundReason);
-  if (review.stars >= repositoryReview.minimumSkillStars) return true;
-  const skillReview = skillId
-    ? sourceReview.skills[skillId as keyof typeof sourceReview.skills]
-    : undefined;
-  const approvedSkill = skillReview
-    && "publicCatalogException" in skillReview && skillReview.publicCatalogException === true
-    && "ownerRequest" in skillReview && typeof skillReview.ownerRequest === "string"
-    && Boolean(skillReview.ownerRequest.trim())
-    && skillReview.status === "approved" && skillReview.sourceUrl === source
-    && skillReview.repository.toLowerCase() === key;
-  return Boolean(approvedSkill);
+  if (!skillId) return false;
+  const skillReview = getVerifiedSkillReview(skillId, source);
+  return Boolean(skillReview?.catalogApproval && skillReview.repository.toLowerCase() === key);
 }
