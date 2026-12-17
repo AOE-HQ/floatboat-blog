@@ -1658,5 +1658,85 @@
       "inputHint": "写明团队、周期、读者、报名和结业人数、后续计划以及仍需谁确认。",
       "outcome": "交付待审简报，列明团队与周期，3P 每项一句，注明补课日期待定，不直接发送。"
     }
+  },
+  "supabase/supabase-postgres-best-practices": {
+    "en": {
+      "title": "Review a Postgres migration and slow query before shipping",
+      "description": "Measure a proposed SQL migration, RLS policy change, or slow query against Supabase’s 8 impact-ranked Postgres rule groups and EXPLAIN checks before applying it.",
+      "inputLabel": "Which migration, RLS policy, or query needs review?",
+      "inputHint": "Paste the SQL/migration diff, RLS rule, table sizes, and any safe EXPLAIN output from staging.",
+      "outcome": "Priority-tagged findings (`query-`, `conn-`, `security-`, `schema-`, `lock-`) with before/after SQL examples and verification checks."
+    },
+    "zh": {
+      "title": "在合入前审查一条 Postgres 迁移与慢查询",
+      "description": "结合实际 SQL 迁移、RLS 策略调整或慢查询与测试库 EXPLAIN 输出，对照 Supabase 按影响分级的 8 类 Postgres 规则提前暴露索引、锁竞争与跨租户隐患。",
+      "inputLabel": "你需要审查哪段 SQL、迁移或 RLS 策略？",
+      "inputHint": "提供待审 SQL 或迁移变更、表规模以及测试库可共享的 EXPLAIN 计划。",
+      "outcome": "按前缀分级（`query-`、`conn-`、`security-`、`schema-`、`lock-`）的问题清单、改写前后 SQL 与复验测试建议。"
+    }
+  },
+  "coreyhaines31/ai-seo": {
+    "en": {
+      "title": "Audit AI citations and crawler rules for a core page set",
+      "description": "Check whether target pricing and documentation URLs are indexed, accessible to AI discovery bots, and structured for citation across multiple prompt runs.",
+      "inputLabel": "Which URLs and buyer prompts are you auditing?",
+      "inputHint": "List 3–5 public URLs (such as pricing, docs, comparisons), top buyer queries, and your `robots.txt` URL.",
+      "outcome": "A multi-run citation sheet (`n=5`), bot-access table separating search vs. training bots, and extractability edits without writing \"for AI\" spam."
+    },
+    "zh": {
+      "title": "审计核心页面的 AI 引用率与爬虫访问规则",
+      "description": "核对定价页、文档页是否被底层搜索索引收录、是否被 `robots.txt` 或 WAF 误伤 AI 检索爬虫，并在多轮提示词抽样中记录引用现状。",
+      "inputLabel": "你要检查哪些页面 URL 与买方问题？",
+      "inputHint": "提供 3–5 个公开 URL（定价页、文档或对比页）、核心买方提问与 `robots.txt` 地址。",
+      "outcome": "多轮抽样引用记录（`n=5`）、区分检索与训练爬虫的权限对照表，以及可提取块与 `/pricing.md` 改进清单。"
+    }
+  },
+  "coreyhaines31/schema": {
+    "en": {
+      "title": "Audit JSON-LD `@graph` markup and Google eligibility",
+      "description": "Check an existing or planned structured-data template against visible page fields, active Google rich-result eligibility, and Schema.org syntax before deployment.",
+      "inputLabel": "Which page type and visible data should the JSON-LD reflect?",
+      "inputHint": "Share the page URL or HTML template, visible fields (price, author, dates), and which rich results or semantic consumers you target.",
+      "outcome": "An eligibility check screening out retired rich results (`FAQPage` May 2026 / `HowTo` 2023), a valid `@graph` JSON-LD snippet, and a two-tool validation checklist."
+    },
+    "zh": {
+      "title": "核验 JSON-LD `@graph` 代码与 Google 现行支持资格",
+      "description": "对照页面可见内容检查结构化数据模板，先排除 Google 已退役的富媒体类型，再组装完整的 JSON-LD `@graph` 并列出双工具验证项。",
+      "inputLabel": "你需要为哪类页面与可见字段编写 JSON-LD？",
+      "inputHint": "提供页面类型或模板代码、实际可见字段（作者、日期、价格等）以及目标消费方。",
+      "outcome": "现行 Google 支持情况核验、匹配可见内容的 JSON-LD `@graph` 代码片段，以及 Schema.org Validator 与 Rich Results Test 检查清单。"
+    }
+  },
+  "coreyhaines31/programmatic-seo": {
+    "en": {
+      "title": "Design a non-thin programmatic page blueprint from real data",
+      "description": "Score your dataset defensibility, choose an appropriate playbook, lock subfolder routing and hub-and-spoke internal links, and set pre-launch indexation gates.",
+      "inputLabel": "What page pattern and dataset are you scaling?",
+      "inputHint": "Describe the `[X] for [Y]` or integration pattern, estimated page count, underlying data source, and current CMS/SSR stack.",
+      "outcome": "A playbook & data-tier brief, subfolder URL map, conditional block spec, `noindex` rules for very thin variations, and pre-launch checklist."
+    },
+    "zh": {
+      "title": "基于真实数据规划防薄页的规模化落地页蓝图",
+      "description": "先评估数据资产在五层壁垒中的位置，选定建页范式与主站子目录路径，并敲定每页差异化区块、Hub-and-Spoke 内链与 `noindex` 门槛。",
+      "inputLabel": "你准备批量构建哪类页面与数据源？",
+      "inputHint": "说明目标查询规律（如集成页或对比页）、预计规模、可用数据源及现有 SSR/CMS 架构。",
+      "outcome": "包含数据壁垒评分、子目录路由规划、条件差异化模板大纲、薄页 `noindex` 规则及上线前核查清单的设计文档。"
+    }
+  },
+  "trailofbits/differential-review": {
+    "en": {
+      "title": "Run a risk-first security audit on a PR or commit range",
+      "description": "Audit code changes by risk trigger, inspect git blame on removed checks, quantify caller blast radius, check test gaps, and output a line-cited Markdown report.",
+      "inputLabel": "Which PR, branch diff, or commit range needs review?",
+      "inputHint": "Give the repo size estimate, target commit/PR diff, auth/crypto/external-call changes, and note which modified code already has tests covering it.",
+      "outcome": "A written Markdown audit file (`DIFFERENTIAL_REVIEW_REPORT.md`) citing commit hashes, line numbers, blast radius, untested changes, and coverage limits."
+    },
+    "zh": {
+      "title": "对指定 PR 或提交区间执行风险优先的安全差异审计",
+      "description": "按风险触发条件（鉴权、密码学、外部调用、删改校验等）审查 diff，回溯 git blame、统计调用方影响面并检查测试覆盖率，落盘为行号可溯的报告。",
+      "inputLabel": "你需要审计哪个 PR、分支差异或提交范围？",
+      "inputHint": "写明仓库文件规模估算、目标 commit/PR 差异、涉及的鉴权/密码学/外部调用变更，以及修改代码当前是否已有测试覆盖。",
+      "outcome": "附有精确行号、历史 commit 引用、调用方影响面计数、测试缺口评级与覆盖局限声明的 Markdown 报告文件（`DIFFERENTIAL_REVIEW_REPORT.md`）。"
+    }
   }
 }

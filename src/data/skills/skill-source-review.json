@@ -660,6 +660,279 @@
       "checkedAt": "2026-12-17T12:08:25.222621+00:00",
       "status": "approved",
       "catalogApproval": "existing-listing"
+    },
+    "supabase/supabase-postgres-best-practices": {
+      "repository": "supabase/agent-skills",
+      "stars": 3248,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/supabase/agent-skills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Official Supabase MIT-licensed `supabase/agent-skills` repository with matching `metadata.author: supabase`.",
+        "taskValue": "Turns SQL tuning, schema migrations, connection pooling, locking, and RLS policy checks into 8 Postgres categories across 6 impact levels.",
+        "maintenance": "Active repository pushed on 2026-12-13 (main branch, v1.1.1 metadata, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/supabase/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+            "setup": "Run `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` or `claude plugin marketplace add supabase/agent-skills` then `claude plugin install postgres-best-practices@supabase-agent-skills`.",
+            "dependencies": "Node.js (`npx` for Skills CLI) or Claude Code CLI, plus a target Postgres schema, query, or migration.",
+            "permissions": "Read access to SQL/migration files; read-only EXPLAIN diagnostics only against an approved test database.",
+            "input": "Slow SQL queries, EXPLAIN plans, schema migrations, or RLS policies to inspect.",
+            "invocation": "Trigger `supabase-postgres-best-practices` on a schema/query task and load relevant `references/*.md` rule files.",
+            "expectedOutput": "Concrete SQL/schema/RLS findings citing rule categories (`query-`, `conn-`, `security-`, etc.) and before/after SQL.",
+            "verification": "Confirm altered queries/policies with EXPLAIN plans and RLS visibility tests before deploying."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/supabase/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+            "setup": "Run `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` and install into Cursor.",
+            "dependencies": "Node.js (`npx` for Skills CLI), Cursor IDE, and a target Postgres schema, query, or migration.",
+            "permissions": "Workspace read access to SQL/migration files; read-only EXPLAIN against an approved test database.",
+            "input": "Slow SQL queries, EXPLAIN plans, schema migrations, or RLS policies to inspect.",
+            "invocation": "Ask Cursor Agent to inspect SQL or migrations using `supabase-postgres-best-practices` and its `references/*.md` files.",
+            "expectedOutput": "Category-tagged SQL/schema/RLS findings with incorrect vs. correct SQL examples.",
+            "verification": "Confirm altered queries/policies with EXPLAIN plans and RLS visibility tests before deploying."
+          },
+          {
+            "host": "github-copilot",
+            "documentationUrl": "https://github.com/supabase/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+            "setup": "Run `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` and target GitHub Copilot.",
+            "dependencies": "Node.js (`npx` for Skills CLI), GitHub Copilot agent support, and target SQL/migration files.",
+            "permissions": "Workspace read access to SQL/migration files; read-only EXPLAIN against an approved test database.",
+            "input": "Slow SQL queries, EXPLAIN plans, schema migrations, or RLS policies to inspect.",
+            "invocation": "Ask GitHub Copilot agent to apply `supabase-postgres-best-practices` and load relevant `references/*.md` guides.",
+            "expectedOutput": "Category-tagged SQL/schema/RLS review notes with incorrect vs. correct SQL comparisons.",
+            "verification": "Confirm altered queries/policies with EXPLAIN plans and RLS visibility tests before deploying."
+          }
+        ],
+        "searchDemand": "Addresses high developer demand for Postgres performance, indexing, and Supabase RLS guidance in coding agents (`databases` category).",
+        "reason": "Official MIT Skill with grounded local `references/*.md` rules and multi-agent install paths, directly strengthening the thin `databases` category."
+      }
+    },
+    "coreyhaines31/ai-seo": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 66852,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Well-established MIT repository `coreyhaines31/marketingskills` (66.8k+ stars, already approved publisher).",
+        "taskValue": "Guides repeatable AI search visibility audits, discovery vs. training bot checks (`check-ai-crawlers.mjs`), and extractable page fixes.",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, Skill v2.14.2, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill ai-seo -a claude-code` (or `/plugin marketplace add coreyhaines31/marketingskills` followed by `/plugin install marketing-skills`).",
+            "dependencies": "Node.js (`npx` and optional `node <skill-dir>/scripts/check-ai-crawlers.mjs`) plus authorized target URLs.",
+            "permissions": "Read-only inspection for site URL/robots checks and `.agents/product-marketing.md`; workspace file write access only when explicitly authoring `/pricing.md`, `/llms.txt`, or page updates.",
+            "input": "Priority URLs, buyer queries, and public pricing/docs content to evaluate for AI visibility.",
+            "invocation": "Invoke `/ai-seo` (or trigger on AEO/GEO citation tasks) and run `check-ai-crawlers.mjs --probe` on approved domains.",
+            "expectedOutput": "Prompt mention-rate log (`n=5`), bot-access audit separating search vs. training bots, and extractability recommendations.",
+            "verification": "Confirm crawler access headers and repeat prompt sampling after publishing factual/structural updates."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill ai-seo` or `codex plugin marketplace add coreyhaines31/marketingskills` and install `marketing-skills` via `/plugins`.",
+            "dependencies": "Codex CLI / Node.js (`npx` and optional `check-ai-crawlers.mjs`) plus authorized target URLs.",
+            "permissions": "Read-only inspection for site URL/robots checks and `.agents/product-marketing.md`; workspace file write access only when explicitly authoring `/pricing.md`, `/llms.txt`, or page updates.",
+            "input": "Priority URLs, buyer queries, and pricing/docs pages to evaluate for AI citations.",
+            "invocation": "Invoke `ai-seo` in Codex and run `check-ai-crawlers.mjs --probe` on approved domains.",
+            "expectedOutput": "Repeatable mention-rate sheet (`n=5`), crawler rule audit, and extractability edits.",
+            "verification": "Confirm crawler access headers and repeat prompt sampling after publishing updates."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill ai-seo` and install for Cursor.",
+            "dependencies": "Cursor IDE, Node.js (`npx` / `check-ai-crawlers.mjs`), and authorized target URLs.",
+            "permissions": "Read-only inspection for site URL/robots checks and `.agents/product-marketing.md`; workspace file write access only when explicitly authoring `/pricing.md`, `/llms.txt`, or page updates.",
+            "input": "Priority URLs, buyer queries, and public pricing/docs content.",
+            "invocation": "Trigger `ai-seo` in Cursor Agent and consult bundled `references/*.md` files.",
+            "expectedOutput": "Prompt mention-rate log (`n=5`), bot-access table, and structured page edits.",
+            "verification": "Confirm crawler rules and re-sample prompts after updates."
+          }
+        ],
+        "searchDemand": "Strong organic demand for AEO / GEO / AI search visibility optimization alongside traditional SEO (`seo` + `writing-marketing`).",
+        "reason": "MIT-licensed v2.14.2 flagship Skill in `coreyhaines31/marketingskills` strengthening both `seo` and `writing-marketing`."
+      }
+    },
+    "coreyhaines31/schema": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 66852,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Well-established MIT repository `coreyhaines31/marketingskills` (66.8k+ stars, already approved publisher).",
+        "taskValue": "Produces visible-content-matched JSON-LD (`@graph`) while screening out retired Google rich results (`FAQPage` May 2026, `HowTo` 2023, `SearchAction` 2024).",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, Skill v2.0.5, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill schema -a claude-code` (or `/plugin marketplace add coreyhaines31/marketingskills` followed by `/plugin install marketing-skills`).",
+            "dependencies": "Node.js (`npx` for Skills CLI) and page templates/URLs to inspect or update.",
+            "permissions": "Read access to HTML/SSR templates and `.agents/product-marketing.md`; manual review before template writes.",
+            "input": "Page type, visible entity data, and target search feature or consumer requirements.",
+            "invocation": "Trigger the `schema` Skill to evaluate Google eligibility and generate `@graph` JSON-LD using `references/schema-examples.md`.",
+            "expectedOutput": "Complete JSON-LD markup plus a verification checklist across Schema.org Validator and Rich Results Test.",
+            "verification": "Validate syntax on `validator.schema.org` and check supported Google features via Rich Results Test."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill schema` or `codex plugin marketplace add coreyhaines31/marketingskills` and install `marketing-skills` via `/plugins`.",
+            "dependencies": "Codex CLI / Node.js (`npx`) and page templates/URLs to inspect.",
+            "permissions": "Read access to templates and `.agents/product-marketing.md`; manual review before edits.",
+            "input": "Page type, visible entity data, and target consumers.",
+            "invocation": "Invoke `schema` in Codex and consult `references/schema-examples.md`.",
+            "expectedOutput": "Complete JSON-LD `@graph` markup and validation checklist.",
+            "verification": "Validate syntax on `validator.schema.org` and Google Rich Results Test."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill schema` and install for Cursor.",
+            "dependencies": "Cursor IDE, Node.js (`npx`), and page templates/URLs.",
+            "permissions": "Read access to templates and `.agents/product-marketing.md`; manual review before edits.",
+            "input": "Page type, visible entity data, and target search appearance.",
+            "invocation": "Trigger `schema` in Cursor Agent and follow Google feature-support screening rules.",
+            "expectedOutput": "Complete JSON-LD `@graph` snippet and verification checklist.",
+            "verification": "Validate on `validator.schema.org` and Rich Results Test."
+          }
+        ],
+        "searchDemand": "Consistent technical SEO search demand for JSON-LD `@graph` markup and rich-result eligibility (`seo` + `development`).",
+        "reason": "Current 2026 Google eligibility rules + concrete JSON-LD `@graph` workflow cleanly expand the thin `seo` category."
+      }
+    },
+    "coreyhaines31/programmatic-seo": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 66852,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Well-established MIT repository `coreyhaines31/marketingskills` (66.8k+ stars, already approved publisher).",
+        "taskValue": "Evaluates 12 programmatic SEO playbooks against data defensibility, subfolder architecture, and thin-content/cannibalization gates.",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, Skill v2.1.3, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill programmatic-seo -a claude-code` (or `/plugin marketplace add coreyhaines31/marketingskills` followed by `/plugin install marketing-skills`).",
+            "dependencies": "Node.js (`npx` for Skills CLI), candidate keyword pattern, and inventory of underlying datasets.",
+            "permissions": "Read access to `.agents/product-marketing.md`, sitemap/URL conventions, and dataset schemas.",
+            "input": "Target `[X] for [Y]` / comparison / integration page pattern, data sources, and planned page volume.",
+            "invocation": "Trigger `programmatic-seo` and consult `references/playbooks.md` plus `references/implementation-platforms.md`.",
+            "expectedOutput": "Strategy plan, subfolder URL structure, conditional page template outline, and pre-/post-launch quality checklist.",
+            "verification": "Audit sample URLs for unique per-page data, XML sitemap inclusion, zero orphan spokes, and `noindex` thin guards."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill programmatic-seo` or `codex plugin marketplace add coreyhaines31/marketingskills` and install `marketing-skills` via `/plugins`.",
+            "dependencies": "Codex CLI / Node.js (`npx`), candidate keyword pattern, and dataset inventory.",
+            "permissions": "Read access to `.agents/product-marketing.md`, sitemap/URL layout, and dataset schemas.",
+            "input": "Programmatic page pattern, data sources, and planned scale.",
+            "invocation": "Invoke `programmatic-seo` in Codex and consult `references/playbooks.md`.",
+            "expectedOutput": "Strategy document, subfolder routing, conditional template spec, and quality checklist.",
+            "verification": "Audit sample URLs for unique value, XML sitemaps, zero orphan spokes, and `noindex` rules."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+            "setup": "Run `npx skills add coreyhaines31/marketingskills --skill programmatic-seo` and install for Cursor.",
+            "dependencies": "Cursor IDE, Node.js (`npx`), keyword pattern, and dataset inventory.",
+            "permissions": "Read access to `.agents/product-marketing.md`, sitemap/URL layout, and dataset schemas.",
+            "input": "Programmatic page pattern, data sources, and planned page volume.",
+            "invocation": "Trigger `programmatic-seo` in Cursor Agent and consult bundled `references/*.md` files.",
+            "expectedOutput": "Strategy plan, subfolder URLs, conditional blocks, and pre-launch checklist.",
+            "verification": "Audit sample pages for unique value, XML sitemaps, and `noindex` rules."
+          }
+        ],
+        "searchDemand": "High builder search interest in designing scalable comparison, directory, and integration page sets without thin-content penalties.",
+        "reason": "MIT-licensed Skill pairing directly with `seo-audit`, `ai-seo`, and `schema` to deepen `seo` and `writing-marketing`."
+      }
+    },
+    "trailofbits/differential-review": {
+      "repository": "trailofbits/skills",
+      "stars": 8998,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/trailofbits/skills",
+      "checkedAt": "2026-12-17",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Official Trail of Bits `trailofbits/skills` repository under CC-BY-SA-4.0 (already approved organization publisher).",
+        "taskValue": "Structured eight-stage (Pre-Analysis + Phases 0–6) security diff audit scaling strategy (`DEEP`/`FOCUSED`/`SURGICAL`) to codebase size, checking git blame history, caller blast radius, test gaps, and Phase 5/6 modeling and reporting.",
+        "maintenance": "Active repository pushed on 2026-12-16 (main branch, 8.9k+ stars, non-fork, non-archived).",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/trailofbits/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+            "setup": "Run `/plugin marketplace add trailofbits/skills` in Claude Code then install `differential-review` via `/plugin menu`.",
+            "dependencies": "Claude Code CLI with git history access plus Read, Write, Grep, Glob, and Bash permissions.",
+            "permissions": "Read-only inspection of PR diffs and git blame, plus Write permission for the output Markdown audit report.",
+            "input": "A PR, commit range, or diff with an existing codebase baseline (not greenfield or docs-only diffs).",
+            "invocation": "Trigger `differential-review` on a PR/commit diff and dispatch `differential-review:adversarial-modeler` on HIGH-risk changes.",
+            "expectedOutput": "Line-and-commit-cited `DIFFERENTIAL_REVIEW_REPORT.md` covering risk tier, blast radius, test coverage, and exploit scenarios.",
+            "verification": "Confirm all changed files were triaged, git blame ran on removed checks, and every finding cites commit/line evidence."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/trailofbits/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+            "setup": "Run `codex plugin marketplace add trailofbits/skills` and `codex plugin add differential-review@trailofbits`.",
+            "dependencies": "Codex CLI with git history access plus Read, Write, Grep, Glob, and Bash permissions.",
+            "permissions": "Read-only inspection of PR diffs and git blame, plus Write permission for the Markdown audit report.",
+            "input": "A PR, commit range, or diff with an existing baseline.",
+            "invocation": "Trigger `differential-review` on a PR/commit diff and follow the eight-stage (Pre-Analysis + Phases 0–6) risk-first audit through Phase 6: Report.",
+            "expectedOutput": "Line-and-commit-cited Markdown audit report (`DIFFERENTIAL_REVIEW_REPORT.md`).",
+            "verification": "Confirm all changed files were triaged, git blame ran on removed checks, and findings cite exact commits and lines."
+          }
+        ],
+        "searchDemand": "Strong engineering demand for AI-assisted PR security auditing from an established security firm (`security-review` category).",
+        "reason": "Native Claude Code + Codex marketplace Skill directly thickening the thin `security-review` category."
+      }
     }
   }
 }

@@ -7237,5 +7237,1237 @@
         "zh": "按 Skills CLI 提示选择 Codex，再从仓库重新打开会话以加载指南。"
       }
     }
+  },
+  {
+    "slug": "supabase-postgres-best-practices",
+    "authorHandle": "supabase",
+    "name": "Supabase Postgres Best Practices",
+    "publisher": "Supabase",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/supabase/agent-skills/blob/main/skills/supabase-postgres-best-practices/SKILL.md",
+    "repositoryUrl": "https://github.com/supabase/agent-skills",
+    "seo": {
+      "title": {
+        "en": "Supabase Postgres Best Practices: Query, Schema, and RLS Rules",
+        "zh": "Supabase Postgres Best Practices：查询性能、Schema 与 RLS 规范"
+      },
+      "description": {
+        "en": "Apply Supabase’s Postgres optimization Skill across indexing, connection pooling, Row-Level Security, locking, and EXPLAIN diagnostics for Postgres running anywhere.",
+        "zh": "用 Supabase 维护的 Postgres 最佳实践指导任意 Postgres 环境的索引优化、连接池、RLS 行级安全测试、锁竞争与 EXPLAIN 慢查询排查。"
+      },
+      "keywords": {
+        "en": [
+          "Supabase Postgres Best Practices",
+          "Postgres optimization Skill",
+          "Postgres RLS and indexing"
+        ],
+        "zh": [
+          "Supabase Postgres 最佳实践",
+          "Postgres 性能优化",
+          "RLS 行级安全检查"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Supabase Postgres Best Practices",
+        "zh": "Supabase Postgres Best Practices"
+      },
+      "description": {
+        "en": "A table alteration, migration, or RLS tweak can pass unit checks yet trigger full table scans, lock contention, or cross-tenant leaks later. Load Supabase’s impact-ranked Postgres rules before writing SQL or touching schemas.",
+        "zh": "哪怕只是给 Postgres 加一列、改一条 RLS 策略或调一次查询，也可能埋下全表扫描、锁等待或跨租户越权风险。动手写 SQL 前，先按 8 个规则分类、6 个影响等级核对 Supabase 维护的 Postgres 规范。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "About Supabase Postgres Best Practices",
+        "paragraphs": [
+          "Supabase’s supabase-postgres-best-practices Skill is an MIT-licensed optimization and authoring guide for Postgres running anywhere. Rather than dumping generic SQL tips, its SKILL.md organizes 8 categories across 6 impact levels—starting with Critical Query Performance (`query-`), Connection Management (`conn-`), and Security & RLS (`security-`), followed by High Schema Design (`schema-`), Medium-High Concurrency & Locking (`lock-`), Medium Data Access Patterns (`data-`), Low-Medium Monitoring & Diagnostics (`monitor-`), and Low Advanced Features (`advanced-`). Agents consult specific local files under `references/` (such as `references/query-missing-indexes.md`, `references/query-partial-indexes.md`, and `references/_sections.md`) that pair incorrect vs. correct SQL examples with optional `EXPLAIN` output, metrics, and Supabase-specific caveats."
+        ]
+      },
+      "zh": {
+        "title": "关于 Supabase Postgres Best Practices",
+        "paragraphs": [
+          "Supabase 维护的 supabase-postgres-best-practices（MIT 许可）面向任意 Postgres 环境，不仅限于托管 Supabase。它将规则按 8 个分类、6 个影响等级组织：Critical（`query-`、`conn-`、`security-`）、High（`schema-`）、Medium-High（`lock-`）、Medium（`data-`）、Low-Medium（`monitor-`）和 Low（`advanced-`）。执行时读取本地 `references/` 文件，对照正反 SQL、`EXPLAIN` 计划与 Supabase 说明检查改库改动。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Loads impact-tiered Postgres rules (query, connection, RLS, schema, locking) and local SQL references before authoring migrations or tuning slow queries.",
+      "zh": "按影响等级索引 8 类 Postgres 规范与正反 SQL 参考文件，在编写迁移、RLS 策略或排查慢查询前逐项校验。"
+    },
+    "cardDescription": {
+      "en": "Check queries, EXPLAIN plans, connection pools, RLS, schemas, and locks across 8 Postgres categories.",
+      "zh": "对照 8 类 Postgres 规范核查查询与 EXPLAIN、连接池、RLS、Schema 与锁竞争。"
+    },
+    "upstreamInstall": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+    "sectionTitles": {
+      "how": {
+        "en": "How to Review a Postgres Change Against Rule References",
+        "zh": "如何对照规则参考检查 Postgres 改动"
+      },
+      "howDescription": {
+        "en": "Run these steps on a scoped migration, slow query, or RLS policy before applying SQL to any shared Postgres database.",
+        "zh": "在将 SQL 或迁移合入共享数据库前，围绕具体查询、迁移或 RLS 策略按以下顺序载入对应规则并验证。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Use Cases for Supabase Postgres Best Practices",
+        "zh": "Supabase Postgres Best Practices 的使用场景"
+      },
+      "description": {
+        "en": "Load the relevant prefix files whenever SQL changes touch latency, connection counts, lock duration, or tenant isolation.",
+        "zh": "每当 SQL 修改涉及响应延迟、连接数上限、锁等待时间或租户隔离边界时，按分类前缀载入对应参考文件。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Index slow queries and check EXPLAIN plans",
+            "zh": "为慢查询补索引并对照 EXPLAIN 计划"
+          },
+          "description": {
+            "en": "When diagnosing high CPU or query timeouts, inspect `references/query-*` guides such as `query-missing-indexes.md` and `query-partial-indexes.md` alongside actual `EXPLAIN` output before adding indexes.",
+            "zh": "排查高 CPU 或查询超时问题时，结合实际 `EXPLAIN` 执行计划对照 `query-missing-indexes.md`、`query-partial-indexes.md` 等参考规则，对比缺失索引或局部索引的写法差异。"
+          }
+        },
+        {
+          "title": {
+            "en": "Audit RLS policies and tenant isolation tests",
+            "zh": "审计 RLS 行级安全策略与隔离测试"
+          },
+          "description": {
+            "en": "Before shipping tables with multi-tenant data or fixing rows exposed to the wrong caller, check Critical `security-` rules and require companion policy verification tests.",
+            "zh": "在发布多租户表结构或修复越权可见数据时，先对照高危级 `security-` 规则检查 RLS 条件，并补全对应权限测试。"
+          }
+        },
+        {
+          "title": {
+            "en": "Prevent connection exhaustion and lock contention",
+            "zh": "预防连接耗尽与并发锁等待"
+          },
+          "description": {
+            "en": "Use `conn-` and `lock-` references when configuring connection pooling, scaling concurrent writers, or altering busy tables without stalling live transactions.",
+            "zh": "配置连接池、评估并发写入扩展或为高频业务表做结构变更前，优先对照 `conn-` 与 `lock-` 规则控制长锁和连接耗尽风险。"
+          }
+        },
+        {
+          "title": {
+            "en": "Review migrations, pgvector, and queue setups",
+            "zh": "审查声明式 Schema、pgvector 与队列任务"
+          },
+          "description": {
+            "en": "Apply `schema-` and `advanced-` rules even for single-column changes, declarative schema files, `pg_restore` imports, `pgvector` indexing, or `pg_cron` / `pgmq` jobs.",
+            "zh": "即便是单列修改、声明式 Schema 文件、`pg_restore` 恢复、`pgvector` 向量检索或 `pg_cron` / `pgmq` 队列任务，也先对照 `schema-` 与 `advanced-` 选型检查。"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Identify the Postgres failure mode or change scope",
+          "zh": "确定数据库改动范围或故障类型"
+        },
+        "description": {
+          "en": "Classify the task—query/EXPLAIN tuning, connection pooling, RLS policy authoring, schema migration, locking, queues (`pg_cron`/`pgmq`), or `pgvector`—so only matching tiers load.",
+          "zh": "先归类当前需求属于慢查询/`EXPLAIN`、连接池、RLS、表结构、锁竞争还是 `pg_cron`/`pgmq`/`pgvector`，锁定对应优先级分类。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read matching files inside `references/`",
+          "zh": "按前缀读取本地 `references/` 规则"
+        },
+        "description": {
+          "en": "Open `references/_sections.md` and the targeted rule files (`query-`, `conn-`, `security-`, `schema-`, `lock-`, `data-`, `monitor-`, `advanced-`) to inspect incorrect vs. correct SQL examples.",
+          "zh": "在已安装目录打开 `references/_sections.md` 及对应前缀（`query-`、`conn-`、`security-` 等）的规则文档，比对反例、正例 SQL 与性能指标。"
+        }
+      },
+      {
+        "title": {
+          "en": "Verify against EXPLAIN output and policy tests",
+          "zh": "结合 EXPLAIN 与 RLS 测试复核 SQL"
+        },
+        "description": {
+          "en": "Patch the migration, query, or RLS policy, then check `EXPLAIN` plans and multi-tenant visibility tests before running anything on production data.",
+          "zh": "调整迁移脚本、SQL 或 RLS 策略后，用实际 `EXPLAIN` 计划与权限测试用例验证效果，再决定是否合入生产环境。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Does this Skill only work with hosted Supabase?",
+          "zh": "这个 Skill 只能在 Supabase 托管库使用吗？"
+        },
+        "answer": {
+          "en": "No. The SKILL.md explicitly covers Postgres running anywhere, while individual reference rules note Supabase-specific guidance only when applicable.",
+          "zh": "不是。SKILL.md 明确面向任何环境运行的 Postgres，参考文件中仅在适用时附带 Supabase 专属说明。"
+        }
+      },
+      {
+        "question": {
+          "en": "When should an agent load it for a small database edit?",
+          "zh": "只改一个字段或一条查询也要加载吗？"
+        },
+        "answer": {
+          "en": "Yes. The SKILL.md states that schema, migration, security, and SQL authoring rules apply even for a one-column alteration or a single query.",
+          "zh": "需要。SKILL.md 明确指出哪怕只有单列改动或单条 SQL，也需要遵守其中的结构、迁移与安全规则。"
+        }
+      },
+      {
+        "question": {
+          "en": "How are rules inside `supabase-postgres-best-practices` prioritized?",
+          "zh": "仓库里的规则是如何划分优先级的？"
+        },
+        "answer": {
+          "en": "Across 8 categories ranked under 6 impact levels: Critical (`query-`, `conn-`, `security-`), High (`schema-`), Medium-High (`lock-`), Medium (`data-`), Low-Medium (`monitor-`), and Low (`advanced-`).",
+          "zh": "分为 8 个规则分类、6 个影响等级：Critical（`query-`、`conn-`、`security-`）> High（`schema-`）> Medium-High（`lock-`）> Medium（`data-`）> Low-Medium（`monitor-`）> Low（`advanced-`）。"
+        }
+      },
+      {
+        "question": {
+          "en": "What does each local rule file under `references/` include?",
+          "zh": "`references/` 下的每条规则包含什么内容？"
+        },
+        "answer": {
+          "en": "Each file gives a short explanation, an incorrect SQL example, a corrected SQL example, optional EXPLAIN output or metrics, and extra Postgres or Supabase notes.",
+          "zh": "通常包括原理解释、错误与正确 SQL 示例、可选的 `EXPLAIN` 输出或性能指标，以及额外参考资料。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I also install it via Claude Code’s plugin marketplace?",
+          "zh": "除了 `npx skills` 外，还支持用 Claude Code 插件安装吗？"
+        },
+        "answer": {
+          "en": "Yes. The upstream README documents `claude plugin marketplace add supabase/agent-skills` followed by `claude plugin install postgres-best-practices@supabase-agent-skills`.",
+          "zh": "支持。上游 README 列明了 `claude plugin marketplace add supabase/agent-skills` 与 `claude plugin install postgres-best-practices@supabase-agent-skills`。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does installing this Skill grant database access automatically?",
+          "zh": "安装这个 Skill 会自动获得数据库访问权限吗？"
+        },
+        "answer": {
+          "en": "No. It only supplies Markdown rules and SQL patterns; executing migrations or EXPLAIN requires your own approved database connection and review controls.",
+          "zh": "不会。它只提供静态规范和 SQL 参考，实际连接数据库运行迁移或 `EXPLAIN` 需另行配置并获准权限。"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Load supabase-postgres-best-practices before editing our Postgres migration. Check column types, partial index candidates for `orders`, RLS tenant isolation policies, and connection pooling notes in `references/`, then return SQL review findings before touching the live database.",
+        "zh": "修改 Postgres 迁移前先载入 supabase-postgres-best-practices。对照 `references/` 核查字段类型、订单表局部索引机会、RLS 租户隔离规则与连接池建议，只输出 SQL 审查结论与修改草案，不要直接改动线上库。"
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "cursor",
+        "github-copilot"
+      ],
+      "note": {
+        "en": "Upstream lists compatibility across 18+ agents (including Claude Code, Cursor, and GitHub Copilot) via `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices`, plus Claude Code plugin install (`claude plugin marketplace add supabase/agent-skills` then `claude plugin install postgres-best-practices@supabase-agent-skills`).",
+        "zh": "上游支持 Claude Code、Cursor、GitHub Copilot 等 18+ Agent，可用 `npx skills add supabase/agent-skills --skill supabase-postgres-best-practices` 安装，也支持通过 `claude plugin marketplace add supabase/agent-skills` 与 `claude plugin install postgres-best-practices@supabase-agent-skills` 装入 Claude Code。"
+      },
+      "commands": {
+        "claude-code": "claude plugin marketplace add supabase/agent-skills\nclaude plugin install postgres-best-practices@supabase-agent-skills",
+        "cursor": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices",
+        "github-copilot": "npx skills add supabase/agent-skills --skill supabase-postgres-best-practices"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "cursor": "terminal",
+        "github-copilot": "terminal"
+      }
+    }
+  },
+  {
+    "slug": "ai-seo",
+    "authorHandle": "coreyhaines31",
+    "name": "AI SEO",
+    "publisher": "Corey Haines",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ai-seo/SKILL.md",
+    "repositoryUrl": "https://github.com/coreyhaines31/marketingskills",
+    "seo": {
+      "title": {
+        "en": "AI SEO: AEO, GEO Citations, Bot Access, and Extractable Pages",
+        "zh": "AI SEO：AEO/GEO 引用审查、AI 爬虫访问与可提取页面结构"
+      },
+      "description": {
+        "en": "Use Corey Haines’s AI SEO Skill to audit ChatGPT, Perplexity, and Google AI Overviews visibility, check AI crawler access, and structure citable pages.",
+        "zh": "用 Corey Haines 的 AI SEO Skill 诊断网页在 ChatGPT、Perplexity 与 Google AI Overviews 中的引用表现，排查 AI 爬虫拦截并优化可提取结构。"
+      },
+      "keywords": {
+        "en": [
+          "AI SEO",
+          "AEO GEO optimization Skill",
+          "AI crawler robots check"
+        ],
+        "zh": [
+          "AI SEO",
+          "AEO GEO 引用优化",
+          "AI 爬虫访问检查"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "AI SEO",
+        "zh": "AI SEO"
+      },
+      "description": {
+        "en": "Your pricing or documentation ranks in search yet AI assistants skip your site, quote stale limits, or recommend competitors instead. Audit search indexes, AI user-agent controls, and passage extractability before rewriting copy.",
+        "zh": "页面在传统搜索有排名，却在 AI 回答里完全缺席、规格被答错或只引竞争对手。改写正文前，先逐项核查索引基础、AI 爬虫规则与页面可提取结构。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "About AI SEO",
+        "paragraphs": [
+          "Corey Haines’s MIT-licensed ai-seo Skill focuses on Answer Engine and Generative Engine Optimization across Google AI Overviews, Google AI Mode, ChatGPT, Perplexity, Claude, Gemini, and Copilot. Starting from `.agents/product-marketing.md` (with `.claude/` legacy fallbacks), it routes deep topics to bundled local files in `references/`—explicitly instructing agents to read installed local references rather than fetching remote repository URLs and to avoid turning third-party study numbers (such as KDD 2024 Princeton GEO data) into guaranteed client forecasts. Its core workflow verifies underlying search index coverage (Google, Bing, Brave), audits prompt portfolios across multiple non-deterministic runs, probes `robots.txt` per crawler role via `check-ai-crawlers.mjs`, separates search discovery from model-training opt-outs, strengthens self-contained answer blocks and machine-readable root files (`/pricing.md`, `/llms.txt`), and defers technical audits to `seo-audit` and markup validation to `schema`."
+        ]
+      },
+      "zh": {
+        "title": "关于 AI SEO",
+        "paragraphs": [
+          "Corey Haines 的 ai-seo（MIT 许可）聚焦 Google AI Overviews/AI Mode、ChatGPT、Perplexity、Claude、Gemini 与 Copilot 的引用和推荐优化。任务先读 `.agents/product-marketing.md`（或 `.claude/` 兼容文件），按需查阅本地 `references/`（不以远端仓库替代、也不将研究比例当作增长承诺）。核心先核实页面已被 Google、Bing、Brave 索引，再多次抽样记录提示词引用率，运行 `check-ai-crawlers.mjs` 区分检索与训练爬虫权限，并优化独立答案块及 `/pricing.md`、`/llms.txt`；技术与 Schema 分别交由 `seo-audit` 与 `schema`。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Audits AI search visibility, separates discovery vs. training crawler rules, and structures extractable pages without sacrificing Search Essentials.",
+      "zh": "审计品牌在主流 AI 问答中的引用表现，区分发现与训练爬虫权限，并按可提取块规则优化公开页面。"
+    },
+    "cardDescription": {
+      "en": "Check index coverage, run repeatable AI citation checks, probe bot policies, and harden agent-readable pages.",
+      "zh": "核查底层索引、AI 引用样本、爬虫 `robots.txt` 策略与机器可读页。"
+    },
+    "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill ai-seo",
+    "sectionTitles": {
+      "how": {
+        "en": "How to Audit AI Citations and Crawler Access",
+        "zh": "如何审计 AI 引用率与爬虫访问权限"
+      },
+      "howDescription": {
+        "en": "Combine repeatable prompt sampling with bot-access checks and extractable page fixes while keeping Google’s people-first guidance intact.",
+        "zh": "把多轮提示词抽样、爬虫策略探测与页面可提取重构串起来，同时避免写出专供机器的碎片内容。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Use Cases for AI SEO",
+        "zh": "AI SEO 的使用场景"
+      },
+      "description": {
+        "en": "Diagnose missing citations, inaccurate assistant answers, blocked AI search crawlers, and agent-unreadable pricing walls.",
+        "zh": "面向未进入引用或推荐短名单、AI 回答参数出错、爬虫策略误拦与 JS 价格墙难以解析四类问题。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Separate search discovery bots from training opt-outs",
+            "zh": "区分 AI 检索爬虫与模型训练屏蔽"
+          },
+          "description": {
+            "en": "Run `node <skill-dir>/scripts/check-ai-crawlers.mjs <url> --probe` and inspect `robots.txt` so blocking `GPTBot`, `ClaudeBot`, or `Google-Extended` does not accidentally block `OAI-SearchBot`, `Claude-SearchBot`, or `PerplexityBot`, while noting CDN IP-verification limits.",
+            "zh": "运行 `node <skill-dir>/scripts/check-ai-crawlers.mjs <url> --probe` 检查各 User-Agent 的 `robots.txt` 规则与 CDN/WAF 拦截，避免屏蔽训练爬虫时误伤 `OAI-SearchBot`、`Claude-SearchBot` 或 `PerplexityBot`。"
+          }
+        },
+        {
+          "title": {
+            "en": "Fix wrong pricing or limits quoted by assistants",
+            "zh": "修正 AI 助手引用的错误价格或配额"
+          },
+          "description": {
+            "en": "Compare official pages, docs, and `/pricing.md` or `/llms.txt` via `references/answer-accuracy.md` and `fact-consistency.md`, then expose plain semantic HTML specs instead of JS-hidden tables.",
+            "zh": "结合 `answer-accuracy.md` 与 `fact-consistency.md` 核对官网、文档与 `/pricing.md`、`/llms.txt` 中的事实口径，将隐蔽在 JS 交互里的价格与限制转为清晰可读的语义 HTML。"
+          }
+        },
+        {
+          "title": {
+            "en": "Close the gap between citation and shortlist selection",
+            "zh": "缩小“被引用”与“被推荐”之间的落差"
+          },
+          "description": {
+            "en": "Run key buying prompts 3–5 times per platform to log mention rates (`n=5`), separate citation vs. shortlist rates via `citations-vs-recommendations.md`, and align third-party consensus profiles.",
+            "zh": "对重点购买决策提示词在各平台重复测试 3–5 次并记录抽样比例（如 `n=5`），依据 `citations-vs-recommendations.md` 排查第三方口碑一致性和对比页影响。"
+          }
+        },
+        {
+          "title": {
+            "en": "Harden pages for agent reading without spam flags",
+            "zh": "在合规前提下提升页面机器可读性"
+          },
+          "description": {
+            "en": "Add self-contained definition, comparison, and FAQ blocks within normal prose structure, keep `dateModified` tied to substantive edits only, and avoid scaled “for AI” page variants.",
+            "zh": "在正常段落标题内嵌入清晰的定义块、对比表与问答块，仅在实质性改稿后同步 `dateModified`，绝不生成面向 AI 凑数的碎片或衍生页面。"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Load product context and verify index presence",
+          "zh": "读取产品背景并确认底层索引状态"
+        },
+        "description": {
+          "en": "Check `.agents/product-marketing.md`, read `references/how-ai-search-works.md`, and confirm priority URLs are indexed in Google, Bing, and Brave before tuning content.",
+          "zh": "优先读取 `.agents/product-marketing.md` 与 `references/how-ai-search-works.md`，先核实核心 URL 已被目标回答引擎所依赖的搜索索引收录。"
+        }
+      },
+      {
+        "title": {
+          "en": "Run repeatable citation checks and bot probes",
+          "zh": "执行多轮引用抽样与爬虫探测"
+        },
+        "description": {
+          "en": "Sample high-intent buyer queries across multiple runs per engine and inspect `robots.txt` / CDN headers with `check-ai-crawlers.mjs --probe`.",
+          "zh": "针对高意向查询在多平台多次测试记录命中率，并使用 `check-ai-crawlers.mjs --probe` 核查各类搜索与检索爬虫是否被 `robots.txt` 或 WAF 拦截。"
+        }
+      },
+      {
+        "title": {
+          "en": "Ship extractable content blocks and root spec files",
+          "zh": "重构可提取内容块与站点根文件"
+        },
+        "description": {
+          "en": "Lead sections with direct answers, replace opaque JS pricing with clean HTML plus `/pricing.md` and `/llms.txt`, and align third-party profiles.",
+          "zh": "将每节首段改为直接结论，用纯语义 HTML 与 `/pricing.md`、`/llms.txt` 公开准确规格与价格，并统一各第三方平台的定位描述。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Does Google require special AI files or markup for AI Overviews?",
+          "zh": "Google AI Overviews 是否要求专门的 AI 文件或额外标签？"
+        },
+        "answer": {
+          "en": "No. The Skill cites Google’s guidance that AI Overviews and AI Mode need no separate AI files or special markup, while `/pricing.md` and `/llms.txt` primarily help non-Google assistants and buying agents.",
+          "zh": "不要求。Skill 明确引述 Google 官方说明：AI Overviews 与 AI Mode 不需要特殊标记或专属 AI 文件；`/pricing.md` 与 `/llms.txt` 主要帮助非 Google 助手与采购 Agent 解析。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why run each AI visibility prompt 3–5 times?",
+          "zh": "为什么每条 AI 可见性测试题要跑 3 到 5 遍？"
+        },
+        "answer": {
+          "en": "Because AI responses are non-deterministic. A single run is an anecdote, so logging mention rates with sample sizes (such as 3/5, n=5) lets teams compare changes over time.",
+          "zh": "AI 回答具备随机性，单次结果只是个案。按样本量记录出现率（例如 `3/5, n=5`）才能比较优化前后的稳定变化。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can blocking `GPTBot` hide my site from ChatGPT Search answers?",
+          "zh": "屏蔽 `GPTBot` 会连带挡住 ChatGPT 联网检索吗？"
+        },
+        "answer": {
+          "en": "Not necessarily. The Skill separates training crawlers (`GPTBot`, `ClaudeBot`) from discovery bots (`OAI-SearchBot`, `Claude-SearchBot`, `PerplexityBot`) and advises verifying each user-agent group separately.",
+          "zh": "不一定。Skill 把训练爬虫（`GPTBot`、`ClaudeBot`）与检索发现爬虫（`OAI-SearchBot`、`Claude-SearchBot`、`PerplexityBot`）明确区分，要求逐组确认规则。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why can’t `check-ai-crawlers.mjs` replace CDN bot logs?",
+          "zh": "为什么 `check-ai-crawlers.mjs` 不能完全替代 CDN 日志检查？"
+        },
+        "answer": {
+          "en": "Because a probe sends crawler user-agents from your own IP, so CDNs that verify bots by IP may answer differently than they answer the real crawler.",
+          "zh": "探测脚本是从本地 IP 模拟爬虫 User-Agent 发起请求，若 CDN 按真实爬虫 IP 鉴权，真实访问与本地探测的处理结果可能不同。"
+        }
+      },
+      {
+        "question": {
+          "en": "Should an agent invent `dateModified` updates after checking AI SEO?",
+          "zh": "做完 AI SEO 检查后可以直接更新 `dateModified` 吗？"
+        },
+        "answer": {
+          "en": "No. The Skill stresses updating the visible date and `dateModified` only after substantive edits to facts, stats, or content—not template rebuilds or date swaps.",
+          "zh": "不可以。原文强调只有实质性修改了事实、数据或内容后才应更新可见日期与 `dateModified`，空改年份或重跑构建都不算数。"
+        }
+      },
+      {
+        "question": {
+          "en": "When should I switch to `seo-audit` or `schema` instead?",
+          "zh": "什么时候该配合使用 `seo-audit` 或 `schema`？"
+        },
+        "answer": {
+          "en": "Use `seo-audit` for crawlability, canonical, and traditional ranking issues that AI visibility still depends on, and `schema` for validating JSON-LD eligibility.",
+          "zh": "技术抓取、规范标签与传统排名排查交给 `seo-audit`，而 JSON-LD 结构化数据的编写与 Google 支持范围检查则交给 `schema`。"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use ai-seo to audit why our pricing and docs pages aren’t getting cited cleanly. Probe robots.txt for discovery vs. training bots, check HTML/DOM extractability and `/pricing.md`, and give us a 15-prompt AI visibility tracking sheet without editing production files yet.",
+        "zh": "用 ai-seo 诊断我们的定价页与文档页为何在 AI 回答中引用不稳定。先测试 `robots.txt` 对检索与训练爬虫的策略差异，检查页面 DOM 可提取性与 `/pricing.md` 可行性，并整理一份 15 条买方提示词追踪表，暂不直接修改线上文件。"
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Or install the full `marketing-skills` bundle via `/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills` in Claude Code (or `codex plugin marketplace add coreyhaines31/marketingskills` then `/plugins` in Codex). Read bundled `references/` locally, treat failed `check-ai-crawlers.mjs` fetches/blocks as findings without bypassing them, inspect only authorized URLs as an operational boundary, and note Search Console Generative AI CTR/click reports cover Google Search (AI Overviews and AI Mode) and Discover.",
+        "zh": "也可在 Claude Code 运行 `/plugin marketplace add coreyhaines31/marketingskills` 后执行 `/plugin install marketing-skills`，或在 Codex 运行 `codex plugin marketplace add coreyhaines31/marketingskills` 后通过 `/plugins` 整包安装。仅原地读取本地 `references/`，`check-ai-crawlers.mjs` 遇到抓取失败或拦截时直接记为发现且不绕过（按操作规范仅探测获准 URL），并注意 Search Console 生成式 AI 报告仅涵盖 Google Search（AI Overviews/AI Mode）与 Discover。"
+      },
+      "commands": {
+        "claude-code": "npx skills add coreyhaines31/marketingskills --skill ai-seo -a claude-code",
+        "codex": "npx skills add coreyhaines31/marketingskills --skill ai-seo",
+        "cursor": "npx skills add coreyhaines31/marketingskills --skill ai-seo"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      }
+    }
+  },
+  {
+    "slug": "schema",
+    "authorHandle": "coreyhaines31",
+    "name": "Schema Markup",
+    "publisher": "Corey Haines",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/schema/SKILL.md",
+    "repositoryUrl": "https://github.com/coreyhaines31/marketingskills",
+    "seo": {
+      "title": {
+        "en": "Schema Markup: JSON-LD Types, Google Eligibility, and Validation",
+        "zh": "Schema Markup：JSON-LD 结构化数据选型与 Google 支持范围核验"
+      },
+      "description": {
+        "en": "Use Corey Haines’s Schema Markup Skill to implement accurate JSON-LD with @graph, verify active Google rich-result eligibility, and validate before deploy.",
+        "zh": "用 Corey Haines 的 Schema Markup Skill 编写匹配可见内容的 JSON-LD（支持 `@graph`），先核实 Google 现行富媒体资格再完成测试验证。"
+      },
+      "keywords": {
+        "en": [
+          "Schema Markup",
+          "JSON-LD @graph validation",
+          "Google rich results eligibility"
+        ],
+        "zh": [
+          "Schema Markup",
+          "JSON-LD 结构化数据",
+          "Google 富媒体支持检查"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Schema Markup",
+        "zh": "Schema Markup"
+      },
+      "description": {
+        "en": "Valid Schema.org syntax does not guarantee a Google rich result, and outdated FAQPage or HowTo boilerplate clutters templates for retired appearances. Check active eligibility and match visible page content before shipping JSON-LD.",
+        "zh": "通过 Schema.org 语法检验不代表就能触发 Google 富媒体展示，盲目堆 `FAQPage` 或 `HowTo` 只会维护已退役的特性。生成 JSON-LD 前先核对现行资格与页面可见正文。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "About Schema Markup",
+        "paragraphs": [
+          "Corey Haines’s MIT-licensed schema Skill guides structured-data selection, JSON-LD implementation, and validation for static HTML, React/Next.js SSR components, and CMS setups. Starting from `.agents/product-marketing.md` (or `.claude/` fallbacks), it enforces accuracy first—never marking up invisible content—and prefers JSON-LD placed in `<head>` or the end of `<body>`, combining entities cleanly via `@graph` while referring to `references/schema-examples.md`. Crucially, it requires checking Google’s current supported structured-data gallery before proposing markup: noting that Google stopped FAQ rich results on May 7, 2026 (removing docs in June), retired `HowTo` rich results in September 2023, and retired the `WebSite`/`SearchAction` sitelinks search box in November 2024 (while `WebSite` still supports site names). Agents verify finished output with Schema.org Validator, Google Rich Results Test for supported types, and Search Console."
+        ]
+      },
+      "zh": {
+        "title": "关于 Schema Markup",
+        "paragraphs": [
+          "Corey Haines 的 schema（MIT 许可）用于为静态站、React/Next.js SSR 与 CMS 设计并校验 JSON-LD。任务先读 `.agents/product-marketing.md`，严格匹配页面可见内容并用 `@graph` 组合多实体（示例见 `references/schema-examples.md`）。它明确区分 Schema.org 语法合法与 Google 展示资格：指出 Google 已于 2026 年 5 月 7 日停止 FAQ 富媒体（6 月下线文档）、2023 年 9 月下线 `HowTo`、2024 年 11 月下线 `SearchAction` 搜索框（`WebSite` 仍支持站点名称），并在上线前用 Schema.org Validator、Rich Results Test 与 Search Console 验证。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Designs and validates JSON-LD structured data with @graph composition while checking active Google rich-result eligibility first.",
+      "zh": "编写匹配页面正文的 JSON-LD（含 `@graph` 组合），并在实施前先排查 Google 已下线或仍支持的富媒体类型。"
+    },
+    "cardDescription": {
+      "en": "Pick supported Schema.org types, assemble JSON-LD @graph blocks, and validate against Google guidelines.",
+      "zh": "核验现行富媒体资格、组装 JSON-LD `@graph` 并完成结构化测试。"
+    },
+    "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill schema",
+    "sectionTitles": {
+      "how": {
+        "en": "How to Choose and Validate JSON-LD Schema",
+        "zh": "如何选型并验证 JSON-LD 结构化数据"
+      },
+      "howDescription": {
+        "en": "Confirm the target consumer and Google feature eligibility first, serialize matching JSON-LD from visible data, and test required properties before release.",
+        "zh": "先确认真实消费方与 Google 当前支持范围，再由页面可见数据序列化生成 JSON-LD 并完成校验。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Use Cases for Schema Markup",
+        "zh": "Schema Markup 的使用场景"
+      },
+      "description": {
+        "en": "Avoid wasted markup on retired search appearances, model complex pages cleanly with @graph, and resolve Search Console schema errors.",
+        "zh": "适用于避免误写已下线富媒体类型、用 `@graph` 串联多实体、Next.js SSR 输出与修复 Search Console 报错。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Screen requests for retired Google rich results",
+            "zh": "提前拦截对已下线富媒体特性的预期"
+          },
+          "description": {
+            "en": "When a stakeholder asks for `FAQPage`, `HowTo`, or `WebSite`/`SearchAction` search box snippets, clarify Google’s retirement timeline first, identify whether another semantic consumer needs the markup, and avoid treating missing Search Console reports for retired types as errors.",
+            "zh": "当需求方要求为 FAQ、`HowTo` 或 `SearchAction` 搜索框加富媒体时，先说明 Google 的下线时间表并询问是否有其他语义消费方需要，而不将其当作报障处理。"
+          }
+        },
+        {
+          "title": {
+            "en": "Combine Organization, WebSite, and BreadcrumbList via @graph",
+            "zh": "用 @graph 组合组织、站点与面包屑信息"
+          },
+          "description": {
+            "en": "Link site-wide entities (`Organization`, `WebSite`, `BreadcrumbList`, `Article`, or `SoftwareApplication`) inside one `@graph` array using exact ISO 8601 dates and fully qualified URLs.",
+            "zh": "将同页中的 `Organization`、`WebSite`、`BreadcrumbList` 与 `Article`/`SoftwareApplication` 收进一个 `@graph` 数组，严格检查 ISO 8601 日期与完整绝对 URL。"
+          }
+        },
+        {
+          "title": {
+            "en": "Ship SSR-rendered JSON-LD in Next.js or React",
+            "zh": "为 React / Next.js 页面实现 SSR JSON-LD"
+          },
+          "description": {
+            "en": "Generate JSON-LD cleanly inside a server-side component directly from the data backing the visible UI so schema fields stay synchronized with rendered text.",
+            "zh": "在服务端渲染组件中直接由页面可见数据源序列化 JSON-LD，防止客户端异步渲染或副本数据不一致导致错配。"
+          }
+        },
+        {
+          "title": {
+            "en": "Fix missing required fields in Search Console",
+            "zh": "排查 Search Console 缺失字段与报错"
+          },
+          "description": {
+            "en": "Audit required properties on `Product` (`name`, `image`, `offers`), `Article`, or `LocalBusiness` with Rich Results Test and Schema.org Validator, distinguishing blocking errors from recommended-field warnings.",
+            "zh": "利用 Rich Results Test 与 Schema.org Validator 检查 `Product`、`Article`、`LocalBusiness` 的必填属性，区分阻断错误与推荐字段警告。"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Check page type, visible data, and Google eligibility",
+          "zh": "确认页面可见数据与 Google 现行资格"
+        },
+        "description": {
+          "en": "Confirm what the page visibly displays and check Google’s supported structured-data gallery before choosing types (`Organization`, `Article`, `Product`, `SoftwareApplication`, `BreadcrumbList`, etc.).",
+          "zh": "列出页面确实展示的数据，并在选定 `Article`、`Product`、`SoftwareApplication` 或 `BreadcrumbList` 前先核对 Google 支持列表。"
+        }
+      },
+      {
+        "title": {
+          "en": "Build valid JSON-LD or `@graph` output",
+          "zh": "编写匹配正文的 JSON-LD 或 @graph"
+        },
+        "description": {
+          "en": "Assemble required properties (using ISO 8601 dates, full URLs, and exact enumerations) referencing `references/schema-examples.md` and emit JSON-LD in SSR HTML.",
+          "zh": "参照 `references/schema-examples.md` 补齐必填项、ISO 8601 日期与完整 URL，通过 SSR 嵌入 `<head>` 或 `<body>` 末尾。"
+        }
+      },
+      {
+        "title": {
+          "en": "Run Schema.org Validator and Rich Results Test",
+          "zh": "运行双工具校验并核对一致性"
+        },
+        "description": {
+          "en": "Verify syntax in `validator.schema.org`, test Google-supported types in Google Rich Results Test, fix required-property errors, and confirm parity with rendered HTML.",
+          "zh": "依次用 `validator.schema.org` 检验语法、用 Google Rich Results Test 检验受支持特性，消除必填报错后核对 HTML 渲染一致性。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Does passing Schema.org Validator guarantee Google rich results?",
+          "zh": "Schema.org 语法验证通过就一定会出 Google 富媒体吗？"
+        },
+        "answer": {
+          "en": "No. The SKILL.md explicitly separates Schema.org vocabulary validity from Google feature eligibility, which must be checked against Google’s supported gallery.",
+          "zh": "不一定。SKILL.md 明确强调 Schema.org 语法合法与 Google 富媒体展示资格是两回事，必须先核对 Google 现行支持文档。"
+        }
+      },
+      {
+        "question": {
+          "en": "Should we keep recommending `FAQPage` or `HowTo` for Google rich results?",
+          "zh": "现在还建议为了 Google 富媒体去写 `FAQPage` 或 `HowTo` 吗？"
+        },
+        "answer": {
+          "en": "No. Google stopped showing FAQ rich results on May 7, 2026 and retired HowTo rich results in September 2023; only use them if another explicit semantic consumer needs them.",
+          "zh": "不建议。Google 已于 2026 年 5 月 7 日停止 FAQ 富媒体并在 2023 年 9 月下线 `HowTo`，除非明确另有语义解析需求。"
+        }
+      },
+      {
+        "question": {
+          "en": "Should a missing Search Console report for a retired type be treated as broken?",
+          "zh": "Search Console 里看不到已下线类型的报告，是代码写坏了吗？"
+        },
+        "answer": {
+          "en": "No. The Skill advises not treating missing reports or Rich Results Test detection for retired features as broken markup, and not removing unrelated valid schema.",
+          "zh": "不是。Skill 明确提醒不要把已退役特性缺少报告或测试未识别当成故障，更不要误删其他正常有效的结构化数据。"
+        }
+      },
+      {
+        "question": {
+          "en": "Which format does the Skill recommend over Microdata or RDFa?",
+          "zh": "相比 Microdata 或 RDFa，这个 Skill 推荐哪种格式？"
+        },
+        "answer": {
+          "en": "JSON-LD placed in `<head>` or at the end of `<body>`, serialized from server-side data on dynamic frameworks like Next.js or React for easier maintenance.",
+          "zh": "推荐采用放在 `<head>` 或 `<body>` 末尾的 JSON-LD；在 Next.js/React 等框架中建议由服务端渲染直接序列化输出。"
+        }
+      },
+      {
+        "question": {
+          "en": "How do you represent multiple schema entities on one page?",
+          "zh": "同一页面需要多个结构化实体时怎么组织？"
+        },
+        "answer": {
+          "en": "Combine them cleanly inside one JSON-LD object using an `@graph` array—such as pairing `Organization`, `WebSite`, and `BreadcrumbList` together.",
+          "zh": "可以在单一 JSON-LD 对象中使用 `@graph` 数组组合多个实体（例如同时包含 `Organization`、`WebSite` 与 `BreadcrumbList`）。"
+        }
+      },
+      {
+        "question": {
+          "en": "What are the most common schema validation mistakes this Skill catches?",
+          "zh": "它最常排查出哪几类结构化数据错误？"
+        },
+        "answer": {
+          "en": "Missing required properties (`offers` on `Product`, `datePublished` on `Article`), non-ISO 8601 dates or relative URLs, and schema marking up content not visible on the page.",
+          "zh": "常见包括缺失必填字段、日期未遵循 ISO 8601、使用了非完整 URL，以及结构化数据声称了页面正文中并不存在的内容。"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use the schema Skill to review the JSON-LD on our Next.js software product and guide pages. Verify current Google feature eligibility first, combine Organization, WebSite, and SoftwareApplication in `@graph`, flag any hidden fields or invalid dates, and provide a Schema.org + Rich Results Test checklist.",
+        "zh": "用 schema Skill 审查我们 Next.js 软件产品页与指南页的 JSON-LD。先核对 Google 现行支持范围，用 `@graph` 整理 Organization、WebSite 与 SoftwareApplication，标出不可见字段或格式错误，并附上双工具验证清单。"
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Installs individually via `npx skills` or as part of `marketing-skills` (`/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills`; Codex: `codex plugin marketplace add coreyhaines31/marketingskills` then `/plugins`). Pair with `seo-audit` for crawl/on-page diagnostics and `programmatic-seo` when templating structured data across many pages.",
+        "zh": "可通过 `npx skills` 单独安装，或在 Claude Code（`/plugin marketplace add coreyhaines31/marketingskills` 后 `/plugin install marketing-skills`）与 Codex（`codex plugin marketplace add coreyhaines31/marketingskills` 后 `/plugins`）整包安装；可搭配 `seo-audit` 与 `programmatic-seo` 使用。"
+      },
+      "commands": {
+        "claude-code": "npx skills add coreyhaines31/marketingskills --skill schema -a claude-code",
+        "codex": "npx skills add coreyhaines31/marketingskills --skill schema",
+        "cursor": "npx skills add coreyhaines31/marketingskills --skill schema"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      }
+    }
+  },
+  {
+    "slug": "programmatic-seo",
+    "authorHandle": "coreyhaines31",
+    "name": "Programmatic SEO",
+    "publisher": "Corey Haines",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/programmatic-seo/SKILL.md",
+    "repositoryUrl": "https://github.com/coreyhaines31/marketingskills",
+    "seo": {
+      "title": {
+        "en": "Programmatic SEO: Defensible Data, Playbooks, and Quality Gates",
+        "zh": "Programmatic SEO：规模化专题页架构、数据源分级与防薄页规范"
+      },
+      "description": {
+        "en": "Use Corey Haines’s Programmatic SEO Skill to design templated comparison, integration, directory, and template pages with unique data and hub-and-spoke linking.",
+        "zh": "用 Corey Haines 的 Programmatic SEO Skill 规划对比页、集成页、目录页等规模化落地页，把控数据壁垒、子目录架构与内链质量门槛。"
+      },
+      "keywords": {
+        "en": [
+          "Programmatic SEO",
+          "templated SEO pages Skill",
+          "hub-and-spoke URL architecture"
+        ],
+        "zh": [
+          "Programmatic SEO",
+          "规模化 SEO 建页",
+          "中心辐射内链架构"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Programmatic SEO",
+        "zh": "Programmatic SEO"
+      },
+      "description": {
+        "en": "Generating thousands of pages by swapping city names or tool pairs into boilerplate triggers thin-content problems fast. Evaluate data defensibility, subfolder routing, and per-page uniqueness before shipping a template set.",
+        "zh": "只靠模板替换城市名或工具名批量生页，很容易制造大量薄内容与重复页。动手建模板前，先评估数据壁垒、子目录结构与单页不可替代价值。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "About Programmatic SEO",
+        "paragraphs": [
+          "Corey Haines’s MIT-licensed programmatic-seo Skill guides teams building SEO pages at scale from structured datasets while avoiding doorway pages, keyword cannibalization, and thin content. Reading `.agents/product-marketing.md` first (with `.claude/` fallbacks), it evaluates business fit, search-volume distribution, and a five-level data defensibility hierarchy (Proprietary, Product-derived, User-generated, Licensed, Public). It catalogs 12 playbooks in `references/playbooks.md`—Templates, Curation, Conversions, Comparisons, Examples, Locations, Personas, Integrations, Glossary, Translations, Directory, and Profiles—and walks through keyword-pattern validation, SSR-capable platform choices (`references/implementation-platforms.md`), preferring subfolders over subdomains for internal link inheritance, hub-and-spoke internal linking, selective `noindex` / crawl-budget controls, and pre-/post-launch monitoring."
+        ]
+      },
+      "zh": {
+        "title": "关于 Programmatic SEO",
+        "paragraphs": [
+          "Corey Haines 的 programmatic-seo（MIT 许可）用于在规模化建页时防止门口页与薄内容。任务先读 `.agents/product-marketing.md`，按自有 > 产品衍生 > 社区生成 > 授权 > 公开数据五层模型评估壁垒，并对照 `references/playbooks.md` 的 12 类页型设计差异化模板。执行中优先主站子目录路径、Hub-and-Spoke 中心辐射内链与服务端 HTML（`references/implementation-platforms.md`），并以薄页 `noindex` 及独立 XML Sitemap 控制收录。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Plans data-backed programmatic page sets across 12 playbooks with defensible data rules, subfolder URLs, hub-and-spoke links, and thin-page guards.",
+      "zh": "基于 12 类建页范式与五级数据壁垒模型，设计防薄页的规模化 SEO 模板、子目录架构与内链方案。"
+    },
+    "cardDescription": {
+      "en": "Turn defensible datasets into non-thin programmatic pages with clear URLs, SSR templates, and indexation rules.",
+      "zh": "用高壁垒数据、子目录 URL 与中心辐射内链打造高质量规模化专题页。"
+    },
+    "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill programmatic-seo",
+    "sectionTitles": {
+      "how": {
+        "en": "How to Design and Gate a Programmatic Page Set",
+        "zh": "如何设计与把关一组规模化 SEO 页面"
+      },
+      "howDescription": {
+        "en": "Validate keyword patterns and proprietary data first, then lock URL structure, unique conditional blocks, and indexation thresholds before generating pages.",
+        "zh": "先验证搜索模式与独特数据来源，再敲定子目录路由、条件差异化区块与收录准入门槛。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Use Cases for Programmatic SEO",
+        "zh": "Programmatic SEO 的使用场景"
+      },
+      "description": {
+        "en": "Match your real dataset to one or layered playbooks and enforce quality checks so pages deserve to be indexed.",
+        "zh": "依据实际拥有的数据资产匹配单类或组合范式，并在发布前拦截缺乏独立价值的空壳页面。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Build integration or “[Product A] + [Product B]” pages",
+            "zh": "规划产品集成页与“工具组合”专题"
+          },
+          "description": {
+            "en": "When building `[product A] [product B] integration` pages under the Integrations playbook, supply unique data-driven and conditional content sections per pair rather than duplicating identical boilerplate with swapped product names.",
+            "zh": "按 Integrations 范式搭建 `[产品 A] [产品 B] integration` 集成页时，为每组集成补充由真实数据驱动的条件内容与差异化区块，避免只把模板里的产品名称替换一遍。"
+          }
+        },
+        {
+          "title": {
+            "en": "Launch comparison and curation directories cleanly",
+            "zh": "策划带实测数据的对比页与目录页"
+          },
+          "description": {
+            "en": "Leverage proprietary benchmarks or product-derived metrics (ranked highest in data defensibility) for comparison (`[X] vs [Y]`) and curation pages instead of scraping thin public lists.",
+            "zh": "优先引入自有评测指标或产品衍生统计数据搭建对比页（`[X] vs [Y]`）或行业目录，避免只搬运人人都能抓取的公开列表。"
+          }
+        },
+        {
+          "title": {
+            "en": "Structure hub-and-spoke subfolder URLs",
+            "zh": "设计子目录路径与中心辐射内链"
+          },
+          "description": {
+            "en": "Serve scaled pages on a main-domain subfolder (`yoursite.com/templates/resume/`) rather than a subdomain, linking hubs, related spokes, breadcrumbs, and dedicated XML sitemaps with zero orphan URLs.",
+            "zh": "优先将规模化页面部署在主站子目录而非独立子域名，通过 Hub 聚合页、相关子页互链、面包屑导航与独立 XML Sitemap 消除孤岛页面。"
+          }
+        },
+        {
+          "title": {
+            "en": "Prevent cannibalization and index bloat before launch",
+            "zh": "上线前拦截关键词内耗与索引膨胀"
+          },
+          "description": {
+            "en": "Restrict generation to keyword patterns with validated intent, apply `noindex` to very thin variations, verify SSR HTML rendering, and set post-launch tracking for indexation rate and crawl errors.",
+            "zh": "仅面向经验证有明确搜索意图的组合批量建页，对过薄变体设置 `noindex`、核查 SSR 静态输出，并预设索引率与抓取错误追踪指标。"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Audit business fit, search pattern, and data tier",
+          "zh": "验证关键词规律与数据壁垒层级"
+        },
+        "description": {
+          "en": "Identify repeating keyword variables, confirm genuine search intent, and score your source on the five-tier hierarchy (Proprietary down to Public) against `references/playbooks.md`.",
+          "zh": "拆解可复用的查询词变量与搜索意图，并参照五级数据壁垒标准与 `references/playbooks.md` 选定合适建页范式。"
+        }
+      },
+      {
+        "title": {
+          "en": "Design conditional templates, subfolder URLs, and platform",
+          "zh": "设计差异化模板、子目录与渲染方案"
+        },
+        "description": {
+          "en": "Check SSR support, data refresh, and per-page indexation control (`references/implementation-platforms.md`), adopt main-site subfolders, and specify data-driven unique sections.",
+          "zh": "核对建站平台的 SSR、数据刷新与单页索引控制能力（`references/implementation-platforms.md`），采用主站子目录并为页面定义由数据驱动的差异化区块。"
+        }
+      },
+      {
+        "title": {
+          "en": "Apply pre-launch quality, linking, and indexation gates",
+          "zh": "通过上线前质量、内链与索引闸门检查"
+        },
+        "description": {
+          "en": "Verify unique titles/meta, schema markup, zero orphan spokes, dedicated XML sitemaps, `noindex` for very thin variations, and define post-launch monitoring.",
+          "zh": "逐项复核唯一标题/描述、结构化数据、无孤岛内链、分类型 XML Sitemap 及薄页 `noindex` 规则，并规划上线后排名与索引监控。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Why does the Skill recommend 100 strong pages over 10,000 thin ones?",
+          "zh": "为什么这个 Skill 建议先做 100 个高质量页，而不是一万个薄页？"
+        },
+        "answer": {
+          "en": "Because mass-generating variable-swapped pages without page-specific value risks doorway penalties, cannibalization, crawl waste, and user-experience failures.",
+          "zh": "只靠模板替换变量生成上万个缺实质价值的页面，极易引发门口页判定、内部关键词互抢、抓取预算浪费与较差的用户体验。"
+        }
+      },
+      {
+        "question": {
+          "en": "Should programmatic SEO pages live on a subdomain or subfolder?",
+          "zh": "规模化页面应该放在子域名还是子目录下？"
+        },
+        "answer": {
+          "en": "It recommends preferring subfolders (e.g., `yoursite.com/templates/resume/`) so pages inherit the main site’s internal links and structure instead of starting separate authority.",
+          "zh": "推荐优先使用子目录（如 `yoursite.com/templates/resume/`），以便继承主站的内部链接与整体结构，而不必从零积累子域名权重。"
+        }
+      },
+      {
+        "question": {
+          "en": "What are the five tiers of data defensibility in this Skill?",
+          "zh": "Skill 里划分了哪五个层级的数据壁垒？"
+        },
+        "answer": {
+          "en": "From strongest to weakest: Proprietary (created by you), Product-derived, User-generated, Licensed, and Public data anyone else can replicate.",
+          "zh": "从强到弱依次为：自有独创数据、产品衍生数据、用户社区生成数据、独家授权数据，以及所有人都能获取的公开数据。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does this Skill cover the actual template build and CSS layout?",
+          "zh": "它会规定具体的建站框架或样式怎么写吗？"
+        },
+        "answer": {
+          "en": "No codebase lock-in: it checks platform capabilities—page volume, data refresh, server-side HTML, conditional branching, and per-page noindex—via `references/implementation-platforms.md`.",
+          "zh": "不绑定单一代码框架，重点通过 `references/implementation-platforms.md` 评估容量、数据刷新、SSR 输出、条件渲染与单页 `noindex` 控制能力。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can you combine multiple playbooks in one page set?",
+          "zh": "可以在同一套页面里叠加多种 Playbook 吗？"
+        },
+        "answer": {
+          "en": "Yes. The Skill explicitly notes layering playbooks—such as Curation plus Locations (`best coworking spaces in San Diego`)—as long as each page offers unique value.",
+          "zh": "可以。Skill 举例说明可将精选榜单与地区页叠加（如某城市的最佳联合办公空间），前提是单页仍有独特数据支撑。"
+        }
+      },
+      {
+        "question": {
+          "en": "Which companion Skills pair cleanly with `programmatic-seo`?",
+          "zh": "通常还需要配合哪些相邻 Skill 一起使用？"
+        },
+        "answer": {
+          "en": "`schema` for templated JSON-LD, `seo-audit` to inspect launched sets, and `site-architecture` / `competitors` for navigation hierarchy and comparison frameworks.",
+          "zh": "可用 `schema` 设计批量 JSON-LD，用 `seo-audit` 做上线后技术体检，并结合站点架构或竞品对比框架完善栏目结构。"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use programmatic-seo to plan an integration-page set (`/integrations/[tool]`) for 60 tools our product supports. Score our data defensibility, propose unique data-driven page blocks that avoid thin templates, outline hub-and-spoke internal links, and return a pre-launch checklist without generating pages yet.",
+        "zh": "用 programmatic-seo 规划一组包含 60 个支持工具的集成落地页（`/integrations/[tool]`）。评估我们的数据壁垒等级、设计避免模板同质化的数据区块与 Hub-and-Spoke 内链架构，并给出上线前质量检查表，暂不直接生成文件。"
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "note": {
+        "en": "Installs individually via `npx skills` or inside `marketing-skills` (`/plugin marketplace add coreyhaines31/marketingskills` then `/plugin install marketing-skills`; Codex: `codex plugin marketplace add coreyhaines31/marketingskills` then `/plugins`). Use `seo-audit` to audit programmatic pages after launch and `schema` for structured data.",
+        "zh": "可通过 `npx skills` 单独安装，或在 Claude Code（`/plugin marketplace add coreyhaines31/marketingskills` 后 `/plugin install marketing-skills`）与 Codex（`codex plugin marketplace add coreyhaines31/marketingskills` 后 `/plugins`）整包安装；上线后可用 `seo-audit` 审计页面，并用 `schema` 设计结构化数据。"
+      },
+      "commands": {
+        "claude-code": "npx skills add coreyhaines31/marketingskills --skill programmatic-seo -a claude-code",
+        "codex": "npx skills add coreyhaines31/marketingskills --skill programmatic-seo",
+        "cursor": "npx skills add coreyhaines31/marketingskills --skill programmatic-seo"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      }
+    }
+  },
+  {
+    "slug": "differential-review",
+    "authorHandle": "trailofbits",
+    "name": "Differential Review",
+    "publisher": "Trail of Bits",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/trailofbits/skills/blob/main/plugins/differential-review/skills/differential-review/SKILL.md",
+    "repositoryUrl": "https://github.com/trailofbits/skills",
+    "seo": {
+      "title": {
+        "en": "Differential Review: Risk-First PR Security Audit and Blast Radius",
+        "zh": "Differential Review：高风险变更的安全差异审计与影响面分析"
+      },
+      "description": {
+        "en": "Use Trail of Bits’s Differential Review Skill to audit PRs, commits, and diffs with git blame history, caller blast-radius counts, test gaps, exploit scenarios, and markdown reports.",
+        "zh": "使用 Trail of Bits 的 Differential Review Skill 针对 PR、提交与 diff 执行安全审计，结合 git blame、调用方影响面、测试缺口与攻击场景生成 Markdown 报告。"
+      },
+      "keywords": {
+        "en": [
+          "Differential Review",
+          "Trail of Bits security skill",
+          "PR diff blast radius"
+        ],
+        "zh": [
+          "Differential Review",
+          "Trail of Bits 安全审查",
+          "PR 变更影响面审计"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Differential Review",
+        "zh": "Differential Review"
+      },
+      "description": {
+        "en": "A two-line security refactor or removed check can silently re-introduce an old bug while looking harmless in a small diff. Triage code changes by risk, trace git history, transitive callers, and test gaps, and produce a line-cited markdown audit report.",
+        "zh": "哪怕只是看似无害的两行重构或删改校验，也可能重新打开历史漏洞窗口。按照变更风险分级，结合 git 历史追溯、传递调用方统计与测试缺口分析，输出带行号引用的 Markdown 安全报告。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "About Differential Review",
+        "paragraphs": [
+          "Published by Trail of Bits under CC-BY-SA-4.0, differential-review conducts security-focused differential analysis of pull requests, commits, and diffs across Claude Code and Codex. Instead of triaging by diff size alone, it classifies changes by Risk Level triggers (auth, crypto, external calls, value transfer, validation removal), escalates Red Flags like high blast radius (50+ callers) paired with a HIGH risk change, and scales strategy by Codebase Size—`DEEP` for Small (<20 files), `FOCUSED` for Medium (20–200 files), and `SURGICAL` for Large (200+ files). Its eight-stage workflow runs Pre-Analysis through Phases 0–6 (`methodology.md` for Phases 0–4, `patterns.md` for vulnerability patterns, `adversarial.md` with `differential-review:adversarial-modeler`, and Phase 6: Report via `reporting.md`), outputting a line-and-commit-backed Markdown report (optionally formatted via `issue-writer`)."
+        ]
+      },
+      "zh": {
+        "title": "关于 Differential Review",
+        "paragraphs": [
+          "Trail of Bits 的 differential-review（CC-BY-SA-4.0）面向 PR、提交与 diff 做安全审计，支持 Claude Code 与 Codex。按鉴权、密码学、外部调用、资产转移与移除校验定级，遇 50+ 调用方叠加 HIGH 风险即升级，依体量切换 `DEEP`（<20 文件）、`FOCUSED`（20–200）或 `SURGICAL`（200+）。流程覆盖 Pre-Analysis 至 Phases 0–6（配合 `methodology.md`、`patterns.md`、`adversarial.md`、`differential-review:adversarial-modeler` 及 `reporting.md`/`issue-writer`），输出带行号与 commit 报告。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Performs risk-first differential security reviews of PRs and commits using git blame, caller blast radius, test coverage, and markdown audit reports.",
+      "zh": "基于风险分级、git blame 历史、调用方影响面与测试缺口分析 PR/diff 安全问题并生成正式报告。"
+    },
+    "cardDescription": {
+      "en": "Audit diffs by risk—not line count—with git blame history, blast-radius counts, and concrete attack scenarios.",
+      "zh": "按风险而非行数审 PR：查 git 历史、算调用影响面并列出具体攻击场景。"
+    },
+    "upstreamInstall": "/plugin marketplace add trailofbits/skills\n/plugin menu",
+    "sectionTitles": {
+      "how": {
+        "en": "How to Run a Risk-First Differential Review",
+        "zh": "如何执行风险优先的代码差异安全审计"
+      },
+      "howDescription": {
+        "en": "Scope the diff cleanly, run git blame on removed checks, count callers early, and deliver an explicit Markdown report file—never skip baseline or blast-radius checks.",
+        "zh": "明确待审 diff 与基线上下文，优先用 git blame 核对删改防线并统计调用影响面，最终交付正式 Markdown 报告——绝不跳过基线与影响面分析。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Use Cases for Differential Review",
+        "zh": "Differential Review 的使用场景"
+      },
+      "description": {
+        "en": "Focus auditor effort where code changes alter trust boundaries, security history, or untested high-fan-out paths.",
+        "zh": "将安全审计精力集中在涉及信任边界、历史漏洞修复回退或缺乏测试的高扇出变更路径上。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Catch regressions from removed security checks",
+            "zh": "拦截移除历史安全校验导致的回归"
+          },
+          "description": {
+            "en": "Use `git blame` on deleted validation, access control changes (`onlyOwner`, `internal` to `external`), or past CVE fixes so subtle regressions do not slip through a “just a refactor” PR.",
+            "zh": "对删除的校验代码、权限修饰符变更（如 `onlyOwner`、`internal -> external`）与历史安全提交运行 `git blame`，防止以“顺手重构”为名复发旧漏洞。"
+          }
+        },
+        {
+          "title": {
+            "en": "Triage a multi-file service PR by blast radius",
+            "zh": "按调用影响面分流中大型服务 PR"
+          },
+          "description": {
+            "en": "On a 20–200 file backend PR modifying helper functions, apply the `FOCUSED` strategy for `MEDIUM` codebases, count transitive callers across the repo, and immediately escalate any function combining 50+ callers with a HIGH risk trigger.",
+            "zh": "面对修改工具函数的中型后端 PR（20–200 文件，`FOCUSED` 策略），先在仓库中统计传递调用方，对同时满足 50+ 调用方与 HIGH 风险触发条件的变更立即升级深度审计。"
+          }
+        },
+        {
+          "title": {
+            "en": "Run Phase 5 adversarial exploit modeling",
+            "zh": "对高风险变更执行对抗式攻击推演"
+          },
+          "description": {
+            "en": "For HIGH risk changes involving auth, crypto, external calls, or value transfer, follow `adversarial.md` or dispatch `differential-review:adversarial-modeler` to draft concrete exploit scenarios.",
+            "zh": "遇到鉴权、密码学、外部调用或价值转移等 HIGH 风险变更时，按 `adversarial.md` 或分派 `differential-review:adversarial-modeler` 构造可验证的攻击路径。"
+          }
+        },
+        {
+          "title": {
+            "en": "Flag test gaps and emit a line-cited report",
+            "zh": "标出测试缺口并交付带行号证据的报告"
+          },
+          "description": {
+            "en": "Inspect whether modified security logic lacks tests—elevating severity rather than ignoring missing coverage—and write a line-and-commit-backed Markdown report (never chat-only summaries).",
+            "zh": "核查修改逻辑是否缺少测试并主动上调风险评级，按要求生成附有具体行号、commit 与审查局限声明的 Markdown 文件报告。"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Triage codebase scale and risk triggers",
+          "zh": "评估代码规模并按风险分流"
+        },
+        "description": {
+          "en": "Determine SMALL (<20), MEDIUM (20–200), or LARGE (200+) scope and flag HIGH triggers (auth, crypto, value transfer, external calls, removed guards) rather than trusting diff size.",
+          "zh": "先确定目标属于 SMALL（<20）、MEDIUM（20–200）还是 LARGE（200+）规模策略，并以鉴权、密码学、价值转移、外部调用与删改校验等触发条件标注 HIGH 风险，而不按行数草率放行。"
+        }
+      },
+      {
+        "title": {
+          "en": "Trace git blame, caller blast radius, and test gaps",
+          "zh": "核对 git 历史、调用影响面与测试缺口"
+        },
+        "description": {
+          "en": "Follow Phases 1–4 in `methodology.md` to inspect removed-code history, verify test coverage on modified code, and count transitive callers, consulting `patterns.md` for vulnerability patterns and `audit-context-building` for baseline context.",
+          "zh": "参照 `methodology.md` 执行 Phases 1–4，追踪删改代码的 git 历史、核对修改代码的测试覆盖并统计传递调用方；漏洞模式对照 `patterns.md`，基线上下文可配合 `audit-context-building`。"
+        }
+      },
+      {
+        "title": {
+          "en": "Run adversarial analysis and write Markdown report",
+          "zh": "完成对抗推演并生成正式报告文件"
+        },
+        "description": {
+          "en": "Model exploits on HIGH risk changes (`differential-review:adversarial-modeler`), then emit `DIFFERENTIAL_REVIEW_REPORT.md` (with `reporting.md` or `issue-writer`) citing exact commits and lines.",
+          "zh": "对 HIGH 风险点调用 `differential-review:adversarial-modeler` 建模，最终按 `reporting.md`（或 `issue-writer`）生成带行号、commit 与覆盖边界的 `DIFFERENTIAL_REVIEW_REPORT.md`。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "When should you NOT use `differential-review`?",
+          "zh": "哪些情况不适合使用 `differential-review`？"
+        },
+        "answer": {
+          "en": "The SKILL.md explicitly excludes greenfield code with no baseline, docs-only changes, formatting/linting PRs, and requests where the user only wants a quick summary.",
+          "zh": "SKILL.md 明确排除四类情况：没有基线可比的全新代码、纯文档改动、纯格式化/Lint 调整，以及用户明确只想要快速摘要的场景。"
+        }
+      },
+      {
+        "question": {
+          "en": "How should an agent invoke the adversarial subagent safely?",
+          "zh": "调用内置对抗建模子 Agent 时要注意什么名称细节？"
+        },
+        "answer": {
+          "en": "Pass the full namespaced name `differential-review:adversarial-modeler` as `subagent_type`; the Skill notes that a bare `adversarial-modeler` is unregistered and fails at runtime.",
+          "zh": "必须传入完整命名空间 `differential-review:adversarial-modeler` 作为 `subagent_type`；仅写裸名称 `adversarial-modeler` 会因未注册而在运行时失败。"
+        }
+      },
+      {
+        "question": {
+          "en": "How does missing test coverage affect the audit findings?",
+          "zh": "修改过的安全代码没有对应测试时会怎样处理？"
+        },
+        "answer": {
+          "en": "Instead of skipping untested code, the Skill treats missing test coverage on modified paths as an elevated risk rating and flags it explicitly in the final report.",
+          "zh": "不会当作无关问题跳过，而是判定为风险等级上调并在最终安全报告中显式标记缺口。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can results be returned only in a chat reply?",
+          "zh": "审计结论可以只在聊天回复里口头总结吗？"
+        },
+        "answer": {
+          "en": "No. Both the Core Principles and Tips rules insist on always generating a comprehensive Markdown report file referencing exact line numbers, commits, and coverage limits.",
+          "zh": "不行。核心原则与注意事项明确禁止只做聊天摘要，要求必须输出附带具体行号、commit 与覆盖局限的 Markdown 报告文件。"
+        }
+      },
+      {
+        "question": {
+          "en": "Which companion Skills does `differential-review` integrate with?",
+          "zh": "`differential-review` 可以和同仓库哪些 Skill 配合？"
+        },
+        "answer": {
+          "en": "It names `audit-context-building` (for Pre-Analysis baseline and Phase 4 deep context) and `issue-writer` (`issue-writer --input DIFFERENTIAL_REVIEW_REPORT.md --format audit-report`).",
+          "zh": "文档明确点名可配合 `audit-context-building` 建立基线和深层上下文，以及 `issue-writer`（`issue-writer --input DIFFERENTIAL_REVIEW_REPORT.md --format audit-report`）生成正式审计报告。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is this Skill restricted to smart contracts only?",
+          "zh": "这个 Skill 只能用于区块链智能合约吗？"
+        },
+        "answer": {
+          "en": "No. While triggers list examples like `onlyOwner`, it applies to PRs, commits, and diffs across general codebases (auth, crypto, validation, external calls, and state changes).",
+          "zh": "不是。虽然示例提到了 `onlyOwner`，但整套工作流面向各类代码仓库的 PR/提交审查（包括鉴权、密码学、状态变更与外部调用）。"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Run a trailofbits differential-review on PR #412 modifying our session middleware and token checks. Triage by risk and codebase size, inspect git blame on removed checks, count callers, note untested branches, and write DIFFERENTIAL_REVIEW_REPORT.md with exact lines—read-only, no code edits.",
+        "zh": "对修改会话中间件与令牌校验的 PR #412 运行 Trail of Bits differential-review。按风险等级与仓库规模选择策略，对删改校验执行 `git blame`，统计调用方影响面并检查测试缺口，最后输出带精确行号的 `DIFFERENTIAL_REVIEW_REPORT.md`，保持只读不改代码。"
+      }
+    },
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add trailofbits/skills\n/plugin menu",
+        "codex": "codex plugin marketplace add trailofbits/skills\ncodex plugin add differential-review@trailofbits"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal"
+      },
+      "note": {
+        "en": "Requires Read, Write, Grep, Glob, and Bash access (per `allowed-tools` in SKILL.md) to run `git blame` and write the Markdown report file. Codex installs the `differential-review@trailofbits` plugin directly from the marketplace.",
+        "zh": "依据 SKILL.md `allowed-tools` 需要 Read、Write、Grep、Glob 与 Bash 权限以执行 `git blame` 并落盘报告；Codex 可直接从官方 plugin marketplace 安装 `differential-review@trailofbits`。"
+      }
+    }
   }
 ]
