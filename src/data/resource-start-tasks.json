@@ -1642,5 +1642,21 @@
       "outcome": "按优先级排列、回指界面元素的发现，以及单列的运行时验证项。",
       "example": "用 Anthropic Design Plugin 的 /critique 检查这张定价页的套餐对比。对能在截图验证的问题排序，另外列出必须在运行界面检查的项目。"
     }
+  },
+  "anthropics/internal-comms": {
+    "en": {
+      "title": "Check a training update before it goes to a manager",
+      "description": "A manager may reserve a room as soon as a date appears in a report. Draft from one cohort’s records first and see whether a tentative plan survives the rewrite without turning into a booking.",
+      "inputLabel": "Which course results and dates are confirmed?",
+      "inputHint": "Give the team, dates, audience, enrollment and completion counts, next action and outstanding confirmation.",
+      "outcome": "A draft with team and dates, one sentence per 3P heading and no invented makeup date. Hold it for review."
+    },
+    "zh": {
+      "title": "给主管过目之前，先核对培训简报",
+      "description": "一旦简报写出日期，主管可能马上预订教室。先拿一个班的记录试写，检查草稿是否把暂定计划误写成已经敲定的安排。",
+      "inputLabel": "哪些培训结果和时间已经确认？",
+      "inputHint": "写明团队、周期、读者、报名和结业人数、后续计划以及仍需谁确认。",
+      "outcome": "交付待审简报，列明团队与周期，3P 每项一句，注明补课日期待定，不直接发送。"
+    }
   }
 }

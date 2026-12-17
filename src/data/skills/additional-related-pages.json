@@ -74,7 +74,7 @@
     ],
     "mattpocock/handoff": [
       "mattpocock/grill-me",
-      "vercel-labs/writing-guidelines",
+      "anthropics/internal-comms",
       "anthropics/docx",
       "othmanadi/planning-with-files"
     ],
@@ -245,6 +245,12 @@
       "vercel-labs/web-design-guidelines",
       "pbakaus/impeccable",
       "vercel-labs/vercel-composition-patterns"
+    ],
+    "anthropics/internal-comms": [
+      "anthropics/docx",
+      "mattpocock/handoff",
+      "anthropics/pptx",
+      "coreyhaines31/copywriting"
     ]
   },
   "publishers": {

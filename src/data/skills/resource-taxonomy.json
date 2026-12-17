@@ -1983,6 +1983,16 @@
         "handoffs",
         "writing"
       ]
+    },
+    "anthropics/internal-comms": {
+      "categories": [
+        "writing-marketing",
+        "documents"
+      ],
+      "tags": [
+        "writing",
+        "planning"
+      ]
     }
   }
 }

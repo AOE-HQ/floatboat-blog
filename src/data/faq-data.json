@@ -12263,6 +12263,46 @@
           "answer": "For small tasks such as editing copy, answering simple questions, or batch-processing similar files, a cheaper model like GPT-6.2 Sol is enough. If Astra gets stuck on a hard problem, try Claude Opus 5.5."
         }
       ]
+    },
+    "/blog/how-to-write-a-weekly-status-report-with-ai": {
+      "items": [
+        {
+          "question": "Can I write a weekly update without connecting Slack or my issue tracker?",
+          "answer": "Yes. Paste the dated excerpts you are allowed to share. Include the previous target, a named reader and a cutoff. If a record is unavailable, identify the gap and ask the person who owns it."
+        },
+        {
+          "question": "What should I report if a project has no new milestone this week?",
+          "answer": "State what you checked, the last verified condition and when you will check again. If the team is still waiting on a decision, name the decision owner. Silence in a channel alone does not prove that nothing changed."
+        },
+        {
+          "question": "Can AI assign a red, amber or green project status?",
+          "answer": "Give it your team’s written criteria first. Ask for the rule and evidence behind the proposed color. Without agreed thresholds, report the observed impact and let the accountable lead decide."
+        },
+        {
+          "question": "How should I correct a report after it has been sent?",
+          "answer": "Keep the earlier version. Send a dated correction to the same audience, identify the sentence that changed and say whether the new evidence affects a decision or deadline. Update the working record before the next reporting cycle."
+        }
+      ]
+    },
+    "/zh/blog/how-to-write-a-weekly-status-report-with-ai": {
+      "items": [
+        {
+          "question": "一定要授权 AI 读取群聊和工单系统吗？",
+          "answer": "不用。选取可以分享的记录，保留时间、来源、上次承诺和本次汇报对象即可。材料不全时请相应负责人补证，不必为了写一份周报开放整个工作区。"
+        },
+        {
+          "question": "本周没有新里程碑，周报怎么写？",
+          "answer": "交代上次确认的状态、本周核对过的记录和下一次检查时间。仍在等待审批时写清谁需要决定什么。群里没人发消息，本身不能证明项目没有变化。"
+        },
+        {
+          "question": "能让 AI 直接给项目打红黄绿灯吗？",
+          "answer": "团队已有判定标准时，可以让 AI 逐条列出适用条件和依据，再由负责人确认。没有共同标准时，直接写清影响范围和下一步，比临时指定一种颜色更有用。"
+        },
+        {
+          "question": "周报发出后才发现数据错了，怎么办？",
+          "answer": "保留原稿，向同一批收件人发送带时间的更正，指出原句、核实后的事实以及对决定或日期的影响。把更正同步到下一轮使用的记录里，避免旧数字再次出现。"
+        }
+      ]
     }
   }
 }
