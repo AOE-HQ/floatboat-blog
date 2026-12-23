@@ -21,7 +21,12 @@ const nextConfig: NextConfig = {
     "@openblog/themes",
   ],
   async redirects() {
-    return [];
+    // 作者改名为 Tabo，旧作者页已被收录。
+    return ["", "/zh"].map((locale) => ({
+      source: `${locale}/blog/author/bie-nie-zhu-er-duo`,
+      destination: `${locale}/blog/author/tabo`,
+      permanent: true,
+    }));
   },
 };
 
