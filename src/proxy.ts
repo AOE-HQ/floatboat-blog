@@ -13,6 +13,7 @@ export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
   if (
+    pathname === "/code-to-video" ||
     pathname.startsWith("/blog") ||
     pathname.startsWith("/zh") ||
     pathname.startsWith("/_next") ||

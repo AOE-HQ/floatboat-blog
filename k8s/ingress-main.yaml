@@ -32,6 +32,20 @@ spec:
                 name: floatboat-blog
                 port:
                   number: 80
+          - path: /code-to-video
+            pathType: Prefix
+            backend:
+              service:
+                name: floatboat-blog
+                port:
+                  number: 80
+          - path: /zh/code-to-video
+            pathType: Prefix
+            backend:
+              service:
+                name: floatboat-blog
+                port:
+                  number: 80
           - path: /models
             pathType: Prefix
             backend:
@@ -155,6 +169,20 @@ spec:
                 port:
                   number: 80
           - path: /zh/blog
+            pathType: Prefix
+            backend:
+              service:
+                name: floatboat-blog
+                port:
+                  number: 80
+          - path: /code-to-video
+            pathType: Prefix
+            backend:
+              service:
+                name: floatboat-blog
+                port:
+                  number: 80
+          - path: /zh/code-to-video
             pathType: Prefix
             backend:
               service:

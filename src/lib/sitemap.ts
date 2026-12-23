@@ -62,6 +62,7 @@ export function buildCombinedSitemapXml(): string {
   ).join("\n");
 
   const productPages = SUPPORTED_LOCALES.flatMap(locale => [
+    locale === "zh" ? "/zh/code-to-video" : "/code-to-video",
     modelPath(locale),
     ...MODEL_SLUGS.map(slug => modelPath(locale, slug)),
     ...CORE_FEATURE_SLUGS.map(slug => featurePath(locale, slug)),

@@ -35,6 +35,7 @@ export function ModelsIndexPage({ locale }: { locale: ModelLocale }) {
           <div className="mb-10 max-w-3xl">
             <h2 className="font-serif text-4xl tracking-[-0.04em] sm:text-5xl">{isZh ? "对话模型与自动路由" : "Chat models and automatic routing"}</h2>
             <p className="mt-4 text-lg leading-8 text-[var(--ob-color-text-subtle)]">{isZh ? "这里整理已有对话接入记录；自动模式在用户指南中也称 Lite mode。模型列表会在线更新，实际入口和套餐资格以客户端为准。" : "These families have recorded chat routes. The guide also calls automatic routing Lite mode. The list changes online; check the client for current entries and plan eligibility."}</p>
+            <Link href={isZh ? "/zh/code-to-video" : "/code-to-video"} className="mt-4 inline-block underline underline-offset-4">{isZh ? "用编程模型制作可编辑的视频 →" : "Create editable videos with code in Floatboat →"}</Link>
           </div>
           <div className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
             {pickerModels.map((model, index) => (
