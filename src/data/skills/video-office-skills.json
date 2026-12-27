@@ -327,5 +327,748 @@
         "href": "https://github.com/heygen-com/hyperframes/blob/main/skills/media-use/SKILL.md"
       }
     ]
+  },
+  {
+    "slug": "humanizer",
+    "authorHandle": "blader",
+    "name": "Humanizer",
+    "publisher": "Siqi Chen",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/blader/humanizer/blob/main/SKILL.md",
+    "repositoryUrl": "https://github.com/blader/humanizer",
+    "seo": {
+      "title": {
+        "en": "Humanizer Skill: Edit AI Writing in Your Own Voice",
+        "zh": "Humanizer Skill：保留作者口吻，改掉英文稿里的 AI 套话"
+      },
+      "description": {
+        "en": "Edit an English draft with Humanizer. Match a writing sample, then check the revision against the draft for new claims, altered quotes and stronger promises.",
+        "zh": "用 Humanizer 参照写作样本润色英文初稿，对照原稿检查有无新增说法、改动引语或把意向写成承诺。"
+      },
+      "keywords": {
+        "en": [
+          "Humanizer Skill",
+          "blader humanizer",
+          "AI writing editor",
+          "edit AI text"
+        ],
+        "zh": [
+          "Humanizer Skill",
+          "英文去 AI 味",
+          "英文润色",
+          "保留作者语气"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Humanizer Skill for English Drafts",
+        "zh": "Humanizer 英文润色 Skill"
+      },
+      "description": {
+        "en": "Give Humanizer an English draft and a few lines you wrote yourself. It can trim stock introductions and stiff transitions while keeping the claims and caveats your readers need.",
+        "zh": "把英文初稿和自己写过的几句话交给 Humanizer，删掉千篇一律的开场和生硬的过渡，保留读者作判断所需的事实与限定条件。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "What Humanizer keeps in an edit",
+        "paragraphs": [
+          "A launch email that says “we plan to ship in May” makes a different promise if an editor drops “plan to.” Siqi Chen’s Humanizer asks the agent to protect that distinction before working on rhythm, word choice or formatting. The agent looks at who will read the draft and what they need to do. A paragraph from a previous email can set the tone, but the facts in that email stay out of the new one. When the source already says something well, a good edit can leave the sentence alone."
+        ]
+      },
+      "zh": {
+        "title": "哪些话值得原样留下",
+        "paragraphs": [
+          "一封英文上线通知里，删掉 “we plan to ship in May” 中的 “plan to”，原本的五月上线计划就变成了确定的承诺。Siqi Chen 编写的 Humanizer 会让 Agent 先守住这层含义，再考虑怎样调整用词、节奏和排版。编辑时要看谁会读这封信、对方读完需要做什么。你可以拿以前写的一段邮件作语气参考，旧邮件里的事实不会因此成为新稿的素材。原文已经表达清楚的句子，完全可以保留。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Humanizer guides an agent through a style edit of English prose, keeping quotes, attributions and the strength of each claim intact.",
+      "zh": "Humanizer 指导 Agent 润色英文行文，保留直接引语、归属和原有论断的强弱。"
+    },
+    "cardDescription": {
+      "en": "Replace generic AI phrasing in English emails, release notes and articles with your own voice.",
+      "zh": "把英文邮件、版本说明和文章中的 AI 套话改成自己的口吻。"
+    },
+    "upstreamInstall": "npx skills add blader/humanizer --global --agent claude-code",
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "commands": {
+        "claude-code": "npx skills add blader/humanizer --global --agent claude-code",
+        "codex": "npx skills add blader/humanizer --global --agent codex",
+        "cursor": "npx skills add blader/humanizer --global --agent cursor"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      },
+      "note": {
+        "en": "These terminal commands use the Skills CLI and install Humanizer for your user account. Choose the command for the editor you use.",
+        "zh": "在终端使用 Skills CLI 为当前用户安装 Humanizer，只需运行所用宿主对应的一条命令。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to edit a launch email with Humanizer",
+        "zh": "如何用 Humanizer 润色英文上线通知"
+      },
+      "howDescription": {
+        "en": "Work from a copy of the email in Claude Code. The most useful check is whether a customer reading the revision would expect the same rollout on the same date.",
+        "zh": "在 Claude Code 里用邮件副本进行润色。复核时站在客户角度读一遍，看改稿有没有悄悄改变上线时间、开放范围或客户需要采取的行动。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Humanizer Use Cases",
+        "zh": "Humanizer 使用场景"
+      },
+      "description": {
+        "en": "The details worth protecting change with the audience. An engineer needs an exact version, a customer needs a deadline, and a reader of an interview needs the speaker’s actual words.",
+        "zh": "读者不同，润色时最需要保护的细节也不同。工程师在意版本号，客户要看清截止日期，读访谈的人则需要分清受访者原话和作者的转述。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Tell developers what changed",
+            "zh": "写清版本改动"
+          },
+          "description": {
+            "en": "Give the agent a release note with a feature flag and a minimum version. Replace the opening celebration with the change developers can use, then compare the flag and version against the original.",
+            "zh": "给出带功能开关和最低版本要求的更新说明。把开头的庆祝用语换成开发者真正能用上的改动，再对照原稿检查开关名称和版本号。"
+          }
+        },
+        {
+          "title": {
+            "en": "Make a renewal request easy to find",
+            "zh": "让客户一眼找到续期要求"
+          },
+          "description": {
+            "en": "In a renewal reminder, put the action near the top. Keep the deadline, time zone and exceptions beside it so customers can tell whether the request applies to them.",
+            "zh": "处理续期提醒时，把客户需要做的事提到前面。把截止时间、时区和例外条件放在一起，让收件人能直接判断自己是否需要办理。"
+          }
+        },
+        {
+          "title": {
+            "en": "Edit around interview quotes",
+            "zh": "只改访谈引语以外的文字"
+          },
+          "description": {
+            "en": "When a profile repeats the same transition between quotes, revise the connecting prose. Compare each quotation with the transcript, including punctuation, before sending the piece back to the speaker.",
+            "zh": "人物稿如果在引语之间反复使用同一句过渡语，可以只改串联段落。交给受访者确认前，照着逐字稿复查每段引语，连标点也一并核对。"
+          }
+        },
+        {
+          "title": {
+            "en": "Restore the author’s cadence",
+            "zh": "找回专栏原有的节奏"
+          },
+          "description": {
+            "en": "Pair a draft column with a previous issue. Ask the agent to follow the writer’s paragraph rhythm and use of first person, then look for anecdotes that slipped in from the older piece.",
+            "zh": "把专栏初稿和上一期文章放在一起，让 Agent 参照作者的分段节奏和第一人称用法。最后检查有无把上期的故事误写进本期。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use Humanizer on the English launch email for existing customers. Follow the separate writing sample for tone only. Use only the facts I supplied in the draft. Keep the pilot group, tentative dates and quotes intact. Return the English revision and flag any change in meaning.",
+        "zh": "用 Humanizer 润色写给老客户的英文上线通知。另附的写作样本仅供参考语气，事实只取自待改稿。保留原有的试用人群、暂定日期和引语。给出英文改稿，并指出任何改变原意的地方。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Separate the sample from the draft",
+          "zh": "把范文与待改稿分开"
+        },
+        "description": {
+          "en": "After installing the Skill, open Claude Code and ask it to use Humanizer. Label the English email as the draft and a short passage from your own writing as a voice sample.",
+          "zh": "安装后打开 Claude Code，点名使用 Humanizer。把英文通知标为待改稿，另附自己写过的短段落，注明它只供语气参考。"
+        }
+      },
+      {
+        "title": {
+          "en": "Mark the limits on the offer",
+          "zh": "标明开放条件"
+        },
+        "description": {
+          "en": "Identify who can join the pilot and which dates are tentative. Tell Humanizer to use only facts from the draft, preserve all conditions and make the reader’s next action clear.",
+          "zh": "说明谁能参加试用、哪些日期尚未确定。明确要求 Humanizer 只使用待改稿中的事实，保留全部资格条件，并写清读者下一步要做什么。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check both versions for promises to the customer",
+          "zh": "对照两版通知向客户作出的承诺"
+        },
+        "description": {
+          "en": "Check that the revision uses only the facts you supplied in the draft. Trace names, figures and quotes back to it. Remove details borrowed from the sample. If “may” became “will,” restore the qualifier and edit around it.",
+          "zh": "逐句核对改稿，只保留待改稿中已经给出的事实。把人名、数字和引语逐一对回原文，删去误从样本带入的细节。若 “may” 变成了 “will”，恢复原有的限定词，只调整周围的措辞。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Can I use Humanizer for Chinese writing?",
+          "zh": "Humanizer 适合直接改中文稿吗？"
+        },
+        "answer": {
+          "en": "The upstream instructions target English prose. For a bilingual email, isolate the English copy and review the Chinese version separately with a fluent editor.",
+          "zh": "上游指令针对英文行文。双语邮件可以单独提取英文部分处理，中文稿另请熟悉中文表达的编辑复核。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do I need a sample of my writing?",
+          "zh": "没有自己的范文怎么办？"
+        },
+        "answer": {
+          "en": "You can give the audience, purpose and tone instead. A support reply to a frustrated customer gives the agent more direction than a request to sound natural.",
+          "zh": "可以直接说明读者、目的和语气。例如写给一位遇到故障的老客户，比笼统要求“写得自然”更能说明该用什么口吻。"
+        }
+      },
+      {
+        "question": {
+          "en": "Will it check whether my sources are reliable?",
+          "zh": "它会判断引用的资料是否可靠吗？"
+        },
+        "answer": {
+          "en": "Humanizer can add details the draft never mentioned. Specify “use only the facts I supplied” and remove any additions. Verify the remaining claims separately. Even a faithful edit can repeat a wrong number.",
+          "zh": "Humanizer 可能补入原稿没有的细节。请明确要求“只使用我提供的事实”，并删去新增说法。保留下来的事实仍要另行核查，忠实改写也可能沿用错误数字。"
+        }
+      },
+      {
+        "question": {
+          "en": "What happens to Markdown links and code?",
+          "zh": "Markdown 链接和代码会被修改吗？"
+        },
+        "answer": {
+          "en": "The file-editing instructions protect link targets, code and metadata. Inspect the diff for changes to URLs, fenced examples and front matter before saving over a file.",
+          "zh": "文件编辑指令要求保护链接目标、代码和元数据。覆盖原文件前，查看差异，检查网址、代码块和文档头信息。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a rewrite guarantee an AI detector score?",
+          "zh": "改完能保证通过 AI 检测吗？"
+        },
+        "answer": {
+          "en": "No. The Skill has no detector threshold. Judge the revision by whether a reader can understand the point and whether you would stand behind every sentence.",
+          "zh": "不能。Skill 没有设定检测分数目标。更有用的判断是读者能否抓住重点，以及每句话是否仍然表达你的意思。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why did the agent keep my long sentence?",
+          "zh": "为什么长句没有被拆开？"
+        },
+        "answer": {
+          "en": "A long sentence can hold a condition close to the claim it limits. Ask for two versions and compare where a reader might lose that connection.",
+          "zh": "有时长句能让条件紧挨着它限制的结论。可以要求给出两版，看看拆句后读者是否还容易辨认条件适用于哪句话。"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "last30days",
+    "authorHandle": "mvanhorn",
+    "name": "Last 30 Days",
+    "publisher": "Matt Van Horn",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md",
+    "repositoryUrl": "https://github.com/mvanhorn/last30days-skill",
+    "seo": {
+      "title": {
+        "en": "Last 30 Days Skill: Research Recent Community Discussions",
+        "zh": "Last 30 Days Skill：追踪近 30 天的社区讨论"
+      },
+      "description": {
+        "en": "Use /last30days in Claude Code to write a launch brief. Check original posts, separate repeat reports from reposts and flag gaps in source coverage.",
+        "zh": "在 Claude Code 中用 /last30days 撰写新品上线反馈简报。核对原帖，区分多次独立反馈和同一条消息的转发，注明哪些来源未能覆盖。"
+      },
+      "keywords": {
+        "en": [
+          "last30days skill",
+          "last 30 days research",
+          "Reddit research skill"
+        ],
+        "zh": [
+          "last30days 调研",
+          "社区趋势分析",
+          "近 30 天热点"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Last 30 Days Research Skill",
+        "zh": "Last 30 Days 社区调研 Skill"
+      },
+      "description": {
+        "en": "What changed in the month after a product launch? Ask Last 30 Days to trace recent conversations across available channels and link the complaints worth investigating back to their original posts.",
+        "zh": "产品上线一个月后，用户究竟在讨论什么？让 Last 30 Days 从能访问的渠道里找出近期讨论，把值得追查的反馈和原帖链接放在一起。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Where the research comes from",
+        "paragraphs": [
+          "Matt Van Horn’s Last 30 Days uses a Python engine to gather recent material for the agent to interpret. The mix of sources depends on the question, local tools and permissions. A Reddit thread may reveal a workaround that never made it into a changelog, while a GitHub issue may identify the affected version. Check which sources produced evidence before comparing them. Three posts that link to one bug report still describe a single incident. Keeping those links together makes it easier to tell a recurring problem from a widely shared story."
+        ]
+      },
+      "zh": {
+        "title": "哪些渠道真正参与了调研",
+        "paragraphs": [
+          "Matt Van Horn 的 Last 30 Days 通过 Python 引擎采集近期材料，再交给 Agent 解读。检索范围取决于问题、本机工具和授权。Reddit 帖子里可能藏着更新日志没写的临时解法，GitHub 的问题记录则能帮助定位受影响的版本。比较两边的说法前，先看哪些渠道真的返回了材料。如果三篇帖子都指向同一份故障报告，那仍然只是一起事件。把这些链接归在一起，才容易判断问题是反复发生，还是同一条消息被广泛转发。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Last 30 Days gathers recent posts and activity through a research engine and gives the agent evidence for a sourced brief.",
+      "zh": "Last 30 Days 调用调研引擎收集近期帖子和动态，为 Agent 撰写有出处的简报提供素材。"
+    },
+    "cardDescription": {
+      "en": "Trace a month of product feedback across community threads and project updates.",
+      "zh": "沿着社区讨论与项目更新，追踪一个月的产品反馈。"
+    },
+    "upstreamInstall": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      },
+      "note": {
+        "en": "Run each line in Claude Code. Local research requires Python 3.12 or later and network access. Some sources need extra tools or an account.",
+        "zh": "在 Claude Code 中逐行运行。走本地调研路径需要 Python 3.12 或更高版本和网络访问权限。部分渠道另需工具或账号。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to research a release with Last 30 Days",
+        "zh": "如何用 Last 30 Days 调研新版反馈"
+      },
+      "howDescription": {
+        "en": "Pick one change that shipped within the last month. A narrow question lets you check the dates and versions behind each complaint before passing it on to engineering.",
+        "zh": "选定最近一个月内上线的一处改动。把问题限定到具体功能和版本，就能在反馈转给工程师之前，逐条核对帖子日期以及用户实际使用的版本。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Last 30 Days Use Cases",
+        "zh": "Last 30 Days 使用场景"
+      },
+      "description": {
+        "en": "The same month of posts can help a team choose a tutorial topic, prepare for a call, check a migration risk or investigate a spike in complaints.",
+        "zh": "同一个月的帖子能回答不同问题。选教程题目要找反复出现的疑问，会前准备要找新动态，迁移评估和故障排查还得核对具体版本。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Investigate an export failure",
+            "zh": "排查导出失败的反馈"
+          },
+          "description": {
+            "en": "Collect reports about one export format. Group posts by app version and platform, then send support the links that include steps someone else can repeat.",
+            "zh": "收集关于同一导出格式的故障反馈，按应用版本和平台归类。把写明操作步骤、其他人也能照着复现的原帖交给客服。"
+          }
+        },
+        {
+          "title": {
+            "en": "Choose the next tutorial",
+            "zh": "挑选下一篇教程的题目"
+          },
+          "description": {
+            "en": "Look for setup questions after a new integration ships. Separate unanswered questions from resolved ones and use a recurring gap to scope a walkthrough.",
+            "zh": "新集成上线后，查找用户在配置时提出的问题。把已有解答和仍然无人回应的帖子分开，用反复出现的疑问确定教程范围。"
+          }
+        },
+        {
+          "title": {
+            "en": "Prepare for a customer call",
+            "zh": "准备客户访谈"
+          },
+          "description": {
+            "en": "Find public updates about a customer’s new project. Pair each dated announcement with a question for the call and leave speculation out of the opening notes.",
+            "zh": "搜集客户新项目的公开进展，把每条有日期的公告配上一道访谈问题。没有出处的推测不写进开场介绍。"
+          }
+        },
+        {
+          "title": {
+            "en": "Check a migration risk",
+            "zh": "评估迁移风险"
+          },
+          "description": {
+            "en": "Compare recent accounts of two libraries using the same runtime. Flag reports that concern an older release so they do not drive the current migration decision.",
+            "zh": "比较两套库在同一运行环境下的近期使用反馈。给讨论旧版本的帖子加上标注，避免用过期问题左右这次迁移决定。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "/last30days Check public reports of PDF export problems in LibreOffice 26.8.4 since its December 22, 2026 release. Link dated examples, group independent accounts by platform and label gaps in coverage. If the release falls outside the last 30 days, ask for a newer version first.",
+        "zh": "/last30days 查询 LibreOffice 26.8.4 自 2026 年 12 月 22 日发布以来关于 PDF 导出问题的公开反馈。按平台归纳独立反馈，附原帖日期与链接，标明未覆盖的渠道。如果发布日期已超出最近 30 天，请先询问更新的版本。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Check that local research can run",
+          "zh": "确认本地引擎可以启动"
+        },
+        "description": {
+          "en": "Open Claude Code with the plugin installed. If the engine cannot find Python 3.12 or later, stop and read the setup guidance. Start a new research run only once the local checks pass.",
+          "zh": "在 Claude Code 中启用插件。如果引擎找不到 Python 3.12 或更高版本，停止运行并查看安装提示。等本地检查通过后，再重新发起调研。"
+        }
+      },
+      {
+        "title": {
+          "en": "Name the feature and release",
+          "zh": "写明功能和版本"
+        },
+        "description": {
+          "en": "Start with /last30days and include the product, release number and symptom. Ask for dated links from public discussions and name any channels you want excluded.",
+          "zh": "用 /last30days 发起请求，写清产品、版本号和故障现象。要求列出公开讨论的日期与链接，并指出哪些渠道不应访问。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check the original accounts",
+          "zh": "核对原帖是否来自独立用户"
+        },
+        "description": {
+          "en": "Open the strongest examples and trace reposts back to their source. If the engine missed a channel, mark the gap. If no independent reports remain, describe the complaint as unconfirmed.",
+          "zh": "打开最有说服力的几条反馈，把转载追溯到首发帖。引擎未覆盖的渠道要明确标注。如果找不到其他独立反馈，就把这项投诉标为尚待印证。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Does every search cover Reddit and YouTube?",
+          "zh": "每次都能搜到 Reddit 和 YouTube 吗？"
+        },
+        "answer": {
+          "en": "Ask the agent to run doctor to check source readiness. After research, doctor --postmortem shows how the last run went. A timeout or failed login leaves a gap even when the report lists zero posts.",
+          "zh": "先用 doctor 检查来源是否可用，调研后用 doctor --postmortem 查看上次运行情况。超时或登录失败意味着该渠道的证据有缺口，不能把零条结果当成无人讨论。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I start without paid API keys?",
+          "zh": "没有付费 API 密钥可以开始吗？"
+        },
+        "answer": {
+          "en": "Some public sources work without a key. Run a small query first and review the source requirements before enabling any additional provider.",
+          "zh": "部分公开来源不需要密钥。先用一个小问题试查，了解各渠道要求后，再决定是否启用其他服务。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why does a new post mention an old issue?",
+          "zh": "为什么最近的帖子说的却是旧故障？"
+        },
+        "answer": {
+          "en": "The post date and the incident date can differ. Check the affected build and the original report before treating a fresh comment as a regression.",
+          "zh": "发帖日期和故障发生日期可能不同。确认受影响的构建版本和首份报告后，再判断旧问题是否重现。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a web search replace a failed engine run?",
+          "zh": "本地引擎报错后能用网页搜索代替吗？"
+        },
+        "answer": {
+          "en": "A manual search may help investigate the question. Label those findings separately and repair the engine before presenting a Last 30 Days report.",
+          "zh": "可以用人工检索补充线索，但要单独标明出处。修复引擎并重新执行后，才能把结果归到 Last 30 Days 调研中。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do upvotes measure how many users are affected?",
+          "zh": "能用点赞数估算受影响的用户人数吗？"
+        },
+        "answer": {
+          "en": "Votes indicate attention on a specific platform. For an incidence estimate, compare support tickets or telemetry against a known user population.",
+          "zh": "点赞数反映某个平台上的关注程度。要估算故障发生比例，需要结合客服工单或产品统计，并明确用户总数。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is there a way to share the brief outside chat?",
+          "zh": "如何把简报交给不用聊天工具的同事？"
+        },
+        "answer": {
+          "en": "Request an HTML brief when starting the research. Open the exported file, test its citations and remove any internal context before sharing it.",
+          "zh": "发起调研时就说明需要 HTML 简报。分享前打开导出文件，检查引用链接，并删去不便外发的内部背景。"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ppt-master",
+    "authorHandle": "hugohe3",
+    "name": "PPT Master",
+    "publisher": "HugoHe",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/SKILL.md",
+    "repositoryUrl": "https://github.com/hugohe3/ppt-master",
+    "seo": {
+      "title": {
+        "en": "PPT Master Skill: Turn Reports into Editable PowerPoint Slides",
+        "zh": "PPT Master Skill：将报告做成可编辑的 PowerPoint 幻灯片"
+      },
+      "description": {
+        "en": "Turn a PDF report into PowerPoint slides with PPT Master. Review the outline, preview the deck and check when to opt in to native chart data.",
+        "zh": "用 PPT Master 将 PDF 报告做成 PowerPoint 幻灯片。审核提纲、预览版面，了解何时需要额外启用原生图表导出，才能编辑图表数据。"
+      },
+      "keywords": {
+        "en": [
+          "PPT Master",
+          "PDF to PowerPoint",
+          "editable PPTX",
+          "Claude Code slides"
+        ],
+        "zh": [
+          "PPT Master",
+          "PDF 转 PPT",
+          "可编辑演示文稿",
+          "Claude Code 做 PPT"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "PPT Master for Editable PowerPoint Slides",
+        "zh": "PPT Master 可编辑幻灯片制作"
+      },
+      "description": {
+        "en": "Bring a report and the decision your audience needs to make. PPT Master leads the agent from a proposed slide sequence through rendered previews to an editable PowerPoint file.",
+        "zh": "带上报告，说明听众需要做什么决定。PPT Master 会引导 Agent 安排幻灯片顺序、检查渲染预览，再导出可编辑的 PowerPoint 文件。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How a report becomes a slide deck",
+        "paragraphs": [
+          "A quarterly report might devote six pages to regional figures when the budget meeting only needs one comparison. In Guided Mode you can ask PPT Master to pause at the outline so you can choose the figures and the story before slide production begins. The agent lays out slides in SVG and local Python tools help measure text and export PowerPoint objects. A rendered preview reveals clipped labels and crowded tables. Opening the exported file answers a different question. Can the presenter change the title or adjust a figure without rebuilding the whole slide?"
+        ]
+      },
+      "zh": {
+        "title": "从报告到幻灯片，先确定哪些内容值得上屏",
+        "paragraphs": [
+          "季度报告可能用六页讲各地区的数据，预算会上却只需比较其中两组。通过引导模式，你可以让 PPT Master 先停在提纲阶段，选定要讲的数字和顺序，再制作幻灯片。Agent 用 SVG 排版，本地 Python 工具辅助测量文字并导出 PowerPoint 对象。渲染预览能看出标签有没有被裁切、表格是否过密。导出后还要打开文件，试试演讲者能否直接改标题或调整某个数字，而不用重做整页。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "PPT Master combines slide planning, SVG layout and local Python export to produce a PowerPoint deck from source documents.",
+      "zh": "PPT Master 将提纲规划、SVG 排版与本地 Python 导出串起来，把源文档做成 PowerPoint 演示文稿。"
+    },
+    "cardDescription": {
+      "en": "Build a presentation from a PDF and check which slide elements stay editable.",
+      "zh": "用 PDF 制作演示文稿，检查导出后哪些元素还能直接编辑。"
+    },
+    "upstreamInstall": "git clone https://github.com/hugohe3/ppt-master.git\ncd ppt-master\npython -m pip install -r requirements.txt\nclaude",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "git clone https://github.com/hugohe3/ppt-master.git\ncd ppt-master\npython -m pip install -r requirements.txt\nclaude"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      },
+      "note": {
+        "en": "Use a fresh directory with Git, Python 3.10–3.14 and Claude Code installed. Activate a virtual environment first and confirm that python points to it.",
+        "zh": "先安装 Git、Python 3.10–3.14 和 Claude Code。在空目录中激活虚拟环境，确认 python 指向该环境，再执行以下命令。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to turn a PDF report into slides with PPT Master",
+        "zh": "如何用 PPT Master 把 PDF 报告做成幻灯片"
+      },
+      "howDescription": {
+        "en": "Build a short budget presentation in Claude Code. Decide what each slide should prove before the first layout pass, then check the numbers again in the exported file.",
+        "zh": "在 Claude Code 里制作一份简短的预算汇报。开始排版前先确定每一页要说明什么，最后回到导出文件中，逐一复查影响预算决定的数字。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "PPT Master Use Cases",
+        "zh": "PPT Master 使用场景"
+      },
+      "description": {
+        "en": "Starting with a report gives you freedom to choose the story. A fixed template, a lecture or an existing deck puts different limits on what the agent should change.",
+        "zh": "从报告起稿时，可以重新选择叙事顺序。遇到固定模板、授课材料或已经定稿的演示文稿，就要先划清哪些版式、内容和页序允许调整。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Condense a regional report",
+            "zh": "压缩地区业绩报告"
+          },
+          "description": {
+            "en": "Select two markets from a quarterly PDF and compare the same period in both. Give each chart a unit and a source page so a reviewer can trace the figures.",
+            "zh": "从季度 PDF 中挑出两个市场，只比较同一期间的业绩。在图表旁标注单位和来源页码，方便审核人回查数据。"
+          }
+        },
+        {
+          "title": {
+            "en": "Test a client layout",
+            "zh": "试排客户版式"
+          },
+          "description": {
+            "en": "Supply an approved PPTX and identify which placeholders may change. Try one slide first. Compare the footer and longest text block with the original before deciding whether to reuse that layout.",
+            "zh": "提供客户确认过的 PPTX，指出可以替换的占位符。先试排一页，拿页脚和最长的文本块与原稿对照，再决定是否沿用该版式。"
+          }
+        },
+        {
+          "title": {
+            "en": "Separate the lesson from the notes",
+            "zh": "把课堂演示与讲解分开"
+          },
+          "description": {
+            "en": "Turn a dense handout into a worked example on screen. Ask for the reasoning in speaker notes, then read the notes in presenter view to check their sequence.",
+            "zh": "把内容密集的讲义整理成屏幕上能看清的例题，将推导过程写进演讲者备注。用演示者视图检查备注顺序能否跟上讲解。"
+          }
+        },
+        {
+          "title": {
+            "en": "Repair one crowded slide",
+            "zh": "重排一页拥挤的幻灯片"
+          },
+          "description": {
+            "en": "Point to the exact slide and specify which labels must remain. Ask for a revised copy, then compare adjacent slides with the original to catch unintended edits.",
+            "zh": "指定具体页码，列明必须保留的标签。要求另存调整后的版本，再把前后两页和原稿对照，确认修改没有波及其他页面。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use PPT Master in Guided Mode to prepare five slides from the quarterly PDF. Compare this quarter with the previous one to decide whether to extend the pilot budget. Cite pages and flag missing units or unavailable comparisons. Stop for outline approval before providing previews and a PPTX for editing.",
+        "zh": "用 PPT Master 引导模式把季度 PDF 做成五页幻灯片。对比本季度和上一季度，供团队决定是否延续试点预算。标注页码，指出缺失的单位和无法比较的数据。先停下来等我确认提纲，再提供预览和可编辑的 PPTX。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Open the project with the PDF",
+          "zh": "在项目中指定报告"
+        },
+        "description": {
+          "en": "Start Claude Code in the cloned repository and point PPT Master to an approved PDF under projects/. Have the agent read SKILL.md and run attribution_guard.py. Stop on a nonzero exit. Only then proceed to locate the source tables.",
+          "zh": "在克隆的仓库中启动 Claude Code，向 PPT Master 指定 projects/ 下获准处理的 PDF。让助手先读 SKILL.md，再运行 attribution_guard.py。退出码非零就停止，检查通过后再定位原始表格。"
+        }
+      },
+      {
+        "title": {
+          "en": "Review the five-slide outline",
+          "zh": "审阅五页提纲"
+        },
+        "description": {
+          "en": "Request Guided Mode and ask for a pause before layout. Assign a source page to each figure. If two regions report in different currencies, resolve the comparison before approving the outline.",
+          "zh": "指定引导模式，要求排版前暂停。给每个数字标上原报告页码。若两个地区采用不同币种，先统一比较口径，再确认提纲。"
+        }
+      },
+      {
+        "title": {
+          "en": "Inspect the rendered charts",
+          "zh": "查看图表预览"
+        },
+        "description": {
+          "en": "Approve the outline and request previews. Compare bar labels with the PDF and check the smallest captions. Ask for a simpler layout if the chart hides a unit or source.",
+          "zh": "确认提纲并要求生成预览。对照 PDF 核查条形图标签和最小的脚注。如果单位或来源被遮住，请 Agent 简化该页版式。"
+        }
+      },
+      {
+        "title": {
+          "en": "Test a copy in PowerPoint",
+          "zh": "在 PowerPoint 副本里试改"
+        },
+        "description": {
+          "en": "Open a copy in PowerPoint. Edit a heading and select the chart. The default export uses editable shapes. For data-backed charts, request --native-charts-and-tables and test Edit Data. If the chart falls back to shapes, disclose that limit before delivery.",
+          "zh": "在 PowerPoint 打开副本，试改标题并选中图表。默认导出的是可编辑形状。要调整图表底层数据，请指定 --native-charts-and-tables 并测试“编辑数据”。如果图表回退为形状，交付前注明这个限制。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "When should I choose Quick Mode?",
+          "zh": "什么时候适合快速模式？"
+        },
+        "answer": {
+          "en": "Quick Mode suits a first draft when you already know the audience and message. Request Guided Mode if someone must approve the outline before slides are built.",
+          "zh": "听众和主旨已经明确时，快速模式适合先出初稿。若制作前必须有人审定提纲，就指定引导模式。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I use the Skill without cloning the repository?",
+          "zh": "不克隆仓库也能用吗？"
+        },
+        "answer": {
+          "en": "The upstream project offers a Skill package. Keep the inner ppt-master directory together and install its Python dependencies using the instructions for that package.",
+          "zh": "上游提供独立 Skill 包。保留内层 ppt-master 目录的完整结构，按照对应安装说明配置其 Python 依赖。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a DOCX file require Pandoc?",
+          "zh": "处理 DOCX 必须安装 Pandoc 吗？"
+        },
+        "answer": {
+          "en": "The documented Python path handles DOCX directly. Check the conversion requirements for older DOC files, which need Pandoc in this workflow.",
+          "zh": "文档中的 Python 路径可以直接处理 DOCX。旧版 DOC 文件走这套流程需要 Pandoc，请先核对转换依赖。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I edit text inside a photograph?",
+          "zh": "照片里的文字也能编辑吗？"
+        },
+        "answer": {
+          "en": "Text baked into a photograph remains part of the image. Supply the wording separately and ask for an editable text box if the presenter needs to change it.",
+          "zh": "照片里已经拍进去的文字仍是图像的一部分。若演讲者需要改字，请另行提供文字，要求放进可编辑文本框。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do I need an image generation account?",
+          "zh": "需要开通图片生成服务吗？"
+        },
+        "answer": {
+          "en": "You can ask the agent to use supplied assets and native shapes. An optional image provider may require its own account and incur charges.",
+          "zh": "可以指定只用已有素材和原生形状。若另行启用图片生成服务，可能要单独开通账号并付费。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does local export keep the entire report offline?",
+          "zh": "本地导出意味着整份报告都不会联网吗？"
+        },
+        "answer": {
+          "en": "Local export describes where the file is built. Check the host’s model and data policy before sharing confidential material, or work with a redacted extract.",
+          "zh": "本地导出只说明文件在哪里生成。提交机密材料前，核对宿主所用模型和数据政策，或改用脱敏摘录。"
+        }
+      }
+    ]
   }
 ]

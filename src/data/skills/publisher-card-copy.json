@@ -314,5 +314,33 @@
   "shadcn-ui": {
     "en": "Official shadcn/ui publisher for component registry, CLI, and project-aware agent guidance.",
     "zh": "shadcn/ui 官方发布者，维护组件注册表、CLI 和面向项目的 Agent 指南。"
+  },
+  "multica-ai": {
+    "en": "Multica publishes coding rules for stating assumptions, limiting a patch and testing the result.",
+    "zh": "Multica 把假设、补丁范围和验收测试写进编程助手的工作规则。"
+  },
+  "nextlevelbuilder": {
+    "en": "Next Level Builder connects a searchable design library to the everyday decisions behind booking forms, dashboards and product pages.",
+    "zh": "Next Level Builder 把可检索的设计资料用于预约表单、仪表盘和产品页的界面决策。"
+  },
+  "tt-a1i": {
+    "en": "tt-a1i builds interactive diagrams that let a reader follow branches through a process or codebase.",
+    "zh": "tt-a1i 将流程与代码结构转成交互图，让读者逐条追踪分支。"
+  },
+  "mvanhorn": {
+    "en": "Matt Van Horn maintains research tools for comparing recent discussions with dated announcements and primary sources.",
+    "zh": "Matt Van Horn 维护近期话题研究工具，方便把社区讨论与公告和一手资料对照。"
+  },
+  "hugohe3": {
+    "en": "HugoHe develops a slide production toolkit for outlining reports, checking sample slides and exporting to PowerPoint.",
+    "zh": "HugoHe 开发幻灯片制作工具，覆盖报告大纲、样张检查和 PowerPoint 导出。"
+  },
+  "cathrynlavery": {
+    "en": "Cathryn Lavery helps teams choose between swimlanes, timelines and other diagrams to explain ownership, timing and dependencies.",
+    "zh": "Cathryn Lavery 帮助团队选择泳道图、时间线等图解来说明职责、时序和依赖关系。"
+  },
+  "blader": {
+    "en": "Siqi Chen writes editing instructions for replacing vague English prose with precise, attributable statements.",
+    "zh": "Siqi Chen 用英文编辑指引帮助作者把含糊的表述改成有出处的具体说法。"
   }
 }

@@ -10607,5 +10607,505 @@
         }
       ]
     }
+  },
+  {
+    "author": "microsoft",
+    "slug": "markitdown",
+    "name": "MarkItDown",
+    "repository": "https://github.com/microsoft/markitdown",
+    "website": "https://github.com/microsoft/markitdown",
+    "documentation": "https://github.com/microsoft/markitdown/blob/main/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/microsoft/markitdown/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "firecrawl/firecrawl",
+      "unclecode/crawl4ai",
+      "openai/codex",
+      "graphify-labs/graphify"
+    ],
+    "en": {
+      "seoTitle": "Microsoft MarkItDown: Convert Word and PDF to Markdown",
+      "seoDescription": "Convert a Word policy to Markdown with the MarkItDown CLI. Check fee tables against the original and spot scans or merged cells that need a second pass.",
+      "description": "Give your agent a Markdown copy of an Office file or PDF. Check how MarkItDown handles headings, tables and image-only text before using the result in a search index.",
+      "kind": "Document converter",
+      "overviewTitle": "About MarkItDown",
+      "overview": [
+        "Microsoft’s MarkItDown extracts document content into a text format that an agent can search, quote or compare. Choose it when you need the wording of a policy, the labels in a spreadsheet or the notes in a slide deck. Keep the original for questions about page position, alignment or visual emphasis.",
+        "A DOCX file takes an intermediate trip through HTML. The Word converter uses Mammoth to interpret document styles, then converts that structure to Markdown. A styled heading can survive as a heading while a large bold line may look like ordinary text. An apparently complete table can still attach a price to the wrong tier.",
+        "The MIT-licensed package runs from a terminal or Python. Its local DOCX path needs no model key. An agent may still send excerpts to its model provider, and optional cloud analysis or image recognition has separate data and billing implications. Decide what can leave the machine before sharing a sample."
+      ],
+      "capabilitiesTitle": "How MarkItDown reads a file",
+      "capabilitiesIntro": "Three choices affect what reaches your agent. The installed readers determine which inputs open, the conversion path shapes the text, and the output destination determines what you can review later.",
+      "capabilities": [
+        {
+          "title": "Format-specific readers",
+          "description": "Install only the extras your documents require. A DOCX reader can handle a Word policy while the PDF and spreadsheet converters have separate dependencies."
+        },
+        {
+          "title": "Explicit local input",
+          "description": "Python callers can use convert_local for a trusted local path. Restrict the process to the intended folder before letting an agent choose files."
+        },
+        {
+          "title": "Reviewable output",
+          "description": "The CLI prints Markdown to standard output by default. Give it a fresh filename with -o to compare the extraction with the original without feeding it straight into another tool."
+        }
+      ],
+      "useCases": {
+        "title": "MarkItDown use cases",
+        "description": "A useful check depends on what the source was meant to convey. A lost currency label changes a price, while a missing slide annotation can reverse a recommendation.",
+        "items": [
+          {
+            "title": "Compare two policy revisions",
+            "description": "Convert both DOCX versions separately, then compare the clauses under the cancellation heading. Return changed sentences with their section names and flag any heading that disappeared during extraction."
+          },
+          {
+            "title": "Prepare a PDF for search",
+            "description": "Pick a distinctive phrase from the middle of a long PDF and search for it in the Markdown. If the original page is a scan, put that page on an OCR review list."
+          },
+          {
+            "title": "Recover speaker context",
+            "description": "Compare a PPTX slide’s extracted notes with its headline. Label claims that depend on a chart so an editor can open the slide before publishing a summary."
+          },
+          {
+            "title": "Map spreadsheet columns",
+            "description": "Inspect a sample workbook for sheet names, units and repeated headers. Produce a field dictionary for the analyst and leave formula verification to the original workbook."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "A local Word conversion environment",
+        "description": "This example gives Codex CLI permission to run a single conversion in a working directory. The document is a sanitized copy with one fee table you can inspect independently.",
+        "items": [
+          {
+            "title": "Python and the DOCX extra",
+            "description": "Use Python 3.10–3.14 in a virtual environment. Install with pip install \"markitdown[docx]\" and launch Codex CLI where that environment’s markitdown command is available."
+          },
+          {
+            "title": "Permission to read and write",
+            "description": "Allow the agent to read policy.docx and create policy.md in the working folder. Leave unrelated files outside it and confirm that policy.md does not already exist."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to convert a Word fee schedule to Markdown",
+        "description": "Use a row with an exception as a test. A correct extraction must preserve the connection between the plan, its fee and the condition under which that fee changes.",
+        "items": [
+          {
+            "title": "Write down a reference row",
+            "description": "Open policy.docx in a document viewer. Record the heading, one plan name, its fee with currency and the exact exception text. Include any footnote marker connecting them."
+          },
+          {
+            "title": "Create the Markdown copy",
+            "description": "Ask Codex CLI to run markitdown policy.docx -o policy.md in the approved folder. If the DOCX dependency is missing, stop and report which Python environment supplied the executable. Leave installation to the environment owner."
+          },
+          {
+            "title": "Trace the exception back to the fee",
+            "description": "Open policy.md and find the recorded heading. Compare the row and its footnote with your reference. If the condition now appears to cover several plans, quote the ambiguous lines and hold that table out of the index."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Can I convert just one file format?",
+          "answer": "Yes. For a PDF-only environment, install markitdown[pdf]. Choose markitdown[all] when one installation needs the broader set of bundled readers."
+        },
+        {
+          "question": "Will a photographed page yield searchable text?",
+          "answer": "A page made of pixels can yield little text through ordinary extraction. Test one page with an approved OCR tool and compare names and digits before processing the rest."
+        },
+        {
+          "question": "Why did a table lose its grouping?",
+          "answer": "A merged cell may have supplied a label for several rows. Restore the label only after checking the original span, and keep that correction in a separate reviewed copy."
+        },
+        {
+          "question": "Can Claude Desktop call MarkItDown?",
+          "answer": "Microsoft recommends Docker for its separate markitdown-mcp server with Claude Desktop. The local Word CLI example needs no Docker. Restrict the server to trusted local clients and files because it has no built-in authentication."
+        },
+        {
+          "question": "Are external plugins active by default?",
+          "answer": "Third-party plugins start disabled. Use markitdown --list-plugins to inspect installed extensions before deciding whether to enable them for a particular file."
+        },
+        {
+          "question": "Can I cite page numbers from the Markdown?",
+          "answer": "Text can reflow and page breaks can disappear. Match the passage to the source PDF and cite its page number or the original section heading."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "Microsoft MarkItDown：将 Word 和 PDF 转为 Markdown",
+      "seoDescription": "Word 里的费率和脚注转成 Markdown 还对得上吗？借助微软 MarkItDown 命令行核对政策样本，识别扫描页和合并单元格造成的缺漏。",
+      "description": "让 Agent 把 Office 文件或 PDF 转成便于检索的 Markdown。先用一份样本核对标题层级、表格和图片中的文字，再决定哪些内容可以进入知识库。",
+      "kind": "文档转换工具",
+      "overviewTitle": "关于 MarkItDown",
+      "overview": [
+        "微软的 MarkItDown 把文档内容转成便于 Agent 搜索、引用和比对的文本。查政策条款、找电子表格里的列名、整理演示文稿的备注，都适合先转换。若要判断文字在页面上的位置、对齐方式和强调样式，仍需翻看原件。",
+        "处理 DOCX 时，Word 转换器先用 Mammoth 解析文档样式并生成 HTML，再依据这些结构输出 Markdown。套用标题样式的段落有机会保留层级，手动调大字号的文字则可能混在正文里。即使一张表看起来行列完整，某个价格也可能串到另一档费率下。",
+        "这款工具采用 MIT 许可，可从终端或 Python 调用。本地转换 DOCX 无需模型密钥，但操作它的 Agent 可能把片段发送给模型服务商。选用云端分析或图像识别还要单独考虑数据处理和计费。先确认哪些内容允许离开设备，再交给 Agent。"
+      ],
+      "capabilitiesTitle": "MarkItDown 如何读取文件",
+      "capabilitiesIntro": "同一份文件交给 Agent 前，有三处选择会影响后续工作。安装的读取组件决定能打开哪些格式，转换路径影响文字结构，输出位置则决定能否保留可复核的副本。",
+      "capabilities": [
+        {
+          "title": "按格式加载读取组件",
+          "description": "只安装材料所需的扩展依赖即可。处理 Word 政策文件用 DOCX 组件，读取 PDF 和电子表格还要分别准备对应依赖。"
+        },
+        {
+          "title": "限定本地输入",
+          "description": "从 Python 调用时，可用 convert_local 读取可信的本地路径。若让 Agent 挑选文件，先把进程可访问的范围限定到指定目录。"
+        },
+        {
+          "title": "保留可比对的副本",
+          "description": "命令行默认把 Markdown 发到标准输出。用 -o 指定未占用的文件名，可以先对照原件，再决定是否交给下一个工具。"
+        }
+      ],
+      "useCases": {
+        "title": "MarkItDown 使用场景",
+        "description": "检验转换结果时，先找出原件里影响判断的信息。费率表少了币种会让金额失去意义，幻灯片遗漏一句备注也可能让读者得出相反的结论。",
+        "items": [
+          {
+            "title": "比对两版政策",
+            "description": "把修订前后的两份 DOCX 分别转换，找到取消订单的条款并逐句比对。列出修改的原句和所属章节，若转换后某个标题消失，单独标出来请求核查。"
+          },
+          {
+            "title": "筛查适合检索的 PDF",
+            "description": "从长篇 PDF 中段挑出一句有辨识度的话，到 Markdown 里检索。若找不到，翻回原件判断该页是否为扫描图，把需要文字识别的页码单独列出。"
+          },
+          {
+            "title": "整理演讲备注",
+            "description": "对照 PPTX 每页的标题与提取出的演讲备注。凡是必须结合图表才能理解的判断，都附上回看原幻灯片的提示，方便编辑在发布摘要前复查。"
+          },
+          {
+            "title": "梳理表格字段",
+            "description": "从样例工作簿中查找工作表名称、计量单位和重复表头，整理出一份字段词典交给分析人员。若要核实某列的公式和引用关系，回到原工作簿检查。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "转换 Word 样本需要的本地环境",
+        "description": "这个例子只授权 Codex CLI 在工作目录运行一次转换。准备一份脱敏的 Word 副本，其中有一张可以对照原件逐行检查的费率表。",
+        "items": [
+          {
+            "title": "Python 与 DOCX 依赖",
+            "description": "使用 Python 3.10 至 3.14 的虚拟环境，运行 pip install \"markitdown[docx]\"。启动 Codex CLI 时，确保它能找到该环境中的 markitdown 命令。"
+          },
+          {
+            "title": "限定读写范围",
+            "description": "允许 Agent 在工作目录读取 policy.docx 并新建 policy.md。把无关文件留在目录外，并事先确认没有同名的 policy.md。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何把 Word 费率表转为 Markdown",
+        "description": "挑一行带例外条款的费率做抽查。只有套餐、金额以及导致金额变化的适用条件仍能一一对应，这一行才适合交给后续的问答或检索流程。",
+        "items": [
+          {
+            "title": "从原件抄下一行作为基准",
+            "description": "用文档阅读器打开 policy.docx，记下标题、一项套餐名、含币种的费用和例外条款原文。若两者靠脚注关联，也记下对应的标记。"
+          },
+          {
+            "title": "生成 Markdown 副本",
+            "description": "请 Codex CLI 在获准的目录运行 markitdown policy.docx -o policy.md。若缺少 DOCX 依赖，停下来报告命令来自哪个 Python 环境，由环境负责人处理安装。"
+          },
+          {
+            "title": "确认例外条款仍指向原费率",
+            "description": "在 policy.md 找到原来的标题，对照基准行核实套餐、费用和脚注。若读起来像是多个套餐都适用这条例外，摘出有歧义的行，暂时不要把这张表加入索引。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "只处理一种格式需要安装完整依赖吗？",
+          "answer": "可以单独安装。只读 PDF 时安装 markitdown[pdf] 即可。需要同一个环境处理多种文件时，再考虑 markitdown[all]。"
+        },
+        {
+          "question": "拍照生成的页面能搜到文字吗？",
+          "answer": "普通提取从纯图片页面读到的文字可能很少。先用获准的 OCR 工具试一页，核对姓名和数字后，再决定是否处理其余页面。"
+        },
+        {
+          "question": "表格分组为什么消失了？",
+          "answer": "某个合并单元格可能为好几行提供了同一个标签。回到原件确认它跨了几行，再把标签补到单独的校订副本中。"
+        },
+        {
+          "question": "Claude Desktop 能调用 MarkItDown 吗？",
+          "answer": "微软建议通过 Docker 运行单独的 markitdown-mcp 服务，供 Claude Desktop 调用。本页转换 Word 的命令行示例无需 Docker。服务没有内置身份验证，应限定可信的本地客户端和文件访问范围。"
+        },
+        {
+          "question": "默认会调用第三方插件吗？",
+          "answer": "第三方插件默认关闭。先运行 markitdown --list-plugins 查看已安装的扩展，再决定是否为这份文件启用插件。"
+        },
+        {
+          "question": "引用时能直接沿用 Markdown 里的页码吗？",
+          "answer": "转换后可能重新断行，分页符也可能消失。把引文定位回原 PDF，引用原件的页码或对应章节标题。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "github",
+    "slug": "spec-kit",
+    "name": "Spec Kit",
+    "repository": "https://github.com/github/spec-kit",
+    "website": "https://github.github.io/spec-kit/",
+    "documentation": "https://github.github.io/spec-kit/quickstart.html",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/github/spec-kit/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "openai/codex",
+      "obra/superpowers",
+      "affaan-m/ecc",
+      "anomalyco/opencode"
+    ],
+    "en": {
+      "seoTitle": "GitHub Spec Kit: From Feature Specifications to Coding Tasks",
+      "seoDescription": "Plan a refund rule with GitHub Spec Kit and Codex CLI. Trace the exact deadline from spec.md into plan.md and tasks.md before writing code.",
+      "description": "What happens when a refund request lands exactly at the deadline? Use GitHub Spec Kit to settle that question in a specification and carry the answer into a development plan and test tasks.",
+      "kind": "Specification toolkit",
+      "overviewTitle": "About Spec Kit",
+      "overview": [
+        "GitHub Spec Kit gives a coding agent a sequence of project documents to work from. Start with the behavior a customer should see. A reviewer can inspect that promise in spec.md before the team decides which service or database will enforce it.",
+        "The Specify CLI prepares a local project for the agent you select. Run the resulting skills inside that agent’s chat. The project constitution records standing engineering rules, while each feature has its own specification, technical plan and task list. Reviewing them separately makes a missing requirement easier to locate.",
+        "For a one-line correction with an existing failing test, this structure may cost more than it saves. It pays off when a product owner, engineer and tester need to agree on a rule that crosses several parts of the system. The example below stops at a reviewable task list."
+      ],
+      "capabilitiesTitle": "The three decisions behind a Spec Kit task list",
+      "capabilitiesIntro": "Project rules, feature behavior and implementation choices change at different speeds. Keeping them separate helps a reviewer decide which document needs an edit when the deadline policy changes.",
+      "capabilities": [
+        {
+          "title": "Project-wide rules",
+          "description": "The constitution can require a regression test for each time boundary. Future plans can then be checked against the same rule across unrelated features."
+        },
+        {
+          "title": "Observable behavior",
+          "description": "The specification ties a user story to concrete examples. A request at 12:00:00 UTC forces the reviewer to decide whether equality counts as late."
+        },
+        {
+          "title": "Work ordered by dependency",
+          "description": "The plan names the components that own the decision. The tasks skill reads the plan and specification to organize implementation work by user story and dependencies."
+        }
+      ],
+      "useCases": {
+        "title": "GitHub Spec Kit use cases",
+        "description": "A booking race, a sample payload, an old client and a permissions matrix each expose different gaps in a feature proposal. Use the evidence that will settle the disputed behavior.",
+        "items": [
+          {
+            "title": "Scope a reservation feature",
+            "description": "Two customers try to book the last seat at once. Specify what each customer should see and add a concurrency test that checks one receives a confirmation and the other a sold-out message."
+          },
+          {
+            "title": "Agree on an import contract",
+            "description": "A sample CSV contains an empty quantity and a duplicate product ID. Turn each into an acceptance case and record which errors reject a row versus the entire file."
+          },
+          {
+            "title": "Protect older clients",
+            "description": "Compare a proposed API response with a fixture from the previous mobile release. Add a compatibility task for any field the older app still reads and identify a fixture that proves it works."
+          },
+          {
+            "title": "Separate reading from editing",
+            "description": "Translate a role matrix into allowed and denied actions. If reviewers can see invoices but cannot edit them, require a direct API denial test alongside the disabled button check."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "Tools for a new Codex CLI project",
+        "description": "Use a fresh folder for the refund example. Initialization writes project files, and the agent needs access to those files to pass the feature from one stage to the next.",
+        "items": [
+          {
+            "title": "Specify CLI environment",
+            "description": "Prepare Python 3.11 or later, uv and Git. Install the CLI with uv tool install specify-cli. The default Windows scripts need PowerShell 7 or later."
+          },
+          {
+            "title": "An authorized coding session",
+            "description": "Sign in to Codex CLI, allow setup downloads and grant project-level file access. Use synthetic timestamps so the agent never needs real customer records."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to plan a refund cutoff with Spec Kit and Codex",
+        "description": "Work through one feature in a new project. Run setup in a terminal, then issue each $speckit command separately in Codex chat so you can correct the documents between stages.",
+        "items": [
+          {
+            "title": "Initialize the project",
+            "description": "Run specify init refund-policy --integration codex, enter the new folder with cd refund-policy and start Codex CLI there. Check for .agents/skills/speckit-specify/SKILL.md before starting the chat workflow."
+          },
+          {
+            "title": "Set a test rule",
+            "description": "Ask $speckit-constitution to require tests for time boundaries. Read .specify/memory/constitution.md and check that the rule covers the instant of equality."
+          },
+          {
+            "title": "Decide the three outcomes",
+            "description": "Use $speckit-specify to accept refunds through noon UTC inclusive. Inspect spec.md for 11:59:59, 12:00:00 and 12:00:01 UTC on the same date. Only the last request should fail."
+          },
+          {
+            "title": "Locate the time comparison",
+            "description": "Give $speckit-plan the constraint that the server records arrival time in UTC. Check plan.md for a single comparison point and a way to supply a fixed clock in tests."
+          },
+          {
+            "title": "Review the generated work",
+            "description": "Run $speckit-tasks and trace each timestamp to a test in tasks.md. If noon is missing, correct the first document that lost it and regenerate the dependent work. Stop before implementation."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Does Spec Kit require a GitHub-hosted repository?",
+          "answer": "The example creates a local directory. You can review the resulting files there without publishing a repository. Setup downloads and the coding agent may still require network access."
+        },
+        {
+          "question": "Should a Codex CLI skill start with a slash?",
+          "answer": "In the Codex integration, type $speckit-specify in chat. GitHub Copilot uses /speckit-specify in its default skills mode. Check the integration key if your agent cannot find the skill."
+        },
+        {
+          "question": "Should I create a constitution for every feature?",
+          "answer": "Keep one project constitution and revise it when shared principles change. A shorter refund window belongs in the feature specification unless it changes a shared rule."
+        },
+        {
+          "question": "What if tasks.md has no tests?",
+          "answer": "Ask for tests explicitly in the feature requirements. Check the acceptance scenarios and regenerate tasks after the plan reflects those requirements. A list of implementation files alone cannot demonstrate coverage."
+        },
+        {
+          "question": "Can I use an existing codebase?",
+          "answer": "Use the existing-project instructions and inspect the proposed template changes on a clean branch. The new-folder example would create a separate project."
+        },
+        {
+          "question": "When is the feature ready to ship?",
+          "answer": "At this stage you have review documents. Implementation, actual test execution and release approval still belong to your project’s delivery process."
+        },
+        {
+          "question": "When would I choose Spec Kit over Superpowers?",
+          "answer": "Choose Spec Kit when reviewers need to trace a rule through separate specification, plan and task files. Superpowers is a good fit when you want a coaching workflow for brainstorming, test-driven development and code review."
+        },
+        {
+          "question": "Does the MIT license include Codex access?",
+          "answer": "The MIT license covers the Spec Kit software. Access to Codex and any model usage charges follow the terms of your own account."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "GitHub Spec Kit：把功能规格拆成可核对的开发任务",
+      "seoDescription": "GitHub Spec Kit 如何把业务规则转成开发任务？跟着 Codex CLI 的退款示例，从规格追到技术方案与任务清单，找出遗漏的截止时刻测试。",
+      "description": "退款请求恰好卡在截止时刻，系统应该接受还是拒绝？用 GitHub Spec Kit 在规格中写清这条规则，再把它落实到开发方案和测试任务。",
+      "kind": "规格驱动开发工具包",
+      "overviewTitle": "关于 Spec Kit",
+      "overview": [
+        "GitHub Spec Kit 让编程 Agent 围绕一组项目文档推进开发。先写清客户能观察到的行为，评审者就可以直接在 spec.md 中确认产品承诺，再由团队决定用哪个服务或数据库来实现。",
+        "Specify 命令行会为选定的 Agent 初始化本地项目，后续 Skill 则在该 Agent 的对话中调用。项目章程记录长期适用的工程规则，每项功能另有规格、技术方案和任务清单。分开审查这些文档，能看出一条需求究竟是在哪一步遗漏的。",
+        "若已有失败测试，只需改一行代码，维护整套文档可能并不划算。一条业务规则同时牵涉多个模块，需要产品、开发和测试共同确认时，这套流程更有用。下面的例子到任务评审为止，实施留待批准后再做。"
+      ],
+      "capabilitiesTitle": "Spec Kit 任务清单背后的三项决策",
+      "capabilitiesIntro": "项目约定、功能行为和技术选型各有不同的变更频率。把三者分开记录，团队调整退款期限时，就能判断要从哪份文档改起，以及哪些决定可以沿用。",
+      "capabilities": [
+        {
+          "title": "全项目共用的规则",
+          "description": "可以把每个时间边界都要有回归测试写进章程。此后即便是不同功能，也能按同一条约定检查开发方案。"
+        },
+        {
+          "title": "用户可观察的结果",
+          "description": "规格把用户故事和可核对的例子放在一起。用协调世界时中午十二点整收到的请求做样本，评审者就需要明确等于截止时刻算不算超时。"
+        },
+        {
+          "title": "按依赖安排任务",
+          "description": "技术方案指定由哪个组件判断退款资格。生成任务时，Skill 会读取方案和规格，按用户故事与依赖关系组织具体工作。"
+        }
+      ],
+      "useCases": {
+        "title": "GitHub Spec Kit 使用场景",
+        "description": "并发预订、示例请求、旧版客户端和权限矩阵能分别揭示提案中的不同缺口。先找出团队意见不一致的地方，再选用最能说明问题的材料。",
+        "items": [
+          {
+            "title": "界定并发预订的结果",
+            "description": "两名顾客同时预订最后一个座位时，先写清两人分别应看到什么提示，再安排并发测试。核对最终只有一人拿到预订确认，另一人收到余票不足的说明。"
+          },
+          {
+            "title": "约定导入规则",
+            "description": "样例 CSV 中有一行缺少数量，另有两行商品编号相同。把两类错误分别写成验收用例，明确哪些情况只跳过一行，哪些情况需要拒绝整份文件。"
+          },
+          {
+            "title": "兼容旧版客户端",
+            "description": "将计划中的接口响应和上一版移动端的测试样本对照。对旧版仍会读取的字段补充兼容任务，并指定能验证旧客户端正常工作的样本。"
+          },
+          {
+            "title": "区分查看与编辑权限",
+            "description": "按角色矩阵分别列出允许与禁止的操作。审核员可查看发票却不能修改时，除了检查编辑按钮是否禁用，还要安排直接调用接口应被拒绝的测试。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "新建 Codex CLI 项目所需的工具",
+        "description": "退款示例使用全新的项目目录。初始化会写入项目文件，后续 Codex CLI 要能在这里读取前一阶段的成果并保存新文档。",
+        "items": [
+          {
+            "title": "Specify 命令行环境",
+            "description": "准备 Python 3.11 或更高版本、uv 与 Git，运行 uv tool install specify-cli 安装命令行工具。Windows 默认脚本需要 PowerShell 7 或更高版本。"
+          },
+          {
+            "title": "已获授权的编程会话",
+            "description": "登录 Codex CLI，允许初始化所需的下载和项目目录内的读写操作。使用虚构的时间样本，整个示例都无需提供真实客户记录。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何用 Spec Kit 和 Codex 规划退款截止规则",
+        "description": "在新项目中只规划一项功能。先在终端初始化，然后回到 Codex 对话，逐条发出以 $speckit 开头的指令。每次先审阅文档，再继续下一步。",
+        "items": [
+          {
+            "title": "初始化项目",
+            "description": "运行 specify init refund-policy --integration codex，再用 cd refund-policy 进入新目录，从这里启动 Codex CLI。开始对话流程前，确认已生成 .agents/skills/speckit-specify/SKILL.md。"
+          },
+          {
+            "title": "写下测试约定",
+            "description": "调用 $speckit-constitution，要求时间边界必须有测试。阅读 .specify/memory/constitution.md，确认规则覆盖恰好等于边界的时刻。"
+          },
+          {
+            "title": "明确三种结果",
+            "description": "用 $speckit-specify 说明退款受理到协调世界时正午，含正午整。在 spec.md 检查同一天的 11:59:59、12:00:00 和 12:00:01 三个时刻，只有最后一次应被拒绝。"
+          },
+          {
+            "title": "确定时间判断的位置",
+            "description": "调用 $speckit-plan，明确由服务端按 UTC 记录收到请求的时刻。在 plan.md 中找到统一判断截止时间的位置，并确认测试时可以固定时钟。"
+          },
+          {
+            "title": "逐条查验任务",
+            "description": "调用 $speckit-tasks，在 tasks.md 中逐个查找对应三个时刻的测试任务。若遗漏正午整，从最早漏掉它的文档开始修正，再重新生成后续内容。暂不执行实现步骤。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "必须把项目托管在 GitHub 上吗？",
+          "answer": "示例会创建本地目录，可以直接在其中评审文件，无需发布仓库。初始化下载和编程 Agent 本身仍可能需要联网。"
+        },
+        {
+          "question": "Codex CLI 里是否要用斜杠调用技能？",
+          "answer": "在 Codex 对话中输入 $speckit-specify。GitHub Copilot 的默认技能模式才使用 /speckit-specify。若找不到技能，请确认初始化时选择的宿主。"
+        },
+        {
+          "question": "每项功能都要新建章程吗？",
+          "answer": "项目共用一份章程，团队原则变化时再修订。缩短退款期限通常只需修改功能规格，除非它也改变了全项目适用的约定。"
+        },
+        {
+          "question": "任务清单里没有测试怎么办？",
+          "answer": "在功能需求中明确要求测试，检查验收场景，等技术方案也包含这些要求后再生成任务。单看实现文件列表无法判断是否覆盖边界。"
+        },
+        {
+          "question": "已有代码库怎么接入？",
+          "answer": "按官方已有项目指南操作，在干净的分支上审阅模板变更。本页的新目录命令会另建一个项目。"
+        },
+        {
+          "question": "任务拆完就可以上线吗？",
+          "answer": "此时交付的是评审文档。后续仍需按项目流程完成编码、实际测试与发布审批。"
+        },
+        {
+          "question": "Spec Kit 和 Superpowers 怎么选？",
+          "answer": "如果评审者需要沿着规格、技术方案和任务文件追踪一条业务规则，适合选 Spec Kit。希望 Agent 带着团队梳理方案、执行测试驱动开发和代码评审时，可以考虑 Superpowers。"
+        },
+        {
+          "question": "MIT 许可包含 Codex 使用权吗？",
+          "answer": "MIT 许可适用于 Spec Kit 软件本身。Codex 的访问权限和模型费用取决于你自己的账户条款。"
+        }
+      ]
+    }
   }
 ]

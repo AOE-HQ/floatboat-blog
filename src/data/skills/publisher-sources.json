@@ -9,7 +9,8 @@
         "https://github.com/microsoft/azure-skills/tree/main/skills/azure-diagnostics",
         "https://github.com/microsoft/azure-skills/tree/main/skills/microsoft-foundry",
         "https://github.com/microsoft/vscode",
-        "https://github.com/microsoft/TypeScript"
+        "https://github.com/microsoft/TypeScript",
+        "https://github.com/microsoft/markitdown"
       ],
       "avatar": "https://avatars.githubusercontent.com/u/6154722?s=240&v=4",
       "notes": [
@@ -244,7 +245,8 @@
         "https://github.com/github/awesome-copilot",
         "https://github.com/github/awesome-copilot/blob/main/docs/README.skills.md",
         "https://github.com/github/github-mcp-server",
-        "https://github.com/cli/cli"
+        "https://github.com/cli/cli",
+        "https://github.com/github/spec-kit"
       ],
       "skillProvenance": [
         "https://github.com/github/awesome-copilot/blob/main/skills/git-commit/SKILL.md",
@@ -306,6 +308,76 @@
       ],
       "license": "Official Agent Skills repository MIT. Main platform and component licensing kept separate.",
       "selection": "Two official Skill manifests, main platform and real development CLI. Exact names reflect current README/docs."
+    },
+    "multica-ai": {
+      "sources": [
+        "https://github.com/multica-ai",
+        "https://github.com/multica-ai/andrej-karpathy-skills",
+        "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/README.md",
+        "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/254743058?s=256&v=4",
+      "notes": "Multica publishes multica-ai/andrej-karpathy-skills on GitHub under MIT (README and Skill front matter). Checked 2026-12-27."
+    },
+    "nextlevelbuilder": {
+      "sources": [
+        "https://github.com/nextlevelbuilder",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md",
+        "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/246974152?s=256&v=4",
+      "notes": "Next Level Builder publishes nextlevelbuilder/ui-ux-pro-max-skill on GitHub under MIT. Checked 2026-12-27."
+    },
+    "tt-a1i": {
+      "sources": [
+        "https://github.com/tt-a1i",
+        "https://github.com/tt-a1i/archify",
+        "https://github.com/tt-a1i/archify/blob/main/README.md",
+        "https://github.com/tt-a1i/archify/blob/main/archify/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/53142663?s=256&v=4",
+      "notes": "tt-a1i publishes tt-a1i/archify on GitHub under Apache-2.0. Checked 2026-12-27."
+    },
+    "mvanhorn": {
+      "sources": [
+        "https://github.com/mvanhorn",
+        "https://github.com/mvanhorn/last30days-skill",
+        "https://github.com/mvanhorn/last30days-skill/blob/main/README.md",
+        "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/455140?s=256&v=4",
+      "notes": "Matt Van Horn publishes mvanhorn/last30days-skill on GitHub under MIT. Checked 2026-12-27."
+    },
+    "hugohe3": {
+      "sources": [
+        "https://github.com/hugohe3",
+        "https://github.com/hugohe3/ppt-master",
+        "https://github.com/hugohe3/ppt-master/blob/main/README.md",
+        "https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/188330578?s=256&v=4",
+      "notes": "HugoHe publishes hugohe3/ppt-master on GitHub under MIT. Checked 2026-12-27."
+    },
+    "cathrynlavery": {
+      "sources": [
+        "https://github.com/cathrynlavery",
+        "https://github.com/cathrynlavery/diagram-design",
+        "https://github.com/cathrynlavery/diagram-design/blob/main/README.md",
+        "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/50469282?s=256&v=4",
+      "notes": "Cathryn Lavery publishes cathrynlavery/diagram-design on GitHub under MIT. Checked 2026-12-27."
+    },
+    "blader": {
+      "sources": [
+        "https://github.com/blader",
+        "https://github.com/blader/humanizer",
+        "https://github.com/blader/humanizer/blob/main/README.md",
+        "https://github.com/blader/humanizer/blob/main/SKILL.md"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/1672?s=256&v=4",
+      "notes": "Siqi Chen publishes blader/humanizer on GitHub under MIT. Checked 2026-12-27."
     }
   }
 }
