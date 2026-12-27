@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { VideoLanding } from "@/components/code-to-video/video-landing";
 
-const title = "Code to Video: Create Editable Videos with AI",
+const title = "Code to Video: Create Editable Videos with AI｜Floatboat",
   description =
     "Use Floatboat to turn screenshots and data into videos with AI-generated code. Adjust timing, text and camera moves, render an MP4 and keep the source.",
   image = "https://floatboat.ai/blog/videos/code-to-video/cover.jpg";
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   openGraph: {
     title,

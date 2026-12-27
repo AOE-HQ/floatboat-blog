@@ -1,3 +1,4 @@
+import { Breadcrumb } from "@/components/marketing/breadcrumb";
 import { FaqBand } from "@/components/faq-band";
 import { FinalCta } from "@/components/final-cta";
 import { MotionPage } from "./motion-page";
@@ -52,6 +53,18 @@ export function VideoLanding({ zh }: { zh: boolean }) {
   ).map(([question, answer]) => ({ question, answer }));
   return (
     <>
+      <div className={s.trail}>
+        <Breadcrumb
+          label={zh ? "面包屑导航" : "Breadcrumb"}
+          items={[
+            { label: zh ? "首页" : "Home", href: zh ? "/zh" : "/" },
+            {
+              label: "Code to Video",
+              href: zh ? "/zh/code-to-video" : "/code-to-video",
+            },
+          ]}
+        />
+      </div>
       <MotionPage zh={zh} />
       <div className={s.ending}>
         <div className={s.questions}>
