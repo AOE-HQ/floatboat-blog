@@ -342,5 +342,53 @@
   "blader": {
     "en": "Siqi Chen writes editing instructions for replacing vague English prose with precise, attributable statements.",
     "zh": "Siqi Chen 用英文编辑指引帮助作者把含糊的表述改成有出处的具体说法。"
+  },
+  "nutlope": {
+    "en": "Hassan El Mghari pairs a visitor brief with visual direction and browser checks in Hallmark.",
+    "zh": "Hassan El Mghari 在 Hallmark 中把访客需求、视觉方向和浏览器验收连在一起。"
+  },
+  "career-ops-hq": {
+    "en": "Career Ops HQ helps job seekers match project evidence to a role before an interview.",
+    "zh": "Career Ops HQ 帮助求职者在面试前对照岗位要求核实项目经历。"
+  },
+  "knowifylab": {
+    "en": "KnowifyLab connects Git changes to neighboring files in a code graph.",
+    "zh": "KnowifyLab 通过代码图谱追踪 Git 变更直接关联的文件。"
+  },
+  "harry0703": {
+    "en": "Harry’s MoneyPrinterTurbo turns scripts, local clips or selected stock footage into narrated shorts.",
+    "zh": "Harry 的 MoneyPrinterTurbo 将脚本、本地片段或选定的素材剪成配音短片。"
+  },
+  "jamiepine": {
+    "en": "Jamie Pine develops Voicebox for local speech synthesis and dictation.",
+    "zh": "Jamie Pine 开发的 Voicebox 支持本地语音合成与听写。"
+  },
+  "hkuds": {
+    "en": "HKUDS brings desktop editing and export commands into agent workflows.",
+    "zh": "HKUDS 让 Agent 通过命令行操作桌面软件，完成编辑和导出。"
+  },
+  "d4vinci": {
+    "en": "Karim Shoair’s Scrapling extracts fields from web pages and saved HTML.",
+    "zh": "Karim Shoair 开发的 Scrapling 可从网页和本地 HTML 提取字段。"
+  },
+  "fission-ai": {
+    "en": "Fission maintains OpenSpec for comparing proposed changes with current requirements.",
+    "zh": "Fission 维护的 OpenSpec 方便团队比对变更提案和现行规格。"
+  },
+  "rtk-ai": {
+    "en": "RTK from rtk-ai shortens terminal output before it enters an agent’s context.",
+    "zh": "rtk-ai 的 RTK 会在终端输出进入 Agent 上下文前将其精简。"
+  },
+  "yt-dlp": {
+    "en": "The yt-dlp project maintains media extractors and tools for listing subtitle tracks.",
+    "zh": "yt-dlp 项目维护媒体提取器和列出字幕轨道的工具。"
+  },
+  "bytedance": {
+    "en": "ByteDance brings research tasks, agents and workspace files together in DeerFlow.",
+    "zh": "字节跳动的 DeerFlow 把调研任务、Agent 和工作文件放进同一个工作区。"
+  },
+  "panniantong": {
+    "en": "Pnant’s Agent Reach helps agents consult original posts across public channels.",
+    "zh": "Pnant 的 Agent Reach 让 Agent 能够跨渠道查阅公开原帖。"
   }
 }

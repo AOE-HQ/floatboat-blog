@@ -6064,5 +6064,1292 @@
       "relatedTitle": "比较 Chrome DevTools 的工作路径",
       "relatedDescription": "可比较 Microsoft 的Playwright MCP 自动化、Vercel Labs 的终端浏览器控制、Browser MCP 的扩展接入已有 Chrome、BrowserOS 的带外部 Agent MCP 的浏览器，按浏览器环境和目标产物选择。"
     }
+  },
+  "harry0703": {
+    "name": "Harry",
+    "type": "Person",
+    "profileUrl": "https://github.com/harry0703",
+    "logo": "/blog/brand/publishers/harry0703.webp",
+    "tags": {
+      "en": [
+        "Short video",
+        "Media automation"
+      ],
+      "zh": [
+        "短视频",
+        "媒体自动化"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/harry0703",
+        "label": {
+          "en": "GitHub profile",
+          "zh": "GitHub 个人主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "MoneyPrinterTurbo",
+        "url": "https://github.com/harry0703/MoneyPrinterTurbo",
+        "en": {
+          "kind": "Short video production",
+          "description": "Assemble a narrated short video from a topic, script and approved footage."
+        },
+        "zh": {
+          "kind": "短视频制作",
+          "description": "根据主题、脚本和获准使用的素材制作带旁白的短视频。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Harry: MoneyPrinterTurbo Source and Video Automation",
+      "seoDescription": "Find Harry’s MoneyPrinterTurbo repository, compare the web and automation interfaces and check which media services need separate access.",
+      "heroTitle": "Harry and MoneyPrinterTurbo",
+      "heroDescription": "Harry publishes short video production tools under the GitHub handle harry0703.",
+      "overview": {
+        "title": "From script to finished short",
+        "paragraphs": [
+          "Harry’s MoneyPrinterTurbo repository brings script writing, footage selection, speech and subtitles into one production workflow. The project documents a web interface alongside programmatic entry points.",
+          "The repository is a useful starting point for deciding what to run locally. The model that writes the script and the service supplying footage can have separate accounts, costs and terms."
+        ]
+      },
+      "aboutTitle": "From script to finished short",
+      "about": "Harry publishes tools for scripting and assembling short videos in one GitHub repository.",
+      "projectsTitle": "Harry’s short video software",
+      "projectsIntro": "Start with the WebUI if you want to inspect the script before rendering. For a repeating series, compare the API and CLI examples with your existing production tools.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "A useful companion Skill can turn an approved topic into a shot list for MoneyPrinterTurbo.",
+      "faq": [
+        {
+          "question": "Where does Harry publish updates?",
+          "answer": "Follow harry0703/MoneyPrinterTurbo on GitHub for changes to the production tools and setup notes."
+        },
+        {
+          "question": "Does the repository include a web interface?",
+          "answer": "Yes. The README shows the WebUI separately from the API for developers integrating video jobs."
+        },
+        {
+          "question": "Are the featured model providers part of Harry’s project?",
+          "answer": "They are separate services. Check the selected provider’s documentation for keys, usage limits and pricing."
+        },
+        {
+          "question": "Does the code license cover stock footage?",
+          "answer": "The MIT license applies to the project code. Verify publication rights for clips and audio at their source."
+        },
+        {
+          "question": "Which repository examples show automation?",
+          "answer": "Look for CLI and API usage in the project documentation and compare the required inputs with your script and media list."
+        },
+        {
+          "question": "What belongs in a rendering issue?",
+          "answer": "Include the project version, input format and failing step. Replace private footage and remove service keys before sharing logs."
+        }
+      ],
+      "ctaTitle": "Plan a short with your own footage",
+      "ctaDescription": "Check how to combine a brief, a voice track and clips you can publish.",
+      "ctaPrimary": {
+        "label": "Explore MoneyPrinterTurbo",
+        "href": "/skills-marketplace/harry0703/moneyprinterturbo"
+      },
+      "faqTitle": "Questions about Harry’s video project"
+    },
+    "zh": {
+      "seoTitle": "Harry：MoneyPrinterTurbo 源码与短视频自动化",
+      "seoDescription": "找到 Harry 维护的 MoneyPrinterTurbo 仓库，比较网页操作和自动化入口，确认哪些媒体服务需要另行开通。",
+      "heroTitle": "Harry 与 MoneyPrinterTurbo",
+      "heroDescription": "Harry 以 harry0703 为 GitHub 用户名，发布短视频自动化工具。",
+      "overview": {
+        "title": "从脚本到成片",
+        "paragraphs": [
+          "Harry 在 MoneyPrinterTurbo 仓库里把文案、选片、语音和字幕串成一套制作流程，并提供网页界面与程序调用入口的说明。",
+          "通过仓库可以判断哪些步骤适合在本地运行。负责写稿的模型和提供片段的素材服务可能各有账号、费用与使用条件。"
+        ]
+      },
+      "aboutTitle": "从脚本到成片",
+      "about": "Harry 通过同一个 GitHub 项目发布短视频写稿和组装工具。",
+      "projectsTitle": "Harry 的短视频软件",
+      "projectsIntro": "想在渲染前先看脚本，可以从 WebUI 入手。若要定期制作系列短片，可以将 API 和命令行示例与现有制作工具对照。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "配套 Skill 可以把确认过的选题整理成 MoneyPrinterTurbo 所需的分镜清单。",
+      "faq": [
+        {
+          "question": "从哪里跟进 Harry 的更新？",
+          "answer": "在 GitHub 的 harry0703/MoneyPrinterTurbo 查看制作工具和配置说明的变化。"
+        },
+        {
+          "question": "仓库带网页界面吗？",
+          "answer": "有。README 分别展示 WebUI 和供开发者接入视频任务的 API。"
+        },
+        {
+          "question": "介绍中提到的模型服务都由 Harry 提供吗？",
+          "answer": "它们由不同服务商提供。密钥、限额和计费方式要查相应服务商的说明。"
+        },
+        {
+          "question": "代码许可能覆盖素材库里的片段吗？",
+          "answer": "项目代码采用 MIT 许可。视频和音频能否发布，还要核对素材来源的授权。"
+        },
+        {
+          "question": "在哪看自动化示例？",
+          "answer": "查看项目文档的 CLI 和 API 用法，对照手里的脚本和素材清单检查所需输入。"
+        },
+        {
+          "question": "报告渲染问题要附什么？",
+          "answer": "注明项目版本、输入格式和出错环节。分享日志前替换私人素材并移除服务密钥。"
+        }
+      ],
+      "ctaTitle": "用已有素材规划一条短片",
+      "ctaDescription": "查看怎样组合简报、旁白和有权发布的片段。",
+      "ctaPrimary": {
+        "label": "查看 MoneyPrinterTurbo 指南",
+        "href": "/zh/skills-marketplace/harry0703/moneyprinterturbo"
+      },
+      "faqTitle": "关于 Harry 短视频项目的常见问题"
+    }
+  },
+  "jamiepine": {
+    "name": "Jamie Pine",
+    "type": "Person",
+    "profileUrl": "https://github.com/jamiepine",
+    "logo": "/blog/brand/publishers/jamiepine.webp",
+    "tags": {
+      "en": [
+        "Voice tools",
+        "Dictation"
+      ],
+      "zh": [
+        "语音工具",
+        "听写"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/jamiepine",
+        "label": {
+          "en": "GitHub profile",
+          "zh": "GitHub 个人主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "Voicebox",
+        "url": "https://github.com/jamiepine/voicebox",
+        "en": {
+          "kind": "Voice studio",
+          "description": "Try dictation or create a voice track from text with a local speech engine."
+        },
+        "zh": {
+          "kind": "语音工作台",
+          "description": "用本地语音引擎听写，或将文字制作成旁白音轨。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Jamie Pine: Voicebox Releases and Local Voice Tools",
+      "seoDescription": "Locate Jamie Pine’s Voicebox downloads and source. Compare dictation with speech generation and check the engine requirements for your computer.",
+      "heroTitle": "Jamie Pine and Voicebox",
+      "heroDescription": "Jamie Pine maintains Voicebox, a desktop studio for turning speech into text and giving written scripts a voice.",
+      "overview": {
+        "title": "One studio for two directions of speech",
+        "paragraphs": [
+          "The jamiepine account hosts Voicebox on GitHub. Its documentation covers both capturing a spoken note and choosing a voice for a new recording. Each direction draws on a different set of models and controls.",
+          "The release notes help distinguish what the installed desktop app supports from changes still on the development branch. For an agent connection, check the MCP instructions for the version you use."
+        ]
+      },
+      "aboutTitle": "One studio for two directions of speech",
+      "about": "Jamie Pine’s Voicebox releases cover desktop dictation and voice production.",
+      "projectsTitle": "Voicebox desktop software",
+      "projectsIntro": "Choose a release for the operating system you will record on. Then compare the available speech engines by language, hardware needs and the voice assets you are allowed to use.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "Look for script editing guidance that preserves names and pronunciation cues before synthesis.",
+      "faq": [
+        {
+          "question": "Which Voicebox repository does Jamie Pine maintain?",
+          "answer": "The project is jamiepine/voicebox on GitHub. Its README links to the product site and release downloads."
+        },
+        {
+          "question": "How can I tell whether a feature has shipped?",
+          "answer": "Match the version shown in the desktop app to its release notes. The main branch may describe more recent work."
+        },
+        {
+          "question": "Do I need my own voice sample?",
+          "answer": "Preset voices let you try synthesis from text. Use a reference recording only when you have permission from the speaker."
+        },
+        {
+          "question": "What does the MIT license apply to?",
+          "answer": "Voicebox source code uses MIT. Check the terms for the selected model and voice independently before distributing audio."
+        },
+        {
+          "question": "Can another agent use the studio?",
+          "answer": "The project documents an MCP connection. Confirm the client supports it and review which audio operations it may request."
+        },
+        {
+          "question": "How should I report a pronunciation error?",
+          "answer": "Share the engine name, language, app version and a harmless example phrase. Keep private voice samples out of public issues."
+        }
+      ],
+      "ctaTitle": "Try a line of narration",
+      "ctaDescription": "Use a short passage to check pronunciation before preparing a full script.",
+      "ctaPrimary": {
+        "label": "Open the Voicebox guide",
+        "href": "/skills-marketplace/jamiepine/voicebox"
+      },
+      "faqTitle": "Voicebox releases and voice permissions"
+    },
+    "zh": {
+      "seoTitle": "Jamie Pine：Voicebox 版本与本地语音工具",
+      "seoDescription": "查找 Jamie Pine 发布的 Voicebox 安装包与源码，区分听写和语音合成，确认所选引擎对电脑的要求。",
+      "heroTitle": "Jamie Pine 与 Voicebox",
+      "heroDescription": "Jamie Pine 维护的 Voicebox 既能把说话内容转成文字，也能让书面脚本变成语音。",
+      "overview": {
+        "title": "同一工作台里的听写与合成",
+        "paragraphs": [
+          "GitHub 的 jamiepine 账号托管 Voicebox。项目文档既介绍怎样口述笔记，也说明如何为新录音选择声音。两种工作分别涉及不同的模型和控制选项。",
+          "通过发行说明，可以分清桌面安装版已经支持的功能和开发分支上的变化。要接入 Agent，还应查看当前版本的 MCP 说明。"
+        ]
+      },
+      "aboutTitle": "同一工作台里的听写与合成",
+      "about": "Jamie Pine 发布的 Voicebox 面向桌面听写和语音制作。",
+      "projectsTitle": "Voicebox 桌面软件",
+      "projectsIntro": "根据录音电脑的操作系统选择发行版，再结合语言、硬件要求和已获授权的声音素材比较语音引擎。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "合成语音前，可以用脚本编辑指令保留人名和发音提示。",
+      "faq": [
+        {
+          "question": "Jamie Pine 维护的是哪个 Voicebox 仓库？",
+          "answer": "项目位于 GitHub 的 jamiepine/voicebox，README 链接到产品网站和发行版下载入口。"
+        },
+        {
+          "question": "怎样确定一项功能已经发布？",
+          "answer": "把桌面应用显示的版本号与对应发行说明核对。主分支可能已经在介绍更新的工作。"
+        },
+        {
+          "question": "必须准备自己的声音样本吗？",
+          "answer": "可用预设声音尝试文字转语音。使用参考录音前，要先获得说话人的许可。"
+        },
+        {
+          "question": "MIT 许可适用于哪些内容？",
+          "answer": "Voicebox 源码采用 MIT。发布音频前，还要分别核对所选模型和声音的使用条件。"
+        },
+        {
+          "question": "其他 Agent 能使用这个工作台吗？",
+          "answer": "项目提供 MCP 接入说明。先确认客户端支持，再核对允许调用的音频操作。"
+        },
+        {
+          "question": "怎样反馈发音错误？",
+          "answer": "提供引擎名称、语言、应用版本和不涉及隐私的示例短句。不要把私人声音样本放进公开问题记录。"
+        }
+      ],
+      "ctaTitle": "先试录一句旁白",
+      "ctaDescription": "用一小段文字检查发音，再准备完整脚本。",
+      "ctaPrimary": {
+        "label": "查看 Voicebox 指南",
+        "href": "/zh/skills-marketplace/jamiepine/voicebox"
+      },
+      "faqTitle": "Voicebox 版本与声音授权问题"
+    }
+  },
+  "hkuds": {
+    "name": "HKUDS",
+    "type": "Organization",
+    "profileUrl": "https://github.com/HKUDS",
+    "logo": "/blog/brand/publishers/hkuds.webp",
+    "tags": {
+      "en": [
+        "Command line",
+        "Agent tooling"
+      ],
+      "zh": [
+        "命令行",
+        "Agent 工具"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/HKUDS",
+        "label": {
+          "en": "GitHub organization",
+          "zh": "GitHub 组织主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "CLI-Anything",
+        "url": "https://github.com/HKUDS/CLI-Anything",
+        "en": {
+          "kind": "Command-line adapters",
+          "description": "Expose a software task through commands an agent can call and test."
+        },
+        "zh": {
+          "kind": "命令行适配器",
+          "description": "将软件操作封装成 Agent 可以调用和测试的命令。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "HKUDS: CLI-Anything Adapters and Community Contributions",
+      "seoDescription": "Find the HKUDS source for CLI-Anything, browse existing command-line adapters and learn how to request support for another application.",
+      "heroTitle": "HKUDS and CLI-Anything",
+      "heroDescription": "HKUDS publishes CLI-Anything, a project that gives agents a command-line route into software tasks.",
+      "overview": {
+        "title": "How an application gets a command-line interface",
+        "paragraphs": [
+          "The HKUDS repository collects application adapters and the methods used to build them. Each adapter translates part of an application’s behavior into commands with inputs and observable results.",
+          "CLI-Hub lists adapters to try. For example, use the MuseScore adapter on a copy of your score, transpose a passage and export the result. Compare the new notes with a manual edit. The repository links to a wishlist for missing operations."
+        ]
+      },
+      "aboutTitle": "How an application gets a command-line interface",
+      "about": "HKUDS provides a shared home for command-line adapters and requests for new integrations.",
+      "projectsTitle": "The CLI-Anything adapter collection",
+      "projectsIntro": "Look up the target program and compare its available commands with one operation you can reproduce manually. Check which version of the underlying application the adapter expects.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "A test-planning Skill can help compare a manual export with output from an adapter.",
+      "faq": [
+        {
+          "question": "Where is the original CLI-Anything project?",
+          "answer": "HKUDS publishes it at HKUDS/CLI-Anything on GitHub. CLI-Hub provides a separate discovery interface."
+        },
+        {
+          "question": "Does HKUDS distribute the underlying applications?",
+          "answer": "An adapter provides commands for a target program. Check that program’s own installation and licensing requirements."
+        },
+        {
+          "question": "Can a user request another adapter?",
+          "answer": "The README links to a wishlist. Include the application, an example input and the outcome that would make the command useful."
+        },
+        {
+          "question": "How do community contributions enter the project?",
+          "answer": "HKUDS describes a review and merge process. A proposed integration may still be waiting for review."
+        },
+        {
+          "question": "What does Apache 2.0 cover here?",
+          "answer": "The repository declares Apache 2.0 for its code. External applications and sample assets can have their own terms."
+        },
+        {
+          "question": "Does a listed application support every menu action?",
+          "answer": "Inspect the adapter’s command list and tests for the exact operation. Menu coverage can vary with the application version."
+        }
+      ],
+      "ctaTitle": "Check an adapter against your task",
+      "ctaDescription": "Pick a sample file and define the change you expect to see after the command runs.",
+      "ctaPrimary": {
+        "label": "Inspect CLI-Anything",
+        "href": "/skills-marketplace/hkuds/cli-anything"
+      },
+      "faqTitle": "Questions about CLI-Anything contributions"
+    },
+    "zh": {
+      "seoTitle": "HKUDS：CLI-Anything 适配器与社区贡献",
+      "seoDescription": "在 HKUDS 的 CLI-Anything 仓库中查找现有命令行适配器，了解怎样为其他应用提出接入需求。",
+      "heroTitle": "HKUDS 与 CLI-Anything",
+      "heroDescription": "HKUDS 发布 CLI-Anything，为 Agent 提供通过命令行操作软件的方法。",
+      "overview": {
+        "title": "软件怎样获得命令行入口",
+        "paragraphs": [
+          "HKUDS 的仓库收录应用适配器以及构建方法。每个适配器将应用中的一部分操作转成命令，并明确所需输入和可观察的结果。",
+          "CLI-Hub 列出了可试用的适配器。例如，用 MuseScore 适配器在自己的乐谱副本上移调一段旋律，再导出结果，与手动编辑后的音符对照。如果缺少需要的操作，仓库提供了需求清单入口。"
+        ]
+      },
+      "aboutTitle": "软件怎样获得命令行入口",
+      "about": "HKUDS 集中维护软件命令行适配器，并收集新增集成需求。",
+      "projectsTitle": "CLI-Anything 适配器集合",
+      "projectsIntro": "先找到目标程序，挑一项能手动复现的操作，对照适配器提供的命令，并核对它要求的底层应用版本。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "测试规划类 Skill 可以帮助比较手动导出与适配器导出的结果。",
+      "faq": [
+        {
+          "question": "CLI-Anything 原始项目在哪？",
+          "answer": "HKUDS 在 GitHub 的 HKUDS/CLI-Anything 发布项目。CLI-Hub 另提供浏览入口。"
+        },
+        {
+          "question": "HKUDS 也分发底层应用吗？",
+          "answer": "适配器提供针对目标程序的命令。程序本身怎样安装、需要什么授权，要看原项目说明。"
+        },
+        {
+          "question": "用户能申请新适配器吗？",
+          "answer": "README 提供需求清单入口。请列出应用、示例输入和这条命令应产生的结果。"
+        },
+        {
+          "question": "社区贡献怎样进入项目？",
+          "answer": "HKUDS 公布了审核与合并流程。已提出的集成仍可能处在待审阶段。"
+        },
+        {
+          "question": "这里的 Apache 2.0 覆盖什么？",
+          "answer": "仓库为项目代码声明 Apache 2.0 许可。外部应用和样例素材可能另有条件。"
+        },
+        {
+          "question": "列出的应用支持所有菜单操作吗？",
+          "answer": "请查看适配器命令表和测试里是否有目标操作。不同应用版本的覆盖范围可能不同。"
+        }
+      ],
+      "ctaTitle": "按任务检查适配器",
+      "ctaDescription": "选取示例文件，提前写明执行命令后应该出现的变化。",
+      "ctaPrimary": {
+        "label": "了解 CLI-Anything",
+        "href": "/zh/skills-marketplace/hkuds/cli-anything"
+      },
+      "faqTitle": "CLI-Anything 社区贡献与支持范围"
+    }
+  },
+  "d4vinci": {
+    "name": "Karim Shoair",
+    "type": "Person",
+    "profileUrl": "https://github.com/D4Vinci",
+    "logo": "/blog/brand/publishers/d4vinci.webp",
+    "tags": {
+      "en": [
+        "Python",
+        "Web data"
+      ],
+      "zh": [
+        "Python",
+        "网页数据"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/D4Vinci",
+        "label": {
+          "en": "GitHub profile",
+          "zh": "GitHub 个人主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "Scrapling",
+        "url": "https://github.com/D4Vinci/Scrapling",
+        "en": {
+          "kind": "Web extraction framework",
+          "description": "Parse a saved page or collect structured records from a permitted site."
+        },
+        "zh": {
+          "kind": "网页数据提取框架",
+          "description": "解析保存的页面，或从获准访问的网站提取结构化记录。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Karim Shoair: Scrapling Source and Python Web Extraction",
+      "seoDescription": "Follow Karim Shoair’s Scrapling project under D4Vinci. Find examples for parsing HTML, choosing selectors and organizing an authorized crawl.",
+      "heroTitle": "Karim Shoair and Scrapling",
+      "heroDescription": "Karim Shoair publishes Scrapling under D4Vinci, covering Python tasks from reading a single HTML document to organizing a crawl.",
+      "overview": {
+        "title": "Karim Shoair’s work on Scrapling",
+        "paragraphs": [
+          "Karim Shoair uses the D4Vinci account to publish Scrapling’s Python source and examples. His documentation separates fetching a page from locating fields in its HTML, giving developers a way to evaluate the parser on a saved sample.",
+          "For a larger collection, Shoair’s repository also documents spiders and session handling. Those sections help explain how repeated requests differ from a local parsing test."
+        ]
+      },
+      "aboutTitle": "What to look for in the Scrapling repository",
+      "about": "Karim Shoair’s public work under D4Vinci includes the Scrapling Python framework.",
+      "projectsTitle": "Scrapling for Python projects",
+      "projectsIntro": "Start with an authorized page sample and the fields you need. The framework examples show how to select values and when a separate fetching step becomes useful.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "Pair extraction with a data review Skill to check fields against a known page sample.",
+      "faq": [
+        {
+          "question": "Why does the project URL say D4Vinci?",
+          "answer": "D4Vinci is Karim Shoair’s GitHub handle. Scrapling is the project name under that account."
+        },
+        {
+          "question": "Where are the examples for a single document?",
+          "answer": "Look for parsing and selection in the project documentation. Spider examples cover the additional work of collecting multiple pages."
+        },
+        {
+          "question": "What should I include in a selector bug report?",
+          "answer": "Supply a small sanitized HTML fragment, the selector and expected value. Remove personal data and session details first."
+        },
+        {
+          "question": "Can I follow changes to the Python package?",
+          "answer": "Check the repository’s release history against your installed version before adopting an example from the current branch."
+        },
+        {
+          "question": "Is there an agent interface?",
+          "answer": "The project includes MCP documentation. Review the available operations and permitted destinations before connecting a client."
+        },
+        {
+          "question": "Does the project license authorize collection from a website?",
+          "answer": "BSD 3-Clause governs the code. Obtain permission for the site and the intended data use separately."
+        }
+      ],
+      "ctaTitle": "Test an extraction on saved HTML",
+      "ctaDescription": "Choose a known record and compare each returned field with the source document.",
+      "ctaPrimary": {
+        "label": "See the Scrapling guide",
+        "href": "/skills-marketplace/d4vinci/scrapling"
+      },
+      "faqTitle": "Scrapling sources and reporting issues"
+    },
+    "zh": {
+      "seoTitle": "Karim Shoair：Scrapling 源码与 Python 网页提取",
+      "seoDescription": "通过 D4Vinci 账号跟进 Karim Shoair 的 Scrapling，查找解析 HTML、选取字段和组织合规采集任务的示例。",
+      "heroTitle": "Karim Shoair 与 Scrapling",
+      "heroDescription": "Karim Shoair 以 D4Vinci 为账号发布 Scrapling，覆盖从读取一份 HTML 文档到组织爬取任务的 Python 工作。",
+      "overview": {
+        "title": "Karim Shoair 维护的 Scrapling",
+        "paragraphs": [
+          "Karim Shoair 通过 D4Vinci 账号发布 Scrapling 的 Python 源码和示例。项目文档把获取网页与定位 HTML 字段分开介绍，开发者可以先拿保存的样本评估解析效果。",
+          "要扩大采集范围时，Shoair 的仓库还提供爬虫和会话管理说明，解释连续请求与本地解析测试在执行上的差别。"
+        ]
+      },
+      "aboutTitle": "从 Scrapling 仓库里查什么",
+      "about": "Karim Shoair 以 D4Vinci 为账号发布的开源作品包括 Python 框架 Scrapling。",
+      "projectsTitle": "Python 项目中的 Scrapling",
+      "projectsIntro": "从获准使用的页面样本和所需字段开始。框架示例说明如何选取字段值，以及何时需要增加独立的页面获取步骤。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "可以结合数据复核 Skill，对照已知页面样本检查提取字段。",
+      "faq": [
+        {
+          "question": "为什么项目网址中出现 D4Vinci？",
+          "answer": "D4Vinci 是 Karim Shoair 的 GitHub 用户名，Scrapling 是该账号下的项目名称。"
+        },
+        {
+          "question": "单份文档的示例在哪？",
+          "answer": "查看项目文档中的解析和选择器部分。爬虫示例还涉及采集多个页面的工作。"
+        },
+        {
+          "question": "怎样报告选择器问题？",
+          "answer": "提供一小段脱敏 HTML、选择器和预期值，先删掉个人数据与会话信息。"
+        },
+        {
+          "question": "怎样跟进 Python 包的变化？",
+          "answer": "对照仓库发行记录和已安装版本，再决定是否采用当前分支的示例。"
+        },
+        {
+          "question": "有 Agent 调用入口吗？",
+          "answer": "项目包含 MCP 说明。连接客户端前，核对可执行的操作和获准访问的目标。"
+        },
+        {
+          "question": "项目许可包含网页采集授权吗？",
+          "answer": "BSD 3-Clause 适用于代码。网站访问和数据用途的授权需要另外确认。"
+        }
+      ],
+      "ctaTitle": "用保存的 HTML 测试提取",
+      "ctaDescription": "选一条已知记录，将返回字段与原始文档逐一对照。",
+      "ctaPrimary": {
+        "label": "查看 Scrapling 指南",
+        "href": "/zh/skills-marketplace/d4vinci/scrapling"
+      },
+      "faqTitle": "Scrapling 来源与问题反馈"
+    }
+  },
+  "fission-ai": {
+    "name": "Fission",
+    "type": "Organization",
+    "profileUrl": "https://github.com/Fission-AI",
+    "logo": "/blog/brand/publishers/fission-ai.webp",
+    "tags": {
+      "en": [
+        "Specifications",
+        "Change review"
+      ],
+      "zh": [
+        "规格说明",
+        "变更评审"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/Fission-AI",
+        "label": {
+          "en": "GitHub organization",
+          "zh": "GitHub 组织主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "OpenSpec",
+        "url": "https://github.com/Fission-AI/OpenSpec",
+        "en": {
+          "kind": "Specification workflow",
+          "description": "Propose a behavior change and record the scenarios a reviewer should check."
+        },
+        "zh": {
+          "kind": "规格工作流",
+          "description": "提出行为变更，记录评审人要核对的场景。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Fission: OpenSpec Documentation and Change Proposals",
+      "seoDescription": "Find OpenSpec under Fission-AI and see how its change proposals, specification updates and task lists fit into an existing codebase.",
+      "heroTitle": "Fission and OpenSpec",
+      "heroDescription": "Fission publishes OpenSpec for teams that want to review a change in product behavior before asking an agent to implement it.",
+      "overview": {
+        "title": "How a proposal relates to the current specification",
+        "paragraphs": [
+          "The Fission-AI repository illustrates how a proposal can describe a new behavior without immediately replacing the current specification. A concrete scenario gives reviewers a way to question the proposal before work begins.",
+          "OpenSpec documentation also distinguishes configuring a project from using an assistant integration. Check the supported tools list when two team members use different coding agents."
+        ]
+      },
+      "aboutTitle": "How proposals stay separate from current specs",
+      "about": "Fission’s development tools help reviewers trace a proposal into a specification and implementation tasks.",
+      "projectsTitle": "OpenSpec change workflow",
+      "projectsIntro": "Compare a proposal with the resulting specification changes and tasks. The examples make it easier to spot a requirement that still lacks an observable acceptance condition.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "Use a requirements review Skill to find ambiguous scenarios before accepting a specification change.",
+      "faq": [
+        {
+          "question": "Why is Fission listed as the publisher?",
+          "answer": "The OpenSpec repository belongs to the Fission-AI GitHub organization. OpenSpec is the name of the workflow and CLI."
+        },
+        {
+          "question": "Where can I check supported assistants?",
+          "answer": "The repository links to Supported Tools in the OpenSpec documentation, including integration and installation paths."
+        },
+        {
+          "question": "Does a proposal mean the feature has shipped?",
+          "answer": "A proposal records intended behavior. Check the implementation, tests and release history to establish what users can access."
+        },
+        {
+          "question": "Can I use it in an existing project?",
+          "answer": "OpenSpec documents initialization inside a project. Inspect the files it adds before adopting them as team conventions."
+        },
+        {
+          "question": "Is Fission’s OpenSpec the same as GitHub Spec Kit?",
+          "answer": "They are separate projects with different publishers. Compare their artifacts for the same small change before choosing one."
+        },
+        {
+          "question": "Where are the reuse terms?",
+          "answer": "The OpenSpec repository carries an MIT license. Any external coding assistant remains subject to its provider’s terms."
+        }
+      ],
+      "ctaTitle": "Define one behavior change",
+      "ctaDescription": "Write down what should happen before and after the change, then review the difference.",
+      "ctaPrimary": {
+        "label": "Read the OpenSpec guide",
+        "href": "/skills-marketplace/fission-ai/openspec"
+      },
+      "faqTitle": "OpenSpec ownership and integrations"
+    },
+    "zh": {
+      "seoTitle": "Fission：OpenSpec 文档与变更提案",
+      "seoDescription": "在 Fission-AI 组织下找到 OpenSpec，了解变更提案、规格更新和任务清单如何加入已有代码库。",
+      "heroTitle": "Fission 与 OpenSpec",
+      "heroDescription": "Fission 发布的 OpenSpec 让团队在交给 Agent 实现前，先评审产品行为将发生什么变化。",
+      "overview": {
+        "title": "变更提案与现行规格的关系",
+        "paragraphs": [
+          "Fission-AI 仓库用实例展示了怎样通过提案描述新行为，同时先保留现行规格。一个具体场景能让评审人在动工前就对方案提出疑问。",
+          "OpenSpec 文档还区分项目配置和助手集成。两位成员使用不同编程 Agent 时，可以先查看支持工具列表。"
+        ]
+      },
+      "aboutTitle": "提案和现行规格怎样分开",
+      "about": "Fission 的开发工具帮助评审人从变更提案追踪到规格说明与实施任务。",
+      "projectsTitle": "OpenSpec 变更流程",
+      "projectsIntro": "把提案与对应的规格变更和任务放在一起。借助示例，可以找出哪些需求还缺少能够观察到的验收条件。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "在接受规格变更之前，可以通过需求评审 Skill 找出含义不清的场景。",
+      "faq": [
+        {
+          "question": "为什么发布者显示为 Fission？",
+          "answer": "OpenSpec 仓库归属 GitHub 的 Fission-AI 组织。OpenSpec 是工作流和命令行工具的名称。"
+        },
+        {
+          "question": "在哪确认支持哪些助手？",
+          "answer": "仓库链接到 OpenSpec 文档的 Supported Tools 页面，列出集成方式和安装路径。"
+        },
+        {
+          "question": "提案能证明功能上线了吗？",
+          "answer": "提案记录预期行为。要判断用户实际能用什么，还需核实实现、测试和发行记录。"
+        },
+        {
+          "question": "已有项目可以接入吗？",
+          "answer": "OpenSpec 说明了项目内的初始化方式。先检查新增文件，再决定是否把它们纳入团队约定。"
+        },
+        {
+          "question": "Fission 的 OpenSpec 和 GitHub Spec Kit 是同一项目吗？",
+          "answer": "两者由不同发布者维护。可以拿同一处小改动比较各自的交付文件再选择。"
+        },
+        {
+          "question": "在哪里查复用条件？",
+          "answer": "OpenSpec 仓库采用 MIT 许可。外部编程助手还受各自服务商的条款约束。"
+        }
+      ],
+      "ctaTitle": "定义一处行为变化",
+      "ctaDescription": "分别写下变更前后的预期表现，再一起审阅差异。",
+      "ctaPrimary": {
+        "label": "阅读 OpenSpec 指南",
+        "href": "/zh/skills-marketplace/fission-ai/openspec"
+      },
+      "faqTitle": "OpenSpec 归属与集成问题"
+    }
+  },
+  "rtk-ai": {
+    "name": "rtk-ai",
+    "type": "Organization",
+    "profileUrl": "https://github.com/rtk-ai",
+    "logo": "/blog/brand/publishers/rtk-ai.webp",
+    "tags": {
+      "en": [
+        "Developer tools",
+        "Terminal output"
+      ],
+      "zh": [
+        "开发工具",
+        "终端输出"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/rtk-ai",
+        "label": {
+          "en": "GitHub organization",
+          "zh": "GitHub 组织主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "RTK",
+        "url": "https://github.com/rtk-ai/rtk",
+        "en": {
+          "kind": "Command output filter",
+          "description": "Condense long command results before they enter a coding agent’s context."
+        },
+        "zh": {
+          "kind": "命令输出过滤器",
+          "description": "在命令结果进入编程 Agent 的上下文之前，先压缩冗长输出。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "rtk-ai: RTK Command Filters and Token Savings Reports",
+      "seoDescription": "Compare RTK’s Apache-2.0 command filters with the BUSL-1.1 pipeline engine and separate proxy. See how rtk-ai reports estimated token savings.",
+      "heroTitle": "rtk-ai and the RTK command line",
+      "heroDescription": "The rtk-ai organization publishes RTK, a Rust tool that shortens terminal output for coding assistants.",
+      "overview": {
+        "title": "What gets counted as a saving",
+        "paragraphs": [
+          "A test runner may print hundreds of successful checks around one failure. RTK filters supported command output so a coding agent can spend less of its context on repetitive lines.",
+          "rtk gain reports estimated token savings for your own commands. The CLI and filters use Apache-2.0. The standard build also links the BUSL-1.1 pipeline engine, which the Apache-only rtk-oss build omits. The proxy daemon ships separately under BUSL-1.1."
+        ]
+      },
+      "aboutTitle": "What gets counted as a saving",
+      "about": "rtk-ai publishes command filters and a separate proxy for agent traffic.",
+      "projectsTitle": "RTK for coding assistants",
+      "projectsIntro": "Pick one command with a familiar result. Compare the original output with the filtered version and the usage report before applying the same policy across a whole project.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "A debugging Skill can help recover missing detail from the original log when summaries are too brief.",
+      "faq": [
+        {
+          "question": "Which repository publishes the RTK binary?",
+          "answer": "Use rtk-ai/rtk to find the build instructions and release artifacts for the command filter."
+        },
+        {
+          "question": "Can I rely on the headline savings figure?",
+          "answer": "Output varies by command. Measure your own workload and check how the report estimates token use."
+        },
+        {
+          "question": "Does rtk gain show my provider bill?",
+          "answer": "It reports RTK’s local estimates. A provider invoice can include model responses and other inputs outside that report."
+        },
+        {
+          "question": "Where are integration changes documented?",
+          "answer": "Check the release notes and setup instructions for the specific agent shell or hook you use."
+        },
+        {
+          "question": "Do I need the optional proxy?",
+          "answer": "The repository describes command filtering separately. Review connection settings only if you intend to enable the proxy path."
+        },
+        {
+          "question": "Can a team modify the filters?",
+          "answer": "The CLI filters use Apache-2.0. Check engine/LICENSE and proxy/LICENSE separately before repackaging the engine or offering a derivative service."
+        }
+      ],
+      "ctaTitle": "Compare a test log before and after filtering",
+      "ctaDescription": "Check whether the failed assertion and file location are still visible.",
+      "ctaPrimary": {
+        "label": "Review RTK filtering",
+        "href": "/skills-marketplace/rtk-ai/rtk"
+      },
+      "faqTitle": "RTK editions, metrics and licensing"
+    },
+    "zh": {
+      "seoTitle": "rtk-ai：RTK 命令过滤与用量统计",
+      "seoDescription": "比较 RTK 采用 Apache-2.0 的命令过滤器、采用 BUSL-1.1 的管线引擎与独立代理，了解 rtk-ai 怎样估算节省的 token 数。",
+      "heroTitle": "rtk-ai 与 RTK 命令行工具",
+      "heroDescription": "rtk-ai 组织发布的 RTK 是一款 Rust 工具，主要为编程助手精简终端输出。",
+      "overview": {
+        "title": "节省的用量怎么理解",
+        "paragraphs": [
+          "测试工具可能在一条失败记录周围输出几百条通过记录。RTK 对支持的命令结果做过滤，让重复行少占一些编程 Agent 的上下文。",
+          "rtk gain 估算日常命令节省的 token 数。CLI 与过滤器采用 Apache-2.0。标准版还链接了采用 BUSL-1.1 的管线引擎，纯 Apache 版 rtk-oss 则不含该引擎。代理守护进程单独发行，采用 BUSL-1.1。"
+        ]
+      },
+      "aboutTitle": "节省的用量怎么理解",
+      "about": "rtk-ai 提供命令输出过滤器，另行发布处理 Agent 流量的代理。",
+      "projectsTitle": "编程助手使用的 RTK",
+      "projectsIntro": "选一条熟悉结果的命令，对照原始输出、过滤结果和用量报告，再决定是否让整个项目采用同样的规则。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "当摘要过于简略时，可以用调试 Skill 回到原日志中追查缺失的细节。",
+      "faq": [
+        {
+          "question": "从哪个仓库找 RTK 程序？",
+          "answer": "rtk-ai/rtk 提供这款命令过滤工具的构建说明和发行文件。"
+        },
+        {
+          "question": "可以直接套用项目介绍中的节省比例吗？",
+          "answer": "不同命令的输出量差异很大。应当用日常运行的那组命令测量，并了解报告如何估算 token 用量。"
+        },
+        {
+          "question": "rtk gain 显示服务商账单吗？",
+          "answer": "它显示 RTK 的本地估算。服务商账单还可能计入模型回复和其他输入。"
+        },
+        {
+          "question": "在哪里查看集成变化？",
+          "answer": "根据所用 Agent 的终端或钩子，查对应的发行说明和配置步骤。"
+        },
+        {
+          "question": "一定要启用可选代理吗？",
+          "answer": "仓库单独说明命令过滤。只有准备启用代理路径时才需要核对相应连接设置。"
+        },
+        {
+          "question": "团队能修改过滤规则吗？",
+          "answer": "命令行过滤器采用 Apache-2.0。重新打包引擎或提供衍生服务前，还要分别查阅 engine/LICENSE 和 proxy/LICENSE。"
+        }
+      ],
+      "ctaTitle": "对比过滤前后的测试日志",
+      "ctaDescription": "确认失败断言和文件位置是否还看得见。",
+      "ctaPrimary": {
+        "label": "了解 RTK 的过滤方式",
+        "href": "/zh/skills-marketplace/rtk-ai/rtk"
+      },
+      "faqTitle": "RTK 版本、统计与许可问题"
+    }
+  },
+  "yt-dlp": {
+    "name": "yt-dlp",
+    "type": "Organization",
+    "profileUrl": "https://github.com/yt-dlp",
+    "logo": "/blog/brand/publishers/yt-dlp.webp",
+    "tags": {
+      "en": [
+        "Media tools",
+        "Release verification"
+      ],
+      "zh": [
+        "媒体工具",
+        "发行版核验"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/yt-dlp",
+        "label": {
+          "en": "GitHub organization",
+          "zh": "GitHub 组织主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "yt-dlp",
+        "url": "https://github.com/yt-dlp/yt-dlp",
+        "en": {
+          "kind": "Media command-line tool",
+          "description": "Inspect available formats and metadata for media you own or have permission to process."
+        },
+        "zh": {
+          "kind": "媒体命令行工具",
+          "description": "查看自有或已获授权媒体的可用格式和元数据。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "yt-dlp: Project Maintainers, Release Files and Licenses",
+      "seoDescription": "Identify the yt-dlp organization and its official downloads. Compare release channels and check which license applies to a particular build.",
+      "heroTitle": "The yt-dlp project organization",
+      "heroDescription": "The yt-dlp organization maintains the command-line media tool of the same name and publishes builds for different systems.",
+      "overview": {
+        "title": "How source and release files differ",
+        "paragraphs": [
+          "In yt-dlp/yt-dlp the first name identifies the GitHub organization and the second identifies the repository. The README includes a file table for users who need a packaged executable rather than a source checkout.",
+          "The source declares the Unlicense. Some packaged files include components under other licenses, so the project documents licensing by artifact and links to third-party notices."
+        ]
+      },
+      "aboutTitle": "How source and release files differ",
+      "about": "The yt-dlp organization publishes platform builds and explains the components bundled in each one.",
+      "projectsTitle": "The yt-dlp command-line utility",
+      "projectsIntro": "Use --list-extractors to inspect the extractors included in your version. For media you control, --list-subs shows available subtitle tracks. Compare the language codes with your archive requirements.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "For caption review, choose a Skill that keeps timestamps aligned with the source material.",
+      "faq": [
+        {
+          "question": "Is the first yt-dlp in the URL a person?",
+          "answer": "It is the GitHub organization that hosts the repository, where contributors maintain the tool together."
+        },
+        {
+          "question": "Where are release checksums published?",
+          "answer": "Look for the checksum files attached to the matching release. Compare the exact filename and version you obtained."
+        },
+        {
+          "question": "Are packaged executables all under the Unlicense?",
+          "answer": "No. The upstream licensing notes identify GPLv3+ for the combined PyInstaller executables and list other bundled components separately."
+        },
+        {
+          "question": "Does the code license grant rights to media?",
+          "answer": "Media rights come from the owner or provider. Check permission to use and retain each item separately."
+        },
+        {
+          "question": "Who supplies FFmpeg?",
+          "answer": "FFmpeg is a separate project. The yt-dlp dependency notes explain which processing tasks call its tools."
+        },
+        {
+          "question": "What information helps with a release issue?",
+          "answer": "Include the channel, version and operating system. Remove cookies, private URLs and account details from logs."
+        }
+      ],
+      "ctaTitle": "Inspect your media inventory",
+      "ctaDescription": "Find the format information needed to plan an authorized archive.",
+      "ctaPrimary": {
+        "label": "View the yt-dlp guide",
+        "href": "/skills-marketplace/yt-dlp/yt-dlp"
+      },
+      "faqTitle": "yt-dlp distribution and media access"
+    },
+    "zh": {
+      "seoTitle": "yt-dlp：项目维护组织、发行文件与许可",
+      "seoDescription": "确认 yt-dlp 维护组织与官方下载入口，对比发行渠道，检查不同构建文件对应的许可。",
+      "heroTitle": "yt-dlp 项目维护组织",
+      "heroDescription": "yt-dlp 组织维护同名媒体命令行工具，并为不同操作系统发布构建版本。",
+      "overview": {
+        "title": "源码和发行文件的区别",
+        "paragraphs": [
+          "在 yt-dlp/yt-dlp 这个地址里，前一个名称代表 GitHub 组织，后一个代表仓库。README 中的文件表方便需要现成可执行程序的用户选取版本。",
+          "项目源码声明采用 Unlicense。部分发行文件打包了采用其他许可的组件，因此项目还按文件说明许可情况，并提供第三方声明。"
+        ]
+      },
+      "aboutTitle": "源码和发行文件的区别",
+      "about": "yt-dlp 组织发布面向不同平台的程序，并说明各自包含的组件。",
+      "projectsTitle": "yt-dlp 命令行程序",
+      "projectsIntro": "通过 --list-extractors 查看当前版本包含的提取器。对自己有权处理的媒体使用 --list-subs 列出可用字幕轨，再核对语言代码是否符合归档要求。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "检查字幕时，可以选择能保持时间码与原素材对齐的 Skill。",
+      "faq": [
+        {
+          "question": "网址中第一个 yt-dlp 是个人吗？",
+          "answer": "它是托管仓库的 GitHub 组织，贡献者在该仓库共同维护工具。"
+        },
+        {
+          "question": "从哪里找发行版校验值？",
+          "answer": "在对应发行版的附件里查找校验文件，确保版本和下载到的文件名完全一致。"
+        },
+        {
+          "question": "所有可执行文件都采用 Unlicense 吗？",
+          "answer": "并非如此。上游将 PyInstaller 打包的组合程序标为 GPLv3+，另列其他打包组件。"
+        },
+        {
+          "question": "代码许可会授予媒体使用权吗？",
+          "answer": "媒体授权来自权利人或提供方。每项内容的使用权和保存权限都要单独确认。"
+        },
+        {
+          "question": "FFmpeg 也由该组织提供吗？",
+          "answer": "FFmpeg 是独立项目。yt-dlp 的依赖说明列出了哪些处理操作需要调用它的工具。"
+        },
+        {
+          "question": "反馈发行版问题要提供什么？",
+          "answer": "注明渠道、版本和操作系统，从日志中移除 Cookie、私人网址和账号信息。"
+        }
+      ],
+      "ctaTitle": "检查自己的媒体清单",
+      "ctaDescription": "确认整理授权归档所需的格式信息。",
+      "ctaPrimary": {
+        "label": "查看 yt-dlp 指南",
+        "href": "/zh/skills-marketplace/yt-dlp/yt-dlp"
+      },
+      "faqTitle": "yt-dlp 发行与媒体访问问题"
+    }
+  },
+  "bytedance": {
+    "name": "ByteDance",
+    "type": "Organization",
+    "profileUrl": "https://github.com/bytedance",
+    "logo": "/blog/brand/publishers/bytedance.webp",
+    "tags": {
+      "en": [
+        "Agent infrastructure",
+        "Research workflows"
+      ],
+      "zh": [
+        "Agent 基础设施",
+        "调研工作流"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/bytedance",
+        "label": {
+          "en": "GitHub organization",
+          "zh": "GitHub 组织主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "DeerFlow",
+        "url": "https://github.com/bytedance/deer-flow",
+        "en": {
+          "kind": "Agent runtime",
+          "description": "Coordinate research, tools and file outputs across a multi-step assignment."
+        },
+        "zh": {
+          "kind": "Agent 运行环境",
+          "description": "协调多步任务中的调研、工具调用和文件交付。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "ByteDance: DeerFlow Source and Agent Runtime Guides",
+      "seoDescription": "Explore ByteDance’s DeerFlow repository, trace its move from deep research to a general agent runtime and locate setup notes for models and sandboxes.",
+      "heroTitle": "ByteDance and DeerFlow",
+      "heroDescription": "ByteDance publishes DeerFlow for longer assignments that combine research, code and files across several steps.",
+      "overview": {
+        "title": "Why older DeerFlow guides look different",
+        "paragraphs": [
+          "The bytedance/deer-flow repository describes an early focus on deep research. Community uses such as slide creation and data processing helped shape a broader runtime for longer assignments.",
+          "The 2.0 documentation covers workspace files, memory, sandbox execution and delegation to subagents. Match setup instructions to the release you use before copying a configuration from an older research example."
+        ]
+      },
+      "aboutTitle": "Why older DeerFlow guides look different",
+      "about": "ByteDance publishes DeerFlow, a runtime for coordinating multi-step assignments.",
+      "projectsTitle": "DeerFlow agent infrastructure",
+      "projectsIntro": "For a first review, trace how a research request reaches a model, which tools can act on it and where the results are stored. Each boundary affects deployment choices.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "Research Skills can define how delegated tasks should cite the sources behind their findings.",
+      "faq": [
+        {
+          "question": "Which ByteDance project is listed here?",
+          "answer": "The listing covers the public bytedance/deer-flow repository. Other ByteDance services have their own documentation and access rules."
+        },
+        {
+          "question": "Does the repository include a model subscription?",
+          "answer": "The MIT source license covers code. A model provider can require a separate account, key or usage agreement."
+        },
+        {
+          "question": "Why check the major version first?",
+          "answer": "The earlier research framework and the 2.0 runtime differ in architecture. Use setup files from the same version as the running code."
+        },
+        {
+          "question": "Where are tool permissions decided?",
+          "answer": "Review the deployment’s sandbox, mounted folders and connected tools. The repository alone cannot tell you what a particular operator enabled."
+        },
+        {
+          "question": "Can I use DeerFlow for work beyond research?",
+          "answer": "The current project describes coding and file creation alongside research. Available outputs depend on the tools configured for that workspace."
+        },
+        {
+          "question": "How can I track changes to subagents?",
+          "answer": "Follow the repository’s subagent documentation and compare release notes for delegation and checkpoint behavior."
+        }
+      ],
+      "ctaTitle": "Scope a research workspace",
+      "ctaDescription": "Decide which sources and files a delegated task can access.",
+      "ctaPrimary": {
+        "label": "Explore DeerFlow",
+        "href": "/skills-marketplace/bytedance/deer-flow"
+      },
+      "faqTitle": "DeerFlow versions and deployment"
+    },
+    "zh": {
+      "seoTitle": "字节跳动：DeerFlow 源码与 Agent 运行指南",
+      "seoDescription": "浏览字节跳动的 DeerFlow 仓库，了解它从深度调研框架演进为通用 Agent 运行环境的过程，查找模型和沙箱配置说明。",
+      "heroTitle": "字节跳动与 DeerFlow",
+      "heroDescription": "字节跳动发布的 DeerFlow 面向需要多步完成的任务，能把调研、代码和文件处理放进同一流程。",
+      "overview": {
+        "title": "早期 DeerFlow 教程为何不同",
+        "paragraphs": [
+          "bytedance/deer-flow 仓库介绍了项目早期对深度调研的关注。社区还用它制作幻灯片、处理数据，这些用途推动项目向更通用的长任务运行环境演进。",
+          "2.0 文档涉及工作区文件、记忆、沙箱执行和子 Agent 分工。复用早期调研示例里的配置前，先看它是否适用于当前版本。"
+        ]
+      },
+      "aboutTitle": "早期 DeerFlow 教程为何不同",
+      "about": "字节跳动发布 DeerFlow，用来协调多步任务的执行。",
+      "projectsTitle": "DeerFlow 的 Agent 基础设施",
+      "projectsIntro": "初次评估时，可以追踪一项调研请求发给哪个模型、哪些工具可以参与，以及结果存在哪里。这些边界都会影响部署选择。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "调研 Skill 可以规定受委派的任务应如何为结论标注出处。",
+      "faq": [
+        {
+          "question": "这里收录字节跳动的哪项工作？",
+          "answer": "范围是 bytedance/deer-flow 公开仓库。其他字节跳动服务各有自己的文档和访问规则。"
+        },
+        {
+          "question": "仓库附送模型订阅吗？",
+          "answer": "MIT 源码许可覆盖代码。模型服务商可能另外要求账号、密钥或使用协议。"
+        },
+        {
+          "question": "为什么要先看主版本？",
+          "answer": "早期调研框架与 2.0 运行环境架构不同。应使用与运行代码同版本的配置文件。"
+        },
+        {
+          "question": "工具权限在哪里确定？",
+          "answer": "检查部署中的沙箱、挂载目录和已接入工具。仅看公开仓库无法知道某次部署实际开放了哪些权限。"
+        },
+        {
+          "question": "DeerFlow 只能做调研吗？",
+          "answer": "当前项目还介绍了编程和文件生成。具体能交付哪些内容取决于工作区配置的工具。"
+        },
+        {
+          "question": "怎样跟进子 Agent 的变化？",
+          "answer": "关注仓库中的子 Agent 文档，对照不同版本里任务委派和检查点行为的说明。"
+        }
+      ],
+      "ctaTitle": "划定调研工作区范围",
+      "ctaDescription": "明确委派任务可以访问的来源与文件。",
+      "ctaPrimary": {
+        "label": "了解 DeerFlow",
+        "href": "/zh/skills-marketplace/bytedance/deer-flow"
+      },
+      "faqTitle": "DeerFlow 版本与部署问题"
+    }
+  },
+  "panniantong": {
+    "name": "Pnant",
+    "type": "Person",
+    "profileUrl": "https://github.com/Panniantong",
+    "logo": "/blog/brand/publishers/panniantong.webp",
+    "tags": {
+      "en": [
+        "Public sources",
+        "Agent connections"
+      ],
+      "zh": [
+        "公开来源",
+        "Agent 接入"
+      ]
+    },
+    "links": [
+      {
+        "href": "https://github.com/Panniantong",
+        "label": {
+          "en": "GitHub profile",
+          "zh": "GitHub 个人主页"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "Agent Reach",
+        "url": "https://github.com/Panniantong/Agent-Reach",
+        "en": {
+          "kind": "Source connectors",
+          "description": "Check which sources an agent can read and inspect a permitted public link."
+        },
+        "zh": {
+          "kind": "信息源连接工具",
+          "description": "检查 Agent 当前能读取哪些来源，并试读一条获准访问的公开链接。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Pnant: Agent Reach Source and Channel Support",
+      "seoDescription": "Find Pnant’s Agent Reach project on GitHub, compare its local and hosted options and check which channels require extra setup.",
+      "heroTitle": "Pnant and Agent Reach",
+      "heroDescription": "Pnant publishes Agent Reach under Panniantong, connecting agents to sources that offer different reading and search capabilities.",
+      "overview": {
+        "title": "Why channel status matters",
+        "paragraphs": [
+          "The Agent Reach repository describes each source as a channel. One channel might read a public page while another needs a separate tool or a user sign-in. A successful link lookup says little about the other channels.",
+          "Pnant’s README distinguishes the open-source installation from the hosted option. Compare where access settings are kept and which service will handle a request before choosing one."
+        ]
+      },
+      "aboutTitle": "Why channel status matters",
+      "about": "Pnant maintains Agent Reach, which connects agents to reading and search tools for different sources.",
+      "projectsTitle": "Agent Reach channel tools",
+      "projectsIntro": "Check the channel list for a specific operation such as reading an article or locating captions. A channel may offer one operation even when another is unavailable.",
+      "skillsTitle": "Related Skills",
+      "skillsIntro": "Source review Skills can help distinguish a missing channel from a search with no matching results.",
+      "faq": [
+        {
+          "question": "How do Pnant and Panniantong relate?",
+          "answer": "Pnant is the display name on the GitHub account Panniantong that publishes Agent-Reach."
+        },
+        {
+          "question": "Is the hosted service required?",
+          "answer": "The README also documents an open-source installation for local agents. Individual channels may still connect to external services."
+        },
+        {
+          "question": "Where is the channel list maintained?",
+          "answer": "The project README describes supported sources. Compare it with agent-reach channels for the current installation."
+        },
+        {
+          "question": "Does a missing transcript mean the video is unavailable?",
+          "answer": "Caption access and video availability are separate. Confirm that the source actually provides captions and permits access."
+        },
+        {
+          "question": "What if a channel starts asking for a login?",
+          "answer": "Check its status and sign in yourself through the intended interface if appropriate. Keep credentials out of agent prompts."
+        },
+        {
+          "question": "Do the MIT terms cover retrieved articles?",
+          "answer": "The license applies to Agent Reach code. Follow the publisher’s permissions when storing or quoting material from a source."
+        }
+      ],
+      "ctaTitle": "Check one source before a larger search",
+      "ctaDescription": "Start with a permitted URL and confirm the returned text matches the original.",
+      "ctaPrimary": {
+        "label": "Open the Agent Reach guide",
+        "href": "/skills-marketplace/panniantong/agent-reach"
+      },
+      "faqTitle": "Agent Reach channels and sign-in"
+    },
+    "zh": {
+      "seoTitle": "Pnant：Agent Reach 源码与渠道支持范围",
+      "seoDescription": "在 GitHub 查找 Pnant 发布的 Agent Reach，比较本地与托管方式，核对哪些渠道需要额外配置。",
+      "heroTitle": "Pnant 与 Agent Reach",
+      "heroDescription": "Pnant 通过 Panniantong 账号发布 Agent Reach，让 Agent 接入支持不同读取和搜索操作的信息源。",
+      "overview": {
+        "title": "为什么要逐个检查渠道",
+        "paragraphs": [
+          "Agent Reach 仓库将每种来源称为一个渠道。有的能直接读取公开页面，有的还需要单独的工具或由用户登录。一条链接读取成功，并不能说明其他渠道也已就绪。",
+          "Pnant 在 README 中分别介绍开源安装方式与托管服务。选择前，先看访问设置保存在哪里、请求由哪一方处理。"
+        ]
+      },
+      "aboutTitle": "为什么要逐个检查渠道",
+      "about": "Pnant 维护的 Agent Reach 为不同来源提供阅读和检索工具。",
+      "projectsTitle": "Agent Reach 渠道工具",
+      "projectsIntro": "按具体操作检查渠道列表，例如阅读文章或查找字幕。同一渠道可以支持其中一个操作，而暂时无法执行另一个。",
+      "skillsTitle": "相关技能",
+      "skillsIntro": "来源审核 Skill 有助于区分渠道不可用和检索无匹配结果。",
+      "faq": [
+        {
+          "question": "Pnant 和 Panniantong 有什么关系？",
+          "answer": "Pnant 是发布 Agent-Reach 的 GitHub 账号 Panniantong 所使用的显示名。"
+        },
+        {
+          "question": "必须使用托管服务吗？",
+          "answer": "README 还给出了适用于本地 Agent 的开源安装路径。个别渠道仍可能连接外部服务。"
+        },
+        {
+          "question": "在哪里看渠道清单？",
+          "answer": "项目 README 介绍支持的信息源。可用 agent-reach channels 查看当前安装的渠道并进行对照。"
+        },
+        {
+          "question": "取不到字幕就是视频不存在吗？",
+          "answer": "字幕访问与视频是否可用是两件事。先确认来源确实提供字幕，并允许访问。"
+        },
+        {
+          "question": "渠道开始要求登录怎么办？",
+          "answer": "先检查状态，确有需要时本人在相应界面登录。不要把凭据放进 Agent 提示词。"
+        },
+        {
+          "question": "MIT 条款也适用于读取的文章吗？",
+          "answer": "许可适用于 Agent Reach 代码。保存或引用来源内容时应遵循原发布者的授权。"
+        }
+      ],
+      "ctaTitle": "批量搜索前先检查一个来源",
+      "ctaDescription": "从获准访问的网址开始，对照原文检查返回内容。",
+      "ctaPrimary": {
+        "label": "查看 Agent Reach 指南",
+        "href": "/zh/skills-marketplace/panniantong/agent-reach"
+      },
+      "faqTitle": "Agent Reach 渠道与登录问题"
+    }
   }
 }

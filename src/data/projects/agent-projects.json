@@ -11107,5 +11107,2238 @@
         }
       ]
     }
+  },
+  {
+    "author": "harry0703",
+    "slug": "moneyprinterturbo",
+    "name": "MoneyPrinterTurbo",
+    "repository": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "website": "https://github.com/harry0703/MoneyPrinterTurbo",
+    "documentation": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "calesthio/openmontage",
+      "opencut-app/opencut",
+      "comfy-org/comfyui",
+      "openai/codex"
+    ],
+    "en": {
+      "seoTitle": "MoneyPrinterTurbo: Make a Captioned Short from Local Clips",
+      "seoDescription": "Prepare one narrated video with the MoneyPrinterTurbo API. Supply licensed footage, monitor the task ID and check the last caption before approving the draft.",
+      "description": "Turn an approved script and a few clips into one narrated draft. Follow the render from the API request to the final frame and catch captions that end too early.",
+      "kind": "Short video production",
+      "overviewTitle": "About MoneyPrinterTurbo",
+      "overview": [
+        "MoneyPrinterTurbo combines footage, speech and subtitles. A topic can start a writing workflow, but an approved script gives an editor a fixed reference for names, dates and the closing line.",
+        "The web interface suits a first manual cut. Its API lets an agent submit the same production settings with a new script. A job ID connects the submission to a later status check, so a slow render need not trigger a second order.",
+        "The repository carries an MIT license. Check footage rights and the terms of each speech or caption service separately. Local footage can still accompany text sent to an external voice provider."
+      ],
+      "capabilitiesTitle": "Production settings that affect the cut",
+      "capabilitiesIntro": "A short video has three timelines to reconcile. The words set the pace, the shot selection determines what viewers see, and the subtitles have to follow the speaker.",
+      "capabilities": [
+        {
+          "title": "Written narration",
+          "description": "Put the approved narration in video_script. Use video_terms for footage keywords, keeping them separate from the spoken line."
+        },
+        {
+          "title": "Local footage",
+          "description": "Pair video_source set to local with video_materials that the server can actually read. A laptop path may be invisible in a container."
+        },
+        {
+          "title": "Subtitle placement",
+          "description": "Set subtitle_enabled to true. Pick a subtitle position that leaves product labels and demonstration controls visible."
+        }
+      ],
+      "useCases": {
+        "title": "MoneyPrinterTurbo use cases",
+        "description": "Choose the review criteria before rendering. A product demo depends on legible controls, a localized cut on pronunciation, and a lesson on the order of operations.",
+        "items": [
+          {
+            "title": "Product demonstration",
+            "description": "Supply your own screen recordings and an approved feature summary. Watch the cut at phone size and flag any button hidden by text."
+          },
+          {
+            "title": "Localize an announcement",
+            "description": "Keep the source footage and use a translated script. Have a speaker of the target language check product names and dates against the approved copy."
+          },
+          {
+            "title": "Training recap",
+            "description": "Match workshop clips to a short procedure. If the visual order contradicts the narration, send the timestamps to an editor for a manual cut."
+          },
+          {
+            "title": "Compare framing",
+            "description": "Review a portrait draft against the original landscape footage. Reject crops that cut off the presenter’s hands during a demonstration."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "Before submitting a video job",
+        "description": "An existing installation keeps the first test small. Confirm that the worker can read the clips and that someone has approved any costs for the narration.",
+        "items": [
+          {
+            "title": "A working render service",
+            "description": "Provide Codex CLI with the authorized local API base, a working FFmpeg setup, configured voice and caption providers and permission to submit one job."
+          },
+          {
+            "title": "Cleared materials",
+            "description": "Choose licensed local clips and a script cleared for the configured providers. Disable background music in the instance settings for this test. Stop before any unapproved charge."
+          },
+          {
+            "title": "API authorization",
+            "description": "If the administrator configured api_key, use an approved client that supplies the x-api-key header for submission and status queries. Keep the key out of chat and logs."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to review one narrated draft",
+        "description": "Keep the closing sentence short enough to recognize by ear. It provides a reliable checkpoint when you compare the voice track with the subtitles and final frame.",
+        "items": [
+          {
+            "title": "Inspect the request schema",
+            "description": "Open the instance’s API documentation. Check the videos route, local material format, voice choice and music setting. Stop if the instance cannot honor the agreed limits."
+          },
+          {
+            "title": "Send one request",
+            "description": "Ask Codex to POST to /videos under that API base. Include video_subject, video_script, video_terms and video_materials. Set video_source to local, video_count to 1, video_aspect to \"9:16\" and subtitle_enabled to true. Supply an approved voice_name supported by the configured provider."
+          },
+          {
+            "title": "Follow the job ID",
+            "description": "Save the returned task_id and query GET /tasks/{task_id} under the same base. On failure, capture the reported stage and stop before resubmitting."
+          },
+          {
+            "title": "Play the ending",
+            "description": "Open the video, confirm the portrait frame and listen for the chosen voice. Compare the closing words with the final caption. Mark any missing words or early cut with a timestamp."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Can I check a previous job?",
+          "answer": "Use its ID on the original instance. A missing record warrants checking the server and retention settings before spending on a replacement."
+        },
+        {
+          "question": "Why are clips missing in Docker?",
+          "answer": "Check the mounted directory and the path seen inside the worker. Grant access only to the required clips."
+        },
+        {
+          "question": "Can I bring my own narration?",
+          "answer": "The video schema supports custom_audio_file. Confirm that your subtitle provider can transcribe that recording before using it."
+        },
+        {
+          "question": "Is each render identical?",
+          "answer": "Random clip sequencing can change the cut. Keep an approved export and its settings together."
+        },
+        {
+          "question": "Can I correct a single product name?",
+          "answer": "Check whether the voice or only the subtitle is wrong. A caption correction may be enough when the spoken name is accurate."
+        },
+        {
+          "question": "Does a completed task authorize publishing?",
+          "answer": "Completion describes rendering. Check releases for identifiable people, footage and the selected voice before distribution."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "MoneyPrinterTurbo：把本地素材剪成带字幕的短片",
+      "seoDescription": "通过 MoneyPrinterTurbo API 提交一支短片任务，指定有权使用的本地素材，追踪任务编号并核对片尾字幕与旁白。",
+      "description": "把已审核的文案和几段素材合成一支带旁白的短片。从提交请求一直查到最后一帧，找出字幕提前消失或旁白没说完的问题。",
+      "kind": "短视频制作",
+      "overviewTitle": "关于 MoneyPrinterTurbo",
+      "overview": [
+        "MoneyPrinterTurbo 把画面、配音和字幕合成短片。输入主题可以启动文案创作，直接提供定稿则方便剪辑人员逐一核对人名、日期和结束语。",
+        "初次试剪可以使用网页界面。后续换稿时，Agent 能通过 API 沿用制作设置。任务编号把提交和查询联系起来，渲染慢时可以先查进度，避免重复下单。",
+        "代码采用 MIT 许可。素材授权、语音和字幕服务条款需分别核对。即使画面来自本机，旁白文字仍可能传给外部语音服务。"
+      ],
+      "capabilitiesTitle": "影响剪辑结果的制作设置",
+      "capabilitiesIntro": "一支短片有三条时间线需要对齐。文案决定配音节奏，镜头选择决定观众在这一刻看见什么，字幕还要跟上说话人的停顿。",
+      "capabilities": [
+        {
+          "title": "指定旁白",
+          "description": "将旁白定稿填入 video_script。素材关键词单独填入 video_terms，避免把检索词混进旁白。"
+        },
+        {
+          "title": "本地镜头",
+          "description": "将 video_source 设为 local，同时提供服务端能读取的 video_materials。容器内可能看不到笔记本上的原路径。"
+        },
+        {
+          "title": "字幕位置",
+          "description": "将 subtitle_enabled 设为 true。根据画面安排字幕位置，避开产品标签和演示中的操作按钮。"
+        }
+      ],
+      "useCases": {
+        "title": "MoneyPrinterTurbo 使用场景",
+        "description": "渲染之前先确定审核标准。产品演示要看清操作入口，本地化版本要听准专有名词，教学短片则要求镜头与操作步骤的先后一致。",
+        "items": [
+          {
+            "title": "产品演示",
+            "description": "用自录屏幕素材和已审核的功能介绍制作演示。在手机尺寸下播放，把字幕挡住按钮的时刻逐一标出。"
+          },
+          {
+            "title": "制作多语言公告",
+            "description": "保留原镜头，换用译稿。请熟悉目标语言的人对照定稿，检查产品名发音和日期是否正确。"
+          },
+          {
+            "title": "培训回顾",
+            "description": "为简短的操作流程配上培训片段。画面顺序与讲解相反时，记下时间点交给剪辑人员重新排列。"
+          },
+          {
+            "title": "比较取景",
+            "description": "将竖屏样片与横屏原素材对照。演示动作时若画面裁掉了讲解者的手，就需要重新取景。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "提交视频任务前",
+        "description": "先用已部署的实例做小范围试剪。确认渲染进程能读到片段，并请负责人事先确认配音服务是否收费以及允许的支出。",
+        "items": [
+          {
+            "title": "可用的渲染服务",
+            "description": "向 Codex CLI 提供已授权的本地 API 基址，确认 FFmpeg、语音和字幕服务配置可用，只允许提交一个任务。"
+          },
+          {
+            "title": "已获授权的素材",
+            "description": "准备有权使用的本地片段和允许交给所选服务处理的文案。本次测试关闭背景音乐，任何未经批准的费用都应先暂停确认。"
+          },
+          {
+            "title": "接口授权",
+            "description": "若管理员配置了 api_key，提交任务和查询进度时都要由获准的客户端提供 x-api-key 请求头。不要把密钥贴到对话或日志中。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何试剪并检查一支带旁白的短片",
+        "description": "结尾选一句容易听清的话。这句话可以作为检查点，用来对照旁白、字幕和片尾画面，判断末尾的时间是否留足。",
+        "items": [
+          {
+            "title": "查看请求格式",
+            "description": "查看本机接口文档，确认视频路由、本地素材格式、选用的声音和关闭配乐的设置。实例无法满足约定时先停止。"
+          },
+          {
+            "title": "只提交一次",
+            "description": "让 Codex 向该基址下的 /videos 发送一次 POST，提供 video_subject、video_script、video_terms 和 video_materials。将 video_source 设为 local、video_count 设为 1、video_aspect 设为 \"9:16\"、subtitle_enabled 设为 true。用 voice_name 指定服务商支持且已获授权的声音。"
+          },
+          {
+            "title": "用编号跟进进度",
+            "description": "保存返回的 task_id，在相同基址下用 GET /tasks/{task_id} 查询。若失败，记录报错环节，不要自动重发。"
+          },
+          {
+            "title": "回看片尾",
+            "description": "打开视频，确认竖屏比例和所选配音，对照最后一句旁白与字幕。若有漏字或画面提前结束，标出具体时间点。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "能查以前的任务吗？",
+          "answer": "在原实例用该任务编号查询。找不到记录时先查服务器和保留设置，再决定是否付费重做。"
+        },
+        {
+          "question": "容器为什么找不到素材？",
+          "answer": "核对目录挂载以及渲染进程看到的路径，只开放必要的素材。"
+        },
+        {
+          "question": "能自带配音吗？",
+          "answer": "视频参数支持 custom_audio_file。先确认字幕服务能够转写所提供的录音。"
+        },
+        {
+          "question": "重复渲染会完全相同吗？",
+          "answer": "随机拼接可能改变镜头顺序。保留审核通过的成片和对应设置。"
+        },
+        {
+          "question": "只错了一个产品名怎么办？",
+          "answer": "先听配音是否也读错了。若发音正确，可能只需校订字幕。"
+        },
+        {
+          "question": "任务完成就能发布吗？",
+          "answer": "完成状态仅反映渲染进度。分发前仍需检查出镜人员、素材和声音授权。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "jamiepine",
+    "slug": "voicebox",
+    "name": "Voicebox",
+    "repository": "https://github.com/jamiepine/voicebox",
+    "website": "https://github.com/jamiepine/voicebox",
+    "documentation": "https://github.com/jamiepine/voicebox/blob/main/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/jamiepine/voicebox/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "calesthio/openmontage",
+      "opencut-app/opencut",
+      "openai/codex",
+      "openclaw/openclaw"
+    ],
+    "en": {
+      "seoTitle": "Voicebox: Local Text to Speech for Claude Code via MCP",
+      "seoDescription": "Connect Claude Code to Voicebox, pick an authorized voice profile and listen for changed words in a product announcement before recording the full script.",
+      "description": "Hear how a product name and a version number sound together. Send one line from Claude Code to Voicebox and compare the playback with your approved wording.",
+      "kind": "Voice studio",
+      "overviewTitle": "About Voicebox",
+      "overview": [
+        "Voicebox pairs speech generation and transcription with saved voice profiles. You can work in the desktop studio or connect an MCP client for short spoken replies while you edit a script.",
+        "A voice profile selects the voice. Voicebox can optionally rewrite text in character through its bundled local Qwen3 model or a configured OpenAI-compatible endpoint. Plain speech synthesis skips that rewrite. Set personality to false explicitly so the client’s default cannot silently change the wording.",
+        "Local speech models can process audio on your device. Downloads, the coding assistant and any external language model have separate network requirements. The MIT code license leaves model terms and speaker consent to check separately."
+      ],
+      "capabilitiesTitle": "Voice selection in Voicebox",
+      "capabilitiesIntro": "One client may read tests aloud while another previews a script. Set their defaults independently and supply a profile explicitly when a recording calls for a particular voice.",
+      "capabilities": [
+        {
+          "title": "Available profiles",
+          "description": "voicebox_list_profiles reveals the choices exposed to the client. Match the exact profile to your consent record."
+        },
+        {
+          "title": "Client defaults",
+          "description": "A client ID lets Voicebox apply a voice binding from Settings. An explicit profile in the call takes priority."
+        },
+        {
+          "title": "Spoken output",
+          "description": "voicebox_speak sends text to the chosen voice. Keep personality disabled for a literal reading and listen for pronunciation changes."
+        }
+      ],
+      "useCases": {
+        "title": "Voicebox use cases",
+        "description": "Studio work and spoken agent replies call for different checks. Spoken digits need accuracy, dialogue needs distinct characters and long passages need natural pauses.",
+        "items": [
+          {
+            "title": "Release notes",
+            "description": "Read an approved sentence with a version number. Compare each digit with the release record and note where punctuation affects pacing."
+          },
+          {
+            "title": "Hands-free updates",
+            "description": "After a test finishes, speak its verified pass count. Keep customer data and raw logs out of the audible message."
+          },
+          {
+            "title": "Dialogue rehearsal",
+            "description": "Assign two licensed profiles to a short exchange. Listen without the script to see whether the voices are easy to distinguish."
+          },
+          {
+            "title": "Transcript corrections",
+            "description": "Transcribe a recording you own and compare uncommon surnames against the speaker list. Mark uncertain words for human review."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "A private listening setup",
+        "description": "Prepare one approved profile and one sentence you may share with the assistant. Choose a listening space where a spoken reply cannot expose private information.",
+        "items": [
+          {
+            "title": "Running studio",
+            "description": "Start Voicebox with a compatible speech model and test playback in the app. Use your own voice or a profile cleared for the intended use."
+          },
+          {
+            "title": "Local MCP access",
+            "description": "Claude Code needs permission to contact the local Voicebox server. Keep the endpoint on loopback and approve only the tools needed for this reading."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to audition a line in Claude Code",
+        "description": "Use a short sentence with one easily missed number. First identify the voice, then ask for a literal reading and check it against the written line.",
+        "items": [
+          {
+            "title": "Connect the client",
+            "description": "For the documented local endpoint, run claude mcp add --transport http voicebox http://127.0.0.1:17493/mcp --header \"X-Voicebox-Client-Id: claude-code\" in a terminal."
+          },
+          {
+            "title": "Find the approved voice",
+            "description": "Ask Claude Code to call voicebox_list_profiles and compare the profile name and ID with the approved record. Stop if the intended profile is missing or its identity is unclear."
+          },
+          {
+            "title": "Play one sentence",
+            "description": "Call voicebox_speak with the exact text, the approved profile and personality set to false. Request a single playback."
+          },
+          {
+            "title": "Check the number",
+            "description": "Write down what you heard. If a digit was lost, test an approved phonetic spelling separately and keep the original announcement intact."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Will a spoken reply create a WAV file?",
+          "answer": "A playback check establishes what you heard. For a deliverable audio file, use the studio export or documented audio API and inspect the saved file."
+        },
+        {
+          "question": "Why did it use a different voice?",
+          "answer": "Check the profile argument first, then the client binding and the default playback voice."
+        },
+        {
+          "question": "Can a client without HTTP MCP connect?",
+          "answer": "The app bundles a voicebox-mcp executable for stdio clients. Locate it in the installed app for your platform."
+        },
+        {
+          "question": "What if no speech plays?",
+          "answer": "Try the same profile in the desktop app. A silent preview there points to the audio device or model before the client connection."
+        },
+        {
+          "question": "Can I imitate a colleague for a demo?",
+          "answer": "Use a recording only with explicit consent covering the intended use. Pick a licensed stock profile when permission is unclear."
+        },
+        {
+          "question": "Does the MCP client need my recording history?",
+          "answer": "Listing profiles and speaking a line do not require browsing captures. Decline unrelated requests to read past recordings."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "Voicebox：通过 MCP 让 Claude Code 在本地朗读文本",
+      "seoDescription": "将 Claude Code 接入 Voicebox，选择有使用权的声音档案，用一句产品公告试听专有名词和数字，确认无误后再录制全文。",
+      "description": "产品名和版本号连在一起怎么读？从 Claude Code 发送一句话给 Voicebox，先听实际发音，再对照审核稿决定是否采用这个声音。",
+      "kind": "语音工作室",
+      "overviewTitle": "关于 Voicebox",
+      "overview": [
+        "Voicebox 提供语音生成、转写和声音档案管理。可以在桌面工作室里制作音频，也可以连接 MCP 客户端，边改稿边听短句。",
+        "声音档案决定音色。需要按角色口吻改稿时，Voicebox 可以调用内置的本地 Qwen3 模型，也可以连接已配置的 OpenAI 兼容服务。原文朗读会跳过这一步。请明确把 personality 设为 false，避免客户端的默认设置触发改写。",
+        "本地语音模型可以在设备上处理音频。模型下载、编程助手和外部语言模型各有联网需求。代码采用 MIT 许可，模型条款和说话人授权需要另行确认。"
+      ],
+      "capabilitiesTitle": "Voicebox 如何选择声音",
+      "capabilitiesIntro": "不同客户端可以分别朗读测试结果和预览文案。为两者设置各自的默认声音，需要特定音色时再在请求中明确指定档案。",
+      "capabilities": [
+        {
+          "title": "可用档案",
+          "description": "通过 voicebox_list_profiles 查看客户端可用的声音，逐一对照授权记录。"
+        },
+        {
+          "title": "客户端默认值",
+          "description": "Voicebox 根据客户端标识应用设置中的声音绑定。调用时明确指定的档案优先。"
+        },
+        {
+          "title": "朗读输出",
+          "description": "voicebox_speak 把文字交给选定的声音。逐字试听时关闭个性化改写，并留意发音变化。"
+        }
+      ],
+      "useCases": {
+        "title": "Voicebox 使用场景",
+        "description": "录制旁白和收听 Agent 回复的判断标准各不相同。数字要念得准确，对话要能分清角色，长段落还要注意换气和停顿。",
+        "items": [
+          {
+            "title": "版本公告",
+            "description": "朗读一句含版本号的公告，逐位比对发布记录，标出标点影响语速的位置。"
+          },
+          {
+            "title": "免手动查看的进度提示",
+            "description": "测试结束后，朗读已核实的通过数量。不要在公共空间播报客户资料和原始日志。"
+          },
+          {
+            "title": "对话排练",
+            "description": "给一小段对话分配两个已获授权的声音。合上稿子试听，判断能否分辨两个角色。"
+          },
+          {
+            "title": "校订转写稿",
+            "description": "转写自有录音，对照发言人名单核查少见姓氏，把听不准的词标给编辑复核。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "准备独立的试听环境",
+        "description": "选一个已获授权的声音档案，准备一句允许交给助手的文本。确认周围的收听环境，避免朗读时让无关人员听到内部信息。",
+        "items": [
+          {
+            "title": "工作室已启动",
+            "description": "启动 Voicebox，加载兼容的语音模型，在应用内先试听。只用自己的声音或已获相应用途授权的档案。"
+          },
+          {
+            "title": "本地 MCP 访问权限",
+            "description": "允许 Claude Code 访问本机 Voicebox 服务，接口保持在回环地址，只批准本次朗读所需的工具。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何从 Claude Code 试听一句旁白",
+        "description": "选一句带有易错数字的短句。先确定使用哪个声音，再要求按原稿朗读，最后将听到的数字与文字逐项核对。",
+        "items": [
+          {
+            "title": "连接客户端",
+            "description": "使用文档默认地址时，在终端运行 claude mcp add --transport http voicebox http://127.0.0.1:17493/mcp --header \"X-Voicebox-Client-Id: claude-code\"。"
+          },
+          {
+            "title": "找到获准使用的声音档案",
+            "description": "让 Claude Code 调用 voicebox_list_profiles，逐一核对声音档案的名称和编号。若找不到指定档案，或无法确认归属，先停止。"
+          },
+          {
+            "title": "朗读一句",
+            "description": "调用 voicebox_speak，传入原句和获准使用的声音档案，将 personality 设为 false，只按原文播放一次。"
+          },
+          {
+            "title": "核对数字",
+            "description": "把听到的数字写下来。若有漏读，可以另试经确认的读音稿，保留原公告不动。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "播放后一定有 WAV 文件吗？",
+          "answer": "试听只能确认听感。要交付音频文件，需通过工作室导出或使用音频接口，并检查保存结果。"
+        },
+        {
+          "question": "为什么用了别的声音？",
+          "answer": "先查调用时指定的声音档案，再依次核对客户端绑定的声音档案和默认播放声音。"
+        },
+        {
+          "question": "不支持 HTTP MCP 的客户端能用吗？",
+          "answer": "应用附带供标准输入输出客户端调用的 voicebox-mcp 程序，路径随系统而异。"
+        },
+        {
+          "question": "没有声音怎么办？",
+          "answer": "在桌面应用试听同一个声音。若仍无声，优先检查输出设备和模型加载情况。"
+        },
+        {
+          "question": "演示时可以模仿同事吗？",
+          "answer": "使用同事录音前，应获得覆盖本次用途的明确同意。授权不清时选用许可明确的现成声音。"
+        },
+        {
+          "question": "需要向客户端开放录音历史吗？",
+          "answer": "列出声音档案并朗读短句无需浏览历史录音。可以拒绝无关的录音读取请求。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "hkuds",
+    "slug": "cli-anything",
+    "name": "CLI-Anything",
+    "repository": "https://github.com/HKUDS/CLI-Anything",
+    "website": "https://github.com/HKUDS/CLI-Anything",
+    "documentation": "https://github.com/HKUDS/CLI-Anything/blob/main/README.md",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/HKUDS/CLI-Anything/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "vercel-labs/agent-desktop",
+      "nexu-io/open-design",
+      "opencut-app/opencut",
+      "openai/codex"
+    ],
+    "en": {
+      "seoTitle": "CLI-Anything: Export a Layered Poster to PNG with GIMP CLI",
+      "seoDescription": "Open a CLI-Anything GIMP project with Claude Code, inspect its layer data and render a PNG proof. Check the image for clipped text and missing assets.",
+      "description": "Ask an agent to render an existing poster project. Compare the PNG with your approved artwork before letting the same command process a whole set of campaign sizes.",
+      "kind": "Application command interfaces",
+      "overviewTitle": "About CLI-Anything",
+      "overview": [
+        "HKUDS developed CLI-Anything to turn software operations into commands that agents can run and test. You can build an interface from a permitted source checkout or look up an existing package in CLI-Hub. The poster example uses the ready-made GIMP interface throughout.",
+        "A CLI project JSON describes layers and operations. It is different from GIMP’s native XCF file. Keep any referenced artwork accessible and compare the output pixels with a reference, especially when the composition includes text drawn at render time.",
+        "The repository uses Apache 2.0. Check individual packages, applications, fonts and images for their own terms. This example uses the existing GIMP tool and requires no access to unrelated desktop apps."
+      ],
+      "capabilitiesTitle": "What the GIMP interface exposes",
+      "capabilitiesIntro": "The project file, commands and renderer play separate roles. A correct layer offset in JSON can still produce a clipped word when the renderer uses a different font.",
+      "capabilities": [
+        {
+          "title": "Project inspection",
+          "description": "Request JSON output for project information so the agent can compare canvas dimensions with the design brief."
+        },
+        {
+          "title": "Layer placement",
+          "description": "Layer commands can adjust offsets. Work on a copy and change only the named layer when testing a crop."
+        },
+        {
+          "title": "PNG rendering",
+          "description": "The tool can use GIMP or a built-in Pillow path. Deferred drawing operations make the exported image the best evidence of placement."
+        }
+      ],
+      "useCases": {
+        "title": "CLI-Anything use cases",
+        "description": "Decide whether you need a file, a measurement or an interface for a missing operation. Each goal calls for a different amount of access to the source project.",
+        "items": [
+          {
+            "title": "Check a poster margin",
+            "description": "Render a single poster at its target size. Measure the distance between the last letter and the right edge before approving a print proof."
+          },
+          {
+            "title": "Inventory canvas sizes",
+            "description": "Read the metadata of approved project copies and group files by dimensions. Flag the vertical assets accidentally placed in a square campaign folder."
+          },
+          {
+            "title": "Test a translated label",
+            "description": "Use two project variants with different headlines. Compare line wrapping under the same backend and mark the first version where the logo overlaps."
+          },
+          {
+            "title": "Assess a missing command",
+            "description": "When a package lacks a necessary operation, give the development team a permitted source checkout and one sample input and output to evaluate a new interface."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "Prepare a poster proof",
+        "description": "This export uses a project already created by the GIMP command interface. Confirm the source artwork, its reference preview and the destination before giving Claude Code write access.",
+        "items": [
+          {
+            "title": "The GIMP package",
+            "description": "Use Python 3.10 or newer and pip install cli-anything-gimp in an approved environment. Check the rendering backend and fonts available there."
+          },
+          {
+            "title": "A reusable composition",
+            "description": "Provide poster.gimp-cli.json, the authorized image assets and a reference preview. Reserve an unused proof.png path."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to export and inspect a PNG proof",
+        "description": "Keep the source layers untouched during the first render. If the preview differs from the design, isolate the missing dependency before making changes to the layout.",
+        "items": [
+          {
+            "title": "Confirm the interface",
+            "description": "Ask Claude Code to run cli-anything-gimp --help in the working environment. Check that project and export commands are present."
+          },
+          {
+            "title": "Read the canvas",
+            "description": "Run cli-anything-gimp --json project info -p poster.gimp-cli.json and compare the size with the reference. Stop on a mismatch."
+          },
+          {
+            "title": "Render to a fresh path",
+            "description": "Check that every referenced image opens. Have the agent test whether proof.png already exists in the destination. If so, stop and choose a fresh path. Otherwise run cli-anything-gimp --project poster.gimp-cli.json export render proof.png without an overwrite flag."
+          },
+          {
+            "title": "Inspect the pixels",
+            "description": "Open the PNG at full size and compare the headline, logo and boundaries. Report missing layers or clipped glyphs before attempting any batch run."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Can I start with an XCF file?",
+          "answer": "Check the installed tool’s import support. Renaming an XCF to JSON cannot create a CLI project."
+        },
+        {
+          "question": "Do I need GIMP installed?",
+          "answer": "Native batch rendering benefits from GIMP. Supported layered compositions can also use Pillow. Test the specific operations your file uses."
+        },
+        {
+          "question": "Why did a title change shape?",
+          "answer": "Compare the installed font and backend with the designer’s environment before changing the text coordinates."
+        },
+        {
+          "question": "Where can I find other application tools?",
+          "answer": "CLI-Hub offers cli-hub search followed by cli-hub info for a selected package. Review its origin before installing."
+        },
+        {
+          "question": "Is the Claude Code plugin required?",
+          "answer": "A shell-enabled agent can invoke the installed command directly. The plugin supports building and refining new interfaces."
+        },
+        {
+          "question": "How should I handle a failed export?",
+          "answer": "Check the source paths, write permission and error message. Keep any partial output separate from approved artwork."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "CLI-Anything：用 GIMP 命令行导出分层海报 PNG",
+      "seoDescription": "通过 Claude Code 查看 CLI-Anything 的 GIMP 项目图层，导出 PNG 样张，并对照原图检查文字裁切和素材缺失。",
+      "description": "让 Agent 先导出一张海报样稿，对照已确认的原图核查文字和图层位置，再决定能否批量处理其他投放尺寸。",
+      "kind": "应用命令行工具",
+      "overviewTitle": "关于 CLI-Anything",
+      "overview": [
+        "HKUDS 的 CLI-Anything 是一套通用框架，可以把软件操作封装成 Agent 能调用和测试的命令。开发者可以从获准使用的源码构建接口，也可以在 CLI-Hub 查找已有工具包。下面的海报示例全程使用现成的 GIMP 接口。",
+        "命令行项目用 JSON 描述图层和操作，与 GIMP 原生 XCF 文件格式不同。需要保证引用的原图可读。若文字在渲染阶段才绘制，还要拿实际输出与参考图逐处比对。",
+        "仓库采用 Apache 2.0 许可。各软件包、应用、字体和图片的使用条件需分别核查。这里使用现有 GIMP 工具，无需开放其他桌面应用。"
+      ],
+      "capabilitiesTitle": "GIMP 命令行能操作什么",
+      "capabilitiesIntro": "项目文件、操作命令和渲染器各司其职。即使 JSON 中的图层偏移量正确，渲染器换了一款字体，文字也可能超出边界。",
+      "capabilities": [
+        {
+          "title": "查看项目信息",
+          "description": "让工具以 JSON 输出项目信息，便于 Agent 对照设计要求检查画布尺寸。"
+        },
+        {
+          "title": "图层定位",
+          "description": "图层命令可以调整偏移量。试裁切时在副本上操作，只移动指定图层。"
+        },
+        {
+          "title": "渲染 PNG",
+          "description": "工具可调用 GIMP 或使用内置 Pillow 路径。部分绘制延后执行，位置是否正确应以导出的图像为准。"
+        }
+      ],
+      "useCases": {
+        "title": "CLI-Anything 使用场景",
+        "description": "先分清需要交付一张图片、一组测量数据，还是某项缺失操作的命令接口。目标不同，需要开放的项目权限也不同。",
+        "items": [
+          {
+            "title": "检查海报留白",
+            "description": "按目标尺寸渲染一张海报，测量末尾文字到右侧边缘的距离，再决定能否交给印刷方打样。"
+          },
+          {
+            "title": "盘点画布尺寸",
+            "description": "读取已授权项目副本的元数据，按尺寸归类，找出混入方形广告目录的竖版素材。"
+          },
+          {
+            "title": "测试译文长度",
+            "description": "用两个标题语言不同的项目版本，在同一渲染环境下比较换行情况，标出标题开始压住标志的版本。"
+          },
+          {
+            "title": "评估缺少的命令",
+            "description": "工具缺少必要操作时，把获准使用的源码副本、样例输入和预期结果交给开发团队，用来评估是否新增接口。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "准备海报样张",
+        "description": "本例使用 GIMP 命令行工具已有的项目。授权 Claude Code 写入之前，请确认源素材、参考预览图和输出位置都已准备好。",
+        "items": [
+          {
+            "title": "GIMP 工具包",
+            "description": "在许可环境中使用 Python 3.10 或更高版本，运行 pip install cli-anything-gimp。确认可用的渲染器和字体。"
+          },
+          {
+            "title": "可读取的合成项目",
+            "description": "提供 poster.gimp-cli.json、授权图片和参考预览图，确认输出路径 proof.png 尚未被占用。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何导出并检查 PNG 样张",
+        "description": "第一次渲染时保留源图层不动。若输出与设计图不一致，先排查缺少的素材、字体和渲染依赖，再决定是否需要调整版式。",
+        "items": [
+          {
+            "title": "确认工具可用",
+            "description": "让 Claude Code 在工作环境运行 cli-anything-gimp --help，确认有 project 和 export 命令。"
+          },
+          {
+            "title": "读取画布",
+            "description": "运行 cli-anything-gimp --json project info -p poster.gimp-cli.json，对照参考图尺寸。如有出入先停止。"
+          },
+          {
+            "title": "导出到新路径",
+            "description": "确认每张引用图片都能打开。让 Agent 主动检查目标目录是否已有 proof.png，若有则停止并另选路径。确认路径空闲后运行 cli-anything-gimp --project poster.gimp-cli.json export render proof.png，不加覆盖参数。"
+          },
+          {
+            "title": "检查实际图像",
+            "description": "按原尺寸打开 PNG，对照标题、标志和画布边界。先报告缺失图层和被裁切的文字，再考虑批量导出。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "可以直接使用 XCF 文件吗？",
+          "answer": "先检查当前工具支持的导入方式。仅将 XCF 后缀改为 JSON 无法创建命令行项目。"
+        },
+        {
+          "question": "必须安装 GIMP 吗？",
+          "answer": "原生批量渲染建议安装 GIMP。部分图层合成也可使用 Pillow，需用项目实际涉及的操作试验。"
+        },
+        {
+          "question": "标题形状为什么变了？",
+          "answer": "移动文字坐标前，先与设计师确认字体和渲染环境是否一致。"
+        },
+        {
+          "question": "怎样查找其他应用工具？",
+          "answer": "可通过 CLI-Hub 的 cli-hub search 查找工具，再用 cli-hub info 查看指定软件包。安装前先核实来源。"
+        },
+        {
+          "question": "必须先装 Claude Code 插件吗？",
+          "answer": "能运行终端命令的 Agent 可以直接调用已安装工具。需要创建或改进命令接口时再考虑插件。"
+        },
+        {
+          "question": "导出失败后怎样处理？",
+          "answer": "核对源文件路径、写入权限和错误信息，把未完成的输出与已批准的素材分开放置。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "d4vinci",
+    "slug": "scrapling",
+    "name": "Scrapling",
+    "repository": "https://github.com/D4Vinci/Scrapling",
+    "website": "https://github.com/D4Vinci/Scrapling",
+    "documentation": "https://github.com/D4Vinci/Scrapling/blob/main/README.md",
+    "license": "BSD-3-Clause",
+    "licenseUrl": "https://github.com/D4Vinci/Scrapling/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "firecrawl/firecrawl",
+      "unclecode/crawl4ai",
+      "microsoft/markitdown",
+      "openai/codex"
+    ],
+    "en": {
+      "seoTitle": "Scrapling: Extract Structured Data from Saved HTML",
+      "seoDescription": "Parse a catalog snapshot with Scrapling and Python. Keep names and prices paired, detect missing fields and test selectors without sending a web request.",
+      "description": "A missing price can shift every row in a product export. Parse one card at a time with Scrapling so the gap stays attached to the right product.",
+      "kind": "Web scraping framework",
+      "overviewTitle": "About Scrapling",
+      "overview": [
+        "Scrapling is a Python web scraping framework with a parser, fetchers and spiders. This example uses only the parser. It reads an authorized HTML snapshot without starting a browser or contacting the site.",
+        "A selector locates elements in the document. Run the price query inside each product card so the relationship survives when one product has no price. Two independent lists lose that information.",
+        "The BSD-3-Clause code license covers the software. Confirm permission to process the source data and omit personal fields from the sample you share with an agent."
+      ],
+      "capabilitiesTitle": "How the selector handles a page",
+      "capabilitiesIntro": "Start with the smallest repeated element that represents a complete record. Its children supply values and its position gives the reviewer a way to locate malformed entries.",
+      "capabilities": [
+        {
+          "title": "CSS queries",
+          "description": "Use .product to locate cards and a narrower selector inside each one for the displayed name."
+        },
+        {
+          "title": "XPath relationships",
+          "description": "A relative XPath can pair a label with its neighboring value when class names alone cannot distinguish fields."
+        },
+        {
+          "title": "Text extraction",
+          "description": "Read nested text with get_all_text() and keep the source string until currency and whitespace rules are agreed."
+        }
+      ],
+      "useCases": {
+        "title": "Scrapling use cases",
+        "description": "Saved HTML makes a useful test fixture. You can compare old and new markup, locate gaps and repeat a query on exactly the same input.",
+        "items": [
+          {
+            "title": "Product feeds",
+            "description": "Collect a row per item and mark missing prices so an editor can distinguish a quote-only product from an extraction error."
+          },
+          {
+            "title": "Release notes",
+            "description": "Group change entries under their release headings and flag an item whose parent section lacks a version."
+          },
+          {
+            "title": "Navigation checks",
+            "description": "Read links within an exported navigation element and compare their visible labels with the approved menu."
+          },
+          {
+            "title": "Template regression",
+            "description": "Run one query on two revisions of an HTML fixture and identify which new wrapper caused the record count to drop."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "Local parsing requirements",
+        "description": "This exercise uses a three-card sample with a deliberately missing price. Restrict the agent to that sample and one output file during the check.",
+        "items": [
+          {
+            "title": "Python parser",
+            "description": "Install with pip install scrapling under Python 3.10 or later. Codex CLI needs access to that interpreter."
+          },
+          {
+            "title": "Fixture structure",
+            "description": "Supply catalog.html with three .product elements. Give each a data-sku attribute and a .name child. Leave out .price on the middle card. Reserve rows.json for the output."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to preserve missing prices with Scrapling",
+        "description": "The second card tests how the parser handles absence. A correct export still has three records and places the final price on the third row.",
+        "items": [
+          {
+            "title": "Load the snapshot",
+            "description": "Have Codex read catalog.html as UTF-8. Import Selector from scrapling.parser and construct a root with Selector(content=html) using the file text."
+          },
+          {
+            "title": "Count the cards",
+            "description": "Call root.css('.product'). If the count differs from three, inspect the saved markup before extracting values."
+          },
+          {
+            "title": "Build each record",
+            "description": "Read card.attrib.get('data-sku') on each card. The CSS query prices = card.css('.price') returns a collection. For one match use prices[0].get_all_text(). Write null for zero matches and flag multiple matches. Apply the same single-match check to .name."
+          },
+          {
+            "title": "Check the exported order",
+            "description": "Write rows.json to a fresh path. Compare the first and last prices with the source and confirm the middle record still carries its name."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Do I need browser binaries?",
+          "answer": "Parsing a saved string uses the base parser. Browser-based fetching requires separate setup."
+        },
+        {
+          "question": "Why are there no cards?",
+          "answer": "Inspect the file as text. A page shell may omit content that appeared after scripts ran."
+        },
+        {
+          "question": "Should a missing price become zero?",
+          "answer": "An unlisted price may mean that a quote is required. Keep the value null unless the source explicitly states that the item is free."
+        },
+        {
+          "question": "What if a card has two prices?",
+          "answer": "Use the labels to distinguish a regular price from a sale price. When neither label is clear, return both raw values for review."
+        },
+        {
+          "question": "Can I reuse selectors on another store?",
+          "answer": "Test against a new authorized sample first. Identical class names can describe different objects."
+        },
+        {
+          "question": "How do I preserve accented names?",
+          "answer": "Decode with the actual source encoding and compare one known name after writing JSON."
+        },
+        {
+          "question": "Does the base install include the CLI and MCP server?",
+          "answer": "The base package provides parsing. The shell and extract command require scrapling[shell], the MCP server uses scrapling[ai], and fetchers require their own dependencies. This offline check needs none of those extras."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "Scrapling：从本地 HTML 提取结构化数据",
+      "seoDescription": "在 Python 中用 Scrapling 解析商品目录快照，让品名和价格逐行对应，离线检查缺失字段与选择器变化。",
+      "description": "少一个价格就可能让整列数据错位。让 Scrapling 逐张解析商品卡片，把缺失值留在对应的商品行上。",
+      "kind": "网页抓取框架",
+      "overviewTitle": "关于 Scrapling",
+      "overview": [
+        "Scrapling 是 Python 网页抓取框架，提供解析器、网页读取组件和爬虫工具。这个例子只用解析器处理获准使用的 HTML 快照，无需启动浏览器或访问原站。",
+        "选择器用于定位文档中的元素。在每张商品卡片内部查价格，即便遇到未标价的商品，也能维持对应关系。分别提取两列再拼合会丢失这种关系。",
+        "软件采用 BSD 三条款许可。源数据的处理权限需要单独确认，交给 Agent 的样本应去除个人信息。"
+      ],
+      "capabilitiesTitle": "选择器如何处理页面",
+      "capabilitiesIntro": "先定位能代表一条完整记录的最小重复元素。子元素提供字段值，卡片在页面中的位置则能帮助复核人员找到结构异常的记录。",
+      "capabilities": [
+        {
+          "title": "CSS 查询",
+          "description": "用 .product 定位商品卡片，再在卡片内部缩小查询范围，找到展示名称。"
+        },
+        {
+          "title": "XPath 关系",
+          "description": "多个字段使用相同类名时，可通过相对 XPath 把标签与相邻的值配对。"
+        },
+        {
+          "title": "提取文本",
+          "description": "用 get_all_text() 读取嵌套文字，先保留原始字符串，待确认币种和空格规则后再清洗。"
+        }
+      ],
+      "useCases": {
+        "title": "Scrapling 使用场景",
+        "description": "保存的 HTML 可用作固定测试样本。用同一份输入反复执行查询，既能定位字段缺口，也能比较页面改版前后的结构差异。",
+        "items": [
+          {
+            "title": "商品数据表",
+            "description": "每件商品保留一行，将缺少价格的记录交给编辑，判断是需要询价还是提取出错。"
+          },
+          {
+            "title": "版本说明",
+            "description": "按版本标题归组更新条目，标出所在章节缺少版本号的记录。"
+          },
+          {
+            "title": "导航核查",
+            "description": "提取导出页面中导航区域的链接，对照已批准的菜单核查展示名称。"
+          },
+          {
+            "title": "模板回归",
+            "description": "对两版 HTML 样本运行同一查询，找出是哪一层新增容器导致记录数下降。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "本地解析条件",
+        "description": "本例使用三张商品卡片，其中第二张特意不填价格。检查时将 Agent 的访问范围限定在这份样本和一个输出文件内。",
+        "items": [
+          {
+            "title": "Python 解析器",
+            "description": "在 Python 3.10 或更新版本中运行 pip install scrapling，并允许 Codex CLI 调用该解释器。"
+          },
+          {
+            "title": "样本结构",
+            "description": "在 catalog.html 中准备三个 .product 元素，每个都带 data-sku 属性和 .name 子元素，仅第二个缺少 .price 子元素。预留 rows.json 存放结果。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何用 Scrapling 保留缺失的价格",
+        "description": "用第二张卡片检查程序如何处理缺失值。正确的输出应保留三条记录，并且最后一件商品的价格仍然出现在第三行。",
+        "items": [
+          {
+            "title": "读取快照",
+            "description": "让 Codex 按 UTF-8 读取 catalog.html。从 scrapling.parser 导入 Selector，将文件文本传给 Selector(content=html)。"
+          },
+          {
+            "title": "清点卡片",
+            "description": "调用 root.css('.product')。若数量与三张不符，先检查保存的页面结构。"
+          },
+          {
+            "title": "逐行组装",
+            "description": "逐张读取 card.attrib.get('data-sku')。prices = card.css('.price') 返回一个集合。只有一项时调用 prices[0].get_all_text()，没有匹配项时写入 null，多项则标记复核。对 .name 也检查是否只匹配一项。"
+          },
+          {
+            "title": "复核导出顺序",
+            "description": "在新路径写入 rows.json，对照原文检查首尾价格，确认中间一行仍保留原商品名。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "需要安装浏览器吗？",
+          "answer": "解析已有字符串只需基础解析器。若要通过浏览器读取网页，需要另行配置。"
+        },
+        {
+          "question": "为什么一张卡片也没找到？",
+          "answer": "查看文件原文。页面初始框架里可能没有脚本执行后才显示的内容。"
+        },
+        {
+          "question": "缺价可以填零吗？",
+          "answer": "缺价可能代表商品需要询价。除非原文明确写着免费，否则将价格字段保留为 null。"
+        },
+        {
+          "question": "同一张卡有两个价格怎么办？",
+          "answer": "根据标签区分原价与促销价。若两者都没有明确的标签，保留两个原始值供人工核查。"
+        },
+        {
+          "question": "换一家店能复用选择器吗？",
+          "answer": "先用另一份获准的样本测试。相同的类名可能代表不同对象。"
+        },
+        {
+          "question": "怎样保留带重音的名称？",
+          "answer": "按源文件的实际编码解码，写入 JSON 后用已知名称抽查。"
+        },
+        {
+          "question": "基础安装包含命令行和 MCP 服务吗？",
+          "answer": "基础包提供解析功能。使用交互式终端和 extract 命令需安装 scrapling[shell]，MCP 服务需安装 scrapling[ai]，网页读取组件也有独立依赖。本次离线检查不需要这些扩展。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "fission-ai",
+    "slug": "openspec",
+    "name": "OpenSpec",
+    "repository": "https://github.com/Fission-AI/OpenSpec",
+    "website": "https://github.com/Fission-AI/OpenSpec",
+    "documentation": "https://github.com/Fission-AI/OpenSpec/blob/main/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "github/spec-kit",
+      "obra/superpowers",
+      "openai/codex",
+      "anomalyco/opencode"
+    ],
+    "en": {
+      "seoTitle": "OpenSpec: Propose a Change to Existing Requirements",
+      "seoDescription": "Use OpenSpec with Codex to scope a change, compare proposed scenarios with current behavior and review the tasks before implementation starts.",
+      "description": "Change how long a download link stays valid while protecting links already sent. OpenSpec puts the proposed behavior beside the current specification so reviewers can see which users are affected.",
+      "kind": "Change planning",
+      "overviewTitle": "About OpenSpec",
+      "overview": [
+        "OpenSpec gives each change its own folder. The current specifications describe existing behavior. The change folder holds the proposed specification changes and a design document explaining the decisions needed for implementation.",
+        "The CLI initializes the project and prepares agent skills. In Codex chat, explore an unclear request or propose a defined change. The proposal provides a review point before application code changes.",
+        "The MIT-licensed toolkit works with files in your repository. Review the generated documents like any other diff. A checked task still needs a test result or other evidence before release."
+      ],
+      "capabilitiesTitle": "Inside an OpenSpec change",
+      "capabilitiesIntro": "A reviewer can start with the user impact, follow a specific requirement into the design and then find the task intended to deliver it.",
+      "capabilities": [
+        {
+          "title": "Proposal",
+          "description": "proposal.md explains the reason for the change and defines what stays outside it."
+        },
+        {
+          "title": "Specification changes",
+          "description": "The change’s specs directory captures affected requirements and scenarios while the current specification remains available for comparison."
+        },
+        {
+          "title": "Design and tasks",
+          "description": "Read design.md for technical decisions and tasks.md for the implementation checklist. Challenge any decision with no supporting requirement."
+        }
+      ],
+      "useCases": {
+        "title": "OpenSpec use cases",
+        "description": "The most revealing proposals explain what should stay the same. Use existing data, older clients and reversible settings to test the boundaries of the change.",
+        "items": [
+          {
+            "title": "Preserve existing links",
+            "description": "Compare old and new expiry dates and include a scenario for a recipient opening a link issued before rollout."
+          },
+          {
+            "title": "Rename a field",
+            "description": "List clients that still read the old field and ask for an explicit compatibility period before removal."
+          },
+          {
+            "title": "Change a default",
+            "description": "Test a new notification default against an existing opt-out. Add a requirement protecting the user’s saved choice."
+          },
+          {
+            "title": "Plan a rollback",
+            "description": "For a failed migration, specify which records can be restored and identify any irreversible steps before scheduling work."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "Prepare the working branch",
+        "description": "Collect one current requirement and one proposed rule. The team should be able to tell which examples belong to each before Codex writes the proposal.",
+        "items": [
+          {
+            "title": "OpenSpec and Codex",
+            "description": "For the npm route use Node.js 22.20.0 or newer and npm install -g @fission-ai/openspec@latest. Confirm Codex CLI is available."
+          },
+          {
+            "title": "A scoped change",
+            "description": "Use a review branch and a current spec stating that links last seven days. Agree that only newly issued links will expire after one day."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to propose a link expiry change",
+        "description": "The exercise ends with a proposal for review. Keep the current specification and production code intact until the team agrees on the old-link scenario.",
+        "items": [
+          {
+            "title": "Check project setup",
+            "description": "For an uninitialized checkout run openspec init and select Codex. In an existing workspace check the active skills and current files under openspec/specs/."
+          },
+          {
+            "title": "Request the proposal",
+            "description": "In Codex chat enter $openspec-propose shorten-link-expiry with the seven-day and one-day rules. Specify that no implementation is authorized."
+          },
+          {
+            "title": "Compare two recipients",
+            "description": "In openspec/changes/shorten-link-expiry/ review the scenarios for a link issued yesterday and another issued after rollout. Compare both at age 48 hours."
+          },
+          {
+            "title": "Check the task list",
+            "description": "Only the old link should work at 48 hours. If either case lacks a test task, request a revision and stop before applying the change."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Is OpenSpec the same as Spec Kit?",
+          "answer": "OpenSpec makes a single change easy to compare with existing specs. Spec Kit is useful when you also want a project constitution and a guided planning sequence."
+        },
+        {
+          "question": "What if the rule is undecided?",
+          "answer": "Use $openspec-explore in Codex to examine the existing logic and compare alternatives first."
+        },
+        {
+          "question": "Why does a guide show a slash?",
+          "answer": "Agent invocation varies. Codex uses the dollar-prefixed skill name, while many other clients expose slash commands."
+        },
+        {
+          "question": "Can two proposals coexist?",
+          "answer": "Give each a distinct change folder and review shared requirements together before implementation."
+        },
+        {
+          "question": "When should I archive a change?",
+          "answer": "Review the implementation and its tests before archiving. Check the updated current specifications afterward."
+        },
+        {
+          "question": "Can a proposal change my workspace?",
+          "answer": "Yes. Generated planning documents are file writes. Inspect the branch diff even when no application changes were requested."
+        },
+        {
+          "question": "Which model should I use for a proposal?",
+          "answer": "The maintainers recommend strong reasoning models for planning and implementation. Use a model available in your chosen agent and check the proposed scenarios yourself. The Codex invocation shown here is specific to that host."
+        },
+        {
+          "question": "What usage data does the CLI collect?",
+          "answer": "OpenSpec documents anonymous command names and version statistics by default outside CI. Run openspec config set telemetry.enabled false to opt out globally. Your agent and model provider have their own data settings."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "OpenSpec：为现有功能起草变更提案",
+      "seoDescription": "借助 OpenSpec 和 Codex 明确改动范围，逐条对照现有行为与新场景，在开发前核对提案、设计和任务清单。",
+      "description": "下载链接的有效期要调整，已发出的旧链接怎么办？OpenSpec 把变更提案与现行规格分开保存，便于评审者判断受影响的用户。",
+      "kind": "变更规划",
+      "overviewTitle": "关于 OpenSpec",
+      "overview": [
+        "OpenSpec 将进行中的改动分别放在变更目录中。现行规格描述系统当前的行为，变更目录中的规格差异记录拟调整的内容，设计文档说明实施时需要作出的决定。",
+        "命令行工具负责初始化项目和配置技能。在 Codex 对话里，可以先探索模糊需求，也可以直接为明确的改动生成提案。在修改应用代码之前，团队就有了具体的评审对象。",
+        "这套 MIT 许可工具把文档保存在仓库中。像审查代码差异一样检查生成的文档。即使任务已勾选，发布前仍需实际测试或其他证据。"
+      ],
+      "capabilitiesTitle": "OpenSpec 变更目录中的文件",
+      "capabilitiesIntro": "评审者可以先了解改动会影响哪些用户，再沿一条具体需求查看设计方案，最后找到承担这项需求的开发或测试任务。",
+      "capabilities": [
+        {
+          "title": "提案",
+          "description": "proposal.md 说明改动原因，并列出本次不涉及的范围。"
+        },
+        {
+          "title": "规格差异",
+          "description": "变更目录内的 specs 保存受影响的需求和场景，现行规格仍可用来对照。"
+        },
+        {
+          "title": "设计与任务",
+          "description": "在 design.md 查看技术决定，在 tasks.md 查找实施清单。发现缺少需求依据的决定时，请作者说明原因。"
+        }
+      ],
+      "useCases": {
+        "title": "OpenSpec 使用场景",
+        "description": "一份有用的提案也应交代哪些行为要维持原状。用已有数据、旧版客户端和可撤销的设置来检查改动边界。",
+        "items": [
+          {
+            "title": "保留已发链接",
+            "description": "对照两版到期规则，补充这样的场景：收件人在新规则生效后打开此前签发的链接。"
+          },
+          {
+            "title": "调整字段名称",
+            "description": "列出仍读取旧字段的客户端，删除字段前先定好兼容期限。"
+          },
+          {
+            "title": "更改默认值",
+            "description": "用已关闭通知的账户检验新默认值，增加一条保留用户原选择的要求。"
+          },
+          {
+            "title": "规划回滚",
+            "description": "以迁移中途失败为例，说明哪些记录能恢复，在排期前标出不可逆的操作。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "准备工作分支",
+        "description": "准备一条现行要求和一条待议规则。在 Codex 起草提案前，先让团队确认各个例子分别属于哪一版要求。",
+        "items": [
+          {
+            "title": "安装与访问",
+            "description": "通过 npm 安装时，使用 Node.js 22.20.0 或更新版本，运行 npm install -g @fission-ai/openspec@latest。确认可使用 Codex CLI。"
+          },
+          {
+            "title": "明确规则范围",
+            "description": "在评审分支中准备注明链接有效期为七天的现行规格。约定仅新签发的链接改为一天有效。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何提出链接有效期变更",
+        "description": "本次练习到提交提案评审为止。在团队确认旧链接如何处理之前，保留现行规格和生产代码，避免提前实施改动。",
+        "items": [
+          {
+            "title": "检查项目设置",
+            "description": "未初始化的项目先运行 openspec init 并选择 Codex。已有工作区则检查可用技能和 openspec/specs/ 下的现行规格。"
+          },
+          {
+            "title": "请求提案",
+            "description": "在 Codex 对话输入 $openspec-propose shorten-link-expiry，附七天和一天两条规则，说明本次不授权实施。"
+          },
+          {
+            "title": "对照两名收件人",
+            "description": "查看 openspec/changes/shorten-link-expiry/ 中上线前后签发的两条链接场景，分别检查签发满 48 小时后的结果。"
+          },
+          {
+            "title": "核查任务清单",
+            "description": "满 48 小时后应只有旧链接可用。任何一种情况缺少测试任务，都应先修订提案，暂不实施。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "OpenSpec 和 Spec Kit 怎么选？",
+          "answer": "对照现行规格审查单项改动时可用 OpenSpec。还要制定项目章程并按阶段规划时，可以考虑 Spec Kit。"
+        },
+        {
+          "question": "规则还没定怎么办？",
+          "answer": "在 Codex 中用 $openspec-explore 先检查现有逻辑并比较备选方案。"
+        },
+        {
+          "question": "为何其他教程用斜杠？",
+          "answer": "不同宿主调用方式不同。Codex 使用美元符号前缀，其他许多客户端使用斜杠命令。"
+        },
+        {
+          "question": "两项提案能共存吗？",
+          "answer": "分别建立变更目录，实施前合并审查两者涉及的共同要求。"
+        },
+        {
+          "question": "什么时候归档？",
+          "answer": "实施完成并审查测试后再归档，随后核对更新后的现行规格。"
+        },
+        {
+          "question": "提案会修改工作区吗？",
+          "answer": "会，生成规划文档也要写入文件。即使没有要求修改应用代码，仍应查看分支差异。"
+        },
+        {
+          "question": "起草提案适合用哪种模型？",
+          "answer": "维护者建议在规划和实施时选用推理能力较强的模型。请从所用 Agent 支持的模型中选择，并亲自复核场景。这里的 Codex 调用写法只适用于该宿主。"
+        },
+        {
+          "question": "命令行工具会收集哪些使用信息？",
+          "answer": "根据 OpenSpec 文档，除持续集成环境外，默认会匿名统计命令名称及版本。可运行 openspec config set telemetry.enabled false 全局关闭。Agent 和模型服务商的数据设置仍需分别核查。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "rtk-ai",
+    "slug": "rtk",
+    "name": "RTK",
+    "repository": "https://github.com/rtk-ai/rtk",
+    "website": "https://www.rtk-ai.app/",
+    "documentation": "https://github.com/rtk-ai/rtk/blob/develop/README.md",
+    "license": "Apache-2.0 (CLI), BUSL-1.1 (engine, proxy)",
+    "licenseUrl": "https://www.rtk-ai.app/docs/resources/editions/",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "mksglu/context-mode",
+      "openai/codex",
+      "anomalyco/opencode",
+      "earendil-works/pi"
+    ],
+    "en": {
+      "seoTitle": "RTK: Compare Compact Git Status with the Original Output",
+      "seoDescription": "See what RTK keeps when it shortens Git output for coding agents. Compare changed paths and staging groups before relying on a compact status report.",
+      "description": "A short Git summary saves reading time until two similar paths look identical. Compare one checkout through Git and RTK before trusting the shorter view.",
+      "kind": "Terminal output filtering",
+      "overviewTitle": "About RTK",
+      "overview": [
+        "RTK sits between a command and the agent reading its output. It applies different formatting rules to repository status, diffs and test logs. The compact view can reduce repeated context in a long coding session.",
+        "The quickest evaluation is an explicit command. Calling rtk git status gives you a compact report without first changing how the agent runs every Git command.",
+        "The CLI and command filters use Apache-2.0. The standard rtk download also includes the BUSL-1.1 pipeline engine. Choose rtk-oss for the Apache-only edition with the same command filters and no engine. The separate rtk-proxy daemon uses BUSL-1.1 and is unnecessary for this Git check."
+      ],
+      "capabilitiesTitle": "Which parts of a terminal session can shrink?",
+      "capabilitiesIntro": "Git and test runners produce different kinds of repetition. Choose a filter by the information you need to retain when the agent decides what to inspect next.",
+      "capabilities": [
+        {
+          "title": "Working tree status",
+          "description": "A compact status groups changes. Use ordinary Git output to resolve similar names and partial staging."
+        },
+        {
+          "title": "Diff context",
+          "description": "Reduced context makes a long patch easier to scan. Reopen the full diff to check nearby conditions."
+        },
+        {
+          "title": "Test logs",
+          "description": "Supported test filters emphasize failures and condense passing runs. Keep the original trace when the cause remains unclear."
+        }
+      ],
+      "useCases": {
+        "title": "RTK use cases",
+        "description": "A quick inventory, a regression investigation and a release review need different levels of detail. Decide when to switch back to raw output before accepting a summary.",
+        "items": [
+          {
+            "title": "Plan a commit",
+            "description": "Compare the staged paths with the intended change. If both a test fixture and its production counterpart have the same name, record their full paths before preparing the commit."
+          },
+          {
+            "title": "Locate a failing test",
+            "description": "Use the compact failure list to choose a test for a diagnostic rerun. Compare its full trace with the first failing assertion to locate the module to inspect."
+          },
+          {
+            "title": "Follow a rename",
+            "description": "When a short path omits the parent directory, compare the original and destination names in Git. Confirm whether the file moved across packages or merely changed its name."
+          },
+          {
+            "title": "Compare repeated runs",
+            "description": "Record which filters preserve meaningful errors across similar runs. Count missed details separately from any reported savings."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "A fair comparison",
+        "description": "Keep the checkout still while you collect both views. An editor saving a file between commands can look like a filtering error.",
+        "items": [
+          {
+            "title": "Available commands",
+            "description": "Choose one edition from the official releases linked at www.rtk-ai.app. On macOS use brew install rtk for the standard edition or brew install rtk-ai/tap/rtk-oss for the Apache-only build. Both install as rtk. Check Codex CLI can find Git and rtk."
+          },
+          {
+            "title": "A test checkout",
+            "description": "Use a repository with known changes and no automatic command rewriting. Leave existing hooks untouched."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to check RTK against Git",
+        "description": "Compare the same three status groups before drawing conclusions. One path may contain both staged and unstaged edits, so file counts alone can mislead.",
+        "items": [
+          {
+            "title": "Read the baseline",
+            "description": "Ask Codex to run git status and retain the exact paths under each heading."
+          },
+          {
+            "title": "Collect the short view",
+            "description": "Run rtk git status in the same directory without staging, editing or configuring hooks."
+          },
+          {
+            "title": "Reconcile the groups",
+            "description": "Check staged, unstaged and untracked entries independently. Flag ambiguous abbreviations and quote the original path."
+          },
+          {
+            "title": "Resolve discrepancies",
+            "description": "Repeat the raw command if the counts differ. If the checkout changed, discard the comparison and take a fresh pair."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Must I install a hook?",
+          "answer": "This comparison uses an explicit command. An optional hook can rewrite shell commands automatically in supported agents. Leave it off here so the baseline still comes from Git."
+        },
+        {
+          "question": "Can I infer token savings from characters?",
+          "answer": "The rtk gain report estimates tokens from command output bytes. It does not measure total model usage or your bill. For a model-specific comparison, use its tokenizer on the two outputs."
+        },
+        {
+          "question": "Why can an untracked directory look like one file?",
+          "answer": "Git itself can collapse directories. Check its untracked-file settings before attributing the difference to RTK."
+        },
+        {
+          "question": "Does shorter output make a command read-only?",
+          "answer": "The underlying command retains its effects. Review the operation and its file permissions even if the agent returns only a short summary."
+        },
+        {
+          "question": "What if a full trace matters?",
+          "answer": "Run the approved diagnostic command directly without the filter in a session free of automatic rewriting."
+        },
+        {
+          "question": "Can I share filtered logs publicly?",
+          "answer": "Review them for secrets and personal paths first. Filtering for length provides no privacy guarantee."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "RTK：对照 Git 原始输出检查精简状态",
+      "seoDescription": "查看 RTK 怎样精简编程 Agent 读取的 Git 输出，逐组核对暂存、未暂存和未跟踪路径，找出缩写中丢失的信息。",
+      "description": "两个目录里有同名文件时，简短的 Git 摘要可能让人分不清改了哪一个。用同一份工作区对照 Git 与 RTK 的输出，看看哪些路径需要展开。",
+      "kind": "终端输出精简",
+      "overviewTitle": "关于 RTK",
+      "overview": [
+        "RTK 位于终端命令和读取结果的 Agent 之间，分别处理仓库状态、代码差异和测试日志。长时间编程时，可以减少反复送入对话的内容。",
+        "最直接的试用方式是单独运行 rtk git status。这样可以先看到精简报告，不必事先改变 Agent 执行其他 Git 命令的方式。",
+        "命令行工具和命令过滤器采用 Apache-2.0。标准版 rtk 还包含采用 BUSL-1.1 的流水线引擎。只需 Apache 许可组件时，可选 rtk-oss，保留相同的命令过滤器，不含引擎。单独发行的 rtk-proxy 守护进程采用 BUSL-1.1，本次核查 Git 无需安装。"
+      ],
+      "capabilitiesTitle": "终端会话中哪些内容可以精简？",
+      "capabilitiesIntro": "Git 和测试工具产生的重复信息各不相同。先明确 Agent 决定下一步要查什么时需要保留哪些证据，再选合适的过滤方式。",
+      "capabilities": [
+        {
+          "title": "工作区状态",
+          "description": "精简状态会归纳改动。遇到同名文件或部分暂存时，用 Git 原始输出辨认。"
+        },
+        {
+          "title": "差异上下文",
+          "description": "减少上下文便于浏览长补丁。要判断附近条件分支时应打开完整差异。"
+        },
+        {
+          "title": "测试日志",
+          "description": "支持的测试过滤器突出失败项，缩短通过记录。原因不明时应保留原始调用栈。"
+        }
+      ],
+      "useCases": {
+        "title": "RTK 使用场景",
+        "description": "盘点文件、追查回归和发布评审需要的细节不同。采用摘要前，先确定在哪些环节必须切回原始输出。",
+        "items": [
+          {
+            "title": "规划提交",
+            "description": "将暂存路径与计划提交的范围比对。若测试样本和生产文件恰好同名，先记下两者的完整路径。"
+          },
+          {
+            "title": "定位失败测试",
+            "description": "从失败清单挑出一个测试单独重跑。将完整调用栈与最早失败的断言对照，找出下一步要检查的模块。"
+          },
+          {
+            "title": "跟踪文件改名",
+            "description": "若精简路径省略了父目录，回到 Git 核实改名前后的完整位置。区分文件是跨包移动，还是只在原目录下更名。"
+          },
+          {
+            "title": "比较多次运行",
+            "description": "比较多次相似运行，记录哪些过滤器能保留关键错误，把漏掉的细节与节省量分开统计。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "可比的检查环境",
+        "description": "采集两份输出期间，让工作区保持稳定。编辑器如果恰好在两次命令之间保存了文件，看上去就像过滤器漏掉了一条改动。",
+        "items": [
+          {
+            "title": "可用命令",
+            "description": "从官网 www.rtk-ai.app 的发行入口选择一个版本。macOS 可用 brew install rtk 安装标准版，或用 brew install rtk-ai/tap/rtk-oss 安装纯 Apache 许可版。两者命令名均为 rtk，二选一即可。确认 Codex CLI 能找到 Git 和 rtk。"
+          },
+          {
+            "title": "测试工作区",
+            "description": "选有已知改动且不会自动改写命令的仓库。保持现有钩子不动。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何用 Git 核查 RTK 摘要",
+        "description": "先分别对照三类状态。同一个文件可能同时含已暂存和未暂存改动，只比较文件总数容易掩盖差异。",
+        "items": [
+          {
+            "title": "读取基准",
+            "description": "让 Codex 运行 git status，保留每组标题下的完整路径。"
+          },
+          {
+            "title": "获取精简输出",
+            "description": "在同一目录运行 rtk git status，期间不要暂存、编辑或配置钩子。"
+          },
+          {
+            "title": "逐组比对",
+            "description": "分别核对已暂存、未暂存和未跟踪项。标出有歧义的缩写，附上原始路径。"
+          },
+          {
+            "title": "查明差异",
+            "description": "数量不符时重跑原始命令。若工作区已经改变，弃用这次对比并重新采集两份结果。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "必须安装钩子吗？",
+          "answer": "本次对比直接调用命令。部分宿主支持安装钩子自动改写终端命令。这里不要启用钩子，确保基准输出仍来自 Git。"
+        },
+        {
+          "question": "字符数能直接换算节省的词元吗？",
+          "answer": "rtk gain 根据命令输出的字节数估算词元数量，无法据此确定整个会话的用量或账单。要比较特定模型的词元数，应分别对两份输出使用该模型的分词器。"
+        },
+        {
+          "question": "未跟踪目录为什么只占一行？",
+          "answer": "Git 本身也可能折叠目录。先检查未跟踪文件的显示设置，再判断差异来源。"
+        },
+        {
+          "question": "精简输出会把命令变成只读吗？",
+          "answer": "精简的只是输出，底层命令依然会生效。即使 Agent 只返回摘要，也应核对操作本身及其文件权限。"
+        },
+        {
+          "question": "需要完整调用栈怎么办？",
+          "answer": "在不会自动改写命令的会话中，直接运行已批准的诊断命令。"
+        },
+        {
+          "question": "精简日志能直接公开吗？",
+          "answer": "应先检查密钥和个人路径。缩短日志并不能保证隐私安全。"
+        }
+      ]
+    },
+    "sourceLinks": [
+      {
+        "href": "https://github.com/rtk-ai/rtk/blob/develop/LICENSE",
+        "label": {
+          "en": "CLI license",
+          "zh": "命令行许可"
+        }
+      },
+      {
+        "href": "https://github.com/rtk-ai/rtk/blob/develop/engine/LICENSE",
+        "label": {
+          "en": "rtk-engine license",
+          "zh": "rtk-engine 许可"
+        }
+      },
+      {
+        "href": "https://github.com/rtk-ai/rtk/blob/develop/proxy/LICENSE",
+        "label": {
+          "en": "rtk-proxy license",
+          "zh": "rtk-proxy 许可"
+        }
+      }
+    ]
+  },
+  {
+    "author": "yt-dlp",
+    "slug": "yt-dlp",
+    "name": "yt-dlp",
+    "repository": "https://github.com/yt-dlp/yt-dlp",
+    "website": "https://github.com/yt-dlp/yt-dlp",
+    "documentation": "https://github.com/yt-dlp/yt-dlp/blob/master/README.md",
+    "license": "Unlicense",
+    "licenseUrl": "https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "calesthio/openmontage",
+      "opencut-app/opencut",
+      "openai/codex",
+      "microsoft/markitdown"
+    ],
+    "en": {
+      "seoTitle": "yt-dlp: List Available Subtitles Without Saving Video",
+      "seoDescription": "Inspect one authorized lecture URL with yt-dlp. Compare subtitle languages, distinguish automatic tracks and report missing information without saving media.",
+      "description": "Find out whether a lecture offers captions in the languages your class needs. Ask for the track list first and leave the recording and subtitle files on the host.",
+      "kind": "Media metadata inspection",
+      "overviewTitle": "About yt-dlp",
+      "overview": [
+        "yt-dlp is a command-line media tool. Its subtitle listing mode lets an agent inspect the tracks a supported public page exposes before you decide how to prepare accessible material.",
+        "Sites expose different metadata. An automatic caption can be useful for orientation but still misstate a speaker’s name. The presence of a track says nothing about its accuracy or reuse rights.",
+        "The source project uses the Unlicense. Bundled executables may carry additional licenses. Check the terms for the specific distribution and the recording separately."
+      ],
+      "capabilitiesTitle": "Reading a subtitle listing",
+      "capabilitiesIntro": "The useful evidence sits in the section labels, language codes and available formats. Preserve these details so an editor can distinguish a missing track from an ambiguous label.",
+      "capabilities": [
+        {
+          "title": "Automatic captions",
+          "description": "Keep entries labeled as automatic in their own group even if a second group contains the same language."
+        },
+        {
+          "title": "Language variants",
+          "description": "Copy codes exactly. A Chinese writing-system label alone cannot establish the spoken variety."
+        },
+        {
+          "title": "Format options",
+          "description": "Several formats may represent one track. Count languages independently from format choices."
+        }
+      ],
+      "useCases": {
+        "title": "yt-dlp use cases",
+        "description": "Caption metadata can answer planning questions before an editor opens a transcript. Treat every label as a clue and reserve quality judgments for actual review.",
+        "items": [
+          {
+            "title": "Plan a bilingual lesson",
+            "description": "Compare the English and Mandarin track labels for one lecture. List which languages appear only under automatic captions and which ones need confirmation from the speaker."
+          },
+          {
+            "title": "Check a published recording",
+            "description": "Compare your team’s caption delivery list with the public listing. Record any missing language and the check time so the publisher can investigate a possible processing delay."
+          },
+          {
+            "title": "Prepare a player test",
+            "description": "Compare the format labels with your player’s supported inputs. Choose a compatible test file you already own and leave the lecture on the host."
+          },
+          {
+            "title": "Triage accessibility reports",
+            "description": "When a viewer reports missing captions, check whether the requested language is listed at all. A listed track calls for a separate investigation of player settings and playback."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "A permitted public lecture",
+        "description": "The check needs a network connection to the original host. Use a single public item you have permission to inspect and avoid account-specific links.",
+        "items": [
+          {
+            "title": "Trusted executable",
+            "description": "Use a current official yt-dlp build available to Codex CLI. Check local help for the listing options."
+          },
+          {
+            "title": "A narrow request",
+            "description": "Supply the lecture URL and target languages. Do not supply session cookies or authorize media downloads."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to list caption languages with yt-dlp",
+        "description": "Inspect just one item and preserve the original labels. If the host refuses access, report the limitation and leave the track availability undecided.",
+        "items": [
+          {
+            "title": "Review the link",
+            "description": "Confirm the page identifies one lecture. Stop if it requires a login or special permission."
+          },
+          {
+            "title": "Request the listing",
+            "description": "Have Codex run yt-dlp --ignore-config --no-playlist --skip-download --list-subs \"URL\", replacing URL with the authorized link."
+          },
+          {
+            "title": "Separate the sections",
+            "description": "Report each matching language code under its original section. For English and Mandarin, mark any uncertain language match explicitly."
+          },
+          {
+            "title": "Report the limits",
+            "description": "Return the listing summary and warnings. If extraction failed, say that availability is unknown and avoid asserting the lecture has no subtitles."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Does the command save the lecture?",
+          "answer": "These options request a listing without writing media or subtitle files. The tool still contacts the host."
+        },
+        {
+          "question": "Is a regular track human-edited?",
+          "answer": "A track listed outside the automatic section could still have been generated and uploaded without review. Ask the publisher about editing history before labeling it human-verified."
+        },
+        {
+          "question": "What if a language appears twice?",
+          "answer": "Retain both section names and codes. Report a match in each group separately so a reviewer can check the two tracks during authorized playback."
+        },
+        {
+          "question": "Can I verify synchronization this way?",
+          "answer": "Timing requires playback of an authorized copy with the relevant captions enabled."
+        },
+        {
+          "question": "Why ignore local configuration?",
+          "answer": "A saved configuration can add unrelated actions. Explicit options keep the request easier to inspect."
+        },
+        {
+          "question": "May I republish a listed caption?",
+          "answer": "Check the terms for each track and seek permission from the rights holder before redistribution. Public visibility alone does not establish reuse rights."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "yt-dlp：不保存视频，先查看可用字幕",
+      "seoDescription": "让 yt-dlp 检查一条获准查看的公开讲座链接，区分自动生成与其他字幕，记录语言代码和缺失信息，全程不保存媒体。",
+      "description": "一场讲座有没有课堂所需的字幕？先让 Agent 列出可见轨道，记下语言代码和来源，不保存录音、视频或字幕文件。",
+      "kind": "媒体信息检查",
+      "overviewTitle": "关于 yt-dlp",
+      "overview": [
+        "yt-dlp 是一款命令行媒体工具。字幕列表模式可以查看受支持公开页面提供的轨道，帮助教师决定还要准备哪些无障碍材料。",
+        "各平台公开的信息不同。自动字幕能帮助理解大意，却可能写错讲者姓名。有字幕轨道并不说明内容准确，也不代表获得了转载权。",
+        "源项目采用 Unlicense。打包的可执行文件可能适用其他许可。发行包条款与讲座内容授权需要分别核对。"
+      ],
+      "capabilitiesTitle": "读懂字幕清单",
+      "capabilitiesIntro": "栏目名称、语言代码和可用格式是判断字幕情况的依据。保留这些原始信息，编辑才能区分确实缺少轨道和标签含义不明的情况。",
+      "capabilities": [
+        {
+          "title": "自动字幕",
+          "description": "将明确标为自动生成的轨道单独列出，即使另一组也有相同语言。"
+        },
+        {
+          "title": "语言变体",
+          "description": "原样抄录代码。仅凭中文书写系统标签，无法确定讲者使用的口语种类。"
+        },
+        {
+          "title": "格式选项",
+          "description": "一条字幕可能提供多种格式。语言种类和格式数量应分开统计。"
+        }
+      ],
+      "useCases": {
+        "title": "yt-dlp 使用场景",
+        "description": "编辑打开逐字稿前，可以先根据字幕信息安排工作。标签只能提供线索，译文和时间轴质量仍要通过实际审阅判断。",
+        "items": [
+          {
+            "title": "安排双语课",
+            "description": "检查一场讲座的英语和普通话轨道标签，分别列出仅有自动字幕的语言和仍需向讲者确认的语言。"
+          },
+          {
+            "title": "检查已发布录像",
+            "description": "将团队交付的字幕清单与公开轨道逐项核对。记录缺少的语言和查询时间，方便发布方判断是否仍在处理。"
+          },
+          {
+            "title": "规划播放器测试",
+            "description": "对照播放器支持的输入格式，从自有字幕文件中选择匹配的测试样本，不必下载讲座内容。"
+          },
+          {
+            "title": "排查字幕反馈",
+            "description": "观众反馈字幕消失时，先查清单中能否找到目标语言。若有对应轨道，再单独排查播放器设置和播放情况。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "获准查询的公开讲座",
+        "description": "查询时需要连接原站。请提供一条允许检查的公开单条内容链接，避免使用包含个人账户信息的地址。",
+        "items": [
+          {
+            "title": "可信程序",
+            "description": "让 Codex CLI 使用当前官方发行的 yt-dlp，并在本地帮助中核对列表选项。"
+          },
+          {
+            "title": "限定查询范围",
+            "description": "提供讲座链接和目标语言，不提供会话凭据，也不授权下载媒体。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何用 yt-dlp 查看字幕语言",
+        "description": "只检查一条内容并保留原始标签。如遇站点拒绝访问，记录限制，暂时把轨道可用性标为未知。",
+        "items": [
+          {
+            "title": "检查链接",
+            "description": "确认页面指向一场讲座。若要求登录或额外权限，立即停止。"
+          },
+          {
+            "title": "请求清单",
+            "description": "让 Codex 执行 yt-dlp --ignore-config --no-playlist --skip-download --list-subs \"URL\"，将 URL 换成已授权的链接。"
+          },
+          {
+            "title": "区分栏目",
+            "description": "按原栏目记录匹配的语言代码。查找英语和普通话时，把无法确认的对应关系单独标明。"
+          },
+          {
+            "title": "说明限制",
+            "description": "交付清单摘要和警告。若提取失败，说明可用性未知，避免断言讲座没有字幕。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "会保存讲座文件吗？",
+          "answer": "这些选项只请求清单，不写入媒体或字幕文件。工具仍会访问原站。"
+        },
+        {
+          "question": "普通轨道一定经过人工编辑吗？",
+          "answer": "即使轨道列在自动字幕栏目之外，也可能是机器生成后直接上传的。只有向发布方核实编辑记录后，才能标为人工校对。"
+        },
+        {
+          "question": "同一语言出现两次怎么办？",
+          "answer": "保留两个栏目的名称和代码，分组列出匹配结果，供复核人员在获准播放时对照两条轨道。"
+        },
+        {
+          "question": "能据此核对时间轴吗？",
+          "answer": "核查同步情况需要播放获准使用的内容并开启对应字幕。"
+        },
+        {
+          "question": "为什么忽略本地配置？",
+          "answer": "保存的配置可能附加无关操作，明确列出选项更便于检查。"
+        },
+        {
+          "question": "列出的字幕可以转载吗？",
+          "answer": "公开可见不代表允许转载。分发前请核对各条轨道的具体条款，并向相关权利人取得授权。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "bytedance",
+    "slug": "deer-flow",
+    "name": "DeerFlow",
+    "repository": "https://github.com/bytedance/deer-flow",
+    "website": "https://github.com/bytedance/deer-flow",
+    "documentation": "https://github.com/bytedance/deer-flow/blob/main/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/bytedance/deer-flow/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "openai/codex",
+      "microsoft/markitdown",
+      "nousresearch/hermes-agent",
+      "openclaw/openclaw"
+    ],
+    "en": {
+      "seoTitle": "DeerFlow: Compare Release Notes in an Agent Workspace",
+      "seoDescription": "Compare a retention setting across two files in DeerFlow. Trace each claim to a source line and save a Markdown brief before advising customers.",
+      "description": "A support team needs to know whether the default retention period changed. Give DeerFlow both release notes and ask for a short brief with the evidence beside each claim.",
+      "kind": "Agent workspace",
+      "overviewTitle": "About DeerFlow",
+      "overview": [
+        "ByteDance’s DeerFlow brings model calls, tools and files into a shared task environment. A research session can draw on several sources and leave behind a document that a colleague can inspect.",
+        "A useful comparison starts with a closed set of sources. With only two release notes, an agent can point to the wording behind each number and identify where the publisher left a question unanswered.",
+        "The MIT-licensed software can run locally while a configured provider handles inference elsewhere. Review that provider’s data terms before uploading internal files. Limit shell and network access to the task."
+      ],
+      "capabilitiesTitle": "How DeerFlow organizes evidence",
+      "capabilitiesIntro": "Follow a claim from its source file to the final brief. Keep version labels visible when the agent divides the research and brings its findings together.",
+      "capabilities": [
+        {
+          "title": "File inputs",
+          "description": "Attach the approved documents to a dedicated session so each quotation can be tied to a filename."
+        },
+        {
+          "title": "Parallel investigation",
+          "description": "Subagents can examine different questions. Give each the same definition of a default period to avoid mixing limits with defaults."
+        },
+        {
+          "title": "Workspace output",
+          "description": "Ask for a Markdown file and reopen it to check that the cited text survived the final edit."
+        }
+      ],
+      "useCases": {
+        "title": "DeerFlow use cases",
+        "description": "Choose the deliverable before starting a long session. A comparison table, a list of open questions and a training brief need different supporting evidence.",
+        "items": [
+          {
+            "title": "Support guidance",
+            "description": "Compare two policy revisions. Give support staff a short answer backed by a quotation and a separate question for the policy owner if the effective date is unclear."
+          },
+          {
+            "title": "Migration review",
+            "description": "Pair each deprecated setting in an upgrade notice with its replacement in the new manual. Flag missing replacements before an administrator schedules a migration."
+          },
+          {
+            "title": "Meeting follow-up",
+            "description": "Compare approved minutes with the decision log. Return assignments missing an owner or deadline alongside the agenda item that introduced them."
+          },
+          {
+            "title": "Training updates",
+            "description": "Check an existing lesson against a revised manual. List the exercises that need new instructions and quote the behavior change that makes each revision necessary."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "A local DeerFlow session",
+        "description": "Prepare the model connection and workspace before uploading the notes. Keep installation privileges separate from the narrower access required to read two files.",
+        "items": [
+          {
+            "title": "Setup",
+            "description": "In a trusted checkout with Docker and make, run make setup and configure an approved model. Run make doctor and resolve missing settings."
+          },
+          {
+            "title": "Review material",
+            "description": "Provide sanitized v1.md and v2.md. Allow one output file and rule out external research."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to compare a retention setting in DeerFlow",
+        "description": "Use two versioned notes and a single question. An explicit statement about a default carries more weight than a nearby maximum or a sample configuration.",
+        "items": [
+          {
+            "title": "Start the workspace",
+            "description": "With permission, use Codex CLI only for setup in the checkout. Run make docker-init to pull the sandbox image, then make docker-start to start the services. Open the DeerFlow web interface at its default http://localhost:2026 address and start a new session yourself."
+          },
+          {
+            "title": "Attach both versions",
+            "description": "Upload v1.md and v2.md in the DeerFlow session. Ask its agent to find the default retention clause using only those files, without calling web search."
+          },
+          {
+            "title": "Inspect the units",
+            "description": "Request a quotation, value and unit per version. Mark a missing default as unknown. Keep calendar months distinct from fixed day counts."
+          },
+          {
+            "title": "Save the brief",
+            "description": "Ask DeerFlow to save a new Markdown brief in the workspace. Open the file and check both quotations against the source notes before sharing the conclusion."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Do I need web search?",
+          "answer": "The two-document comparison can stay within the supplied material. The configured model may still require connectivity."
+        },
+        {
+          "question": "Does a successful doctor check prove inference works?",
+          "answer": "The check can flag missing configuration. Make a harmless test request to the selected model before submitting real documents."
+        },
+        {
+          "question": "Can I skip subagents?",
+          "answer": "For two short files a single session makes it easier to follow each quotation from the versioned source into the final brief."
+        },
+        {
+          "question": "What if the documents conflict?",
+          "answer": "Retain the conflicting passages with version labels and ask the policy owner to resolve them before advising customers."
+        },
+        {
+          "question": "Where should I look for a missing brief?",
+          "answer": "Check the session outputs and write permissions. Ask DeerFlow which path it used before repeating a potentially billable run."
+        },
+        {
+          "question": "Can I expose the service publicly?",
+          "answer": "Keep this example local. Review upstream deployment security guidance before considering network access."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "DeerFlow：在 Agent 工作区比对两版发布说明",
+      "seoDescription": "在 DeerFlow 中对照两份发布说明的保留期限，逐条摘出原文，将有依据的变化和仍待确认的问题写入 Markdown 简报。",
+      "description": "客服团队想知道默认保留期限有没有变化。把两版发布说明交给 DeerFlow，让它写一份简短简报，在每项判断旁列出原文依据。",
+      "kind": "智能体工作区",
+      "overviewTitle": "关于 DeerFlow",
+      "overview": [
+        "字节跳动的 DeerFlow 将模型、工具和文件放进同一任务环境。一次调研可以引用多份材料，结束后留下同事能够核查的文档。",
+        "比对工作适合先划定材料范围。只提供两份发布说明，Agent 就能标明每个数字来自哪句话，并指出发布方没有交代的情况。",
+        "软件采用 MIT 许可，可在本机部署，推理却可能交给外部服务。上传内部文件前应确认服务商的数据条款，并按任务限制终端和网络访问。"
+      ],
+      "capabilitiesTitle": "DeerFlow 如何整理证据",
+      "capabilitiesIntro": "从源文件追到最终简报。Agent 拆分调研再汇总时，应始终保留版本标识，方便复核每条判断的出处。",
+      "capabilities": [
+        {
+          "title": "文件输入",
+          "description": "在独立会话中添加获准使用的文档，让每条引文都能对应到文件名。"
+        },
+        {
+          "title": "分头调查",
+          "description": "子 Agent 可分头回答不同问题。应统一默认期限的定义，避免将上限与默认值混淆。"
+        },
+        {
+          "title": "工作区产物",
+          "description": "要求生成 Markdown 文件，重新打开核查引文在最后编辑后是否仍然完整。"
+        }
+      ],
+      "useCases": {
+        "title": "DeerFlow 使用场景",
+        "description": "长任务开始前先定好交付物。对照表、待确认问题清单和培训简报各自需要的证据不同，应按用途收集。",
+        "items": [
+          {
+            "title": "客服答复",
+            "description": "对照两版政策，为客服准备一段带有引文的简短答复。若生效日期不明，另列一条问题交给政策负责人。"
+          },
+          {
+            "title": "迁移评审",
+            "description": "把升级公告中的废弃设置与新版手册里的替代项逐一配对。管理员安排迁移前，可以先看到哪些设置仍缺少替代方案。"
+          },
+          {
+            "title": "会议跟进",
+            "description": "将已审核的纪要与决策记录比对，找出缺少负责人或截止日期的任务，并附上提出该任务的议程条目。"
+          },
+          {
+            "title": "更新培训材料",
+            "description": "用修订后的手册检查现有课程。列出需要改写操作说明的练习，逐项引用引发修订的行为变化。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "本地 DeerFlow 会话",
+        "description": "上传说明前先准备模型连接和工作区。部署时需要的系统权限应与读两份文件时的有限权限分开。",
+        "items": [
+          {
+            "title": "部署准备",
+            "description": "在具备 Docker 和 make 的可信源码目录运行 make setup，配置获准使用的模型，再用 make doctor 排查缺少的设置。"
+          },
+          {
+            "title": "评审材料",
+            "description": "提供脱敏的 v1.md 和 v2.md，只允许生成一份结果文件，不查外部资料。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何用 DeerFlow 比对保留期限",
+        "description": "限定两份有版本号的说明和一个问题。只有明确表述默认值的句子才能作为依据，附近的最大值或示例配置不能代替它。",
+        "items": [
+          {
+            "title": "启动工作区",
+            "description": "经授权后，Codex CLI 只负责在源码目录运行 make docker-init 拉取沙箱镜像，再执行 make docker-start 启动服务。随后由你在浏览器打开默认地址 http://localhost:2026，在 DeerFlow 网页界面新建会话。"
+          },
+          {
+            "title": "添加两个版本",
+            "description": "在 DeerFlow 会话中上传 v1.md 和 v2.md。由 DeerFlow 的 Agent 只查这两份文件，找到默认保留期限的条款，不调用网页搜索。"
+          },
+          {
+            "title": "检查单位",
+            "description": "每个版本列出引文、数字和单位。默认值未写明时标为未知，按自然月计算的期限与固定天数分开记录。"
+          },
+          {
+            "title": "保存简报",
+            "description": "请 DeerFlow 在工作区新建一份 Markdown 简报。打开文件，逐句对照两版说明，核实引文后再决定能否转发结论。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "需要联网搜索吗？",
+          "answer": "比对只需提供的材料，调用模型本身仍可能需要联网。"
+        },
+        {
+          "question": "环境检查通过就能推理吗？",
+          "answer": "环境检查可以发现配置缺漏。提交正式材料前，请向所选模型发送一条无敏感信息的请求，确认能够收到回复。"
+        },
+        {
+          "question": "可以不用子 Agent 吗？",
+          "answer": "只需比较两份短文件时，用一次会话就能从各版原文追到简报中的每条引文，更便于复核。"
+        },
+        {
+          "question": "文档相互矛盾怎么办？",
+          "answer": "保留两段相互冲突的原文和对应版本号，先请规则负责人确认，再对客户作出答复。"
+        },
+        {
+          "question": "找不到简报怎么办？",
+          "answer": "先查会话产物和写入权限，再向 DeerFlow 确认保存路径，避免重复运行产生额外费用。"
+        },
+        {
+          "question": "可以把服务直接开放到公网吗？",
+          "answer": "本例限制在本机。考虑对外开放前，应先阅读上游部署安全指南。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "panniantong",
+    "slug": "agent-reach",
+    "name": "Agent Reach",
+    "repository": "https://github.com/Panniantong/Agent-Reach",
+    "website": "https://agent-reach.ai/",
+    "documentation": "https://github.com/Panniantong/Agent-Reach/blob/main/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/Panniantong/Agent-Reach/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-27",
+    "related": [
+      "firecrawl/firecrawl",
+      "unclecode/crawl4ai",
+      "openai/codex",
+      "openclaw/openclaw"
+    ],
+    "en": {
+      "seoTitle": "Agent Reach: Verify an Event Date on a Public Web Page",
+      "seoDescription": "Ask Agent Reach to read an organizer’s announcement. Compare the event date with your draft, record the source and flag a missing time zone.",
+      "description": "An announcement has a publication date, a booking deadline and a start time. Give your agent the original link and check which date belongs in the newsletter.",
+      "kind": "Agent data channels",
+      "overviewTitle": "About Agent Reach",
+      "overview": [
+        "Agent Reach connects command-capable assistants to channels for reading public information. For an editor checking a claim, the most useful input is often one known source URL.",
+        "The local edition installs a skill and enables default channels such as web and GitHub. Optional channels can require separate accounts. Agent Reach Cloud uses a hosted MCP endpoint with OAuth and metered billing. The example below stays on the local edition’s web channel.",
+        "The local code uses the MIT license. Third-party services such as paid speech transcription can still incur charges. Review each provider’s terms and get approval before incurring costs. Send only permitted public URLs to page readers."
+      ],
+      "capabilitiesTitle": "From a channel to a source sentence",
+      "capabilitiesIntro": "A reliable fact check records which channel was available, what the page actually said and how the wording compares with the proposed sentence.",
+      "capabilities": [
+        {
+          "title": "Channel setup",
+          "description": "The local setup activates default channels and reports their status. Check web access before relying on a page lookup."
+        },
+        {
+          "title": "Page reading",
+          "description": "Provide the exact organizer URL so the agent can look for the event details in context."
+        },
+        {
+          "title": "Source comparison",
+          "description": "Ask the agent to retain the surrounding date label and source link. A bare number loses its meaning when several deadlines appear."
+        }
+      ],
+      "useCases": {
+        "title": "Agent Reach use cases",
+        "description": "Start with a specific editorial question. A schedule, a software release and a public discussion each require a different kind of source evidence.",
+        "items": [
+          {
+            "title": "Event notices",
+            "description": "Compare the newsletter’s opening time with the organizer’s announcement. If the event spans several days, separate the first session from the registration deadline."
+          },
+          {
+            "title": "Software documentation",
+            "description": "Use the GitHub channel to read a project’s public README. Locate the minimum runtime version and flag a tutorial that still recommends an older release."
+          },
+          {
+            "title": "Issue follow-up",
+            "description": "Read the maintainer’s final response in a public issue. Identify which version contains the fix or explain why a proposed workaround still needs confirmation."
+          },
+          {
+            "title": "Video references",
+            "description": "Check the title and publisher of a public video against a reading list. A metadata lookup can settle that question without requesting a paid transcript."
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "Local setup for Codex CLI",
+        "description": "Use a trusted release and keep the default web channel available. The event check needs no optional platform accounts or paid transcription services.",
+        "items": [
+          {
+            "title": "Installation rights",
+            "description": "With uv installed, review the official release and run uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip in an approved environment."
+          },
+          {
+            "title": "Public material",
+            "description": "Supply one permitted announcement link and the exact draft claim. Exclude personal registration details."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to verify an event date with Agent Reach",
+        "description": "The editor needs one traceable sentence about the start of the event. Keep publication and booking dates separate even if they happen to match.",
+        "items": [
+          {
+            "title": "Check the local installation",
+            "description": "Run agent-reach setup with permission and review the installation report. Confirm Codex can see the skill and web channel."
+          },
+          {
+            "title": "Read one notice",
+            "description": "Ask Codex to use Agent Reach on the supplied page only. Stop on a login prompt or an incomplete response."
+          },
+          {
+            "title": "Identify the opening line",
+            "description": "Quote the line giving the event start date and record the publication date separately. If no time zone is stated, mark it as unspecified instead of guessing from the site language."
+          },
+          {
+            "title": "Check the draft",
+            "description": "Compare the quoted wording with the draft and return the URL and any discrepancy. Ask the organizer to clarify missing details before publication."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Can I use the similarly named PyPI package?",
+          "answer": "The PyPI namesake belongs to another project. Check the Panniantong/Agent-Reach GitHub release for local installation. The project identifies agent-reach.ai as its only official website and remote MCP domain. Avoid lookalike sites asking for keys or payment."
+        },
+        {
+          "question": "Does local installation keep every request offline?",
+          "answer": "Web reading needs network access and can involve an external service. Use only URLs cleared for that route."
+        },
+        {
+          "question": "What if the page shows only a headline?",
+          "answer": "Report partial access. A headline rarely establishes the exact time or its time zone."
+        },
+        {
+          "question": "Does a public link permit full republication?",
+          "answer": "Check the publisher’s terms and seek permission where required. Keep the fact check to a short relevant excerpt."
+        },
+        {
+          "question": "Should I add a login to finish the check?",
+          "answer": "Stop at the access boundary and request an approved public notice from the editor."
+        },
+        {
+          "question": "How do I handle conflicting dates?",
+          "answer": "Retain both labels and ask whether one reflects a reschedule. Avoid inferring a new date from the page update time."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "Agent Reach：从公开网页核实活动日期",
+      "seoDescription": "借助 Agent Reach 读取主办方公告，对照稿件中的活动日期，保留原文出处，并标明还需确认的时区。",
+      "description": "一篇公告可能同时写着发布日期、报名截止日和开场时间。把主办方的原始链接交给 Agent，确认简报中应该采用哪个日期。",
+      "kind": "智能体信息渠道",
+      "overviewTitle": "关于 Agent Reach",
+      "overview": [
+        "Agent Reach 为能调用命令行的助手提供多种公开信息读取渠道。编辑核实一条具体说法时，一个可靠的原始链接往往最有用。",
+        "本地版会安装技能，启用网页和 GitHub 等默认渠道。可选渠道可能需要单独的账户。Agent Reach Cloud 通过托管 MCP 接口接入，需要 OAuth 授权并按量计费。下方示例只用本地版的网页渠道。",
+        "本地代码采用 MIT 许可。使用第三方语音转写等服务仍可能产生费用，应先查看服务条款，在付费前取得授权。只把获准处理的公开链接交给网页读取工具。"
+      ],
+      "capabilitiesTitle": "从信息渠道追到原文",
+      "capabilitiesIntro": "可靠的事实核查需要说明哪些渠道可用、页面原文如何表述，以及这段话与待发布的句子是否一致。",
+      "capabilities": [
+        {
+          "title": "渠道准备",
+          "description": "本地初始化会启用默认渠道并报告状态。查询网页前先确认网页渠道可用。"
+        },
+        {
+          "title": "读取网页",
+          "description": "提供主办方的准确网址，让 Agent 结合上下文查找活动细节。"
+        },
+        {
+          "title": "对照出处",
+          "description": "要求 Agent 保留日期旁的标签和原始链接。同一页面出现多个期限时，单独摘录数字容易造成误解。"
+        }
+      ],
+      "useCases": {
+        "title": "Agent Reach 使用场景",
+        "description": "先明确要核实的编辑问题。日程、软件发布和公开讨论各有适用的来源，判断时应保留与问题直接相关的证据。",
+        "items": [
+          {
+            "title": "活动公告",
+            "description": "核对简报与主办方公告中的开场时间。活动若跨越多天，单独记录首场开始时间，避免与报名截止时间混淆。"
+          },
+          {
+            "title": "软件文档",
+            "description": "通过 GitHub 渠道查看公开项目的 README，找到最低运行版本要求，标出仍推荐旧版环境的教程段落。"
+          },
+          {
+            "title": "跟进公开问题",
+            "description": "阅读维护者在公开问题下的最终回复，确认哪一版包含修复。若只有临时建议，说明还需核实哪些信息。"
+          },
+          {
+            "title": "视频出处",
+            "description": "对照公开的视频标题和发布者，检查阅读清单中的引用是否正确。仅核查这些资料无需另外请求付费转写。"
+          }
+        ]
+      },
+      "prerequisites": {
+        "title": "为 Codex CLI 准备本地环境",
+        "description": "从可信发行版安装并确认默认网页渠道可用。核实活动日期无需额外的平台账户或付费转写服务。",
+        "items": [
+          {
+            "title": "安装授权",
+            "description": "准备好 uv，审查官方发行包后，在获准环境运行 uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip。"
+          },
+          {
+            "title": "公开材料",
+            "description": "提供一条允许查询的公开公告链接和待核实的原句，去除个人报名信息。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何用 Agent Reach 核实活动日期",
+        "description": "编辑需要一条有原文依据的开场时间。即使发布日、报名截止日和活动日期恰好相同，也要分别标明各自含义。",
+        "items": [
+          {
+            "title": "检查本地安装",
+            "description": "经授权运行 agent-reach setup 并阅读安装报告，确认 Codex 能识别技能和网页渠道。"
+          },
+          {
+            "title": "读取指定公告",
+            "description": "让 Codex 通过 Agent Reach 仅读取指定页面。遇到登录要求或内容不完整时停止。"
+          },
+          {
+            "title": "定位开场信息",
+            "description": "摘录写明活动开始日期的短句，另记公告发布日期。原文没有给出时区时，标注“时区未注明”，不要根据网站语言推断。"
+          },
+          {
+            "title": "核对稿件",
+            "description": "对照原句和稿件，列出来源链接与差异。发布前请主办方确认缺失的细节。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "能装 PyPI 上的同名包吗？",
+          "answer": "PyPI 上的同名软件包属于其他项目。本地安装请认准 GitHub 上 Panniantong/Agent-Reach 的发行包。项目声明唯一官网与远程 MCP 服务域名是 agent-reach.ai，不要向仿冒站点提供密钥或付款。"
+        },
+        {
+          "question": "本地安装后能完全离线吗？",
+          "answer": "网页读取需要联网，也可能涉及外部服务。只提交允许经该路径处理的网址。"
+        },
+        {
+          "question": "只有标题怎么办？",
+          "answer": "标明只能读取部分内容。标题通常不足以确认具体时间和时区。"
+        },
+        {
+          "question": "链接公开就能转载全文吗？",
+          "answer": "核对发布方条款，必要时取得许可。核查时只保留相关短句。"
+        },
+        {
+          "question": "需要登录才能完成核查吗？",
+          "answer": "遇到访问限制便停止，请编辑提供可公开读取的公告。"
+        },
+        {
+          "question": "两个日期冲突怎么办？",
+          "answer": "保留两处日期标签，确认是否发生改期。不要根据网页更新时间推断新的活动日期。"
+        }
+      ]
+    }
   }
 ]

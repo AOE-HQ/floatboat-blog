@@ -1790,6 +1790,420 @@
         "searchDemand": "Query intent: Humanizer skill for English editing. Volume unknown.",
         "reason": "Edits a finished draft while preserving the factual record."
       }
+    },
+    "coreyhaines31/site-architecture": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 68779,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/site-architecture/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Corey Haines publishes coreyhaines31/marketingskills on GitHub. The Skill uses MIT.",
+        "taskValue": "A proposed parent page, a breadcrumb trail and a list of links to update or preserve.",
+        "maintenance": "Public main branch, last push 2026-12-25T20:59:32Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/site-architecture/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill site-architecture -a claude-code",
+            "dependencies": "Node.js and a current URL list",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Paste the menu, both URLs and three customer questions. Flag any path that must stay live.",
+            "invocation": "Map competing help paths into one navigation tree and preserve old entry points.",
+            "expectedOutput": "A proposed parent page, a breadcrumb trail and a list of links to update or preserve.",
+            "verification": "Trace the same refund query from the menu and an old link to one owner. Confirm there is no redirect loop."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/site-architecture/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill site-architecture -a codex",
+            "dependencies": "Node.js and a current URL list",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Paste the menu, both URLs and three customer questions. Flag any path that must stay live.",
+            "invocation": "Map competing help paths into one navigation tree and preserve old entry points.",
+            "expectedOutput": "A proposed parent page, a breadcrumb trail and a list of links to update or preserve.",
+            "verification": "Trace the same refund query from the menu and an old link to one owner. Confirm there is no redirect loop."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/site-architecture/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill site-architecture -a cursor",
+            "dependencies": "Node.js and a current URL list",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Paste the menu, both URLs and three customer questions. Flag any path that must stay live.",
+            "invocation": "Map competing help paths into one navigation tree and preserve old entry points.",
+            "expectedOutput": "A proposed parent page, a breadcrumb trail and a list of links to update or preserve.",
+            "verification": "Trace the same refund query from the menu and an old link to one owner. Confirm there is no redirect loop."
+          }
+        ],
+        "searchDemand": "Query intent: website hierarchy and internal linking. Volume unknown.",
+        "reason": "Plans page relationships before a technical audit."
+      }
+    },
+    "coreyhaines31/video": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 68779,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/video/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Corey Haines publishes coreyhaines31/marketingskills on GitHub. The Skill uses MIT.",
+        "taskValue": "A timed shot list that identifies which text stays editable and where a new capture is necessary.",
+        "maintenance": "Public main branch, last push 2026-12-25T20:59:32Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/video/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill video -a claude-code",
+            "dependencies": "Node.js and approved footage, renderer only for export",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Give the clip length, time of the click, old and new labels, and target aspect ratio.",
+            "invocation": "Mark replaceable overlays and scenes that require a fresh capture.",
+            "expectedOutput": "A timed shot list that identifies which text stays editable and where a new capture is necessary.",
+            "verification": "Scrub to the button rename, check which words are burned into the footage and compare the revised timeline."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/video/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill video -a codex",
+            "dependencies": "Node.js and approved footage, renderer only for export",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Give the clip length, time of the click, old and new labels, and target aspect ratio.",
+            "invocation": "Mark replaceable overlays and scenes that require a fresh capture.",
+            "expectedOutput": "A timed shot list that identifies which text stays editable and where a new capture is necessary.",
+            "verification": "Scrub to the button rename, check which words are burned into the footage and compare the revised timeline."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/video/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill video -a cursor",
+            "dependencies": "Node.js and approved footage, renderer only for export",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Give the clip length, time of the click, old and new labels, and target aspect ratio.",
+            "invocation": "Mark replaceable overlays and scenes that require a fresh capture.",
+            "expectedOutput": "A timed shot list that identifies which text stays editable and where a new capture is necessary.",
+            "verification": "Scrub to the button rename, check which words are burned into the footage and compare the revised timeline."
+          }
+        ],
+        "searchDemand": "Query intent: product demo video workflow. Volume unknown.",
+        "reason": "Selects a production method and handoff before rendering."
+      }
+    },
+    "coreyhaines31/ad-creative": {
+      "repository": "coreyhaines31/marketingskills",
+      "stars": 68779,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ad-creative/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/coreyhaines31/marketingskills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Corey Haines publishes coreyhaines31/marketingskills on GitHub. The Skill uses MIT.",
+        "taskValue": "Headline groups with character counts and a list of combinations that need revision.",
+        "maintenance": "Public main branch, last push 2026-12-25T20:59:32Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ad-creative/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill ad-creative -a claude-code",
+            "dependencies": "Node.js and substantiated offer terms",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Include the deadline, market, price and any mandatory wording. Omit account credentials.",
+            "invocation": "Test ad lines in different orders against offer restrictions.",
+            "expectedOutput": "Headline groups with character counts and a list of combinations that need revision.",
+            "verification": "Count characters for every asset and read combinations with and without the date line."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ad-creative/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill ad-creative -a codex",
+            "dependencies": "Node.js and substantiated offer terms",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Include the deadline, market, price and any mandatory wording. Omit account credentials.",
+            "invocation": "Test ad lines in different orders against offer restrictions.",
+            "expectedOutput": "Headline groups with character counts and a list of combinations that need revision.",
+            "verification": "Count characters for every asset and read combinations with and without the date line."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/README.md",
+            "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ad-creative/SKILL.md",
+            "setup": "npx skills add coreyhaines31/marketingskills --skill ad-creative -a cursor",
+            "dependencies": "Node.js and substantiated offer terms",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Include the deadline, market, price and any mandatory wording. Omit account credentials.",
+            "invocation": "Test ad lines in different orders against offer restrictions.",
+            "expectedOutput": "Headline groups with character counts and a list of combinations that need revision.",
+            "verification": "Count characters for every asset and read combinations with and without the date line."
+          }
+        ],
+        "searchDemand": "Query intent: responsive search ad variations. Volume unknown.",
+        "reason": "Checks combinations beyond standalone page copy."
+      }
+    },
+    "emilkowalski/fix-layout-shift": {
+      "repository": "emilkowalski/skills",
+      "stars": 68617,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/emilkowalski/skills/blob/main/skills/fix-layout-shift/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Emil Kowalski publishes emilkowalski/skills on GitHub. The Skill uses MIT.",
+        "taskValue": "A scoped layout fix and before-and-after button positions at both widths.",
+        "maintenance": "Public main branch, last push 2026-12-27T12:52:03Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/emilkowalski/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/emilkowalski/skills/blob/main/skills/fix-layout-shift/SKILL.md",
+            "setup": "npx skills@latest add emilkowalski/skills --skill fix-layout-shift -a claude-code",
+            "dependencies": "Node.js, editable component and browser",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Provide a local route, image ratio, two screen widths and the action that triggers loading.",
+            "invocation": "Measure a moving control before and after reserving space for the image.",
+            "expectedOutput": "A scoped layout fix and before-and-after button positions at both widths.",
+            "verification": "Measure button coordinates under delayed image loading at both viewport widths."
+          }
+        ],
+        "searchDemand": "Query intent: fix layout shift on image load. Volume unknown.",
+        "reason": "Corrects unintended movement beyond animation polish."
+      }
+    },
+    "addyosmani/accessibility-engineering": {
+      "repository": "addyosmani/agent-skills",
+      "stars": 126963,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/addyosmani/agent-skills/blob/main/skills/accessibility-engineering/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/addyosmani/agent-skills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Addy Osmani publishes addyosmani/agent-skills on GitHub. The Skill uses MIT.",
+        "taskValue": "An issue list with reproduction steps, observed focus and any screen reader checks still pending.",
+        "maintenance": "Public main branch, last push 2026-12-23T22:32:00Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/addyosmani/agent-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/addyosmani/agent-skills/blob/main/skills/accessibility-engineering/SKILL.md",
+            "setup": "/plugin marketplace add addyosmani/agent-skills then /plugin install agent-skills@addy-agent-skills",
+            "dependencies": "Browser, local form, accessibility tools and a human screen reader check",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Share a local test URL, dummy email and expected focus destination. Exclude real accounts.",
+            "invocation": "Audit focus and error announcements during form recovery.",
+            "expectedOutput": "An issue list with reproduction steps, observed focus and any screen reader checks still pending.",
+            "verification": "Record focus before and after the error and label untested manual checks explicitly."
+          }
+        ],
+        "searchDemand": "Query intent: accessibility audit for forms. Volume unknown.",
+        "reason": "Pairs automated checks with a keyboard recovery path."
+      }
+    },
+    "nutlope/hallmark": {
+      "repository": "Nutlope/hallmark",
+      "stars": 73068,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/Nutlope/hallmark",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Hassan El Mghari publishes Nutlope/hallmark on GitHub. The Skill uses MIT.",
+        "taskValue": "A new page draft with a checked mobile booking path and visible gaps for missing details.",
+        "maintenance": "Public main branch, last push 2026-11-11T11:56:16Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/Nutlope/hallmark/blob/main/README.md",
+            "sourceUrl": "https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/SKILL.md",
+            "setup": "/plugin marketplace add nutlope/hallmark then /plugin install hallmark@hallmark",
+            "dependencies": "Node.js, browser and cleared assets",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Supply venue, fee, session times, approved photos and the booking destination. Mark unknowns.",
+            "invocation": "Use Hallmark to design and verify a new registration page.",
+            "expectedOutput": "A new page draft with a checked mobile booking path and visible gaps for missing details.",
+            "verification": "Test the booking link at phone width and compare times and fees with the brief."
+          }
+        ],
+        "searchDemand": "Query intent: Hallmark Claude Code website design. Volume unknown.",
+        "reason": "Starts with a new site brief and an actionable booking path."
+      }
+    },
+    "career-ops-hq/career-ops": {
+      "repository": "career-ops-hq/career-ops",
+      "stars": 90961,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/career-ops-hq/career-ops",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Career Ops HQ publishes career-ops-hq/career-ops on GitHub. The Skill uses MIT.",
+        "taskValue": "Practice questions linked to real examples, with gaps left as follow-up questions.",
+        "maintenance": "Public main branch, last push 2026-12-27T15:11:34Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/career-ops-hq/career-ops/blob/main/README.md",
+            "sourceUrl": "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md",
+            "setup": "npx @santifer/career-ops init",
+            "dependencies": "Node.js, initialized workspace and redacted job materials",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Paste the role, two project summaries and the decisions the candidate personally made.",
+            "invocation": "Compare a job description with project evidence and rehearse answers.",
+            "expectedOutput": "Practice questions linked to real examples, with gaps left as follow-up questions.",
+            "verification": "Match each statement of ownership to a supplied project and mark missing evidence."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/career-ops-hq/career-ops/blob/main/README.md",
+            "sourceUrl": "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md",
+            "setup": "npx @santifer/career-ops init",
+            "dependencies": "Node.js, initialized workspace and redacted job materials",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Paste the role, two project summaries and the decisions the candidate personally made.",
+            "invocation": "Compare a job description with project evidence and rehearse answers.",
+            "expectedOutput": "Practice questions linked to real examples, with gaps left as follow-up questions.",
+            "verification": "Match each statement of ownership to a supplied project and mark missing evidence."
+          }
+        ],
+        "searchDemand": "Query intent: career ops interview preparation. Volume unknown.",
+        "reason": "Ties practice questions to verifiable personal experience."
+      }
+    },
+    "knowifylab/understand-diff": {
+      "repository": "KnowifyLab/Understand-Anything",
+      "stars": 97879,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/KnowifyLab/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-diff/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/KnowifyLab/Understand-Anything",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "KnowifyLab publishes KnowifyLab/Understand-Anything on GitHub. The Skill uses MIT.",
+        "taskValue": "A map from changed files to direct neighbors, proposed tests and unmapped files.",
+        "maintenance": "Public main branch, last push 2026-12-27T10:13:40Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/KnowifyLab/Understand-Anything/blob/main/README.md",
+            "sourceUrl": "https://github.com/KnowifyLab/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-diff/SKILL.md",
+            "setup": "/plugin marketplace add KnowifyLab/Understand-Anything then /plugin install understand-anything",
+            "dependencies": "Git, Node.js, pnpm and a current project graph",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Name the fee function and repository root. Supply the existing graph and its revision if known.",
+            "invocation": "Use /understand-diff --staged to trace direct neighbors of the staged change.",
+            "expectedOutput": "A map from changed files to direct neighbors, proposed tests and unmapped files.",
+            "verification": "List unmapped paths separately and connect each proposed test to a direct dependency."
+          }
+        ],
+        "searchDemand": "Query intent: Understand Anything git diff impact. Volume unknown.",
+        "reason": "Projects a diff onto graph edges before review."
+      }
+    },
+    "anthropics/slack-gif-creator": {
+      "repository": "anthropics/skills",
+      "stars": 212723,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/anthropics/skills/blob/main/skills/slack-gif-creator/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/anthropics/skills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Anthropic publishes anthropics/skills on GitHub. The Skill uses Apache-2.0. See skills/slack-gif-creator/LICENSE.txt for this individual Skill.",
+        "taskValue": "A 128 × 128 GIF draft with dimensions, byte size and a playback check.",
+        "maintenance": "Public main branch, last push 2026-12-22T19:50:01Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/anthropics/skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/anthropics/skills/blob/main/skills/slack-gif-creator/SKILL.md",
+            "setup": "/plugin marketplace add anthropics/skills then /plugin install example-skills@anthropic-agent-skills",
+            "dependencies": "Python, Pillow, imageio and NumPy",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Describe the stroke direction, background, final hold and target file size.",
+            "invocation": "Draw and export a small loop with a held final frame.",
+            "expectedOutput": "A 128 × 128 GIF draft with dimensions, byte size and a playback check.",
+            "verification": "Read the exported frame size and bytes, then watch the last-to-first frame transition."
+          }
+        ],
+        "searchDemand": "Query intent: Slack GIF creator emoji. Volume unknown.",
+        "reason": "Produces a compact animated reaction for chat."
+      }
+    },
+    "garrytan/benchmark": {
+      "repository": "garrytan/gstack",
+      "stars": 146019,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/garrytan/gstack",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Garry Tan publishes garrytan/gstack on GitHub. The Skill uses MIT.",
+        "taskValue": "A performance comparison with recorded metrics, missing measurements and a verdict on the banner change.",
+        "maintenance": "Public main branch, last push 2026-12-27T12:06:24Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/garrytan/gstack/blob/main/README.md",
+            "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark/SKILL.md",
+            "setup": "Clone garrytan/gstack into ~/.claude/skills/gstack and run ./setup --host claude --add-include benchmark,browse there.",
+            "dependencies": "Git, Bun, supported browser and a local pricing page",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Provide the test address, baseline file, viewport and the one asset that changed.",
+            "invocation": "Use /benchmark with a saved baseline before replacing the hero and repeat after.",
+            "expectedOutput": "A performance comparison with recorded metrics, missing measurements and a verdict on the banner change.",
+            "verification": "Compare the same URL under identical conditions and annotate unavailable browser metrics."
+          }
+        ],
+        "searchDemand": "Query intent: gstack benchmark page performance. Volume unknown.",
+        "reason": "Compares a measured baseline with a matched retest."
+      }
     }
   }
 }

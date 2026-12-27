@@ -1331,6 +1331,356 @@
       "fork": false,
       "archived": false,
       "private": false
+    },
+    "nutlope/hallmark": {
+      "stars": 73068,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "career-ops-hq/career-ops": {
+      "stars": 90961,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "knowifylab/understand-anything": {
+      "stars": 97879,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "harry0703/moneyprinterturbo": {
+      "stars": 151030,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "Harry publishes harry0703/MoneyPrinterTurbo on GitHub. The project uses MIT.",
+        "taskValue": "One captioned video with its task ID and a note on subtitle timing.",
+        "maintenance": "Public main branch, last push 2026-12-27T10:35:13Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README.md",
+            "sourceUrl": "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/app/controllers/v1/video.py",
+            "setup": "Start the approved MoneyPrinterTurbo API instance and check its local documentation.",
+            "dependencies": "FFmpeg, configured voice and subtitles, cleared clips",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "List approved paths, frame orientation, voice settings and any spending limit.",
+            "invocation": "Use MoneyPrinterTurbo on my configured local server. Make one vertical video from kiln.mp4 and wheel.mp4. The approved line is “Try the wheel on Saturday at ten.” Use only those files, enable subtitles and leave music off. Ask before any paid call. Check the task result, open the exported file if available and report whether the time is legible in the final caption.",
+            "expectedOutput": "One captioned video with its task ID and a note on subtitle timing.",
+            "verification": "Match the returned task ID with one playable video and inspect its final caption against the script."
+          }
+        ],
+        "searchDemand": "Query intent: MoneyPrinterTurbo Cut a captioned workshop invitation. Volume unknown.",
+        "reason": "The studio has two cleared clips and one line of narration. Assemble one short invitation and check the last subtitle against the booking date.",
+        "evidence": [
+          "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README.md",
+          "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE",
+          "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/app/controllers/v1/video.py"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "jamiepine/voicebox": {
+      "stars": 63861,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "Jamie Pine publishes jamiepine/voicebox on GitHub. The project uses MIT.",
+        "taskValue": "A spoken sample and a pronunciation checklist for the listener.",
+        "maintenance": "Public main branch, last push 2026-12-16T05:30:15Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/jamiepine/voicebox/blob/main/README.md",
+            "sourceUrl": "https://github.com/jamiepine/voicebox/blob/main/docs/content/docs/overview/mcp-server.mdx",
+            "setup": "Connect the local Voicebox HTTP MCP endpoint with the documented client ID header.",
+            "dependencies": "Running Voicebox, voice model and an approved profile",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Name a permitted profile and the words or numbers that need listening checks.",
+            "invocation": "With the local Voicebox MCP server, list available profiles and use only my approved profile Station Test. Read “Platform four, train at seven fifteen” once without rewriting it. If that profile is absent, stop. Tell me which voice was used and flag both numbers for my listening check.",
+            "expectedOutput": "A spoken sample and a pronunciation checklist for the listener.",
+            "verification": "Confirm the selected profile and listen for each number in the original line."
+          }
+        ],
+        "searchDemand": "Query intent: Voicebox Hear a station announcement before recording. Volume unknown.",
+        "reason": "Check how a local voice reads a platform number and a departure time. A misread numeral matters more here than a polished delivery.",
+        "evidence": [
+          "https://github.com/jamiepine/voicebox/blob/main/README.md",
+          "https://github.com/jamiepine/voicebox/blob/main/LICENSE",
+          "https://github.com/jamiepine/voicebox/blob/main/docs/content/docs/overview/mcp-server.mdx"
+        ],
+        "hosts": [
+          "claude-code"
+        ]
+      }
+    },
+    "hkuds/cli-anything": {
+      "stars": 76051,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "HKUDS publishes HKUDS/CLI-Anything on GitHub. The project uses Apache-2.0.",
+        "taskValue": "A review PNG with verified dimensions and an untouched source project.",
+        "maintenance": "Public main branch, last push 2026-11-20T10:05:15Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/HKUDS/CLI-Anything/blob/main/README.md",
+            "sourceUrl": "https://github.com/HKUDS/CLI-Anything/blob/main/gimp/agent-harness/cli_anything/gimp/skills/SKILL.md",
+            "setup": "pip install cli-anything-gimp",
+            "dependencies": "Python 3.10+, Pillow or GIMP and an existing harness project",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Give the project path, linked assets, intended dimensions and a fresh filename.",
+            "invocation": "Use the CLI-Anything GIMP harness to render poster.gimp-cli.json as proof.png in a new folder. Confirm the referenced images exist first. Keep all original layers intact. Check that the PNG opens at 1200 by 1600 pixels and report any missing layer or size mismatch. Never overwrite a previous proof.",
+            "expectedOutput": "A review PNG with verified dimensions and an untouched source project.",
+            "verification": "Check the PNG dimensions and confirm that the original project and assets remain unchanged."
+          }
+        ],
+        "searchDemand": "Query intent: CLI-Anything Print a proof without flattening the original. Volume unknown.",
+        "reason": "The poster designer needs a PNG for review and the layered project for tomorrow. Export a separate proof and check the source survived.",
+        "evidence": [
+          "https://github.com/HKUDS/CLI-Anything/blob/main/README.md",
+          "https://github.com/HKUDS/CLI-Anything/blob/main/LICENSE",
+          "https://github.com/HKUDS/CLI-Anything/blob/main/gimp/agent-harness/cli_anything/gimp/skills/SKILL.md"
+        ],
+        "hosts": [
+          "claude-code"
+        ]
+      }
+    },
+    "d4vinci/scrapling": {
+      "stars": 110734,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "Karim Shoair publishes D4Vinci/Scrapling on GitHub. The project uses BSD-3-Clause.",
+        "taskValue": "A row per card with missing values marked and a count matched to the source.",
+        "maintenance": "Public main branch, last push 2026-12-26T16:04:24Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/D4Vinci/Scrapling/blob/main/README.md",
+            "sourceUrl": "https://github.com/D4Vinci/Scrapling/blob/main/scrapling/parser.py",
+            "setup": "pip install scrapling",
+            "dependencies": "Python 3.10+ and a local HTML snapshot",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Point to a local snapshot and identify the card, product code and price selectors.",
+            "invocation": "Parse catalog.html offline with Scrapling. Within each .product card read the data-sku attribute and the .price text. Preserve the original order and use null for an absent price. Write a new JSON file and reconcile its row count with the card count. Make no network requests.",
+            "expectedOutput": "A row per card with missing values marked and a count matched to the source.",
+            "verification": "Match the saved card count and verify that a missing middle price stays null."
+          }
+        ],
+        "searchDemand": "Query intent: Scrapling Find missing prices in a saved catalog. Volume unknown.",
+        "reason": "Some product cards show a name and no price. Keep those rows so a missing field cannot shift the next price onto the wrong item.",
+        "evidence": [
+          "https://github.com/D4Vinci/Scrapling/blob/main/README.md",
+          "https://github.com/D4Vinci/Scrapling/blob/main/LICENSE",
+          "https://github.com/D4Vinci/Scrapling/blob/main/scrapling/parser.py"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "fission-ai/openspec": {
+      "stars": 77916,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "Fission publishes Fission-AI/OpenSpec on GitHub. The project uses MIT.",
+        "taskValue": "A reviewable proposal, spec delta and task list with implementation on hold.",
+        "maintenance": "Public main branch, last push 2026-12-26T16:59:15Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/Fission-AI/OpenSpec/blob/main/README.md",
+            "sourceUrl": "https://github.com/Fission-AI/OpenSpec/blob/main/README.md",
+            "setup": "npm install -g @fission-ai/openspec@latest then openspec init and select Codex.",
+            "dependencies": "Node.js 22.20+ and a project with an existing spec",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Include the capability name, current roles and one example each of allowed and denied access.",
+            "invocation": "In this initialized OpenSpec repo, use $openspec-propose to propose viewer-summary-export. Viewers may download totals only. Admins keep line items. Show the difference from the current export specification and include a denied line-item request. List the affected tasks and stop for review before applying changes.",
+            "expectedOutput": "A reviewable proposal, spec delta and task list with implementation on hold.",
+            "verification": "Inspect the delta for both roles and confirm no implementation edits were applied."
+          }
+        ],
+        "searchDemand": "Query intent: OpenSpec Propose a change to an existing export rule. Volume unknown.",
+        "reason": "A CSV export already works for admins. Define what changes for viewers and which permissions remain untouched before anyone writes code.",
+        "evidence": [
+          "https://github.com/Fission-AI/OpenSpec/blob/main/README.md",
+          "https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "rtk-ai/rtk": {
+      "stars": 91332,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "rtk-ai maintains RTK. The CLI uses Apache-2.0. The bundled engine and separate proxy use BUSL-1.1. rtk-oss omits the engine.",
+        "taskValue": "A comparison of retained paths, omitted detail and when to read the full output.",
+        "maintenance": "Public develop branch, last push 2026-12-26T12:18:29Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/rtk-ai/rtk/blob/develop/README.md",
+            "sourceUrl": "https://github.com/rtk-ai/rtk/blob/develop/README.md",
+            "setup": "brew install rtk",
+            "dependencies": "Homebrew, Git and a local checkout",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Choose a local working tree with staged and unstaged files. Say which paths matter.",
+            "invocation": "In my checkout compare git status with rtk git status without changing files or installing hooks. Match staged, unstaged and untracked counts. Call out any path that is shortened or missing and quote the original status for that path. Do not infer token savings from character counts.",
+            "expectedOutput": "A comparison of retained paths, omitted detail and when to read the full output.",
+            "verification": "Compare each staged, unstaged and untracked group to the unfiltered Git output."
+          }
+        ],
+        "searchDemand": "Query intent: RTK What did the short Git summary leave out?. Volume unknown.",
+        "reason": "A compact status report is useful only if the reviewer can still tell what is staged. Compare the two views on one unchanged checkout.",
+        "evidence": [
+          "https://github.com/rtk-ai/rtk/blob/develop/README.md",
+          "https://github.com/rtk-ai/rtk/blob/develop/LICENSE",
+          "https://github.com/rtk-ai/rtk/blob/develop/engine/LICENSE",
+          "https://github.com/rtk-ai/rtk/blob/develop/proxy/LICENSE"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "yt-dlp/yt-dlp": {
+      "stars": 218795,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "yt-dlp publishes yt-dlp/yt-dlp on GitHub. The project uses Unlicense.",
+        "taskValue": "A subtitle inventory separating uploaded tracks from automatic captions.",
+        "maintenance": "Public master branch, last push 2026-12-26T23:39:35Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/yt-dlp/yt-dlp/blob/master/README.md",
+            "sourceUrl": "https://github.com/yt-dlp/yt-dlp/blob/master/README.md",
+            "setup": "Install the official yt-dlp release for the operating system and check its version.",
+            "dependencies": "Supported runtime and a permitted public media URL",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Provide one permitted public recording and the desired subtitle language. Leave out cookies.",
+            "invocation": "Use yt-dlp to list subtitles for my single public lecture URL. Check for English and Mandarin, identify automatic versus uploaded tracks and note language codes. Do not download video, audio or captions. If access is restricted, stop and report the limitation.",
+            "expectedOutput": "A subtitle inventory separating uploaded tracks from automatic captions.",
+            "verification": "Compare the requested languages against both subtitle sections and verify that no media was saved."
+          }
+        ],
+        "searchDemand": "Query intent: yt-dlp Is the lecture ready for translation?. Volume unknown.",
+        "reason": "Check whether a recording you own already has a reviewed caption track before assigning transcription work.",
+        "evidence": [
+          "https://github.com/yt-dlp/yt-dlp/blob/master/README.md",
+          "https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "bytedance/deer-flow": {
+      "stars": 86831,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "ByteDance publishes bytedance/deer-flow on GitHub. The project uses MIT.",
+        "taskValue": "A source-linked change memo separating confirmed differences from unresolved questions.",
+        "maintenance": "Public main branch, last push 2026-12-27T14:58:40Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/bytedance/deer-flow/blob/main/README.md",
+            "sourceUrl": "https://github.com/bytedance/deer-flow/blob/main/Makefile",
+            "setup": "Configure DeerFlow in a local checkout and use make docker-init and make docker-start.",
+            "dependencies": "Docker, Make, configured model and approved input documents",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Attach two approved files, name the setting and specify which version is newer.",
+            "invocation": "Have Codex assist with startup only. In the DeerFlow web session, attach the two approved notes. Use DeerFlow with only the supplied v1.md and v2.md. Compare the default retention period, quote the supporting line from each version and note whether the unit changed. Save a short Markdown memo in the workspace. Flag silence as unknown and do not search the web.",
+            "expectedOutput": "A source-linked change memo separating confirmed differences from unresolved questions.",
+            "verification": "Follow each quoted line back to its file. Mark absent retention units as unknown."
+          }
+        ],
+        "searchDemand": "Query intent: DeerFlow What changed between two releases?. Volume unknown.",
+        "reason": "Two release notes describe the same setting in different terms. Check the source passages before warning a support team that a default changed.",
+        "evidence": [
+          "https://github.com/bytedance/deer-flow/blob/main/README.md",
+          "https://github.com/bytedance/deer-flow/blob/main/LICENSE",
+          "https://github.com/bytedance/deer-flow/blob/main/Makefile"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "panniantong/agent-reach": {
+      "stars": 126098,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "Pnant publishes Panniantong/Agent-Reach on GitHub. The project uses MIT.",
+        "taskValue": "A short source note with the quoted date, original link and any unresolved time zone.",
+        "maintenance": "Public main branch, last push 2026-12-24T13:38:02Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/Panniantong/Agent-Reach/blob/main/README.md",
+            "sourceUrl": "https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md",
+            "setup": "uv tool install https://github.com/Panniantong/Agent-Reach/releases/latest/download/agent-reach.zip then agent-reach setup",
+            "dependencies": "uv, a supported Python runtime and public web access",
+            "permissions": "Use only authorized inputs and named workspaces. Confirm paid calls, external transfers or writes outside the task first.",
+            "input": "Share an accessible organizer URL and the date your editor plans to print.",
+            "invocation": "Use Agent Reach to read the public event notice I provide. Quote the sentence that states the start date and compare it with my draft. Keep the publication date separate and flag any missing time zone. If the page needs a login, stop without requesting cookies.",
+            "expectedOutput": "A short source note with the quoted date, original link and any unresolved time zone.",
+            "verification": "Compare the event date against the quoted text and keep publication time separate."
+          }
+        ],
+        "searchDemand": "Query intent: Agent Reach Trace an event date back to its source. Volume unknown.",
+        "reason": "A newsletter draft lists a new event date. Read the organizer’s public announcement and distinguish the event date from the date of publication.",
+        "evidence": [
+          "https://github.com/Panniantong/Agent-Reach/blob/main/README.md",
+          "https://github.com/Panniantong/Agent-Reach/blob/main/LICENSE",
+          "https://github.com/Panniantong/Agent-Reach/blob/main/docs/install.md"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
     }
   }
 }

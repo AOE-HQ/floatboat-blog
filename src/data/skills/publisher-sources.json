@@ -378,6 +378,131 @@
       ],
       "avatar": "https://avatars.githubusercontent.com/u/1672?s=256&v=4",
       "notes": "Siqi Chen publishes blader/humanizer on GitHub under MIT. Checked 2026-12-27."
+    },
+    "nutlope": {
+      "sources": [
+        "https://github.com/Nutlope",
+        "https://github.com/Nutlope/hallmark",
+        "https://github.com/Nutlope/hallmark/blob/main/README.md",
+        "https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/SKILL.md",
+        "https://github.com/Nutlope/hallmark/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/63742054?s=256&v=4",
+      "notes": "Hassan El Mghari publishes Nutlope/hallmark on GitHub. The Skill uses MIT. Checked 2026-12-27."
+    },
+    "career-ops-hq": {
+      "sources": [
+        "https://github.com/career-ops-hq",
+        "https://github.com/career-ops-hq/career-ops",
+        "https://github.com/career-ops-hq/career-ops/blob/main/README.md",
+        "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md",
+        "https://github.com/career-ops-hq/career-ops/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/323287742?s=256&v=4",
+      "notes": "Career Ops HQ publishes career-ops-hq/career-ops on GitHub. The Skill uses MIT. Checked 2026-12-27."
+    },
+    "knowifylab": {
+      "sources": [
+        "https://github.com/KnowifyLab",
+        "https://github.com/KnowifyLab/Understand-Anything",
+        "https://github.com/KnowifyLab/Understand-Anything/blob/main/README.md",
+        "https://github.com/KnowifyLab/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-diff/SKILL.md",
+        "https://github.com/KnowifyLab/Understand-Anything/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/369397582?s=256&v=4",
+      "notes": "KnowifyLab publishes KnowifyLab/Understand-Anything on GitHub. The Skill uses MIT. Checked 2026-12-27."
+    },
+    "harry0703": {
+      "sources": [
+        "https://github.com/harry0703",
+        "https://github.com/harry0703/MoneyPrinterTurbo",
+        "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/README.md",
+        "https://github.com/harry0703/MoneyPrinterTurbo/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/4928832?s=256&v=4",
+      "notes": "Harry publishes harry0703/MoneyPrinterTurbo on GitHub. The project uses MIT. Checked 2026-12-27."
+    },
+    "jamiepine": {
+      "sources": [
+        "https://github.com/jamiepine",
+        "https://github.com/jamiepine/voicebox",
+        "https://github.com/jamiepine/voicebox/blob/main/README.md",
+        "https://github.com/jamiepine/voicebox/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/32987599?s=256&v=4",
+      "notes": "Jamie Pine publishes jamiepine/voicebox on GitHub. The project uses MIT. Checked 2026-12-27."
+    },
+    "hkuds": {
+      "sources": [
+        "https://github.com/HKUDS",
+        "https://github.com/HKUDS/CLI-Anything",
+        "https://github.com/HKUDS/CLI-Anything/blob/main/README.md",
+        "https://github.com/HKUDS/CLI-Anything/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/118165258?s=256&v=4",
+      "notes": "HKUDS publishes HKUDS/CLI-Anything on GitHub. The project uses Apache-2.0. Checked 2026-12-27."
+    },
+    "d4vinci": {
+      "sources": [
+        "https://github.com/D4Vinci",
+        "https://github.com/D4Vinci/Scrapling",
+        "https://github.com/D4Vinci/Scrapling/blob/main/README.md",
+        "https://github.com/D4Vinci/Scrapling/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/20604835?s=256&v=4",
+      "notes": "Karim Shoair publishes D4Vinci/Scrapling on GitHub. The project uses BSD-3-Clause. Checked 2026-12-27."
+    },
+    "fission-ai": {
+      "sources": [
+        "https://github.com/Fission-AI",
+        "https://github.com/Fission-AI/OpenSpec",
+        "https://github.com/Fission-AI/OpenSpec/blob/main/README.md",
+        "https://github.com/Fission-AI/OpenSpec/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/203414896?s=256&v=4",
+      "notes": "Fission publishes Fission-AI/OpenSpec on GitHub. The project uses MIT. Checked 2026-12-27."
+    },
+    "rtk-ai": {
+      "sources": [
+        "https://github.com/rtk-ai",
+        "https://github.com/rtk-ai/rtk",
+        "https://github.com/rtk-ai/rtk/blob/develop/README.md",
+        "https://github.com/rtk-ai/rtk/blob/develop/LICENSE",
+        "https://github.com/rtk-ai/rtk/blob/develop/engine/LICENSE",
+        "https://github.com/rtk-ai/rtk/blob/develop/proxy/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/258253854?s=256&v=4",
+      "notes": "rtk-ai maintains RTK. The CLI uses Apache-2.0. The bundled engine and separate proxy use BUSL-1.1. rtk-oss omits the engine."
+    },
+    "yt-dlp": {
+      "sources": [
+        "https://github.com/yt-dlp",
+        "https://github.com/yt-dlp/yt-dlp",
+        "https://github.com/yt-dlp/yt-dlp/blob/master/README.md",
+        "https://github.com/yt-dlp/yt-dlp/blob/master/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/79589310?s=256&v=4",
+      "notes": "yt-dlp publishes yt-dlp/yt-dlp on GitHub. The project uses Unlicense. Checked 2026-12-27."
+    },
+    "bytedance": {
+      "sources": [
+        "https://github.com/bytedance",
+        "https://github.com/bytedance/deer-flow",
+        "https://github.com/bytedance/deer-flow/blob/main/README.md",
+        "https://github.com/bytedance/deer-flow/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/4158466?s=256&v=4",
+      "notes": "ByteDance publishes bytedance/deer-flow on GitHub. The project uses MIT. Checked 2026-12-27."
+    },
+    "panniantong": {
+      "sources": [
+        "https://github.com/Panniantong",
+        "https://github.com/Panniantong/Agent-Reach",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/README.md",
+        "https://github.com/Panniantong/Agent-Reach/blob/main/LICENSE"
+      ],
+      "avatar": "https://avatars.githubusercontent.com/u/73925474?s=256&v=4",
+      "notes": "Pnant publishes Panniantong/Agent-Reach on GitHub. The project uses MIT. Checked 2026-12-27."
     }
   }
 }
