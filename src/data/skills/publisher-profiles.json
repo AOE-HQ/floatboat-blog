@@ -6200,5 +6200,380 @@
         "英文编辑"
       ]
     }
+  },
+  "nutlope": {
+    "name": "Hassan El Mghari",
+    "type": "Person",
+    "profileUrl": "https://github.com/Nutlope",
+    "logo": "/blog/brand/publishers/nutlope.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/Nutlope",
+        "label": {
+          "en": "Hassan El Mghari on GitHub",
+          "zh": "Hassan El Mghari 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/Nutlope/hallmark",
+        "label": {
+          "en": "Nutlope/hallmark source",
+          "zh": "Nutlope/hallmark 源码"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Hassan El Mghari: Hallmark for New Websites",
+      "seoDescription": "Hassan El Mghari publishes Hallmark as Nutlope. Follow the design decisions behind a first build, from the visitor’s goal to the finished page.",
+      "heroTitle": "Hassan El Mghari",
+      "heroDescription": "Hassan El Mghari’s Hallmark starts a website with one decision. What should a visitor be able to do here?",
+      "overview": {
+        "title": "Designing around a real action",
+        "paragraphs": [
+          "Hallmark lives in the Nutlope GitHub repository, where Hassan El Mghari distributes the MIT-licensed design Skill and its supporting tools. Individual photos carry their own credits.",
+          "The chosen direction still needs to work in a browser. A narrow screen can reveal a clipped date or a booking button that moved below a long introduction."
+        ]
+      },
+      "aboutTitle": "Designing around a real action",
+      "about": "The Hallmark repository pairs design instructions with visual references. For a workshop, seeing the price and choosing a session might matter more than a full-screen photograph. The brief determines which element leads.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Hassan El Mghari Skills",
+      "skillsIntro": "Start with a blank page and a specific audience. For a small change to an existing site, consider a focused review.",
+      "faq": [
+        {
+          "question": "When is Hallmark a good fit?",
+          "answer": "Use it for a new page where the visual direction and primary action are both open decisions."
+        },
+        {
+          "question": "How does Nutlope relate to Hassan El Mghari?",
+          "answer": "Nutlope is the GitHub account that publishes Hallmark under his name."
+        },
+        {
+          "question": "Can I keep my own photographs?",
+          "answer": "Yes. Describe which images are cleared for use and any required credits in the brief."
+        },
+        {
+          "question": "What if the client has no photos?",
+          "answer": "Ask for a direction that works with type and layout. Mark missing assets instead of implying a venue or product is pictured."
+        },
+        {
+          "question": "Would an interface audit be faster?",
+          "answer": "For a finished page with one known usability issue, an audit keeps the change smaller. Hallmark targets new work."
+        },
+        {
+          "question": "What should I bring to the first review?",
+          "answer": "Bring the original brief, a desktop view and a narrow viewport showing the same visitor action."
+        }
+      ],
+      "faqTitle": "Hassan El Mghari FAQ",
+      "ctaTitle": "Plan a workshop page",
+      "ctaDescription": "Follow the Hallmark guide to turn session details into a mobile booking path.",
+      "ctaPrimary": {
+        "label": "Open Hallmark guide",
+        "href": "/skills-marketplace/nutlope/hallmark"
+      }
+    },
+    "zh": {
+      "seoTitle": "Hassan El Mghari：用 Hallmark 设计新网站",
+      "seoDescription": "了解 Hassan El Mghari 在 Nutlope 账号下发布的 Hallmark，看看一次新建站点如何从访客目标走到浏览器验收。",
+      "heroTitle": "Hassan El Mghari",
+      "heroDescription": "Hassan El Mghari 的 Hallmark 从访客要做的那件事开始设计网站。",
+      "overview": {
+        "title": "用一个实际动作确定设计方向",
+        "paragraphs": [
+          "Hassan El Mghari 通过 Nutlope 的 GitHub 仓库发布 Hallmark 设计技能及配套工具。代码采用 MIT 许可，照片另有署名说明。",
+          "设计方向还要经得起浏览器检验。换到窄屏，日期可能被截掉，预约按钮也可能被一大段介绍挤到下方。"
+        ]
+      },
+      "aboutTitle": "用一个实际动作确定设计方向",
+      "about": "Hallmark 仓库将设计指引和视觉参考放在一起。以工作坊为例，访客可能更想先看价格、选场次，再欣赏大幅照片。首屏的主角要根据需求决定。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Hassan El Mghari 的技能",
+      "skillsIntro": "从空白页面和明确的受众开始。已有网站只需局部调整时，可以先做专项审查。",
+      "faq": [
+        {
+          "question": "什么时候适合用 Hallmark？",
+          "answer": "新页面的视觉风格和主要操作都还没定时，就可以用它协助构思。"
+        },
+        {
+          "question": "Nutlope 和 Hassan El Mghari 是什么关系？",
+          "answer": "Nutlope 是他发布 Hallmark 的 GitHub 账号。"
+        },
+        {
+          "question": "可以保留自己的照片吗？",
+          "answer": "可以。在需求里写明哪些照片可用，以及署名要求。"
+        },
+        {
+          "question": "客户没有照片怎么办？",
+          "answer": "让 Agent 先用文字和版式搭建页面，标出缺图位置，避免用示意图冒充真实场地或产品。"
+        },
+        {
+          "question": "已有页面做一次界面审查会更快吗？",
+          "answer": "如果已完成的页面只需解决一个已知的可用性问题，审查更容易控制修改范围。Hallmark 侧重新建页面。"
+        },
+        {
+          "question": "第一次评审需要带什么？",
+          "answer": "带上原始需求、桌面截图，以及能在窄屏上完成同一操作的页面。"
+        }
+      ],
+      "faqTitle": "Hassan El Mghari 常见问题",
+      "ctaTitle": "规划工作坊报名页",
+      "ctaDescription": "跟着 Hallmark 指南，把场次信息整理成手机上可操作的预约流程。",
+      "ctaPrimary": {
+        "label": "查看 Hallmark 指南",
+        "href": "/zh/skills-marketplace/nutlope/hallmark"
+      }
+    }
+  },
+  "career-ops-hq": {
+    "name": "Career Ops HQ",
+    "type": "Organization",
+    "profileUrl": "https://github.com/career-ops-hq",
+    "logo": "/blog/brand/publishers/career-ops-hq.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/career-ops-hq",
+        "label": {
+          "en": "Career Ops HQ on GitHub",
+          "zh": "Career Ops HQ 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/career-ops-hq/career-ops",
+        "label": {
+          "en": "career-ops-hq/career-ops source",
+          "zh": "career-ops-hq/career-ops 源码"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Career Ops HQ: The Career Ops Job Search Workspace",
+      "seoDescription": "Explore the Career Ops HQ repository, the role of a candidate profile and how a job description can guide interview preparation without invented experience.",
+      "heroTitle": "Career Ops HQ",
+      "heroDescription": "Career Ops HQ maintains an open job search workspace that connects a candidate’s evidence to the requirements of each role.",
+      "overview": {
+        "title": "Keeping the applicant’s record consistent",
+        "paragraphs": [
+          "Career Ops HQ maintains the MIT-licensed workspace on GitHub. The initializer prepares a candidate’s own copy, while the repository documents how different agents find the same set of modes.",
+          "The interview workflow starts from a particular employer and position. A candidate can distinguish personal decisions from team outcomes before reusing an example in a conversation."
+        ]
+      },
+      "aboutTitle": "Keeping the applicant’s record consistent",
+      "about": "A résumé, an interview answer and an application tracker can describe the same project differently. Career Ops keeps candidate information in a workspace and routes requests to different job search activities.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Career Ops HQ Skills",
+      "skillsIntro": "Choose the interview exercise to test an answer against the supplied record before editing a résumé.",
+      "faq": [
+        {
+          "question": "Why does the setup mention santifer?",
+          "answer": "The initialization package uses the @santifer scope. The project source is published under career-ops-hq on GitHub."
+        },
+        {
+          "question": "Does a local folder keep everything offline?",
+          "answer": "Model calls and enabled services may send content outside the computer. Check the selected provider before sharing personal details."
+        },
+        {
+          "question": "Can a candidate skip job discovery?",
+          "answer": "Yes. Start with a specific job description and a redacted record of relevant work."
+        },
+        {
+          "question": "Should I copy the whole workspace to a public fork?",
+          "answer": "Keep candidate files private. Share a minimal fictional example if you need help reproducing a problem."
+        },
+        {
+          "question": "What happens if a requirement has no match?",
+          "answer": "Record the gap and prepare a question. Inferring an accomplishment could misrepresent the candidate."
+        },
+        {
+          "question": "Who submits an application?",
+          "answer": "The applicant decides what to send. The interview exercise requires no access to an employer portal."
+        }
+      ],
+      "faqTitle": "Career Ops HQ FAQ",
+      "ctaTitle": "Rehearse one answer",
+      "ctaDescription": "Pick an employer, a role and a project you can explain from personal experience.",
+      "ctaPrimary": {
+        "label": "Open Career Ops guide",
+        "href": "/skills-marketplace/career-ops-hq/career-ops"
+      }
+    },
+    "zh": {
+      "seoTitle": "Career Ops HQ：Career Ops 求职工作区",
+      "seoDescription": "了解 Career Ops HQ 的上游仓库、候选人资料和面试准备流程，按岗位要求核对真实项目经历。",
+      "heroTitle": "Career Ops HQ",
+      "heroDescription": "Career Ops HQ 维护开源求职工作区，帮助候选人逐项核对岗位要求和自己的经历。",
+      "overview": {
+        "title": "让求职材料中的项目记录保持一致",
+        "paragraphs": [
+          "Career Ops HQ 在 GitHub 上维护采用 MIT 许可的求职工作区。初始化工具为候选人创建个人副本，仓库文档说明不同 Agent 如何找到同一套任务模式。",
+          "准备面试时，先明确公司和岗位。候选人可以在练习前分清自己做的决定和团队共同取得的结果。"
+        ]
+      },
+      "aboutTitle": "让求职材料中的项目记录保持一致",
+      "about": "同一个项目写在简历、面试回答和申请记录里，细节可能各不相同。Career Ops 把个人资料保存在工作区，按当前求职任务选择处理流程。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Career Ops HQ 的技能",
+      "skillsIntro": "先用面试练习检查回答能否从现有材料中找到依据，再决定是否调整简历。",
+      "faq": [
+        {
+          "question": "为什么初始化命令里有 santifer？",
+          "answer": "初始化软件包使用 @santifer 这个命名空间。项目源码由 GitHub 上的 career-ops-hq 发布。"
+        },
+        {
+          "question": "资料放在本地就不会联网吗？",
+          "answer": "模型调用和已启用的服务可能将内容发到本机之外。提供个人信息前先检查所用服务。"
+        },
+        {
+          "question": "可以跳过搜索职位吗？",
+          "answer": "可以。直接提供目标职位说明和脱敏后的相关经历。"
+        },
+        {
+          "question": "能把整个工作区放进公开派生仓库吗？",
+          "answer": "个人资料应保密。遇到问题需要请人协助时，改用最小的虚构示例。"
+        },
+        {
+          "question": "遇到没有对应经历的要求怎么办？",
+          "answer": "记录差距，准备一个追问。凭空推断业绩可能造成履历失实。"
+        },
+        {
+          "question": "谁来投递申请？",
+          "answer": "求职者自己决定发送哪些材料。面试练习无需访问雇主招聘门户。"
+        }
+      ],
+      "faqTitle": "Career Ops HQ 常见问题",
+      "ctaTitle": "练习一道面试题",
+      "ctaDescription": "选定公司、职位和一段自己能够详细说明的项目经历。",
+      "ctaPrimary": {
+        "label": "查看 Career Ops 指南",
+        "href": "/zh/skills-marketplace/career-ops-hq/career-ops"
+      }
+    }
+  },
+  "knowifylab": {
+    "name": "KnowifyLab",
+    "type": "Organization",
+    "profileUrl": "https://github.com/KnowifyLab",
+    "logo": "/blog/brand/publishers/knowifylab.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/KnowifyLab",
+        "label": {
+          "en": "KnowifyLab on GitHub",
+          "zh": "KnowifyLab 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/KnowifyLab/Understand-Anything",
+        "label": {
+          "en": "KnowifyLab/Understand-Anything source",
+          "zh": "KnowifyLab/Understand-Anything 源码"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "KnowifyLab: Understand Anything Code Graphs and Git Diffs",
+      "seoDescription": "See how KnowifyLab connects a repository graph to a staged change and why a mapped dependency deserves a separate test decision.",
+      "heroTitle": "KnowifyLab",
+      "heroDescription": "KnowifyLab maintains Understand Anything, a set of tools for exploring how a codebase fits together.",
+      "overview": {
+        "title": "Reading changes in the context of a graph",
+        "paragraphs": [
+          "KnowifyLab distributes the MIT-licensed Understand Anything plugin through GitHub. Its graph builder, dashboard and change analysis share the same repository, so a team can check that their versions agree.",
+          "The graph represents a particular revision of the repository. Unmapped paths matter when a team has moved files since the last analysis."
+        ]
+      },
+      "aboutTitle": "Reading changes in the context of a graph",
+      "about": "A Git diff identifies changed lines. The project graph supplies a second view, connecting files to their immediate neighbors. Together they can show why an edit to a shipping function warrants a look at checkout.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "KnowifyLab Skills",
+      "skillsIntro": "Use Understand Diff once a project graph exists and you have a specific patch to inspect.",
+      "faq": [
+        {
+          "question": "Where does Understand Diff live?",
+          "answer": "It ships inside the Understand Anything plugin in KnowifyLab’s repository."
+        },
+        {
+          "question": "Which tool creates the graph?",
+          "answer": "Run the plugin’s /understand workflow before asking for a graph-based diff."
+        },
+        {
+          "question": "Is a dashboard required to read a patch?",
+          "answer": "A dashboard helps explore the graph. The diff workflow uses the graph data and local Git changes."
+        },
+        {
+          "question": "What does one hop mean?",
+          "answer": "It covers nodes directly connected to the mapped change. More distant dependencies may need separate investigation."
+        },
+        {
+          "question": "Does a connection prove a regression?",
+          "answer": "No. It identifies a candidate for inspection. Confirm behavior with a focused test."
+        },
+        {
+          "question": "Why might a file be missing?",
+          "answer": "New or renamed files may not match the stored graph. Check the graph revision and report unmapped paths explicitly."
+        }
+      ],
+      "faqTitle": "KnowifyLab FAQ",
+      "ctaTitle": "Review the reach of a patch",
+      "ctaDescription": "Trace one staged edit into nearby modules and decide which tests to run.",
+      "ctaPrimary": {
+        "label": "Open Understand Diff guide",
+        "href": "/skills-marketplace/knowifylab/understand-diff"
+      }
+    },
+    "zh": {
+      "seoTitle": "KnowifyLab：Understand Anything 代码图谱与 Git 差异",
+      "seoDescription": "了解 KnowifyLab 如何将暂存区变更映射到仓库图谱，区分直接关联与需要测试确认的影响。",
+      "heroTitle": "KnowifyLab",
+      "heroDescription": "KnowifyLab 维护 Understand Anything，帮助开发者探索代码库中各部分的联系。",
+      "overview": {
+        "title": "对照图谱阅读代码变更",
+        "paragraphs": [
+          "KnowifyLab 通过 GitHub 发布采用 MIT 许可的 Understand Anything 插件。图谱构建、仪表盘与变更分析都在同一个仓库，方便团队核对版本是否一致。",
+          "图谱对应仓库的某个版本。如果团队在上次分析后移动了文件，那些未匹配的路径就尤其值得关注。"
+        ]
+      },
+      "aboutTitle": "对照图谱阅读代码变更",
+      "about": "Git 差异能定位被改动的行，项目图谱则把文件与直接相邻的节点连起来。结合这两种信息，就能看出改运费函数为什么还要检查结账流程。",
+      "projectsTitle": "项目",
+      "skillsTitle": "KnowifyLab 的技能",
+      "skillsIntro": "已有项目图谱且需要检查一组具体改动时，可以使用 Understand Diff。",
+      "faq": [
+        {
+          "question": "在哪里能找到 Understand Diff？",
+          "answer": "它随 KnowifyLab 仓库中的 Understand Anything 插件一起提供。"
+        },
+        {
+          "question": "用什么建立图谱？",
+          "answer": "先运行插件的 /understand 流程，再分析依赖图上的变更。"
+        },
+        {
+          "question": "查看补丁必须打开仪表盘吗？",
+          "answer": "仪表盘方便浏览图谱。差异分析使用图谱数据和本地 Git 变更。"
+        },
+        {
+          "question": "一跳是什么意思？",
+          "answer": "指与变更映射节点直接相连的节点。更远的依赖需要另行调查。"
+        },
+        {
+          "question": "存在连接就代表出了问题吗？",
+          "answer": "不能直接下结论。连接指出了值得检查的位置，还要用针对性测试确认行为。"
+        },
+        {
+          "question": "为什么某些文件没出现在结果里？",
+          "answer": "新增或改名的文件可能无法匹配旧图谱。检查图谱版本，并把未匹配的路径单列出来。"
+        }
+      ],
+      "faqTitle": "KnowifyLab 常见问题",
+      "ctaTitle": "查看一处补丁的影响范围",
+      "ctaDescription": "从一个已暂存的改动追踪相邻模块，决定需要运行哪些测试。",
+      "ctaPrimary": {
+        "label": "查看 Understand Diff 指南",
+        "href": "/zh/skills-marketplace/knowifylab/understand-diff"
+      }
+    }
   }
 }

@@ -1070,5 +1070,1231 @@
         }
       }
     ]
+  },
+  {
+    "slug": "site-architecture",
+    "authorHandle": "coreyhaines31",
+    "name": "Site Architecture",
+    "publisher": "Corey Haines",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/site-architecture/SKILL.md",
+    "repositoryUrl": "https://github.com/coreyhaines31/marketingskills",
+    "seo": {
+      "title": {
+        "en": "Site Architecture Skill: Plan Navigation and Internal Links",
+        "zh": "Site Architecture Skill：规划网站导航与内链"
+      },
+      "description": {
+        "en": "Plan navigation with Corey Haines’s Site Architecture Skill. Compare an ASCII page tree, a Mermaid sitemap and a URL table before changing a live site.",
+        "zh": "用 Corey Haines 的 Site Architecture Skill 规划导航。调整线上网站前，对照 ASCII 页面树、Mermaid 站点结构图和网址映射表。"
+      },
+      "keywords": {
+        "en": [
+          "site architecture skill",
+          "visual sitemap",
+          "internal linking plan"
+        ],
+        "zh": [
+          "网站架构",
+          "可视化站点地图",
+          "内链规划"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Site Architecture Skill",
+        "zh": "Site Architecture 网站结构规划 Skill"
+      },
+      "description": {
+        "en": "A customer wants to change the billing address. Can they find the right article from the help center? Map the route with Site Architecture and find where a label or link is missing.",
+        "zh": "客户想改账单地址，能从帮助中心找到对应文章吗？让 Site Architecture 画出访问路径，找出缺失的链接或容易误解的栏目名。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How the page tree and link map work together",
+        "paragraphs": [
+          "An article on changing a billing address belongs under Billing, but a customer might look for it in Account settings. Corey Haines’s Site Architecture Skill separates the page’s place in the hierarchy from the routes people can take to reach it. A tree gives the article a primary parent. A link map adds an entrance from the account section without creating a second copy. When the proposed breadcrumb and the current URL disagree, the map gives the team a concrete decision to make before anyone changes a live address."
+        ]
+      },
+      "zh": {
+        "title": "页面树和链接表分别解决什么问题",
+        "paragraphs": [
+          "修改账单地址的文章应该归在“账单”下，客户却可能先找“账号设置”。Corey Haines 的 Site Architecture Skill 会把页面在网站中的位置和读者抵达它的路径分开处理。页面树先确定文章的主要上级，再通过内链表从账号栏目增加一个入口，无需复制文章。如果规划中的面包屑和现有网址所表达的层级不同，团队可以先在表中标出分歧，讨论是否值得迁移，再考虑修改线上地址。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Plan a page hierarchy, URL map and navigation labels around the tasks visitors need to complete.",
+      "zh": "围绕访客要完成的任务，规划页面层级、网址映射和导航名称。"
+    },
+    "cardDescription": {
+      "en": "Give a hard-to-find help article a clear home and a useful second entrance.",
+      "zh": "给难找的帮助文章确定所属栏目，再补一个读者用得上的入口。"
+    },
+    "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill site-architecture",
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "commands": {
+        "claude-code": "npx skills add coreyhaines31/marketingskills --skill site-architecture -a claude-code",
+        "codex": "npx skills add coreyhaines31/marketingskills --skill site-architecture -a codex",
+        "cursor": "npx skills add coreyhaines31/marketingskills --skill site-architecture -a cursor"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      },
+      "note": {
+        "en": "Use the Skills CLI in a terminal. A list of page addresses and current links lets the agent work without access to your CMS.",
+        "zh": "在终端使用 Skills CLI 安装。提供页面地址和现有链接清单后，Agent 无需登录内容管理系统即可规划。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to map a help center with Site Architecture",
+        "zh": "如何用 Site Architecture 梳理帮助中心"
+      },
+      "howDescription": {
+        "en": "Start with the route a customer would try today. Keep existing links and proposed links in separate columns so a reviewer can tell exactly which edits are pending.",
+        "zh": "先沿着客户今天能看到的入口走一遍。把现有链接和拟新增的链接放在不同列里，让审核者一眼看出哪几处还需要编辑。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Site Architecture Use Cases",
+        "zh": "Site Architecture 使用场景"
+      },
+      "description": {
+        "en": "A launch needs a page inventory, a migration needs old addresses, and a confusing menu needs language from real visitors. Each input changes what the plan should contain.",
+        "zh": "新站需要页面清单，迁移需要旧网址，菜单难懂时还要知道访客平时怎么称呼一项功能。不同的起点决定了规划里应该交付什么。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Place a new feature page",
+            "zh": "安排新功能页的位置"
+          },
+          "description": {
+            "en": "Compare the feature brief with the current product menu. Choose a parent and a descriptive label, then show the route a visitor would follow from the home page.",
+            "zh": "对照功能简介和现有产品菜单，选定上级页面，写出能说明用途的菜单名，再画出访客从首页出发的路径。"
+          }
+        },
+        {
+          "title": {
+            "en": "Recover an orphan article",
+            "zh": "找回孤立文章"
+          },
+          "description": {
+            "en": "Compare a list of published articles with an export of internal links. For each unmatched address, propose a relevant source paragraph and the words readers would click.",
+            "zh": "将已发布文章清单与导出的内链表比对。对于找不到入链的地址，标出适合添加链接的相关段落和读者能点到的文字。"
+          }
+        },
+        {
+          "title": {
+            "en": "Prepare a URL migration",
+            "zh": "准备网址迁移表"
+          },
+          "description": {
+            "en": "Line up old and proposed URLs by topic. Mark two old pages that point to one destination for editorial review before a developer implements redirects.",
+            "zh": "按主题把旧网址和候选新网址配对。两个旧页面如果指向同一目的地，先交给编辑判断是否适合合并，再安排开发人员处理重定向。"
+          }
+        },
+        {
+          "title": {
+            "en": "Simplify a crowded header",
+            "zh": "精简拥挤的顶部导航"
+          },
+          "description": {
+            "en": "Sort menu items by the tasks visitors perform most often. Put secondary destinations in a draft footer and check that support is still easy to reach.",
+            "zh": "按访客常做的任务整理菜单，把次要入口移到页脚草案中，再检查求助入口是否依然容易找到。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use Site Architecture to compare the refund pages linked from Billing and Returns. Use the menu, two URLs and three support questions I provide. Recommend one primary page and breadcrumb, list the links to keep or change, and preserve every required old path. Do not edit the site.",
+        "zh": "用 Site Architecture 对照账单和退货栏目中的退款说明。根据我提供的菜单、两个网址和三个常见问题，建议主要页面及面包屑路径，列出要保留或修改的链接，确保指定旧路径仍可访问。不要直接改站。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "List the existing paths",
+          "zh": "列出现有路径"
+        },
+        "description": {
+          "en": "In Claude Code, give Site Architecture the help index, billing page, account settings page and article URLs. Include current menu labels and outgoing links for each.",
+          "zh": "在 Claude Code 中点名使用 Site Architecture，提供帮助中心首页、账单页、账号设置页和目标文章的网址，附上各页现有菜单名与出站链接。"
+        }
+      },
+      {
+        "title": {
+          "en": "Choose the primary parent",
+          "zh": "确定主要上级"
+        },
+        "description": {
+          "en": "Ask for a tree that places the article under Billing and a matching breadcrumb. Compare the proposed labels with the words customers use in support requests.",
+          "zh": "要求输出页面树，将文章归入账单栏目，并写出相应的面包屑。用客户在工单里常用的词检查栏目名称是否容易理解。"
+        }
+      },
+      {
+        "title": {
+          "en": "Walk both routes",
+          "zh": "分别走通两条路径"
+        },
+        "description": {
+          "en": "Trace both routes. For example, if /account lacks a billing link, record /account as the source, “Change billing address” as the anchor and /help/billing/address as the target. Substitute your actual paths and test after implementation.",
+          "zh": "逐条检查两条路径。例如 /account 缺少账单入口时，记录来源页 /account、锚文本“修改账单地址”和目标页 /help/billing/address。换成实际路径，改完后点击验证。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Can I submit the visual sitemap to a search engine?",
+          "zh": "可视化站点地图能直接提交给搜索引擎吗？"
+        },
+        "answer": {
+          "en": "The Mermaid diagram explains relationships to people. Generate and validate a separate XML sitemap for search engine submission.",
+          "zh": "Mermaid 图用于向人解释页面关系。要提交给搜索引擎，需要另外生成并检查 XML 站点地图。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do I have to change every URL to match the tree?",
+          "zh": "要让所有网址都跟页面树一致吗？"
+        },
+        "answer": {
+          "en": "Keep stable URLs when a navigation edit solves the problem. Record any address change separately with a migration and redirect plan.",
+          "zh": "如果调整导航就能解决问题，可以保留稳定的网址。确实需要改地址时，另列迁移和重定向方案。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a page appear in two menus?",
+          "zh": "同一页面可以出现在两个菜单中吗？"
+        },
+        "answer": {
+          "en": "Both menus can link to the same address. Pick one primary hierarchy for the breadcrumb so the page has a consistent location.",
+          "zh": "两个菜单可以指向同一个网址。给面包屑确定一条主要层级路径，避免页面位置忽左忽右。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does the Skill need a live crawl?",
+          "zh": "必须实时抓取网站吗？"
+        },
+        "answer": {
+          "en": "A current export can support a first plan. Missing links in a partial export need manual confirmation before you call a page orphaned.",
+          "zh": "首版规划可以依据现有导出表。若导出不完整，给页面下孤立结论前还要人工确认是否真没有入链。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is three clicks a ranking requirement?",
+          "zh": "三次点击是搜索排名的硬性要求吗？"
+        },
+        "answer": {
+          "en": "Treat click depth as a navigation check. A longer route can make sense for specialist material if each step gives readers a clear choice.",
+          "zh": "点击深度可用来检查导航是否绕远。对专业材料而言，只要每一步选择明确，路径稍长也可能合理。"
+        }
+      },
+      {
+        "question": {
+          "en": "When should I use SEO Audit instead?",
+          "zh": "什么时候该改用 SEO Audit？"
+        },
+        "answer": {
+          "en": "Choose SEO Audit to investigate indexing or technical search problems. Site Architecture is useful when you need to decide where pages belong and how to connect them.",
+          "zh": "排查收录或技术搜索问题时用 SEO Audit。要判断页面放在哪一栏、相互怎样链接时，用 Site Architecture。"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "ad-creative",
+    "authorHandle": "coreyhaines31",
+    "name": "Ad Creative",
+    "publisher": "Corey Haines",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/ad-creative/SKILL.md",
+    "repositoryUrl": "https://github.com/coreyhaines31/marketingskills",
+    "seo": {
+      "title": {
+        "en": "Ad Creative Skill: Write and Test Google Ads Headlines",
+        "zh": "Ad Creative Skill：撰写和测试 Google 广告标题"
+      },
+      "description": {
+        "en": "Draft Google search ad headlines from an approved offer. Check character limits and headline combinations, then decide what to test against the current ad.",
+        "zh": "从确认过的优惠条件出发，撰写 Google 搜索广告标题，核对字符数和组合效果，再选出值得与现有广告对照测试的版本。"
+      },
+      "keywords": {
+        "en": [
+          "ad creative skill",
+          "Google Ads headlines",
+          "RSA copy"
+        ],
+        "zh": [
+          "广告创意",
+          "Google 广告标题",
+          "搜索广告文案"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Ad Creative Skill for Paid Campaigns",
+        "zh": "Ad Creative 付费广告创意 Skill"
+      },
+      "description": {
+        "en": "Give Ad Creative the offer, audience and landing page copy. Get several ways to pitch the same product and a clear reason to test each one.",
+        "zh": "告诉 Ad Creative 产品卖给谁、优惠有哪些限制，再附上落地页文案。围绕同一款产品，得到几种不同的推广切入点和各自的测试理由。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "What makes two ads worth comparing?",
+        "paragraphs": [
+          "Changing “fast” to “quick” tells you little about why customers click. Corey Haines’s Ad Creative Skill starts with the buying decision. A team comparing scheduling tools might care about fewer missed calls or less time spent arranging a meeting. Each concern points to a different headline and needs evidence from the product page. Once you have campaign data, the agent can compare those angles against your chosen outcome. A headline that attracts attention can still cost more per qualified lead."
+        ]
+      },
+      "zh": {
+        "title": "两条广告的差别值得测试吗？",
+        "paragraphs": [
+          "把英文广告里的 “fast” 换成 “quick”，很难解释客户为什么点击。Corey Haines 的 Ad Creative Skill 从购买决定入手。挑选日程工具的团队，有的想减少漏接电话，有的想少花时间协调会议。这两种诉求对应不同标题，都需要产品页提供依据。等到有了投放数据，就能按事先选定的目标比较两种说法。某个标题即使更吸引人点击，带来一个合格线索的成本仍可能更高。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Draft ad variants by audience concern and compare the next round with campaign results.",
+      "zh": "按受众顾虑拟定广告版本，再结合投放表现决定下一轮怎么改。"
+    },
+    "cardDescription": {
+      "en": "Write search headlines that still make sense when Google changes their order.",
+      "zh": "调整搜索广告标题，让不同排列顺序下的文案都读得通。"
+    },
+    "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill ad-creative",
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "commands": {
+        "claude-code": "npx skills add coreyhaines31/marketingskills --skill ad-creative -a claude-code",
+        "codex": "npx skills add coreyhaines31/marketingskills --skill ad-creative -a codex",
+        "cursor": "npx skills add coreyhaines31/marketingskills --skill ad-creative -a cursor"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      },
+      "note": {
+        "en": "Install the writing Skill with the Skills CLI. A pasted brief or sanitized results table is enough for copy review. No ad account connection is required for this task.",
+        "zh": "通过 Skills CLI 安装文案指令。审稿时粘贴简报或脱敏的效果表即可，这项任务无需连接广告账号。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to draft search headlines with Ad Creative",
+        "zh": "如何用 Ad Creative 拟定搜索广告标题"
+      },
+      "howDescription": {
+        "en": "Prepare English headlines for one responsive search ad. Keep the offer fixed while testing which benefit makes the most persuasive opening for a specific search.",
+        "zh": "为一条自适应搜索广告准备英文标题。保持优惠条件不变，围绕同一个具体搜索词，比较强调哪一项利益更能让目标客户产生兴趣。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Ad Creative Use Cases",
+        "zh": "Ad Creative 使用场景"
+      },
+      "description": {
+        "en": "A new campaign needs distinct selling points. A running campaign gives you another option, drawing on spend and conversion data to decide which message deserves another test.",
+        "zh": "新广告要找到能区分的卖点。已经投放一段时间的广告还可以结合花费和转化数据，判断哪种说法值得继续测试。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Launch a search campaign",
+            "zh": "准备搜索广告首稿"
+          },
+          "description": {
+            "en": "Turn a keyword and a product page into separate headlines about the feature, the benefit and the next action. Read them in pairs to catch repetition.",
+            "zh": "根据关键词和产品页，分别从功能、收益和下一步行动切入写标题。两两组合阅读，找出重复表达。"
+          }
+        },
+        {
+          "title": {
+            "en": "Refresh a Meta feed ad",
+            "zh": "更新 Meta 信息流广告开头"
+          },
+          "description": {
+            "en": "For a Meta feed ad, compare two openings in the primary text while keeping the offer and image fixed. Try a customer question in one and a short demonstration in the other. Test each as a separate ad, outside the RSA headline pool.",
+            "zh": "为 Meta 信息流广告写两版正文，保留相同的优惠和配图。一版以客户提问开场，另一版先演示产品。分别作为独立广告测试，和自适应搜索广告的标题组合分开评估。"
+          }
+        },
+        {
+          "title": {
+            "en": "Question a costly winner",
+            "zh": "复查点击率高的版本"
+          },
+          "description": {
+            "en": "Join spend and qualified leads by creative ID. Flag an ad with strong clicks but expensive leads before assigning it more budget.",
+            "zh": "按创意编号对齐花费与合格线索数。若某条广告点击率高但线索昂贵，在增加预算前标出来复查。"
+          }
+        },
+        {
+          "title": {
+            "en": "Check a seasonal promotion",
+            "zh": "核对限时优惠"
+          },
+          "description": {
+            "en": "Compare each discount claim with the approved start date, end date and eligibility rules. Hold any version whose wording suggests a wider offer.",
+            "zh": "逐条核对折扣说法和确认过的起止日期、适用人群。凡是容易让人以为优惠范围更广的版本，都先暂停使用。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use Ad Creative to write six English Google search headlines for the course offer I provide. Group them by benefit, count characters and test each alone and in pairs. Flag combinations that hide the deadline, price or regional restrictions. Do not publish.",
+        "zh": "用 Ad Creative 为我提供的课程优惠写六条 Google 英文搜索广告标题。按卖点分组，标注字符数，逐条和两两组合试读，找出会掩盖截止日、价格或地区限制的组合。不要发布。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Set the boundaries of the offer",
+          "zh": "写清优惠边界"
+        },
+        "description": {
+          "en": "In Claude Code, ask Ad Creative to read the target query and approved landing page. Mark any prices, customer quotes or performance claims it cannot use.",
+          "zh": "在 Claude Code 里让 Ad Creative 阅读目标搜索词和已确认的落地页，标出不能用于广告的价格、客户引语和效果承诺。"
+        }
+      },
+      {
+        "title": {
+          "en": "Draft two distinct angles",
+          "zh": "选两个不同的切入点"
+        },
+        "description": {
+          "en": "Request three English headlines per angle. Use the Skill’s 30-character RSA headline limit and keep the meaning complete when each headline appears alone.",
+          "zh": "每个切入点各写三条英文标题。按 Skill 给出的自适应搜索广告标题上限控制在 30 个字符内，单独读每条也要意思完整。"
+        }
+      },
+      {
+        "title": {
+          "en": "Review combinations before upload",
+          "zh": "上传前试读组合"
+        },
+        "description": {
+          "en": "Shuffle the headlines. Replace pairs that repeat the same promise or imply an unsupported discount. Confirm the final character counts in the ad editor before saving a draft.",
+          "zh": "打乱标题顺序，改掉重复承诺或暗示额外折扣的组合。保存草稿前，在广告编辑器里复核最终字符数。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Can I use a testimonial from a support ticket?",
+          "zh": "可以把客服工单里的评价拿来投广告吗？"
+        },
+        "answer": {
+          "en": "Use only wording cleared for advertising. Remove private details and omit the quote if you cannot confirm permission.",
+          "zh": "只采用获准用于广告的原话，并删去私人信息。无法确认授权时就不用这段评价。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if I have no campaign history?",
+          "zh": "没有历史投放数据怎么办？"
+        },
+        "answer": {
+          "en": "Start with distinct reasons to buy and record what each variant tests. Treat the first round as a baseline for later comparisons.",
+          "zh": "从不同购买理由入手，记下每个版本要验证的问题。用第一轮结果作为后续比较的基线。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does the same length limit apply to descriptions?",
+          "zh": "描述也要遵循标题字数吗？"
+        },
+        "answer": {
+          "en": "The Skill lists 90 characters for an RSA description. Check the current editor for your language and format before upload.",
+          "zh": "Skill 给自适应搜索广告描述列出的上限是 90 个字符。上传前还应以当前编辑器对语言和格式的提示为准。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why review mixed headline pairs?",
+          "zh": "为什么还要交叉组合标题？"
+        },
+        "answer": {
+          "en": "Responsive ads can place lines from different angles together. A pair may repeat the brand twice or lose the condition attached to an offer.",
+          "zh": "自适应广告可能把不同卖点的标题放在一起，导致品牌重复出现，或使某项优惠的适用条件脱离原句。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a high click rate identify the winning ad?",
+          "zh": "点击率高就能选出胜者吗？"
+        },
+        "answer": {
+          "en": "Only if clicks are the intended outcome. For lead generation, compare qualified leads and cost over similar audiences and dates.",
+          "zh": "只有目标就是点击时才适合这样判断。获客广告还要对照相近人群和时段的合格线索数量及成本。"
+        }
+      },
+      {
+        "question": {
+          "en": "Will the Skill launch the campaign?",
+          "zh": "会直接启动广告投放吗？"
+        },
+        "answer": {
+          "en": "This workflow ends with reviewed copy. Upload, budget approval and activation are separate decisions for the account owner.",
+          "zh": "这里的任务到文案审阅结束。上传、批准预算和正式启用都由广告账号负责人另行决定。"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "video",
+    "authorHandle": "coreyhaines31",
+    "name": "Video",
+    "publisher": "Corey Haines",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/coreyhaines31/marketingskills/blob/main/skills/video/SKILL.md",
+    "repositoryUrl": "https://github.com/coreyhaines31/marketingskills",
+    "seo": {
+      "title": {
+        "en": "Video Skill: Plan Product Demos with Screen Capture and Code",
+        "zh": "Video Skill：用真实录屏和代码规划产品演示"
+      },
+      "description": {
+        "en": "Choose between screen capture, generated footage and code for a marketing video. Plan a product demo with editable overlays, a preview and reusable source files.",
+        "zh": "为营销视频选择屏幕录制、生成画面或代码制作。用真实界面规划产品演示，安排可编辑标注、预览与源文件交付。"
+      },
+      "keywords": {
+        "en": [
+          "marketing video skill",
+          "code to video",
+          "product demo workflow"
+        ],
+        "zh": [
+          "营销视频制作",
+          "代码生成视频",
+          "产品演示录屏"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Video Skill for Marketing Teams",
+        "zh": "Video 营销视频制作 Skill"
+      },
+      "description": {
+        "en": "Show a real product flow, explain a concept or make a series of clips from data. The Video Skill helps you decide what to record, what to generate and what to render with code.",
+        "zh": "要展示真实操作、讲清一个概念，还是用数据批量制作短片？Video Skill 帮你判断哪些镜头适合实录，哪些可以生成，哪些值得写成代码反复渲染。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Where the production decision happens",
+        "paragraphs": [
+          "A product walkthrough can go stale as soon as a button moves. Corey Haines’s Video Skill helps separate the recording that proves the feature works from the labels and timing that an editor may change later. A short capture with a coded overlay can be enough for one release. For a recurring demo, a scripted recording against a stable test account may save the team from repeating every click. Choose a production route before committing to a renderer. The Skill supplies guidance, while the tools in your workspace determine whether you can deliver a finished video."
+        ]
+      },
+      "zh": {
+        "title": "先判断哪部分画面最容易变",
+        "paragraphs": [
+          "一个按钮换了位置，产品演示就可能过时。Corey Haines 的 Video Skill 帮你把展示真实操作的录屏与日后可能修改的标注、时序拆开。只为这次发布做演示，一段短录屏加代码标注就够了。如果每次更新都要重录，可以准备稳定的测试账号，用脚本重复相同操作。先选制作路线，再决定用什么工具渲染。Skill 提供制作方法，能否交出视频文件还要看工作区里装了哪些工具。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Choose a production method for a marketing video and plan what to keep for the next edit.",
+      "zh": "为营销视频选择制作方式，并规划下一次修改要保留的工程材料。"
+    },
+    "cardDescription": {
+      "en": "Pair real product footage with editable callouts and a repeatable capture plan.",
+      "zh": "在真实操作画面上叠加可改标注，留下可以复用的录制方案。"
+    },
+    "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill video",
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex",
+        "cursor"
+      ],
+      "commands": {
+        "claude-code": "npx skills add coreyhaines31/marketingskills --skill video -a claude-code",
+        "codex": "npx skills add coreyhaines31/marketingskills --skill video -a codex",
+        "cursor": "npx skills add coreyhaines31/marketingskills --skill video -a cursor"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal",
+        "cursor": "terminal"
+      },
+      "note": {
+        "en": "This command installs the Video instructions. Screen recorders, renderers and any paid generation services require separate setup and approval.",
+        "zh": "这条命令安装 Video 制作指令。录屏工具、渲染器和收费生成服务需要另行配置并获得使用许可。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to plan a product demo with the Video Skill",
+        "zh": "如何用 Video Skill 规划产品演示"
+      },
+      "howDescription": {
+        "en": "Use one export action to plan a short walkthrough. Keep the moment the file appears visible, even if you shorten the wait or reposition a caption.",
+        "zh": "围绕一次导出操作安排一段简短演示。即便要压缩等待时间或调整字幕位置，也要让观众清楚看到文件生成的那一刻。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Video Skill Use Cases",
+        "zh": "Video Skill 使用场景"
+      },
+      "description": {
+        "en": "A tutorial needs a faithful interface. A campaign may need dozens of near-identical cuts. The right production method depends on what viewers must trust and how often the footage changes.",
+        "zh": "教程要求界面真实，广告系列可能要几十条结构相近的短片。制作方式取决于观众必须看清哪些事实，以及画面多久需要更新一次。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Show an export flow",
+            "zh": "演示文件导出"
+          },
+          "description": {
+            "en": "For repeatable captures, run the local build with a dedicated test account and reset its sample data before each Playwright recording. Keep the format menu and saved file visible when adding a HyperFrames overlay.",
+            "zh": "需要反复录制时，在本地构建中使用固定的测试账号，每次用 Playwright 录制前先重置示例数据。用 HyperFrames 叠加标注时，避免挡住格式菜单和保存后的文件。"
+          }
+        },
+        {
+          "title": {
+            "en": "Render a weekly update",
+            "zh": "生成每周数据短片"
+          },
+          "description": {
+            "en": "Map a dated spreadsheet to a reusable scene. Preview the longest label and largest value before rendering the remaining rows with the same timing.",
+            "zh": "把带日期的表格映射到可复用的场景。先拿最长标签和最大数值预览，再以相同节奏渲染其他行。"
+          }
+        },
+        {
+          "title": {
+            "en": "Illustrate an abstract idea",
+            "zh": "解释抽象概念"
+          },
+          "description": {
+            "en": "A voiceover about a growing backlog can use a generated shot of stacked boxes. Reserve real screenshots for claims about what customers can actually do.",
+            "zh": "讲述任务积压的旁白可以搭配生成的纸箱堆叠镜头。具体功能能做什么，仍用真实产品截图展示。"
+          }
+        },
+        {
+          "title": {
+            "en": "Cut a vertical excerpt",
+            "zh": "剪出竖屏片段"
+          },
+          "description": {
+            "en": "Choose one self-contained moment from a webinar you can reuse. Reframe the speaker, check caption placement and confirm the excerpt still conveys the original qualification.",
+            "zh": "从获准复用的网络研讨会中选一段意思完整的内容。重新安排讲者画面和字幕位置，确认截短后仍保留原来的限定条件。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use the Video Skill to plan an update to my product demo. Compare the old and new button labels with the recording timestamps. Return a shot list for my target aspect ratio, distinguishing editable overlays from interface footage that needs another take. Mark uncertain frames for review.",
+        "zh": "用 Video Skill 规划产品演示更新。对照按钮新旧名称和录屏时间点，为目标画幅列出带时间码的分镜表，区分可单改的字幕标注和需要补录的界面镜头。标出不确定、需要复看的画面。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Choose the proof frame",
+          "zh": "找出证明操作成功的一帧"
+        },
+        "description": {
+          "en": "Give the Video Skill in Claude Code a sanitized recording and a 20-second target. Identify the first frame where the exported file appears and the action that led to it.",
+          "zh": "在 Claude Code 中把脱敏后的录屏交给 Video Skill，指定时长 20 秒。找到导出文件首次出现的画面，以及触发它的操作。"
+        }
+      },
+      {
+        "title": {
+          "en": "Place the callouts",
+          "zh": "安排标注时间"
+        },
+        "description": {
+          "en": "Request an HTML overlay plan with start and end times. If HyperFrames is available, render a preview. Otherwise keep the timing sheet and list the missing tools.",
+          "zh": "要求给出 HTML 标注的起止时间。环境装有 HyperFrames 时渲染预览；若暂时无法渲染，保留时间表并列出缺失的工具。"
+        }
+      },
+      {
+        "title": {
+          "en": "Reopen the edit",
+          "zh": "重新打开工程检查"
+        },
+        "description": {
+          "en": "Watch the preview muted. Move any label hiding the cursor or filename. When export succeeds, save the recording, overlay source and render instructions beside the finished clip.",
+          "zh": "静音播放预览，移开挡住光标或文件名的标注。成功导出后，把录屏、标注源文件和渲染说明与成片放在一起。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Should I start with Video or HyperFrames?",
+          "zh": "该先用 Video 还是 HyperFrames？"
+        },
+        "answer": {
+          "en": "Choose Video to compare production methods. Start with HyperFrames when the decision is made and you need to build or edit an HTML composition.",
+          "zh": "要比较制作路线时选 Video。已经决定制作 HTML 视频、需要编排和修改场景时，可以直接选 HyperFrames。"
+        }
+      },
+      {
+        "question": {
+          "en": "Where does Remotion fit?",
+          "zh": "什么时候适合 Remotion？"
+        },
+        "answer": {
+          "en": "A team with React components and a data feed can reuse them in a Remotion project. Check its renderer and licensing for the intended deployment.",
+          "zh": "已有 React 组件和数据源的团队可以在 Remotion 工程中复用它们。部署前核对渲染环境及适用许可。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can the agent record a private dashboard?",
+          "zh": "能录制内部看板吗？"
+        },
+        "answer": {
+          "en": "Use a permitted test workspace with sample data. Hide tokens, real customer names and notifications before giving the agent access.",
+          "zh": "使用获准访问且只含示例数据的测试环境。授权前隐藏令牌、真实客户姓名和通知。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is a generated shot suitable for a tutorial?",
+          "zh": "生成镜头适合操作教程吗？"
+        },
+        "answer": {
+          "en": "Use it for an illustration or transition. Record the actual controls for steps a viewer needs to reproduce.",
+          "zh": "生成镜头可以用于示意或转场。需要观众照着操作的步骤，请录下真实控件。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I get an MP4 with only the Skill installed?",
+          "zh": "只安装 Skill 就能拿到 MP4 吗？"
+        },
+        "answer": {
+          "en": "A working renderer or editing tool must create the file. A shot list alone gives you a production plan, and the export still needs to run.",
+          "zh": "还需要可用的渲染器或剪辑工具来生成文件。拿到分镜只是完成制作规划，导出仍需实际执行。"
+        }
+      },
+      {
+        "question": {
+          "en": "How can I shorten the next update?",
+          "zh": "下次更新怎样减少重做？"
+        },
+        "answer": {
+          "en": "Store the capture script, example data and timing notes with the project. Re-record changed screens and recheck callouts against the new positions.",
+          "zh": "把录制脚本、示例数据和时间说明与工程一起保存。仅重录变动的界面，再根据新位置复查标注。"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "slack-gif-creator",
+    "authorHandle": "anthropics",
+    "name": "Slack GIF Creator",
+    "publisher": "Anthropic",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/anthropics/skills/blob/main/skills/slack-gif-creator/SKILL.md",
+    "repositoryUrl": "https://github.com/anthropics/skills",
+    "seo": {
+      "title": {
+        "en": "Slack GIF Creator: Make a Custom Animated Emoji with Python",
+        "zh": "Slack GIF Creator：用 Python 制作 Slack 动态表情"
+      },
+      "description": {
+        "en": "Create a small animated checkmark with Anthropic’s Slack GIF Creator. Set frame timing, inspect the loop and validate the GIF before uploading it to Slack.",
+        "zh": "用 Anthropic 的 Slack GIF Creator 制作动态勾号表情。设置每帧时长，检查循环衔接，上传到 Slack 前先用工具验证 GIF 文件。"
+      },
+      "keywords": {
+        "en": [
+          "Slack GIF Creator",
+          "custom Slack emoji",
+          "Python animated GIF"
+        ],
+        "zh": [
+          "Slack 动态表情",
+          "自定义 GIF",
+          "Python 表情制作"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Slack GIF Creator by Anthropic",
+        "zh": "Anthropic 的 Slack GIF Creator"
+      },
+      "description": {
+        "en": "Make a checkmark that draws itself when a teammate finishes a task. Slack GIF Creator gives Claude Code Python tools to build the frames and check the resulting emoji file.",
+        "zh": "让一个逐笔画出来的勾号表示同事已完成任务。Slack GIF Creator 提供 Python 工具，让 Claude Code 逐帧绘制动图，再检查导出的表情文件。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Why a small loop needs its own design",
+        "paragraphs": [
+          "A checkmark that looks crisp in a large message can disappear in a row of reactions. Anthropic’s Slack GIF Creator recommends starting emoji at 128 × 128 pixels and keeping the loop under three seconds. The agent can draw the mark with Pillow, pass the frames to GIFBuilder and choose how many colors survive export. Fewer frames can shrink a file, but dropping the pause after the last stroke can make the checkmark hard to recognize. Inspect the loop at reaction size before deciding what to cut."
+        ]
+      },
+      "zh": {
+        "title": "小尺寸循环动图怎么设计",
+        "paragraphs": [
+          "大图里清楚的勾号，缩到一排消息回应中可能就看不清了。Anthropic 的 Slack GIF Creator 建议从 128 × 128 像素开始设计表情，循环时长控制在三秒以内。Agent 可以用 Pillow 绘制笔画，把各帧交给 GIFBuilder，再决定导出时保留多少种颜色。减少帧数能缩小文件，然而一旦删掉最后一笔完成后的停顿，读者可能还没看清勾号就又回到了起点。决定删哪些帧前，先按表情实际显示的大小看一遍。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Draw and optimize a short GIF with Python, then check the saved file against the Skill’s Slack emoji guidelines.",
+      "zh": "用 Python 绘制和优化短动图，再按 Skill 的 Slack 表情建议检查成品文件。"
+    },
+    "cardDescription": {
+      "en": "Animate a simple reaction and tune its timing for a tiny emoji slot.",
+      "zh": "把一个简单的回应做成动图，调整小尺寸下的播放节奏。"
+    },
+    "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      },
+      "note": {
+        "en": "Run both lines in Claude Code. The example-skills bundle is listed in .claude-plugin/marketplace.json. Review the Skill’s LICENSE.txt before reuse. Python requires Pillow, imageio and NumPy.",
+        "zh": "在 Claude Code 中逐行运行。.claude-plugin/marketplace.json 列出了 example-skills 的内容，复用前请阅读该 Skill 的 LICENSE.txt。Python 环境需要 Pillow、imageio 和 NumPy。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to draw a checkmark with Slack GIF Creator",
+        "zh": "如何用 Slack GIF Creator 制作动态勾号"
+      },
+      "howDescription": {
+        "en": "Draw the short stroke first, then the longer one. Leave room for the finished symbol to register before the loop starts over and test the exported file at a small size.",
+        "zh": "先画较短的一笔，再画向上延伸的长笔画。留出足够时间让人认出完整的勾号，之后再开始下一轮，并在小尺寸下检查导出的文件。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Slack GIF Creator Use Cases",
+        "zh": "Slack GIF Creator 使用场景"
+      },
+      "description": {
+        "en": "A reaction has a few pixels to convey its meaning. A GIF sent as a message has more space for motion, so start with the place where teammates will see it.",
+        "zh": "回应表情只能靠很少的像素传意，作为消息发送的 GIF 则有更多空间展示动作。先看同事会在哪里看到它，再决定画布大小和运动方式。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Confirm a completed task",
+            "zh": "确认任务完成"
+          },
+          "description": {
+            "en": "Draw a bold check in two strokes and hold the final frame. Preview the silhouette without any text to decide whether the reaction reads as done.",
+            "zh": "用两笔画出粗勾号，在完成后短暂停留。去掉文字看轮廓，判断同事能不能一眼认出“已完成”。"
+          }
+        },
+        {
+          "title": {
+            "en": "Signal a build in progress",
+            "zh": "表示构建还在进行"
+          },
+          "description": {
+            "en": "Animate a dot around a ring. Keep the speed even across the loop boundary so the dot never appears to stop at the top.",
+            "zh": "让圆点沿圆环运动。让首尾衔接处保持匀速，避免圆点在顶端停顿，让人误以为构建已经停止。"
+          }
+        },
+        {
+          "title": {
+            "en": "Celebrate a milestone",
+            "zh": "庆祝阶段成果"
+          },
+          "description": {
+            "en": "For a message attachment, try the Skill’s 480 × 480 canvas. Let a few stars spread out from the center and check that none are clipped at the edges.",
+            "zh": "作为消息附件发送时，可以试用 Skill 建议的 480 × 480 画布。让几颗星星从中间散开，并检查边缘是否发生裁切。"
+          }
+        },
+        {
+          "title": {
+            "en": "Reduce an oversized GIF",
+            "zh": "压缩过大的动图"
+          },
+          "description": {
+            "en": "Keep the original file. Export a second version with a smaller palette and compare the edges of the icon before removing frames.",
+            "zh": "保留原文件，另导出一个调色板更小的版本。先比较图标边缘是否清晰，再决定要不要减少帧数。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use Slack GIF Creator to draw a 128 × 128 checkmark in 12 frames at 10 fps. Hold the complete mark for the last three frames. Save done.gif, run validate_gif with is_emoji=True and report dimensions, file size and any warnings. Replay the loop and note whether the pause is visible. Do not upload it.",
+        "zh": "用 Slack GIF Creator 在 128 × 128 画布上以每秒 10 帧绘制 12 帧勾号，最后三帧保留完整图案。保存 done.gif，用 is_emoji=True 运行 validate_gif，报告尺寸、文件大小和警告。回放循环，记录能否看清停顿。不要上传。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Prepare the drawing tools",
+          "zh": "准备绘图工具"
+        },
+        "description": {
+          "en": "In Claude Code, locate the installed slack-gif-creator folder containing SKILL.md and core/. In that folder, use the same Python environment for python -m pip install pillow imageio numpy and python -c \"from core.gif_builder import GIFBuilder; print(GIFBuilder.__name__)\". Expect GIFBuilder before drawing.",
+          "zh": "在 Claude Code 中找到同时含有 SKILL.md 和 core/ 的 slack-gif-creator 安装目录。在该目录用同一 Python 环境依次执行 python -m pip install pillow imageio numpy 和 python -c \"from core.gif_builder import GIFBuilder; print(GIFBuilder.__name__)\"。看到 GIFBuilder 后再开始绘制。"
+        }
+      },
+      {
+        "title": {
+          "en": "Build a 12-frame loop",
+          "zh": "绘制 12 帧循环"
+        },
+        "description": {
+          "en": "Ask for a 128 × 128 canvas at 10 fps. Draw both strokes over nine frames and hold the completed check for three. Save done.gif with emoji optimization enabled.",
+          "zh": "指定 128 × 128 画布，每秒 10 帧。前九帧分两笔画出勾号，后三帧停留在完整图案。启用表情优化，保存为 done.gif。"
+        }
+      },
+      {
+        "title": {
+          "en": "Validate and replay done.gif",
+          "zh": "验证并回放 done.gif"
+        },
+        "description": {
+          "en": "Run validate_gif with is_emoji=True. Review the warnings and replay several loops. If the symbol vanishes too soon, extend the hold and validate the new export.",
+          "zh": "运行 validate_gif 并设置 is_emoji=True。查看警告，连续播放几轮。如果勾号消失太快，延长停顿后再导出验证。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Is 128 × 128 required for every Slack GIF?",
+          "zh": "每个 Slack 动图都必须是 128 × 128 吗？"
+        },
+        "answer": {
+          "en": "That size is the Skill’s recommendation for emoji. A larger message attachment has a different viewing context and can use more space.",
+          "zh": "这是 Skill 对表情的建议尺寸。消息附件的浏览场景不同，可以使用更大的画布。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I animate a team icon?",
+          "zh": "能让团队图标动起来吗？"
+        },
+        "answer": {
+          "en": "Provide an image you have permission to use. Specify whether to move the whole icon or redraw a single part of it.",
+          "zh": "提供有权使用的图片，并说明要移动整个图标还是只重画某个局部。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why do edges look rough after export?",
+          "zh": "为什么导出后边缘有锯齿？"
+        },
+        "answer": {
+          "en": "A small palette can lose intermediate colors. Try a thicker outline or more colors, then compare the saved files at their intended size.",
+          "zh": "调色板过小时可能丢失过渡色。试着加粗轮廓或增加颜色数，再按目标尺寸对比两个成品文件。"
+        }
+      },
+      {
+        "question": {
+          "en": "How do I fix a missing core module?",
+          "zh": "找不到 core 模块怎么办？"
+        },
+        "answer": {
+          "en": "Check the installed Skill folder for the bundled core directory and use that folder as the import root. Installing Pillow alone does not add GIFBuilder.",
+          "zh": "确认已安装的 Skill 中含有自带的 core 目录，用它的上级目录作为导入根路径。单装 Pillow 不会带来 GIFBuilder。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a passing validation guarantee acceptance?",
+          "zh": "通过检查就一定能上传吗？"
+        },
+        "answer": {
+          "en": "The validator checks a local file. Slack can still enforce workspace permissions and upload rules when you add the emoji.",
+          "zh": "验证工具检查的是本地文件。真正添加表情时，Slack 还会执行工作区权限和上传规则。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I keep a static alternative?",
+          "zh": "可以另存静态版本吗？"
+        },
+        "answer": {
+          "en": "Save the finished frame as a PNG alongside the GIF. It gives teammates a recognizable option when they prefer less motion.",
+          "zh": "可以在 GIF 旁另存一份完整勾号的 PNG，方便偏好较少动态效果的同事使用。"
+        }
+      }
+    ]
+  },
+  {
+    "slug": "career-ops",
+    "authorHandle": "career-ops-hq",
+    "name": "Career Ops",
+    "publisher": "Career Ops HQ",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/career-ops-hq/career-ops/blob/main/.agents/skills/career-ops/SKILL.md",
+    "repositoryUrl": "https://github.com/career-ops-hq/career-ops",
+    "seo": {
+      "title": {
+        "en": "Career Ops Skill: Prepare for a Job Interview from Your CV",
+        "zh": "Career Ops Skill：结合简历和职位要求准备面试"
+      },
+      "description": {
+        "en": "Use Career Ops to prepare for a specific role. Match interview questions to your experience, check the evidence for each answer and identify gaps before practice.",
+        "zh": "用 Career Ops 为具体岗位准备面试。把可能问到的问题对应到简历经历，核对每个回答的依据，找出练习前还需要补充的细节。"
+      },
+      "keywords": {
+        "en": [
+          "career ops skill",
+          "AI interview preparation",
+          "CV job match"
+        ],
+        "zh": [
+          "Career Ops",
+          "面试准备",
+          "简历岗位匹配"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Career Ops for Job Search and Interview Prep",
+        "zh": "Career Ops 求职与面试准备"
+      },
+      "description": {
+        "en": "Bring a company name, a job title and your CV. Career Ops can turn the requirements into practice questions and flag answers that need a stronger example from your experience.",
+        "zh": "提供公司名、岗位名称和简历。Career Ops 可以从职位要求中提炼练习题，指出哪些回答还缺一段能说明问题的亲身经历。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How interview preparation uses your profile",
+        "paragraphs": [
+          "A job posting asks for experience leading a migration. Your CV mentions the project, but it says little about which decisions you made. Career Ops can draw on your profile, a previous role evaluation and a bank of stories to find a more precise example. Choosing interview-prep gives the agent a company and role to work toward. A bare job URL can start a broader application workflow, so name the mode when you want a rehearsal brief. Keep any unverified outcome as a question to resolve before the interview."
+        ]
+      },
+      "zh": {
+        "title": "面试准备怎样用到个人档案",
+        "paragraphs": [
+          "招聘要求里写着“主导迁移项目”，简历上虽有这个项目，却没说清哪些决定由你拍板。Career Ops 可以结合个人档案、已有的岗位评估和经历素材，寻找更具体的例子。指定 interview-prep 后，Agent 会围绕相应公司和岗位准备面试。只粘贴招聘链接可能启动范围更广的申请流程，因此只想拿到练习材料时要明确模式。尚未核实的项目成果先写成待确认的问题，留到面试前查清。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Career Ops connects a candidate profile with role evaluation, application drafts and company-specific interview preparation.",
+      "zh": "Career Ops 将个人档案用于岗位评估、申请材料起草和面向具体公司的面试准备。"
+    },
+    "cardDescription": {
+      "en": "Match interview questions to real projects and find missing evidence before you rehearse.",
+      "zh": "把面试问题对应到真实项目，练习前找出缺少依据的回答。"
+    },
+    "upstreamInstall": "npx @santifer/career-ops init\ncd career-ops\nclaude",
+    "installation": {
+      "supportedAgents": [
+        "claude-code",
+        "codex"
+      ],
+      "commands": {
+        "claude-code": "npx @santifer/career-ops init\ncd career-ops\nclaude",
+        "codex": "npx @santifer/career-ops init\ncd career-ops\ncodex"
+      },
+      "contexts": {
+        "claude-code": "terminal",
+        "codex": "terminal"
+      },
+      "note": {
+        "en": "With Node.js and the chosen CLI installed, initialize once and start future sessions inside career-ops. If Codex lacks /career-ops, ask it to run the interview-prep mode by name.",
+        "zh": "安装 Node.js 和所选命令行工具后，初始化一次，以后从 career-ops 目录启动会话。若 Codex 不支持 /career-ops，直接要求它运行 interview-prep 模式。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to prepare for an interview with Career Ops",
+        "zh": "如何用 Career Ops 准备一场面试"
+      },
+      "howDescription": {
+        "en": "Use the interview-prep mode for one employer and one role. Keep the job description beside your CV so you can separate what the employer wants from what you have already done.",
+        "zh": "为一家公司的一个岗位运行 interview-prep。把职位描述和简历并排放好，逐项分清招聘方希望看到什么、自己又确实做过什么。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Career Ops Use Cases",
+        "zh": "Career Ops 使用场景"
+      },
+      "description": {
+        "en": "The same candidate profile can support different decisions during a job search. Choose a mode based on whether you are assessing the role, preparing a document or rehearsing an answer.",
+        "zh": "同一份个人档案，在求职的不同阶段能支持不同决定。根据眼下是要判断岗位是否合适、准备申请材料，还是练习面试回答来选择模式。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Decide whether to apply",
+            "zh": "判断是否值得申请"
+          },
+          "description": {
+            "en": "Compare the posting with your CV and mark any mandatory qualification you cannot document. Use that gap to decide what to ask the recruiter first.",
+            "zh": "对照职位描述和简历，标出拿不出依据的硬性条件，再据此决定要优先向招聘人员确认什么。"
+          }
+        },
+        {
+          "title": {
+            "en": "Draft a cover letter",
+            "zh": "起草求职信"
+          },
+          "description": {
+            "en": "Pick two examples that address the employer’s priorities. Request a cover letter draft and compare each date and result with your records before sending.",
+            "zh": "挑两段能回应招聘方重点需求的经历，要求起草求职信。发送前用自己的记录逐项核对日期和成果。"
+          }
+        },
+        {
+          "title": {
+            "en": "Rehearse a leadership example",
+            "zh": "练习讲述带队经历"
+          },
+          "description": {
+            "en": "Pair a leadership question with a project from your story bank. Ask for follow-ups that distinguish your own decisions from the work of the team.",
+            "zh": "从经历库里选一个项目来回答领导力问题，请 Agent 继续追问，区分哪些决定由你做出、哪些工作由团队完成。"
+          }
+        },
+        {
+          "title": {
+            "en": "Plan the remaining practice time",
+            "zh": "安排剩余练习时间"
+          },
+          "description": {
+            "en": "In Claude Code, use /career-ops interview/plan for a timed schedule. Supply the date and available hours. In Codex, request interview/plan by name if slash commands are unavailable. Reserve a block for a full rehearsal.",
+            "zh": "在 Claude Code 用 /career-ops interview/plan 制定分时计划，提供面试日期和可用时长。在 Codex 中如果斜杠命令不可用，可直接点名 interview/plan 模式。记得留一段时间做完整演练。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "/career-ops interview-prep Prepare for the role and company in my brief. Use my CV and the attached job description to propose three likely questions. Match each to a real example, flag missing evidence and do not submit an application or contact anyone.",
+        "zh": "/career-ops interview-prep 为简报里指定的公司和岗位准备面试。结合简历和所附职位描述拟三道可能的问题，每道配一段真实经历，标出缺少的依据。不要投递或联系任何人。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Prepare the workspace",
+          "zh": "准备求职工作区"
+        },
+        "description": {
+          "en": "Launch Claude Code inside career-ops. Complete any first-run profile prompts using a CV cleared for sharing with your agent. If setup reports a data directory error, stop and resolve it before importing records.",
+          "zh": "在 career-ops 目录里启动 Claude Code。按首次启动提示填写档案，使用允许交给该 Agent 的简历。若提示数据目录有误，先暂停并解决问题，再导入记录。"
+        }
+      },
+      {
+        "title": {
+          "en": "Name the role explicitly",
+          "zh": "指定公司和岗位"
+        },
+        "description": {
+          "en": "Run /career-ops interview-prep with the company name and job title. Include the posting text and request three practice questions about the responsibilities that matter most.",
+          "zh": "用 /career-ops interview-prep 指定公司名和岗位名。附上职位描述，请 Agent 针对最重要的职责准备三道面试练习题。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check each proposed story",
+          "zh": "核对回答里的经历"
+        },
+        "description": {
+          "en": "Open the preparation brief alongside your CV. Underline the action you took and the result you can verify. Remove invented numbers and turn unsupported claims into follow-up questions.",
+          "zh": "把准备材料与简历并排打开，标出亲自采取的行动和能够核实的结果。删去虚构数字，将没有依据的说法改成待追问的问题。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Why does the installation command use @santifer?",
+          "zh": "为什么安装命令里有 @santifer？"
+        },
+        "answer": {
+          "en": "The Career Ops HQ repository documents that npm initializer. Check the package name against the current README before running it.",
+          "zh": "Career Ops HQ 仓库在安装说明中列出这个 npm 初始化工具。运行前请对照当前 README 核实包名。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I copy the SKILL.md file alone?",
+          "zh": "只复制 SKILL.md 就能用吗？"
+        },
+        "answer": {
+          "en": "The entry point routes requests to mode files and project scripts. Keep the initialized project together so the agent can find those dependencies.",
+          "zh": "入口文件会根据请求调用不同模式的说明和项目脚本。请保留初始化后的完整目录，方便 Agent 找到相关依赖。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if the job link has expired?",
+          "zh": "职位链接已过期怎么办？"
+        },
+        "answer": {
+          "en": "Provide the saved posting with the company and role, and note when you saved it. Check whether the role is still open separately.",
+          "zh": "提供保存过的职位描述、公司名和岗位名，标明保存时间。岗位是否仍在招聘需要另行核实。"
+        }
+      },
+      {
+        "question": {
+          "en": "Will the questions match the actual interview?",
+          "zh": "练习题会和真实面试一样吗？"
+        },
+        "answer": {
+          "en": "Treat them as practice prompts inferred from the role. An agenda supplied by the recruiter takes precedence over an estimated interview format.",
+          "zh": "这些题目依据岗位要求推断，供练习使用。招聘人员如果提供了面试安排，应以实际安排为准。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does local installation keep my CV offline?",
+          "zh": "本地安装后简历就不会联网吗？"
+        },
+        "answer": {
+          "en": "The model provider may receive session content. Job boards and enabled plugins may also receive requests. Remove confidential details from your CV, check the host’s privacy settings and authorize only the research you need.",
+          "zh": "模型服务商可能接收会话内容，招聘网站和启用的插件也可能收到请求。先删去简历中的机密细节，查看宿主隐私设置，只授权必要的调研。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do I need Chromium for interview notes?",
+          "zh": "准备面试笔记需要 Chromium 吗？"
+        },
+        "answer": {
+          "en": "The manual setup guide lists Playwright Chromium for PDF generation. A text brief can be reviewed without taking the PDF export route.",
+          "zh": "手动安装指南把 Playwright Chromium 列为生成 PDF 的依赖。阅读文字简报时可以不走 PDF 导出流程。"
+        }
+      }
+    ]
   }
 ]

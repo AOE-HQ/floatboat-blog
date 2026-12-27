@@ -2122,6 +2122,200 @@
         "writing",
         "marketing"
       ]
+    },
+    "coreyhaines31/site-architecture": {
+      "categories": [
+        "seo",
+        "writing-marketing"
+      ],
+      "tags": [
+        "seo",
+        "planning",
+        "architecture"
+      ]
+    },
+    "coreyhaines31/video": {
+      "categories": [
+        "video-production",
+        "writing-marketing"
+      ],
+      "tags": [
+        "video",
+        "marketing",
+        "planning"
+      ]
+    },
+    "coreyhaines31/ad-creative": {
+      "categories": [
+        "writing-marketing"
+      ],
+      "tags": [
+        "marketing",
+        "writing",
+        "testing"
+      ]
+    },
+    "emilkowalski/fix-layout-shift": {
+      "categories": [
+        "frontend-react",
+        "design-interfaces"
+      ],
+      "tags": [
+        "performance",
+        "component-design",
+        "debugging"
+      ]
+    },
+    "addyosmani/accessibility-engineering": {
+      "categories": [
+        "testing-debugging",
+        "frontend-react"
+      ],
+      "tags": [
+        "accessibility",
+        "testing",
+        "interface-design"
+      ]
+    },
+    "nutlope/hallmark": {
+      "categories": [
+        "design-interfaces"
+      ],
+      "tags": [
+        "interface-design",
+        "component-design",
+        "accessibility"
+      ]
+    },
+    "career-ops-hq/career-ops": {
+      "categories": [
+        "documents",
+        "writing-marketing"
+      ],
+      "tags": [
+        "writing",
+        "planning",
+        "task-management"
+      ]
+    },
+    "knowifylab/understand-diff": {
+      "categories": [
+        "development",
+        "coding"
+      ],
+      "tags": [
+        "code-review",
+        "knowledge-graphs",
+        "github"
+      ]
+    },
+    "anthropics/slack-gif-creator": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "animation",
+        "images",
+        "media-assets"
+      ]
+    },
+    "garrytan/benchmark": {
+      "categories": [
+        "testing-debugging",
+        "frontend-react"
+      ],
+      "tags": [
+        "performance",
+        "browser-automation",
+        "testing"
+      ]
+    },
+    "project:github.com/harry0703/moneyprinterturbo": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "audio",
+        "generative-media"
+      ]
+    },
+    "project:github.com/jamiepine/voicebox": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "audio",
+        "mcp",
+        "generative-media"
+      ]
+    },
+    "project:github.com/hkuds/cli-anything": {
+      "categories": [
+        "deployment-browser"
+      ],
+      "tags": [
+        "desktop-automation",
+        "images",
+        "agent-workflows"
+      ]
+    },
+    "project:github.com/d4vinci/scrapling": {
+      "categories": [
+        "browser-automation"
+      ],
+      "tags": [
+        "data-extraction",
+        "web-research"
+      ]
+    },
+    "project:github.com/fission-ai/openspec": {
+      "categories": [
+        "development"
+      ],
+      "tags": [
+        "planning",
+        "architecture",
+        "handoffs"
+      ]
+    },
+    "project:github.com/rtk-ai/rtk": {
+      "categories": [
+        "coding"
+      ],
+      "tags": [
+        "context-efficiency",
+        "github"
+      ]
+    },
+    "project:github.com/yt-dlp/yt-dlp": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "media-assets",
+        "data-extraction"
+      ]
+    },
+    "project:github.com/bytedance/deer-flow": {
+      "categories": [
+        "development"
+      ],
+      "tags": [
+        "multi-agent",
+        "web-research",
+        "agent-workflows"
+      ]
+    },
+    "project:github.com/panniantong/agent-reach": {
+      "categories": [
+        "deployment-browser"
+      ],
+      "tags": [
+        "web-research",
+        "tool-connections"
+      ]
     }
   }
 }

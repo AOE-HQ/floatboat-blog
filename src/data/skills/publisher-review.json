@@ -1447,6 +1447,162 @@
       "repositories": [
         "blader/humanizer"
       ]
+    },
+    "nutlope": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "Nutlope/hallmark",
+      "stars": 73068,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-11-11T11:56:16Z",
+      "reason": "Hassan El Mghari publishes Nutlope/hallmark on GitHub. The Skill uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "Nutlope/hallmark"
+      ]
+    },
+    "career-ops-hq": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "career-ops-hq/career-ops",
+      "stars": 90961,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T15:11:34Z",
+      "reason": "Career Ops HQ publishes career-ops-hq/career-ops on GitHub. The Skill uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "career-ops-hq/career-ops"
+      ]
+    },
+    "knowifylab": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "KnowifyLab/Understand-Anything",
+      "stars": 97879,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T10:13:40Z",
+      "reason": "KnowifyLab publishes KnowifyLab/Understand-Anything on GitHub. The Skill uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "KnowifyLab/Understand-Anything"
+      ]
+    },
+    "harry0703": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "harry0703/MoneyPrinterTurbo",
+      "stars": 151030,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T10:35:13Z",
+      "reason": "Harry publishes harry0703/MoneyPrinterTurbo on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "harry0703/MoneyPrinterTurbo"
+      ]
+    },
+    "jamiepine": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "jamiepine/voicebox",
+      "stars": 63861,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-16T05:30:15Z",
+      "reason": "Jamie Pine publishes jamiepine/voicebox on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "jamiepine/voicebox"
+      ]
+    },
+    "hkuds": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "HKUDS/CLI-Anything",
+      "stars": 76051,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-11-20T10:05:15Z",
+      "reason": "HKUDS publishes HKUDS/CLI-Anything on GitHub. The project uses Apache-2.0. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "HKUDS/CLI-Anything"
+      ]
+    },
+    "d4vinci": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "D4Vinci/Scrapling",
+      "stars": 110734,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-26T16:04:24Z",
+      "reason": "Karim Shoair publishes D4Vinci/Scrapling on GitHub. The project uses BSD-3-Clause. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "D4Vinci/Scrapling"
+      ]
+    },
+    "fission-ai": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "Fission-AI/OpenSpec",
+      "stars": 77916,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-26T16:59:15Z",
+      "reason": "Fission publishes Fission-AI/OpenSpec on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "Fission-AI/OpenSpec"
+      ]
+    },
+    "rtk-ai": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "rtk-ai/rtk",
+      "stars": 91332,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-26T12:18:29Z",
+      "reason": "rtk-ai maintains RTK. The CLI uses Apache-2.0. The bundled engine and separate proxy use BUSL-1.1. rtk-oss omits the engine.",
+      "repositories": [
+        "rtk-ai/rtk"
+      ]
+    },
+    "yt-dlp": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "yt-dlp/yt-dlp",
+      "stars": 218795,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-26T23:39:35Z",
+      "reason": "yt-dlp publishes yt-dlp/yt-dlp on GitHub. The project uses Unlicense. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "yt-dlp/yt-dlp"
+      ]
+    },
+    "bytedance": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "bytedance/deer-flow",
+      "stars": 86831,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T14:58:40Z",
+      "reason": "ByteDance publishes bytedance/deer-flow on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "bytedance/deer-flow"
+      ]
+    },
+    "panniantong": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "Panniantong/Agent-Reach",
+      "stars": 126098,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-24T13:38:02Z",
+      "reason": "Pnant publishes Panniantong/Agent-Reach on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
+      "repositories": [
+        "Panniantong/Agent-Reach"
+      ]
     }
   }
 }

@@ -323,6 +323,66 @@
       "anthropics/internal-comms",
       "coreyhaines31/content-strategy",
       "mvanhorn/last30days"
+    ],
+    "coreyhaines31/site-architecture": [
+      "coreyhaines31/seo-audit",
+      "coreyhaines31/content-strategy",
+      "coreyhaines31/programmatic-seo",
+      "coreyhaines31/schema"
+    ],
+    "coreyhaines31/video": [
+      "heygen-com/hyperframes",
+      "anthropics/slack-gif-creator",
+      "coreyhaines31/ad-creative",
+      "heygen-com/slideshow"
+    ],
+    "coreyhaines31/ad-creative": [
+      "coreyhaines31/copywriting",
+      "coreyhaines31/content-strategy",
+      "coreyhaines31/video",
+      "blader/humanizer"
+    ],
+    "emilkowalski/fix-layout-shift": [
+      "emilkowalski/review-animations",
+      "garrytan/benchmark",
+      "addyosmani/browser-testing-with-devtools",
+      "emilkowalski/emil-design-eng"
+    ],
+    "addyosmani/accessibility-engineering": [
+      "addyosmani/browser-testing-with-devtools",
+      "garrytan/qa-only",
+      "pbakaus/impeccable",
+      "anthropics/webapp-testing"
+    ],
+    "nutlope/hallmark": [
+      "nextlevelbuilder/ui-ux-pro-max",
+      "leonxlnx/taste-skill",
+      "pbakaus/impeccable",
+      "anthropics/frontend-design"
+    ],
+    "career-ops-hq/career-ops": [
+      "anthropics/docx",
+      "coreyhaines31/copywriting",
+      "blader/humanizer",
+      "anthropics/internal-comms"
+    ],
+    "knowifylab/understand-diff": [
+      "mattpocock/code-review",
+      "mattpocock/tdd",
+      "mattpocock/improve-codebase-architecture",
+      "mattpocock/triage"
+    ],
+    "anthropics/slack-gif-creator": [
+      "emilkowalski/animate",
+      "heygen-com/hyperframes",
+      "anthropics/internal-comms",
+      "coreyhaines31/video"
+    ],
+    "garrytan/benchmark": [
+      "garrytan/qa-only",
+      "addyosmani/browser-testing-with-devtools",
+      "emilkowalski/fix-layout-shift",
+      "anthropics/webapp-testing"
     ]
   },
   "publishers": {
@@ -733,6 +793,78 @@
       "anthropics",
       "mvanhorn",
       "mattpocock"
+    ],
+    "nutlope": [
+      "leonxlnx",
+      "pbakaus",
+      "emilkowalski",
+      "nextlevelbuilder"
+    ],
+    "career-ops-hq": [
+      "anthropics",
+      "blader",
+      "microsoft",
+      "coreyhaines31"
+    ],
+    "knowifylab": [
+      "graphify-labs",
+      "mattpocock",
+      "obra",
+      "addyosmani"
+    ],
+    "harry0703": [
+      "opencut-app",
+      "calesthio",
+      "heygen-com",
+      "jamiepine"
+    ],
+    "jamiepine": [
+      "harry0703",
+      "opencut-app",
+      "calesthio",
+      "heygen-com"
+    ],
+    "hkuds": [
+      "comfy-org",
+      "opencut-app",
+      "vercel-labs",
+      "microsoft"
+    ],
+    "d4vinci": [
+      "unclecode",
+      "firecrawl",
+      "browser-use",
+      "panniantong"
+    ],
+    "fission-ai": [
+      "github",
+      "mattpocock",
+      "obra",
+      "addyosmani"
+    ],
+    "rtk-ai": [
+      "juliusbrussee",
+      "mksglu",
+      "ayghri",
+      "anomalyco"
+    ],
+    "yt-dlp": [
+      "opencut-app",
+      "calesthio",
+      "heygen-com",
+      "harry0703"
+    ],
+    "bytedance": [
+      "nousresearch",
+      "openclaw",
+      "deepseek-ai",
+      "mvanhorn"
+    ],
+    "panniantong": [
+      "mvanhorn",
+      "firecrawl",
+      "d4vinci",
+      "unclecode"
     ]
   },
   "skill-categories": {

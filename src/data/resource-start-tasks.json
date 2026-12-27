@@ -1886,5 +1886,327 @@
       "inputHint": "提供可修改的导出路径、含字符串编号 00127 和相邻数量的模拟行、原始 CSV、单项测试命令及允许修改的测试文件。列出必须保留的已有改动。",
       "outcome": "指出数据首次不一致的位置。若导出模块有误，附修改理由、代码差异和修复前后的测试结果，并标记未验证的步骤。"
     }
+  },
+  "coreyhaines31/site-architecture": {
+    "en": {
+      "title": "Which help page owns a refund question?",
+      "description": "Customers searching for a refund land in both Billing and Returns. Give support one destination to share without breaking old links.",
+      "inputLabel": "Current paths and support queries",
+      "inputHint": "Paste the menu, both URLs and three customer questions. Flag any path that must stay live.",
+      "outcome": "A proposed parent page, a breadcrumb trail and a list of links to update or preserve."
+    },
+    "zh": {
+      "title": "退款问题应该由哪篇帮助文章解答？",
+      "description": "用户从账单和退货栏目都能找到退款说明，客服却不知道该发哪个链接。规划一个统一入口，保留旧链接的访问路径。",
+      "inputLabel": "帮助中心路径与咨询记录",
+      "inputHint": "贴出菜单、两个网址和三个常见问题，标明哪些旧路径必须保留。",
+      "outcome": "一份栏目归属建议、一条面包屑路径，以及需要修改或保留的链接清单。"
+    }
+  },
+  "coreyhaines31/video": {
+    "en": {
+      "title": "Keep a screen demo easy to update",
+      "description": "A button label changes next week. Separate recorded text from editable callouts so you can replace only the affected shots.",
+      "inputLabel": "Footage and the label change",
+      "inputHint": "Give the clip length, time of the click, old and new labels, and target aspect ratio.",
+      "outcome": "A timed shot list marking editable overlays, retakes and frames that still need inspection."
+    },
+    "zh": {
+      "title": "改一个按钮名，演示要重录多少？",
+      "description": "下周要改一个按钮名。区分录屏里的文字和可编辑标注，只替换受影响的镜头。",
+      "inputLabel": "录屏时间点与新旧名称",
+      "inputHint": "提供片长、点击时刻、改名前后的文字和目标画幅。",
+      "outcome": "一份带时间码的分镜表，标明可编辑文字、需要补录的镜头和待确认的画面。"
+    }
+  },
+  "coreyhaines31/ad-creative": {
+    "en": {
+      "title": "Would these search ads still make sense shuffled?",
+      "description": "An online course has a limited discount. Test the Google search headlines alone and in pairs so readers can tell when the offer ends.",
+      "inputLabel": "Offer terms and approved claims",
+      "inputHint": "List verified benefits, deadline, market, price and required wording. No account access is needed.",
+      "outcome": "Six English headlines of up to 30 characters each, grouped by benefit, with counts and risky pairings flagged."
+    },
+    "zh": {
+      "title": "广告标题换个顺序，优惠还说得清吗？",
+      "description": "线上课程优惠有期限。检查 Google 搜索广告标题单独和成对展示时，读者能否判断优惠何时截止。",
+      "inputLabel": "优惠条件和已核实的卖点",
+      "inputHint": "列出已核实的卖点、截止日、投放地区、价格和必带措辞，无需访问账号。",
+      "outcome": "按卖点分组的六条英文标题，每条不超过 30 个字符，附字符数和易产生误解的组合。"
+    }
+  },
+  "emilkowalski/fix-layout-shift": {
+    "en": {
+      "title": "Stop a moving Buy button",
+      "description": "A late product photo pushes the purchase button out from under a tap. Find the element that changes size before editing the card.",
+      "inputLabel": "Card component and viewport widths",
+      "inputHint": "Include the local card route, a delayed 4:3 photo and two widths for a cold-cache Slow 4G test.",
+      "outcome": "A scoped layout fix and before-and-after button positions at both widths."
+    },
+    "zh": {
+      "title": "让购买按钮留在原位",
+      "description": "商品图加载完才撑开卡片，手指落下时购买按钮已经移走。先找出哪个元素改变了尺寸，再修改卡片。",
+      "inputLabel": "卡片组件和两种屏宽",
+      "inputHint": "提供本地卡片路径、延迟加载的 4:3 照片和两种测试宽度，使用冷缓存模拟慢速 4G。",
+      "outcome": "卡片的局部修复，以及两种屏宽下按钮位置的前后对照。"
+    }
+  },
+  "addyosmani/accessibility-engineering": {
+    "en": {
+      "title": "Can a keyboard user find the email error?",
+      "description": "Follow the sign-up form through a failed submission and locate the email error. Separate what a scanner finds from what a person hears.",
+      "inputLabel": "Test form and error state",
+      "inputHint": "Share a local test URL, dummy email and expected focus destination. Exclude real accounts.",
+      "outcome": "An issue list with reproduction steps, observed focus and any screen reader checks still pending."
+    },
+    "zh": {
+      "title": "只用键盘能找到邮箱报错吗？",
+      "description": "提交一次无效邮箱后，检查注册表单的焦点去向和错误提示。自动检查与人工听读分开记录。",
+      "inputLabel": "测试表单与报错状态",
+      "inputHint": "提供本地测试地址、虚构邮箱和预期焦点位置，勿填真实账号。",
+      "outcome": "一份附复现步骤的缺陷清单，列出焦点实测结果和仍待读屏验证的项目。"
+    }
+  },
+  "nutlope/hallmark": {
+    "en": {
+      "title": "Give a pottery class a first page",
+      "description": "A studio has a date and a photo but no booking site. Build the first screen around what a visitor needs before choosing a session.",
+      "inputLabel": "Workshop details and photo rights",
+      "inputHint": "Supply venue, fee, times, photos you have rights to use and the booking URL. Flag unknowns.",
+      "outcome": "A new page draft with a checked mobile booking path and visible gaps for missing details."
+    },
+    "zh": {
+      "title": "给陶艺课做第一张报名页",
+      "description": "工作室只有课程日期和作品照。先把访客选场次前要知道的事放到首屏，再安排报名入口。",
+      "inputLabel": "课程信息与照片授权",
+      "inputHint": "提供地点、费用、场次、已获授权的照片和预约网址。请标出尚未确认的信息。",
+      "outcome": "一份新页面草稿，附手机端报名路径检查和待补内容。"
+    }
+  },
+  "career-ops-hq/career-ops": {
+    "en": {
+      "title": "Which interview answers need evidence?",
+      "description": "A job description asks for ownership of a launch. Compare that requirement with the candidate’s actual role before drafting talking points.",
+      "inputLabel": "Redacted résumé and role description",
+      "inputHint": "Name the employer and position. Add the job description, two projects and the decisions you personally made.",
+      "outcome": "Three practice questions matched to real examples, with any missing evidence flagged."
+    },
+    "zh": {
+      "title": "面试中的哪句话还缺证据？",
+      "description": "招聘要求写着主导产品发布。先核对候选人实际负责的部分，再准备回答要点，避免把团队成果说成个人经历。",
+      "inputLabel": "脱敏简历与职位要求",
+      "inputHint": "写明公司和职位名称，附上岗位描述、两个项目摘要和本人做过的决定。",
+      "outcome": "三道对应真实经历的面试练习题，标出缺少依据的部分。"
+    }
+  },
+  "knowifylab/understand-diff": {
+    "en": {
+      "title": "Does exactly $50 qualify for free shipping?",
+      "description": "Check the staged threshold edit against direct graph neighbors. Identify checkout paths that need a test just below, at and above the cutoff.",
+      "inputLabel": "Staged diff and project graph",
+      "inputHint": "Name the fee function and repository root. Supply the existing graph and its revision if known.",
+      "outcome": "A map of direct neighbors and unmapped files, graph warnings and tests at $49.99, $50 and $50.01."
+    },
+    "zh": {
+      "title": "正好 50 美元能免运费吗？",
+      "description": "对照图谱里的直接相邻节点检查暂存的门槛改动，找出需要测试低于、等于和高于门槛三种情况的结账路径。",
+      "inputLabel": "暂存差异与项目图谱",
+      "inputHint": "指出运费函数和仓库根目录，提供已有图谱，知道版本时一并注明。",
+      "outcome": "一份直接关联与未匹配文件清单、图谱警告和 49.99、50、50.01 美元三组测试建议。"
+    }
+  },
+  "anthropics/slack-gif-creator": {
+    "en": {
+      "title": "Does a check mark read at emoji size?",
+      "description": "Sketch a short confirmation loop for a team channel. Leave a beat after the stroke lands so the check stays recognizable at small sizes.",
+      "inputLabel": "Mark, palette and timing",
+      "inputHint": "Describe the stroke direction, background, final hold and target file size.",
+      "outcome": "A 128 × 128 GIF draft with dimensions, byte size, loop playback notes and validator warnings."
+    },
+    "zh": {
+      "title": "缩到表情大小还能认出勾号吗？",
+      "description": "给团队频道做一个确认动图。画完最后一笔要停留片刻，让小尺寸下的勾号也看得清。",
+      "inputLabel": "图案、配色和节奏",
+      "inputHint": "说明笔画方向、底色、收尾停留时间和文件大小限制。",
+      "outcome": "一份 128 × 128 的 GIF 草稿，附尺寸、字节数、循环播放记录和校验警告。"
+    }
+  },
+  "garrytan/benchmark": {
+    "en": {
+      "title": "Did the pricing hero slow the page?",
+      "description": "Compare the same pricing URL before and after changing its hero image. Keep browser conditions fixed and flag any missing measurements.",
+      "inputLabel": "Pricing URL and saved baseline",
+      "inputHint": "Provide the pricing URL, viewport and hero image change. Capture a baseline before the swap if none exists.",
+      "outcome": "A performance comparison with recorded metrics, missing measurements and a verdict on the hero image change."
+    },
+    "zh": {
+      "title": "定价页换图后变慢了吗？",
+      "description": "固定浏览器条件，对比同一定价页更换首图前后的表现，标出没有采集到的指标。",
+      "inputLabel": "定价页与原始基线",
+      "inputHint": "提供定价页地址、浏览器宽度和首图改动。还没有基线时，请在换图前采集。",
+      "outcome": "一份性能对比报告，列出实测指标、缺失数据及对本次换图的判断。"
+    }
+  },
+  "harry0703/moneyprinterturbo": {
+    "en": {
+      "title": "Cut a captioned workshop invitation",
+      "description": "The studio has two cleared clips and one line of narration. Assemble one short invitation and check the last subtitle against the class time.",
+      "inputLabel": "Local clips and final script",
+      "inputHint": "Give the API base URL, approved clip paths, final script, aspect ratio, voice and budget. Keep keys out of chat.",
+      "outcome": "One captioned video with its task ID and a note on subtitle timing.",
+      "example": "Use my approved local MoneyPrinterTurbo API URL and the authorized voice_name configured for this class. Make one vertical video (video_aspect 9:16) from kiln.mp4 and wheel.mp4. The approved line is “Try the wheel on Saturday at ten.” Use only those files, enable subtitles and leave music off. Ask before any paid call. Check the task result, open the exported file if available and report whether the time is legible in the final caption."
+    },
+    "zh": {
+      "title": "剪一条带字幕的工坊邀请",
+      "description": "工作室提供两段已授权素材和一句旁白。剪一条邀请短片，核对片尾字幕里的活动时间。",
+      "inputLabel": "本地片段与旁白定稿",
+      "inputHint": "提供接口基址、授权片段路径、旁白定稿、画幅、音色和预算。请勿粘贴密钥。",
+      "outcome": "一条带字幕的视频、任务编号和字幕时间检查记录。",
+      "example": "使用已确认的本地 MoneyPrinterTurbo 接口基址和本次课程已授权的 voice_name，用 kiln.mp4 和 wheel.mp4 做一条 9:16 竖屏短片。旁白定稿是“周六上午十点，一起来体验拉坯。”只使用这两个文件，打开字幕，关闭音乐。涉及付费先征得同意。查看任务结果，若可访问成片就打开检查，说明最后一条字幕中的时间是否看得清。"
+    }
+  },
+  "jamiepine/voicebox": {
+    "en": {
+      "title": "Hear a station announcement before recording",
+      "description": "Check how a local voice reads a platform number and a departure time. A misread numeral matters more here than a polished delivery.",
+      "inputLabel": "Approved voice and test sentence",
+      "inputHint": "Confirm the local MCP connection, approved profile and exact sentence. Mark the numbers to check.",
+      "outcome": "A spoken sample and a pronunciation checklist for the listener.",
+      "example": "With the local Voicebox MCP server, list available profiles and use only my approved profile Station Test. Read “Platform four, train at seven fifteen” once without rewriting it. If that profile is absent, stop. Tell me which voice was used and flag both numbers for my listening check."
+    },
+    "zh": {
+      "title": "先试听一遍站台广播",
+      "description": "先听本地声音怎样读站台号和发车时间。对这句广播来说，数字准确比语气好听更重要。",
+      "inputLabel": "已授权的声音与试读句",
+      "inputHint": "确认本地 MCP 连接、授权声音档案和试读原句，标明要核对的数字。",
+      "outcome": "一段试读和一份供听者核对的发音清单。",
+      "example": "通过本地 Voicebox MCP 查看声音列表，只用已获授权的 Station Test 配置。原样朗读一次“四号站台，七点十五分发车”。找不到该配置就停止。说明使用了哪个声音，提醒我试听时核对两个数字。"
+    }
+  },
+  "hkuds/cli-anything": {
+    "en": {
+      "title": "Print a proof without flattening the original",
+      "description": "The poster designer needs a PNG for review and the layered project for tomorrow. Export a separate proof and check the source survived.",
+      "inputLabel": "Layer project and output location",
+      "inputHint": "Give the project path, linked assets, intended dimensions and a fresh filename.",
+      "outcome": "A review PNG with verified dimensions and an untouched source project.",
+      "example": "Use the CLI-Anything GIMP harness to render poster.gimp-cli.json as proof.png in a new folder. Confirm the referenced images exist first. Keep all original layers intact. Check that the PNG opens at 1200 by 1600 pixels and report any missing layer or size mismatch. Check the destination first and stop if a proof already exists."
+    },
+    "zh": {
+      "title": "导出审稿图，保留海报图层",
+      "description": "设计师今天要一张 PNG 审稿，明天还要改图层。把预览单独导出，检查源项目有没有变化。",
+      "inputLabel": "图层项目和输出位置",
+      "inputHint": "填写项目路径、关联素材、目标尺寸和未占用的文件名。",
+      "outcome": "一张核过尺寸的 PNG 审稿图和未改动的源项目。",
+      "example": "用 CLI-Anything 的 GIMP 工具把 poster.gimp-cli.json 渲染为新目录下的 proof.png。先确认引用的图片齐全，保留全部原始图层。打开 PNG，核对是否为 1200 × 1600 像素，报告缺失图层或尺寸差异，先检查目标文件，已有同名稿就停止。"
+    }
+  },
+  "d4vinci/scrapling": {
+    "en": {
+      "title": "Find missing prices in a saved catalog",
+      "description": "Some product cards show a name and no price. Keep those rows so a missing field cannot shift the next price onto the wrong item.",
+      "inputLabel": "Saved HTML and fields",
+      "inputHint": "Point to a local snapshot and identify the card, product code and price selectors.",
+      "outcome": "A row per card with missing values marked and a count matched to the source.",
+      "example": "Parse catalog.html offline with Scrapling. Within each .product card read the data-sku attribute and the .price text. Preserve the original order and use null for an absent price. Write a new JSON file and reconcile its row count with the card count. Make no network requests."
+    },
+    "zh": {
+      "title": "找出目录快照里缺价的商品",
+      "description": "有的商品卡只有名字，没有价格。保留缺价行，避免下一件商品的价格错位。",
+      "inputLabel": "已保存的 HTML 和字段",
+      "inputHint": "指定本地快照，以及商品卡、货号和价格的选择器。",
+      "outcome": "每张卡对应一行，标出缺失值并与原卡片总数核对。",
+      "example": "用 Scrapling 离线解析 catalog.html。在每个 .product 卡片内读取 data-sku 属性和 .price 文字，保持原顺序，缺价填 null。写入新的 JSON 文件，核对记录数和卡片数。全程不联网。"
+    }
+  },
+  "fission-ai/openspec": {
+    "en": {
+      "title": "Propose a change to an existing export rule",
+      "description": "A CSV export already works for admins. Define what changes for viewers and which permissions remain untouched before anyone writes code.",
+      "inputLabel": "Current spec and proposed exception",
+      "inputHint": "Name the initialized repository, current spec path, roles and examples of allowed and denied access.",
+      "outcome": "A reviewable proposal, spec delta and task list with implementation on hold.",
+      "example": "In this initialized OpenSpec repo, use $openspec-propose to propose viewer-summary-export. Viewers may download totals only. Admins keep line items. Show the difference from the current export specification and include a denied line-item request. List the affected tasks and stop for review before applying changes."
+    },
+    "zh": {
+      "title": "给已有导出规则提一项变更",
+      "description": "管理员已经能导出 CSV。开发前先界定只读成员能新增哪些操作，哪些权限保持不变。",
+      "inputLabel": "现行规范与例外规则",
+      "inputHint": "提供已初始化的仓库、现行规格路径、角色和允许及拒绝访问的例子。",
+      "outcome": "一份待审提案、规范差异与任务清单，暂不实施。",
+      "example": "在已初始化的 OpenSpec 仓库用 $openspec-propose 提出 viewer-summary-export 变更。只读成员只能下载汇总，管理员保留明细权限。对照当前导出规范列出差异，补一例明细请求被拒绝的场景。列出相关任务，提交审核前不实施。"
+    }
+  },
+  "rtk-ai/rtk": {
+    "en": {
+      "title": "What did the short Git summary leave out?",
+      "description": "A compact status report is useful only if the reviewer can still tell what is staged. Compare the two views on one unchanged checkout.",
+      "inputLabel": "Repository and review question",
+      "inputHint": "Select a local checkout. Identify staged, unstaged and untracked paths that must remain distinguishable.",
+      "outcome": "A comparison of retained paths, omitted detail and when to read the full output.",
+      "example": "In my checkout compare git status with rtk git status without changing files or installing hooks. Match staged, unstaged and untracked counts. Call out any path that is shortened or missing and quote the original status for that path. Do not infer token savings from character counts."
+    },
+    "zh": {
+      "title": "精简的 Git 状态漏掉了什么？",
+      "description": "审阅人需要区分哪些改动已经暂存。保持工作区不变，对照原始和精简两份状态。",
+      "inputLabel": "仓库和关注的改动",
+      "inputHint": "选择本地工作区，指出哪些已暂存、未暂存和未跟踪路径需要分别辨认。",
+      "outcome": "一份保留路径、遗漏细节和需要查看原文的情况对照。",
+      "example": "在我的工作区分别查看 git status 和 rtk git status，不改文件也不安装钩子。核对已暂存、未暂存和未跟踪的数量。列出缩写或缺失的路径，引用对应原始状态。不要按字符数推算节省的词元。"
+    }
+  },
+  "yt-dlp/yt-dlp": {
+    "en": {
+      "title": "Is the lecture ready for translation?",
+      "description": "Check which caption tracks a lecture you own offers before commissioning transcription. A track label alone cannot establish editorial review.",
+      "inputLabel": "Authorized video URL and language",
+      "inputHint": "Provide one permitted public recording and the desired subtitle language. Leave out cookies.",
+      "outcome": "A list of language codes by section, keeping automatic captions separate from other available tracks.",
+      "example": "Use yt-dlp to list subtitles for my single public lecture URL. Check for English and Mandarin, identify automatic captions and other available tracks and note language codes. Do not download video, audio or captions. If access is restricted, stop and report the limitation."
+    },
+    "zh": {
+      "title": "这节课能直接交给译者吗？",
+      "description": "安排转写前，先看自己的课程视频有哪些可用字幕。仅凭轨道标签无法确认是否经过人工审核。",
+      "inputLabel": "已授权的视频网址和语言",
+      "inputHint": "提供一条允许检查的公开录像链接和所需语言，不附登录信息。",
+      "outcome": "按栏目列出语言代码，区分自动生成字幕与其他可用字幕轨。",
+      "example": "用 yt-dlp 查看我提供的单条公开课程视频有哪些字幕。检查英语和普通话，区分自动生成和其他可用的轨道，记录语言代码。不下载视频、音频或字幕。遇到访问限制就停止并说明。"
+    }
+  },
+  "bytedance/deer-flow": {
+    "en": {
+      "title": "What changed between two releases?",
+      "description": "Two release notes describe the same setting in different terms. Check the source passages before warning a support team that a default changed.",
+      "inputLabel": "Release notes and version labels",
+      "inputHint": "Attach two approved files, name the setting and specify which version is newer.",
+      "outcome": "A source-linked change memo separating confirmed differences from unresolved questions.",
+      "example": "In the DeerFlow web workspace, use only the supplied v1.md and v2.md. Compare the default retention period, quote the supporting line from each version and note whether the unit changed. Save a short Markdown memo as retention.md in the workspace. Flag silence as unknown and do not search the web."
+    },
+    "zh": {
+      "title": "两版发布说明改了什么？",
+      "description": "两版说明对同一设置的叫法不同。先核对原句，再决定要不要通知客服默认值有变化。",
+      "inputLabel": "发布说明和版本标识",
+      "inputHint": "附上允许处理的两份文件，说明设置名称及版本顺序。",
+      "outcome": "一份可追溯原文的变更简报，分清已证实差异和待确认事项。",
+      "example": "在 DeerFlow 网页工作区中只使用提供的 v1.md 和 v2.md。比较默认保留时长，分别引用两版依据，注明单位是否变化。在工作区保存简报 retention.md。未提及的内容标为未知，不搜索网络。"
+    }
+  },
+  "panniantong/agent-reach": {
+    "en": {
+      "title": "Trace an event date back to its source",
+      "description": "A newsletter draft lists a new event date. Read the organizer’s public announcement and distinguish the event date from the date of publication.",
+      "inputLabel": "Public notice and draft claim",
+      "inputHint": "Share an accessible organizer URL and the date your editor plans to print.",
+      "outcome": "A short source note with the quoted date, original link and any unresolved time zone.",
+      "example": "Use Agent Reach to read the public event notice I provide. Quote the sentence that states the start date and compare it with my draft. Keep the publication date separate and flag any missing time zone. If the page needs a login, stop without requesting cookies."
+    },
+    "zh": {
+      "title": "活动日期能在原公告里找到吗？",
+      "description": "简报里写了新的活动日期。查看主办方公开公告，区分活动时间和公告发布时间。",
+      "inputLabel": "公开公告与稿件中的说法",
+      "inputHint": "提供可公开访问的主办方网址和准备刊登的日期。",
+      "outcome": "一条附日期原句、来源链接和待核时区的编辑备注。",
+      "example": "用 Agent Reach 阅读我提供的公开活动公告。引用写明开始日期的句子，与稿件日期对照。单列发布日期，没写时区就标为待核。如需登录就停止，不索取 Cookie。"
+    }
   }
 }

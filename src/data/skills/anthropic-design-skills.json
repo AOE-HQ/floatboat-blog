@@ -3664,5 +3664,1305 @@
         ]
       }
     }
+  },
+  {
+    "slug": "fix-layout-shift",
+    "authorHandle": "emilkowalski",
+    "name": "Fix Layout Shift",
+    "publisher": "Emil Kowalski",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/emilkowalski/skills/blob/main/skills/fix-layout-shift/SKILL.md",
+    "repositoryUrl": "https://github.com/emilkowalski/skills",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/emilkowalski/skills/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Fix Layout Shift in Claude Code",
+        "zh": "在 Claude Code 中用 Fix Layout Shift 修复布局偏移"
+      },
+      "description": {
+        "en": "A shopper reaches for Buy just as the product photo loads. Trace the moving button back to the space the image should have occupied all along.",
+        "zh": "顾客正准备点购买，商品图突然加载，按钮往下跳了一截。沿着按钮的位移查回去，找出图片加载前少占了多少空间。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Why the button moved",
+        "paragraphs": [
+          "The element that moves in a browser trace can be several rows away from the cause. Emil Kowalski’s Fix Layout Shift Skill asks Claude Code to look for the first element whose position or size changes. A photo with no reserved height can move every price below it. A font swap can turn one line of copy into two. When you already know which button jumps, start with that symptom in the Skill’s catalog. A sitewide investigation takes a different route, recording pages on a slow connection and repeating common interactions after load."
+        ]
+      },
+      "zh": {
+        "title": "为什么按钮会突然下移",
+        "paragraphs": [
+          "浏览器记录中发生位移的元素，可能离真正的原因隔着好几行。Emil Kowalski 的 Fix Layout Shift 会让 Claude Code 找到最早发生位置或尺寸变化的元素。图片没有预留高度，下面的价格就会一起下移。字体替换也可能把一行说明挤成两行。若已经知道哪个按钮会跳，可以从技能附带的症状目录入手。排查整个站点时，则需在慢速网络下逐页录制，加载完再重复常用操作，寻找交互过程中出现的偏移。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Find unexpected movement during page load and interaction, fix the source and compare the same screen before and after.",
+      "zh": "定位加载和交互时的意外位移，修复源头，再对照同一画面的前后变化。"
+    },
+    "cardDescription": {
+      "en": "Keep a purchase button still while the product image downloads.",
+      "zh": "让购买按钮在商品图片下载时保持原位。"
+    },
+    "upstreamInstall": "npx skills@latest add emilkowalski/skills --skill fix-layout-shift -a claude-code",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "npx skills@latest add emilkowalski/skills --skill fix-layout-shift -a claude-code"
+      },
+      "note": {
+        "en": "Run in a terminal with Node.js and npm. Reload Claude Code in an editable checkout and allow access to a local preview and browser.",
+        "zh": "在装有 Node.js 和 npm 的终端运行。在可编辑的代码副本里重新加载 Claude Code，并允许访问本地预览和浏览器。"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to stop a product card from jumping",
+        "zh": "如何稳住加载中的商品卡片"
+      },
+      "howDescription": {
+        "en": "Use a photo with a known aspect ratio. Observe the Buy button on two screen sizes before editing the card, then repeat with the same network settings.",
+        "zh": "先选一张已知宽高比的商品图，在手机和桌面两种宽度下观察购买按钮的位置。保留首次记录，修改卡片后用相同的网络条件复测。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Fix Layout Shift use cases",
+        "zh": "Fix Layout Shift 的使用场景"
+      },
+      "description": {
+        "en": "The moment of movement narrows the search. Watch what arrives from the network, what changes after a click and which neighboring controls move with it.",
+        "zh": "先认准画面跳动的那一刻。是网络刚返回数据，还是点击后控件换了文字？观察旁边哪些元素一起移动，可以缩小排查范围。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Match a loading row to its data",
+            "zh": "让占位行与数据行等高"
+          },
+          "description": {
+            "en": "Compare an order history placeholder with a row containing a tracking number. If the number wraps on phones, size the placeholder for that second line and confirm the next order stays visible.",
+            "zh": "对照订单列表的占位行与带运单号的真实数据行。若运单号在手机上换行，让占位行提前容纳第二行，再确认下一笔订单没有被挤出画面。"
+          }
+        },
+        {
+          "title": {
+            "en": "Stabilize a live counter",
+            "zh": "稳住实时计数器"
+          },
+          "description": {
+            "en": "Replay a change from 111 to 888. If neighboring text slides sideways, try tabular figures in the current font. Test 999 to 1,000 separately because the digit count changes too.",
+            "zh": "重放计数从 111 变到 888 的过程。如果旁边的文字横向移动，试用当前字体的等宽数字。再单测 999 变成 1,000，因为这次还多了一位数。"
+          }
+        },
+        {
+          "title": {
+            "en": "Keep validation near its field",
+            "zh": "给错误提示留位置"
+          },
+          "description": {
+            "en": "Trigger an invalid email just before tapping Continue. Compare the space available for short and translated messages, then adjust the help area so the correction stays readable without covering the button.",
+            "zh": "准备点继续时输入无效邮箱。比较短提示与翻译后长提示所占的高度，调整帮助区域，让纠错说明完整可读，也不会盖住按钮。"
+          }
+        },
+        {
+          "title": {
+            "en": "Identify a late font swap",
+            "zh": "辨认字体替换引起的位移"
+          },
+          "description": {
+            "en": "Slow down the headline font request and compare line breaks before and after it arrives. If the fallback is narrower, tune its metrics and check the heading at the width where it wraps.",
+            "zh": "放慢标题字体请求，对照下载前后的换行位置。若备用字体偏窄，调整它的字形度量，回到刚好发生折行的窗口宽度重新检查。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use fix-layout-shift on the product card only. The 800 by 600 photo pushes Buy down on load. Record the shift at 390 and 1440 px with cache disabled on Slow 4G. Reserve the photo area, repeat both checks and list any widths you could not test.",
+        "zh": "只用 fix-layout-shift 检查商品卡片。800 × 600 的照片加载后会把购买按钮往下推。禁用缓存，在慢速 4G 下分别记录 390 和 1440 像素宽的表现。预留图片区域后复测，注明无法测试的宽度。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Reproduce the late image",
+          "zh": "重现图片迟到的情形"
+        },
+        "description": {
+          "en": "Open the local product page with caching off and Slow 4G selected. At 390 and 1440 px, record the button position before and after the image appears. Keep the page visible throughout.",
+          "zh": "打开本地商品页，禁用缓存并选择慢速 4G。在 390 和 1440 像素宽度下，分别记录图片出现前后按钮的位置。全程保持页面可见。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check the image box",
+          "zh": "核对图片占位框"
+        },
+        "description": {
+          "en": "Ask Claude to compare the empty box with the loaded photo. Confirm the source dimensions and any intentional crop. A 4:3 source may sit inside a square thumbnail.",
+          "zh": "让 Claude 对比空容器与加载后的图片，核对原图尺寸和裁剪规则。即使原图是 4:3，缩略图也可能按正方形展示。"
+        }
+      },
+      {
+        "title": {
+          "en": "Reserve the intended ratio",
+          "zh": "预留实际显示比例"
+        },
+        "description": {
+          "en": "For an uncropped image, supply width and height attributes matching the source and preserve responsive sizing. For a fixed crop, reserve the frame’s ratio instead. Limit the patch to this card.",
+          "zh": "原图完整展示时，按真实尺寸填写宽高属性并保留响应式缩放。若固定裁剪，则按外框比例占位。改动只限当前卡片。"
+        }
+      },
+      {
+        "title": {
+          "en": "Compare the same two loads",
+          "zh": "复查同样的两次加载"
+        },
+        "description": {
+          "en": "Repeat both recordings. Check the purchase target and the price. If either still moves, inspect the next event in the trace before claiming the photo fix solved the whole problem.",
+          "zh": "用相同条件重录两种宽度，检查购买按钮和价格。若仍有移动，继续查看轨迹中的下一次事件，别把图片修复当成全部问题已解决。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Can a click cause a jump that CLS misses?",
+          "zh": "点击后的跳动可能不计入 CLS 吗？"
+        },
+        "answer": {
+          "en": "Yes. Some shifts close to user input are excluded from CLS. Replay the action and inspect where the pointer lands even when the score looks good.",
+          "zh": "可能。紧随用户输入的部分位移不会计入 CLS。即使分数不错，也要重放操作，看指针最终落在哪里。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do I need a full site scan?",
+          "zh": "必须扫描全站吗？"
+        },
+        "answer": {
+          "en": "A named symptom can go straight to the matching catalog entry. Use the broader workflow when you cannot identify the affected routes.",
+          "zh": "已知症状可直接查对应条目。不清楚哪些路由受影响时，再考虑全面排查。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if the browser is unavailable?",
+          "zh": "无法打开浏览器怎么办？"
+        },
+        "answer": {
+          "en": "Request a code diagnosis and a manual reproduction recipe. Mark the visual comparison as pending until someone records both states.",
+          "zh": "先要一份代码诊断和手动复现步骤。拿到两种状态的记录前，把视觉复核标成待完成。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I fade in the entire card?",
+          "zh": "可以让整张卡片淡入吗？"
+        },
+        "answer": {
+          "en": "A fade can hide movement while the surrounding grid still shifts. Inspect the reserved box first and test with animation disabled.",
+          "zh": "淡入可能掩盖卡片移动，但周围的网格仍在变化。先查看占位框，再关闭动画复测。"
+        }
+      },
+      {
+        "question": {
+          "en": "Which Skill handles stuttering motion?",
+          "zh": "动画本身卡顿该用哪个技能？"
+        },
+        "answer": {
+          "en": "Use Improve Animations for dropped frames during an intended transition. Use Fix Layout Shift when a control changes position unexpectedly.",
+          "zh": "预期过渡中的掉帧可用 Improve Animations。控件意外改变位置时再用 Fix Layout Shift。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does this predict field performance?",
+          "zh": "本地记录能代表真实用户表现吗？"
+        },
+        "answer": {
+          "en": "Local recordings cover the devices and routes you chose. Compare field CLS separately after release, with enough visits to interpret the result.",
+          "zh": "本地记录只覆盖所选设备和路由。上线后还要单看真实用户的 CLS，并等访问样本足够再解读结果。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Fix Layout Shift: Diagnose CLS and Moving Buttons",
+        "zh": "Fix Layout Shift：排查 CLS 与按钮意外位移"
+      },
+      "description": {
+        "en": "Trace a shifting product card in Claude Code. Reserve image space and compare cold loads on mobile and desktop without hiding the page.",
+        "zh": "用 Claude Code 找出商品图加载时按钮下移的原因。提前预留图片空间，在手机和桌面宽度下对比冷加载表现，保持页面全程可见。"
+      },
+      "keywords": {
+        "en": [
+          "Fix Layout Shift Skill",
+          "layout shift",
+          "CLS debugging"
+        ],
+        "zh": [
+          "Fix Layout Shift Skill",
+          "布局偏移",
+          "CLS 排查"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "accessibility-engineering",
+    "authorHandle": "addyosmani",
+    "name": "Accessibility Engineering",
+    "publisher": "Addy Osmani",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/addyosmani/agent-skills/blob/main/skills/accessibility-engineering/SKILL.md",
+    "repositoryUrl": "https://github.com/addyosmani/agent-skills",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/addyosmani/agent-skills/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Accessibility Engineering for Claude Code",
+        "zh": "在 Claude Code 中使用 Accessibility Engineering"
+      },
+      "description": {
+        "en": "When a signup form rejects an email address, can someone using a keyboard find the error and correct it? Pair automated findings with a recorded walkthrough.",
+        "zh": "注册表单拒绝邮箱地址时，只用键盘能找到错误并修正吗？把工具报告与一次实际操作记录放在一起，找出用户卡住的位置。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "What a scan can tell you about a form",
+        "paragraphs": [
+          "Addy Osmani’s Accessibility Engineering Skill starts with an existing interface. Its audit script runs specific versions of axe and pa11y and checks whether both produced usable reports. A missing label may show up at once. An error that appears only after submission takes another pass. Someone needs to submit the form, follow the focus and listen to what a screen reader announces. Keep those observations beside the relevant control, with the browser and assistive technology named. This gives the developer a way to reproduce the barrier and check the repair."
+        ]
+      },
+      "zh": {
+        "title": "扫描结果能说明表单的哪些问题",
+        "paragraphs": [
+          "Addy Osmani 的 Accessibility Engineering 用来检查已有界面。配套脚本运行指定版本的 axe 和 pa11y，并确认两个工具都生成了可用报告。缺失标签可能在首轮就会暴露，提交后才出现的错误则要另外检查。需要有人实际提交表单，追踪焦点，听读屏软件播报了什么。把观察结果记在相应控件下，写明浏览器和辅助技术的名称，开发者才能按同样条件复现问题并验证修复。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Audit existing interfaces against WCAG 2.2 AA with automated checks, keyboard trials and named screen reader tests.",
+      "zh": "对照 WCAG 2.2 AA 检查已有界面，结合自动扫描、键盘操作和注明软件名称的读屏测试。"
+    },
+    "cardDescription": {
+      "en": "Find the gap between a visible form error and what a screen reader announces.",
+      "zh": "对比屏幕上的报错与读屏软件实际播报的内容。"
+    },
+    "upstreamInstall": "/plugin marketplace add addyosmani/agent-skills\n/plugin install agent-skills@addy-agent-skills",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add addyosmani/agent-skills\n/plugin install agent-skills@addy-agent-skills"
+      },
+      "note": {
+        "en": "Install the plugin in Claude Code. The combined audit needs Bash, Node.js, npm, browser access and permission to fetch the pinned tools and write reports.",
+        "zh": "在 Claude Code 安装插件。合并审计需要 Bash、Node.js、npm、浏览器，以及下载指定版本工具和写入报告的权限。"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to audit a rejected signup in Claude Code",
+        "zh": "如何在 Claude Code 中检查一次注册失败"
+      },
+      "howDescription": {
+        "en": "Begin with a local signup form and a fictional address. Separate the initial scan from the error state and record every manual check that still needs a tester.",
+        "zh": "在本地注册页使用虚构邮箱。初始扫描和提交后的错误状态分开记录，指出哪部分需要测试人员继续验证，避免把尚未执行的操作写成通过。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Accessibility Engineering use cases",
+        "zh": "Accessibility Engineering 的使用场景"
+      },
+      "description": {
+        "en": "Four people can reach the same control in different ways. Choose a check that matches the reported obstacle and capture the exact state where it occurs.",
+        "zh": "使用同一个控件，有人靠键盘，有人靠读屏，还有人需要放大页面。按反馈中的具体障碍选择检查方法，记录问题出现时的界面状态。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Follow a modal’s focus order",
+            "zh": "追踪弹窗焦点顺序"
+          },
+          "description": {
+            "en": "Open the address editor from a saved address. Tab forward and backward, then close it with Escape. Record the element that receives focus if the user loses their place.",
+            "zh": "从已保存地址打开编辑弹窗，用 Tab 和 Shift+Tab 前后移动，再按 Escape 关闭。若焦点丢失，记下它最终落到哪个元素上。"
+          }
+        },
+        {
+          "title": {
+            "en": "Check names on repeated buttons",
+            "zh": "区分重名操作按钮"
+          },
+          "description": {
+            "en": "A screen reader lists five identical Remove buttons. Compare each accessible name with its cart item and propose wording that identifies the product while preserving the visible action.",
+            "zh": "读屏软件列出五个同名的移除按钮。逐个对照购物车商品和无障碍名称，提出既保留可见动作又能识别对应商品的措辞。"
+          }
+        },
+        {
+          "title": {
+            "en": "Inspect zoomed checkout totals",
+            "zh": "检查放大后的结算金额"
+          },
+          "description": {
+            "en": "At high zoom, examine a sticky checkout footer against the last line item. Document the viewport and the smallest zoom level at which the amount becomes obscured.",
+            "zh": "放大结算页面，查看固定底栏与最后一行商品的位置关系。记录视口尺寸，以及首次出现金额遮挡时的缩放比例。"
+          }
+        },
+        {
+          "title": {
+            "en": "Review status colors",
+            "zh": "复核状态标识"
+          },
+          "description": {
+            "en": "Compare overdue and paid invoices without their color cues. Check whether the status survives in text and whether the badge remains readable against its background.",
+            "zh": "去掉颜色提示后，对照逾期和已付款发票。检查文字能否表达状态，再测徽标文字与底色之间的对比度。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use accessibility-engineering to audit the signup form at http://localhost:3000. Test an invalid email in a safe local fixture. Record axe and pa11y status, keyboard recovery and any screen reader evidence. Mark untested steps and suggest a fix. Report only, no source edits or real registrations.",
+        "zh": "请用 accessibility-engineering 检查 http://localhost:3000 的注册表单。在安全的本地样例里输入无效邮箱，记录 axe 和 pa11y 状态、键盘纠错过程及读屏证据。注明未测项，提出修复建议。只交报告，不改源码，不注册真实账号。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Prepare a safe failure",
+          "zh": "准备可控的失败样例"
+        },
+        "description": {
+          "en": "Start a local copy with outbound requests disabled for registration. Verify the submit action cannot create an account or send mail. Pick an invalid value such as alex@.",
+          "zh": "启动本地副本，禁用注册请求外发。确认提交不会创建账号或发邮件，再准备 alex@ 这样的无效输入。"
+        }
+      },
+      {
+        "title": {
+          "en": "Collect both reports",
+          "zh": "收集两份报告"
+        },
+        "description": {
+          "en": "Find the directory containing the loaded SKILL.md and substitute its absolute path for <skill-dir> in bash \"<skill-dir>/scripts/audit-a11y.sh\" url http://localhost:3000 --json. Check the versions and exit status for axe and pa11y. A missing report leaves the audit incomplete.",
+          "zh": "找到已加载的 SKILL.md 所在目录，用绝对路径替换命令中的 <skill-dir>，运行 bash \"<skill-dir>/scripts/audit-a11y.sh\" url http://localhost:3000 --json。核对 axe 和 pa11y 的版本和退出状态。缺少任一报告都算未完成。"
+        }
+      },
+      {
+        "title": {
+          "en": "Try the correction without a mouse",
+          "zh": "不用鼠标完成纠错"
+        },
+        "description": {
+          "en": "Tab to the field and submit the invalid value. Note the focus destination. With a named pairing such as VoiceOver and Safari, record the words heard and whether they explain how to fix the address.",
+          "zh": "用 Tab 找到字段，提交无效值并记录焦点去向。注明读屏与浏览器组合，例如 VoiceOver 和 Safari，记下听到的原话，判断它是否说明了纠错方法。"
+        }
+      },
+      {
+        "title": {
+          "en": "Hand off a reproducible finding",
+          "zh": "提交可复现的问题"
+        },
+        "description": {
+          "en": "For each confirmed barrier, include the selector, steps, expected behavior and observed result. If the error lacks an association with the field, propose one and specify how a tester should confirm the announcement after repair.",
+          "zh": "每项确认的问题都写明选择器、步骤、预期与实际表现。若报错没有关联邮箱字段，提出关联方案，并说明修复后测试人员应如何确认播报内容。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Does a clean scan establish WCAG conformance?",
+          "zh": "扫描无报错能证明符合 WCAG 吗？"
+        },
+        "answer": {
+          "en": "No. A clean initial page can still trap focus after submission. Record the states and manual checks covered by the review.",
+          "zh": "不能。初始页面正常，提交后仍可能困住焦点。报告需说明覆盖了哪些状态和人工检查。"
+        }
+      },
+      {
+        "question": {
+          "en": "Which tools does the audit script pin?",
+          "zh": "审计脚本固定使用哪些工具版本？"
+        },
+        "answer": {
+          "en": "The bundled audit-a11y.sh script pins @axe-core/cli 4.13.0 and pa11y 9.1.1. Keep the versions with the report so comparisons are meaningful.",
+          "zh": "随附的 audit-a11y.sh 脚本固定使用 @axe-core/cli 4.13.0 和 pa11y 9.1.1。请把版本写入报告，方便前后对照。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if no screen reader is available?",
+          "zh": "手边没有读屏软件怎么办？"
+        },
+        "answer": {
+          "en": "Mark the listening test as untested. Include the exact inputs and expected announcement for a person with the required setup.",
+          "zh": "把听读检查标记为未测，写清输入值和预期播报内容，交给具备相应环境的人员。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why might the tools disagree?",
+          "zh": "为什么两个工具的结果有差异？"
+        },
+        "answer": {
+          "en": "Rules and tested states vary. Inspect the reported element in the same browser state before classifying a finding as a false positive.",
+          "zh": "工具的规则和检查状态可能不同。先在相同浏览器状态下查看对应元素，再判断是否误报。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can this audit a design mockup?",
+          "zh": "只有设计稿能做这项检查吗？"
+        },
+        "answer": {
+          "en": "A mockup can support a contrast review. Testing names, roles and focus requires a rendered interface with working controls.",
+          "zh": "设计稿可用于复核对比度。检查名称、角色和焦点，需要能实际操作的渲染界面。"
+        }
+      },
+      {
+        "question": {
+          "en": "Should I fix every warning in one patch?",
+          "zh": "所有警告要一次改完吗？"
+        },
+        "answer": {
+          "en": "Prioritize barriers that block the task. Retest each affected flow after a focused change and track unresolved findings separately.",
+          "zh": "先处理阻断任务的问题。每次集中修改后重测对应流程，剩余问题单列跟踪。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Accessibility Engineering: WCAG Audits in Claude Code",
+        "zh": "Accessibility Engineering：在 Claude Code 中检查 WCAG 无障碍问题"
+      },
+      "description": {
+        "en": "Audit a signup form with axe and pa11y. Follow keyboard focus after an invalid email and document what a screen reader actually announces.",
+        "zh": "用 axe 和 pa11y 检查注册表单，追踪邮箱报错后的键盘焦点，记录读屏软件的实际播报，整理可复现的无障碍问题。"
+      },
+      "keywords": {
+        "en": [
+          "Accessibility Engineering Skill",
+          "WCAG audit",
+          "keyboard accessibility"
+        ],
+        "zh": [
+          "Accessibility Engineering Skill",
+          "无障碍审计",
+          "键盘导航"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "benchmark",
+    "authorHandle": "garrytan",
+    "name": "Benchmark",
+    "publisher": "Garry Tan",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/garrytan/gstack/blob/main/benchmark/SKILL.md",
+    "repositoryUrl": "https://github.com/garrytan/gstack",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/garrytan/gstack/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "gstack Benchmark for Claude Code",
+        "zh": "在 Claude Code 中使用 gstack Benchmark"
+      },
+      "description": {
+        "en": "Did a new hero image slow down the pricing page? Measure five loads per version, then compare the timings and inspect the resources the browser loaded.",
+        "zh": "定价页换了首图，加载真的变慢了吗？换图前后各测五次，结合计时变化检查页面实际加载的文件。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How gstack compares two builds",
+        "paragraphs": [
+          "Garry Tan’s Benchmark Skill reads timing and resource entries from a browser. A baseline captures a page at one point in time. A later run compares each metric’s median against that reference and shows the spread of the samples. A slower largest contentful paint, or LCP, tells you the largest visible content appeared later. The resource list helps identify possible causes. Check which element actually set LCP before blaming the hero image. On a smaller screen the heading might take that role instead."
+        ]
+      },
+      "zh": {
+        "title": "gstack 怎样比较两版页面",
+        "paragraphs": [
+          "Garry Tan 的 Benchmark 会读取浏览器里的计时与资源记录。先把某一版页面的测量结果保存为基线，再将新一轮的各项中位数与基线对照，同时查看样本的波动范围。最大内容绘制时间（LCP）变长，意味着视口内最大的内容出现得更晚。可以借助资源列表排查原因，但在认定是首图拖慢页面之前，还需确认哪个元素实际贡献了 LCP。换成窄屏后，最大的元素也可能是标题。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Compare browser timing, requests and transferred bytes against a saved page baseline with gstack.",
+      "zh": "用 gstack 对照已保存的页面基线，比较浏览器计时、请求数量和传输量。"
+    },
+    "cardDescription": {
+      "en": "Check whether a new hero image coincides with slower paint on the pricing page.",
+      "zh": "查看定价页更换首图后，主要内容是否出现得更晚。"
+    },
+    "upstreamInstall": "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack\ncd ~/.claude/skills/gstack && ./setup --host claude --add-include benchmark,browse",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "git clone --single-branch --depth 1 https://github.com/garrytan/gstack.git ~/.claude/skills/gstack\ncd ~/.claude/skills/gstack && ./setup --host claude --add-include benchmark,browse"
+      },
+      "note": {
+        "en": "For a fresh macOS or Linux setup, use Git and a Bun release that passes the gstack setup check. Review gstack’s Claude Code hooks before installation. Browser access and report writes are required.",
+        "zh": "在 macOS 或 Linux 上新装时，准备 Git 和符合 gstack 安装检查要求的 Bun 版本。安装前检查 gstack 的 Claude Code 钩子。执行时需要浏览器访问权和报告写入权。"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to benchmark a new hero image on a pricing page",
+        "zh": "如何测量定价页更换首图前后的性能"
+      },
+      "howDescription": {
+        "en": "Keep the route, host and viewport constant. Save the original page once, then measure the replacement against it without overwriting the baseline you need for comparison.",
+        "zh": "两轮都固定页面路径、主机和视口。先保存旧版数据，再用新图复测。注意第二轮不要覆盖基线，否则就无法比较换图前后的差异。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "gstack Benchmark use cases",
+        "zh": "gstack Benchmark 的使用场景"
+      },
+      "description": {
+        "en": "Choose a comparison that matches the release decision. One route can isolate a media change, while several routes can reveal the cost of a shared script.",
+        "zh": "按发布前要做的决定安排测量。只换一张图，可以单测对应页面。公共脚本发生变化时，比较多个路由更容易看出影响范围。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Track a shared bundle",
+            "zh": "追踪公共脚本开销"
+          },
+          "description": {
+            "en": "Compare the homepage and checkout before and after adding a support widget. If both gain the same script, record the added transfer size and ask whether checkout needs it.",
+            "zh": "接入客服组件前后分别测首页和结算页。若两边都多出同一个脚本，记录额外传输量，再确认结算页是否真的需要它。"
+          }
+        },
+        {
+          "title": {
+            "en": "Separate server delay from paint",
+            "zh": "区分服务端等待与绘制延迟"
+          },
+          "description": {
+            "en": "A team sees a blank catalog for longer. Compare time to first byte with first contentful paint. A stable first byte and later paint suggest inspecting render-blocking resources next.",
+            "zh": "商品目录空白时间变长时，对比首字节时间和首次内容绘制时间。若首字节时间稳定而绘制推迟，下一步可查阻塞渲染的资源。"
+          }
+        },
+        {
+          "title": {
+            "en": "Review a performance budget",
+            "zh": "核对性能预算"
+          },
+          "description": {
+            "en": "A page already loaded slowly before the branch changed. Read the absolute budget grade beside the relative comparison. A stable result can still miss the team’s target.",
+            "zh": "若页面在改版前就慢，把绝对预算评级与相对变化放在一起看。即使两轮耗时接近，也可能仍未达到团队目标。"
+          }
+        },
+        {
+          "title": {
+            "en": "Spot a gradual increase",
+            "zh": "识别逐步累积的开销"
+          },
+          "description": {
+            "en": "Use historical reports to review request counts across releases. Several small increases may justify looking for duplicate tracking libraries even if no single release triggered a warning.",
+            "zh": "从历史报告查看多次发布的请求数。即使单次变更都没有触发警告，连续几次小幅增长也值得检查是否重复加载了统计库。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Run /benchmark http://localhost:3000 --pages /pricing --baseline on the original local build. Stop while I replace the hero image. After my confirmation, compare the same route without --baseline. Show LCP median, range, transfer size and the slowest resources. Do not edit the page.",
+        "zh": "在本地旧版运行 /benchmark http://localhost:3000 --pages /pricing --baseline。暂停等我更换首图。收到确认后去掉 --baseline，复测同一路径。列出 LCP 中位数、范围、传输量和最慢的资源。不要修改页面。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Check the original build",
+          "zh": "确认当前是旧版"
+        },
+        "description": {
+          "en": "Serve the original pricing page at localhost:3000. In Claude Code, check that /benchmark is available and that the browser opens the intended local page without a login redirect.",
+          "zh": "在 localhost:3000 启动旧版定价页。在 Claude Code 确认能找到 /benchmark，浏览器打开的是目标页面，没有跳转到登录页。"
+        }
+      },
+      {
+        "title": {
+          "en": "Capture five loads",
+          "zh": "记录五次加载"
+        },
+        "description": {
+          "en": "Run /benchmark http://localhost:3000 --pages /pricing --baseline. Check the URL and run count in .gstack/benchmark-reports/baselines/baseline.json. Keep its timestamped copy.",
+          "zh": "运行 /benchmark http://localhost:3000 --pages /pricing --baseline。在 .gstack/benchmark-reports/baselines/baseline.json 核对网址与次数，保留带时间戳的副本。"
+        }
+      },
+      {
+        "title": {
+          "en": "Measure the replacement",
+          "zh": "复测换图后的版本"
+        },
+        "description": {
+          "en": "Serve the second build at the same address. Keep browser, network and cache conditions consistent. Run /benchmark http://localhost:3000 --pages /pricing and check that the old baseline remains in place.",
+          "zh": "在同一地址启动新版，保持浏览器、网络与缓存条件一致。运行 /benchmark http://localhost:3000 --pages /pricing，确认原基线仍在。"
+        }
+      },
+      {
+        "title": {
+          "en": "Investigate a suspicious delta",
+          "zh": "追查可疑差值"
+        },
+        "description": {
+          "en": "Read the Markdown and JSON reports under .gstack/benchmark-reports/. If the ranges overlap substantially, repeat under steadier conditions before attributing the difference to the image.",
+          "zh": "打开 .gstack/benchmark-reports/ 下的 Markdown 和 JSON 报告。若两组样本范围大幅重叠，先在更稳定的环境复测，再考虑是否由换图引起。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Why is /benchmark missing?",
+          "zh": "为什么找不到 /benchmark？"
+        },
+        "answer": {
+          "en": "Benchmark belongs to the optional ops pack. In an existing gstack checkout, run ./setup --host claude --add-include benchmark,browse and reload Claude Code.",
+          "zh": "Benchmark 属于可选的 ops 包。已有 gstack 时，在安装目录运行 ./setup --host claude --add-include benchmark,browse，然后重新加载 Claude Code。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I use --quick for release comparisons?",
+          "zh": "发布对比能用 --quick 吗？"
+        },
+        "answer": {
+          "en": "It takes one sample and omits the comparison verdict. Use it to check reachability before spending time on repeated loads.",
+          "zh": "它只取一个样本，不给出对比结论。适合在正式多轮测量前检查页面能否访问。"
+        }
+      },
+      {
+        "question": {
+          "en": "What does a missing LCP mean?",
+          "zh": "LCP 缺失代表什么？"
+        },
+        "answer": {
+          "en": "The browser returned no LCP entry for that observation. Leave it unavailable and inspect the page instead of counting it as zero milliseconds.",
+          "zh": "该次观察没有取得浏览器的 LCP 记录。请标注缺失并检查页面，不能按零毫秒计入。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does this measure real visitors?",
+          "zh": "这里测到的是真实访客吗？"
+        },
+        "answer": {
+          "en": "These are controlled browser runs. Real visitor data includes different devices, connections and interactions and needs separate collection.",
+          "zh": "这里记录的是受控浏览器测试。真实用户的设备、网络和交互各不相同，需要另外采集。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I benchmark without Aside?",
+          "zh": "没有 Aside 能测吗？"
+        },
+        "answer": {
+          "en": "Yes. gstack documents a bundled Chromium fallback. Keep the same browser path for both builds and note which one ran.",
+          "zh": "可以。gstack 提供内置 Chromium 备用路径。两版使用同一浏览器，并注明实际运行的环境。"
+        }
+      },
+      {
+        "question": {
+          "en": "How do I inspect recent runs?",
+          "zh": "怎样回看最近几次结果？"
+        },
+        "answer": {
+          "en": "Use /benchmark --trend in the same project. Check that saved reports cover the same routes before interpreting a trend.",
+          "zh": "在同一个项目运行 /benchmark --trend。解读趋势之前，先确认保存的报告覆盖相同路由。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "gstack Benchmark: Compare Page Speed in Claude Code",
+        "zh": "gstack Benchmark：用 Claude Code 对比页面加载速度"
+      },
+      "description": {
+        "en": "Capture a five-run pricing page baseline with gstack Benchmark. Compare LCP, transfer size and slow resources after replacing the hero image.",
+        "zh": "用 gstack Benchmark 记录定价页五次加载的基线。更换首图后复测，对照 LCP、传输量和慢资源列表，判断差异是否值得追查。"
+      },
+      "keywords": {
+        "en": [
+          "Benchmark Skill",
+          "gstack benchmark",
+          "LCP comparison"
+        ],
+        "zh": [
+          "Benchmark Skill",
+          "页面性能基线",
+          "LCP 对比"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "hallmark",
+    "authorHandle": "nutlope",
+    "name": "Hallmark",
+    "publisher": "Hassan El Mghari",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/Nutlope/hallmark/blob/main/skills/hallmark/SKILL.md",
+    "repositoryUrl": "https://github.com/Nutlope/hallmark",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/Nutlope/hallmark/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Hallmark for new websites in Claude Code",
+        "zh": "用 Hallmark 在 Claude Code 中设计新网站"
+      },
+      "description": {
+        "en": "Build a pottery workshop page around the questions that decide a booking. Can beginners join, what does the fee cover and when is the next class?",
+        "zh": "用陶艺课报名页回答访客决定预约前最关心的问题。零基础能参加吗？费用包含什么？下一次课在什么时间？"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Where the first screen comes from",
+        "paragraphs": [
+          "Hallmark asks the agent to identify the visitor’s next decision before choosing a visual direction. For a workshop, the most persuasive evidence might be a photograph of a beginner’s first bowl beside the class duration. The Skill offers a choice of themes for type, color and surfaces. The order of sections comes from the brief. Claude Code records its choices in a Picks block, builds the opening section first and checks a rendered view before extending the page. That gives the organizer an early chance to correct a mistaken emphasis."
+        ]
+      },
+      "zh": {
+        "title": "首屏该放什么",
+        "paragraphs": [
+          "Hallmark 先让 Agent 判断访客下一步要做什么，再选视觉方向。对于陶艺课，一张新手第一次做出的碗的照片，配上课程时长，可能比长篇介绍更有说服力。主题提供字体、色彩和材质，内容顺序则取决于课程资料。Claude Code 在 Picks 中列出设计选择，先完成首屏并检查渲染效果，再继续制作后面的部分。主办方可以趁页面还短，及时纠正展示重点。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Design a new page from a brief describing the visitor’s goal and assets you have permission to use. Review the rendered opening section before building the rest.",
+      "zh": "根据写明访客目标的需求说明和已授权素材设计新页面。先复核首屏渲染结果，再制作其余部分。"
+    },
+    "cardDescription": {
+      "en": "See how real photos, prices and booking details shape a workshop page.",
+      "zh": "让真实照片、价格和预约信息决定课程页布局。"
+    },
+    "upstreamInstall": "/plugin marketplace add nutlope/hallmark\n/plugin install hallmark@hallmark",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add nutlope/hallmark\n/plugin install hallmark@hallmark"
+      },
+      "note": {
+        "en": "Run both commands in Claude Code with a writable project and Node.js 18 or later. Rendered checks need Chrome and a global puppeteer-core installation. Without either, only static checks run.",
+        "zh": "在 Claude Code 中运行两条命令。准备可写项目与 Node.js 18 或更新版本。渲染检查还需 Chrome 和全局安装的 puppeteer-core，缺少其中任一项只能做静态检查。"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to build a workshop page with Hallmark",
+        "zh": "如何用 Hallmark 制作课程报名页"
+      },
+      "howDescription": {
+        "en": "Try a local page for one class with one booking destination. Use a confirmed date and fee so the first review can focus on what a visitor can decide.",
+        "zh": "先在本地做一节课的报名页，只设置一个预约去向。使用已经确认的日期和费用，首轮审阅时就能判断访客看到哪些信息后可以决定是否报名。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Hallmark use cases",
+        "zh": "Hallmark 的使用场景"
+      },
+      "description": {
+        "en": "A visitor may need to inspect a physical object, compare services or judge whether a class fits their schedule. Each decision calls for different material near the top.",
+        "zh": "有人想看实物细节，有人要比较服务范围，也有人只想确认上课时间。访客要做的决定不同，开头最值得展示的材料也会改变。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Sell a limited edition",
+            "zh": "介绍限量作品"
+          },
+          "description": {
+            "en": "Provide photographs of the glaze and a dimension sheet. Ask for a product page that shows the cup beside a familiar object, with capacity and care instructions close to the purchase link.",
+            "zh": "交付釉面照片和尺寸表。产品页用带参照物的实拍图说明杯子大小，把容量和保养须知放在购买链接附近。"
+          }
+        },
+        {
+          "title": {
+            "en": "Present a studio portfolio",
+            "zh": "编排工作室作品集"
+          },
+          "description": {
+            "en": "Supply three projects with approved credits and a short account of the studio’s role. Pair each visual with its contribution so prospective clients can distinguish art direction from fabrication.",
+            "zh": "提供三个项目、获准公开的署名和工作室分工。给每张图配上具体贡献，让客户能区分哪些项目由工作室负责美术指导，哪些负责制作。"
+          }
+        },
+        {
+          "title": {
+            "en": "Explain two lesson formats",
+            "zh": "对比两种授课方式"
+          },
+          "description": {
+            "en": "Give the agent private and group lesson policies. Put instructor time, materials and rescheduling rules side by side. Ask it to flag any missing distinction before drafting a recommendation.",
+            "zh": "给出私教与团体课的规定，并列比较指导时长、耗材和改期规则。若资料无法说明某项差别，先标出来再考虑是否推荐。"
+          }
+        },
+        {
+          "title": {
+            "en": "Announce an exhibition",
+            "zh": "发布展览信息"
+          },
+          "description": {
+            "en": "Use the venue’s opening hours and approved poster. On the mobile layout, prioritize the entrance address and last admission time so someone already traveling can find them quickly.",
+            "zh": "使用场馆开放时间与授权海报。手机布局优先展示入口地址和最晚入场时间，让已经在路上的观众能快速找到。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "/hallmark:hallmark Create a new local page for a beginner pottery class on May 8, 2027 at 2 pm in Studio B. Two hours, $65 including clay. Use the approved bowl photo and link to /book. Flag the unknown firing fee. Show the mobile rendering and leave the page unpublished.",
+        "zh": "/hallmark:hallmark 在本地新建陶艺入门课页面。2027 年 5 月 8 日下午 2 点，B 工作室，两小时 65 美元，含陶泥。使用已授权的碗照片，预约链接指向 /book。烧制费用待确认。展示手机渲染结果，不发布。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Gather the class details",
+          "zh": "整理课程资料"
+        },
+        "description": {
+          "en": "Place an approved photograph in the project and give Claude its path, the schedule, fee and destination. Identify the firing fee as unknown so it cannot be folded into the advertised price.",
+          "zh": "把获准使用的照片放进项目，提供路径、时间、费用和预约去向。特别说明烧制费待定，避免误写为已包含在学费内。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read the Picks block",
+          "zh": "核对 Picks 中的选择"
+        },
+        "description": {
+          "en": "Invoke /hallmark:hallmark with the brief. Check whether the selected direction leaves enough room for a beginner’s example and the class details. Redirect the design here if it emphasizes the instructor instead.",
+          "zh": "用 /hallmark:hallmark 提交需求。查看所选方向是否给初学者作品和课程信息留足空间。如果方案重点落在讲师介绍上，在这里提出调整。"
+        }
+      },
+      {
+        "title": {
+          "en": "Inspect the opening section",
+          "zh": "查看首屏效果"
+        },
+        "description": {
+          "en": "Ask Claude to run the bundled sloplint.mjs script with --render --stage hero on the first section. Check the screenshot for clipped pottery or a date separated from its time. If only static checks ran, mark the visual review pending.",
+          "zh": "请 Claude 对首屏运行随附的 sloplint.mjs，带上 --render --stage hero。从截图检查陶器是否被裁掉、日期和时间是否相隔太远。若只运行了静态检查，视觉复核应标记为待完成。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check the completed page",
+          "zh": "复核完整页面"
+        },
+        "description": {
+          "en": "Run the full rendered sweep against the local route. Inspect the narrow view, verify the /book destination without submitting a reservation and keep unresolved fees on the organizer’s checklist.",
+          "zh": "在本地路由运行完整渲染检查。查看窄屏效果，核对 /book 去向，但不提交预约。未确定的费用继续留在主办方的待确认清单里。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Can it redesign an existing page?",
+          "zh": "能重做已有页面吗？"
+        },
+        "answer": {
+          "en": "Name Hallmark explicitly and specify the page path and protected elements. A brief for a new page gives no permission to replace existing work.",
+          "zh": "请明确点名 Hallmark，给出页面路径和要保留的元素。新建页面的需求不代表允许替换已有设计。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does selecting a theme fix the layout?",
+          "zh": "选了主题就固定布局了吗？"
+        },
+        "answer": {
+          "en": "The theme guides typography, palette and surfaces. The visitor’s goal and available material still determine the order of sections.",
+          "zh": "主题指导字体、色彩和材质。章节先后仍取决于访客目标与现有素材。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if I have no photos yet?",
+          "zh": "还没拍照片怎么办？"
+        },
+        "answer": {
+          "en": "Request labeled image slots with dimensions and a shot list. Keep the preview private until the organizer supplies approved images.",
+          "zh": "要求标明图片位置、尺寸和拍摄清单。主办方提供授权图片前，预览先保持内部可见。"
+        }
+      },
+      {
+        "question": {
+          "en": "Where do the style files come from?",
+          "zh": "样式文件从哪里来？"
+        },
+        "answer": {
+          "en": "The theme scaffold writes tokens.css and base.css beside the project stylesheet. Inspect those changes before importing them into shared styles.",
+          "zh": "主题脚本在项目样式表旁生成 tokens.css 和 base.css。引入公共样式前先检查文件改动。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a booking button reserve a seat?",
+          "zh": "放上预约按钮就能锁定名额吗？"
+        },
+        "answer": {
+          "en": "A link only opens its destination. Availability, payments and confirmations belong to the booking service and need separate testing.",
+          "zh": "链接只负责跳转。名额、支付与确认由预约系统处理，仍需独立测试。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is a screenshot enough for approval?",
+          "zh": "有截图就能验收吗？"
+        },
+        "answer": {
+          "en": "Check the actual route and factual details too. A screenshot can show a tidy fee label while leaving the booking link broken.",
+          "zh": "还要检查实际路由和课程事实。截图上的价格即使排得很整齐，预约链接仍可能打不开。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Hallmark Skill: Design a Workshop Page in Claude Code",
+        "zh": "Hallmark Skill：在 Claude Code 中设计课程报名页"
+      },
+      "description": {
+        "en": "Build a local workshop website with Hallmark. Review a theme, render the first screen and check the mobile booking link before publishing.",
+        "zh": "用 Hallmark 在本地制作课程网站，核对主题方向、首屏渲染与手机预约入口，在发布前找出缺失的费用和素材信息。"
+      },
+      "keywords": {
+        "en": [
+          "Hallmark Skill",
+          "Hallmark design",
+          "Claude Code web design"
+        ],
+        "zh": [
+          "Hallmark Skill",
+          "网页设计",
+          "课程报名页"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "understand-diff",
+    "authorHandle": "knowifylab",
+    "name": "Understand Diff",
+    "publisher": "KnowifyLab",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/KnowifyLab/Understand-Anything/blob/main/understand-anything-plugin/skills/understand-diff/SKILL.md",
+    "repositoryUrl": "https://github.com/KnowifyLab/Understand-Anything",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/KnowifyLab/Understand-Anything/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Understand Diff for Claude Code",
+        "zh": "在 Claude Code 中使用 Understand Diff"
+      },
+      "description": {
+        "en": "A small shipping rule changed. Find the callers one hop away, read the staged patch and decide which checkout tests deserve another run.",
+        "zh": "运费规则只改了一小段。找出图谱中与它直接相连的调用方，对照暂存区补丁，判断哪些结算测试值得重跑。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How a changed path becomes a review question",
+        "paragraphs": [
+          "Understand Diff uses the project graph built by Understand Anything. Its query helper matches changed paths to graph nodes, then reports the immediate neighbors of those nodes. A checkout summary may depend on a shipping calculator even though nobody edited the summary file. Read the corresponding call before predicting a change in the total. A direct relationship tells you where to look. The patch and the values passed by that caller determine whether the change matters. If a path has no match, keep it on a separate review list."
+        ]
+      },
+      "zh": {
+        "title": "怎样从文件路径找到评审重点",
+        "paragraphs": [
+          "Understand Diff 使用 Understand Anything 建立的项目图谱。查询脚本先把改动路径精确对应到节点，再列出与这些节点直接相连的邻居。例如，结算摘要文件一行未改，也可能调用了刚改过的运费函数。要判断总价会不会变，先看对应调用位置。直接连接指明了该查哪里，补丁和调用方传入的值才能说明是否受影响。无法匹配到图谱的文件需要单列，留给评审者继续查阅。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Map a Git diff to changed components and their direct graph neighbors, with file references and graph coverage warnings.",
+      "zh": "将 Git 差异对应到改动组件及图谱中的直接相邻节点，列出文件出处和图谱覆盖警告。"
+    },
+    "cardDescription": {
+      "en": "Find callers worth retesting after a change to a shared calculation.",
+      "zh": "修改公共计算逻辑后，找出值得复测的调用方。"
+    },
+    "upstreamInstall": "/plugin marketplace add KnowifyLab/Understand-Anything\n/plugin install understand-anything",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add KnowifyLab/Understand-Anything\n/plugin install understand-anything"
+      },
+      "note": {
+        "en": "Install the plugin inside Claude Code. Use a permitted Git checkout with Node.js and an Understand Anything graph. Building missing plugin packages also requires pnpm.",
+        "zh": "在 Claude Code 安装插件。准备获准读取的 Git 代码副本、Node.js 和 Understand Anything 图谱。若插件缺少构建产物，还需 pnpm。"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to review staged shipping changes",
+        "zh": "如何评审暂存区里的运费变更"
+      },
+      "howDescription": {
+        "en": "Suppose free delivery now includes an order worth exactly $50. Keep the review limited to staged paths and check which callers actually pass that boundary value.",
+        "zh": "假设新规则让金额正好为 50 美元的订单也能免运费。只分析已暂存的路径，检查哪些调用方确实会传入这个边界值，再决定应补哪些测试。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Understand Diff use cases",
+        "zh": "Understand Diff 的使用场景"
+      },
+      "description": {
+        "en": "Choose the file set before interpreting the graph. A staged patch, a feature branch and a supplied pull request can contain different changes even in the same checkout.",
+        "zh": "先决定评审哪些文件，再解读关联图。即使在同一个代码副本里，暂存区、功能分支和指定拉取请求包含的改动也可能不同。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Review a staged calculation",
+            "zh": "评审已暂存的计算规则"
+          },
+          "description": {
+            "en": "Limit the query to staged changes before a commit. Check whether the cart preview and final checkout call the same discount helper, then request a boundary test for each confirmed caller.",
+            "zh": "提交前只查暂存区。核实购物车预览和最终结算是否调用同一个折扣函数，再为确认过的调用方分别列出边界测试。"
+          }
+        },
+        {
+          "title": {
+            "en": "Inspect a feature branch",
+            "zh": "检查功能分支"
+          },
+          "description": {
+            "en": "Give the helper a base ref such as origin/main. Review the branch’s committed changes since the merge base and separate unrelated working edits from the release discussion.",
+            "zh": "向脚本指定 origin/main 等基准引用。评审从共同祖先起分支上已提交的改动，避免把工作区里无关的编辑带入发布讨论。"
+          }
+        },
+        {
+          "title": {
+            "en": "Follow a renamed module",
+            "zh": "跟踪改名后的模块"
+          },
+          "description": {
+            "en": "Supply the old and new paths from the pull request. Check both against the project root and record which references still point to the previous name before recommending import fixes.",
+            "zh": "提供拉取请求中的新旧路径。以项目根目录为准逐一核对，找出仍指向旧名称的引用，再考虑哪些导入需要修改。"
+          }
+        },
+        {
+          "title": {
+            "en": "Check a business rule",
+            "zh": "核实业务规则"
+          },
+          "description": {
+            "en": "Run a separate domain graph query for the same files when a domain graph exists. Compare the business relationship with the code evidence and flag any policy claim the implementation cannot support.",
+            "zh": "若已有领域图谱，对同一组文件另做领域查询。将业务关系与代码依据对照，把实现无法支持的政策描述单独标明。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "/understand-diff Analyze only staged changes to the free shipping threshold using --staged. Trace direct callers, cite the diff and relevant calls, list unmapped files and graph warnings, and suggest tests at $49.99, $50 and $50.01. Write the overlay only, without changing source files.",
+        "zh": "/understand-diff 使用 --staged 只分析已暂存的免邮门槛改动。追踪直接调用方，引用差异和调用位置，列出未映射文件与图谱警告，建议 49.99、50 和 50.01 美元三组测试。只写覆盖图数据，不改源码。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Confirm the project graph",
+          "zh": "确认项目图谱"
+        },
+        "description": {
+          "en": "Open Claude Code at the analyzed project root. Check that the plugin can read the graph. If none exists, request permission to run /understand first, since creating the graph reads project files and writes analysis data.",
+          "zh": "在分析项目根目录打开 Claude Code，确认插件可以读取图谱。若没有图谱，先征得许可再运行 /understand，因为建图会读取项目文件并写入分析数据。"
+        }
+      },
+      {
+        "title": {
+          "en": "Isolate the index",
+          "zh": "限定为暂存区"
+        },
+        "description": {
+          "en": "Compare git diff --cached --name-only with the intended shipping files. Invoke /understand-diff and require the query helper to use --mode diff --staged --write-overlay. Stop if the Git or graph query fails.",
+          "zh": "用 git diff --cached --name-only 对照要检查的运费文件。调用 /understand-diff，要求脚本使用 --mode diff --staged --write-overlay。Git 或图谱查询失败就先停下。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read the condition and its callers",
+          "zh": "查看判断条件和调用方"
+        },
+        "description": {
+          "en": "Check whether the comparison now includes equality. For each direct caller, identify the amount passed to the helper. A subtotal before discounts and a discounted total can fall on opposite sides of the threshold.",
+          "zh": "确认比较条件是否改为包含等号。逐个查直接调用方传入的金额。折前小计和折后总价可能恰好落在免邮门槛两侧。"
+        }
+      },
+      {
+        "title": {
+          "en": "Separate evidence from test ideas",
+          "zh": "区分已有证据和测试建议"
+        },
+        "description": {
+          "en": "Keep every changed and affected node, including freshness warnings and unmatched files. Pair the three test amounts with expected shipping charges from the rule. Open /understand-dashboard to inspect the overlay if needed.",
+          "zh": "保留全部变更和受影响节点，附上时效警告与未匹配文件。按规则给三组测试金额写出预期运费。需要看覆盖图时，打开 /understand-dashboard。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "What happens without --staged?",
+          "zh": "不加 --staged 会怎样？"
+        },
+        "answer": {
+          "en": "The default scope includes staged, unstaged and untracked project files. Generated analysis artifacts are excluded from that default scope.",
+          "zh": "默认范围包括已暂存、未暂存和未跟踪的项目文件，会排除生成的分析产物。"
+        }
+      },
+      {
+        "question": {
+          "en": "How far does the impact report reach?",
+          "zh": "影响报告追踪到多远？"
+        },
+        "answer": {
+          "en": "It lists immediate graph neighbors. A downstream service two calls away needs a separate investigation before you can rule it out.",
+          "zh": "它列出图谱中直接相连的节点。相隔两次调用的下游服务仍需另外追查，不能直接排除。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a missing node mean no risk?",
+          "zh": "找不到节点就没有风险吗？"
+        },
+        "answer": {
+          "en": "An unrecognized path can reflect a new file or incomplete graph coverage. Read the file and check the project root before drawing a conclusion.",
+          "zh": "路径未匹配可能是新增文件，也可能是图谱覆盖不全。先阅读文件并核对项目根目录，再下结论。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I analyze a file list from a monorepo?",
+          "zh": "能检查多项目仓库里的文件清单吗？"
+        },
+        "answer": {
+          "en": "Convert paths to the analyzed project’s root and omit sibling projects. Repeat --file for each path or pass --files-json <path> with a JSON array of path strings in an ignored project folder. Use one scope at a time.",
+          "zh": "把路径换算为相对当前项目根目录的路径，排除并列项目。可以给每个路径加 --file，或将路径字符串组成 JSON 数组，放在项目内已被 Git 忽略的目录里，再用 --files-json <路径> 指定该文件。一次只选一种范围。"
+        }
+      },
+      {
+        "question": {
+          "en": "When is diff-overlay.json written?",
+          "zh": "什么时候会写入 diff-overlay.json？"
+        },
+        "answer": {
+          "en": "The helper writes that file only with --write-overlay. A separate domain query should omit the flag to preserve the original overlay.",
+          "zh": "脚本仅在带 --write-overlay 时写入文件。另做领域查询时应省略这个选项，保留原覆盖图。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does the report prove the tests passed?",
+          "zh": "有影响报告就说明测试通过了吗？"
+        },
+        "answer": {
+          "en": "Suggested checks remain proposals until somebody runs them. Record the test command and outcome separately from the relationship graph.",
+          "zh": "建议的测试仍需实际运行。请单独记录命令和结果，不能把关联图当成测试通过的凭证。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Understand Diff: Git Change Impact in Claude Code",
+        "zh": "Understand Diff：用 Claude Code 分析 Git 变更影响"
+      },
+      "description": {
+        "en": "Map staged Git changes to immediate graph neighbors with Understand Diff. Read the callers, check coverage gaps and plan shipping threshold tests.",
+        "zh": "用 Understand Diff 将 Git 暂存区变更映射到直接关联的图谱节点，核查调用方、覆盖缺口与免邮门槛的边界测试。"
+      },
+      "keywords": {
+        "en": [
+          "Understand Diff Skill",
+          "Git diff analysis",
+          "change impact"
+        ],
+        "zh": [
+          "Understand Diff Skill",
+          "Git 差异分析",
+          "变更影响"
+        ]
+      }
+    }
   }
 ]
