@@ -1738,5 +1738,153 @@
       "inputHint": "写明仓库文件规模估算、目标 commit/PR 差异、涉及的鉴权/密码学/外部调用变更，以及修改代码当前是否已有测试覆盖。",
       "outcome": "附有精确行号、历史 commit 引用、调用方影响面计数、测试缺口评级与覆盖局限声明的 Markdown 报告文件（`DIFFERENTIAL_REVIEW_REPORT.md`）。"
     }
+  },
+  "blader/humanizer": {
+    "en": {
+      "title": "Edit an English launch announcement",
+      "description": "A customer might read a confident rewrite as a firm release date. Mark the phrases that describe the pilot and ask for a separate note on risky edits.",
+      "inputLabel": "Which English announcement needs an edit?",
+      "inputHint": "Label the English draft and any voice sample separately. Identify the audience and protected wording.",
+      "outcome": "A customer email with tentative dates intact and a note on edits that could change the promise."
+    },
+    "zh": {
+      "title": "润色英文上线通知",
+      "description": "语气更肯定，客户就可能把暂定日期当成正式承诺。标明试用范围的原文，要求把容易引起误解的改动单独列出来。",
+      "inputLabel": "需要润色哪封英文通知？",
+      "inputHint": "分开标注英文待改稿和可选的语气样本，写明收件人和必须保留的措辞。",
+      "outcome": "一封保留暂定日期的客户邮件，附上可能改变承诺的改动说明。"
+    }
+  },
+  "mvanhorn/last30days": {
+    "en": {
+      "title": "Check reports of a PDF export bug",
+      "description": "A recent release may have revived an older complaint. Compare accounts from the same version and trace repeated links before deciding what to reproduce.",
+      "inputLabel": "Which product and version should we investigate?",
+      "inputHint": "Include the version number, release date, platform and export symptom.",
+      "outcome": "A linked brief separating independent reports, reposts and missing sources."
+    },
+    "zh": {
+      "title": "追查新版 PDF 导出故障",
+      "description": "新版发布后，旧投诉可能再次被转发。先对照相同版本的反馈并追溯重复链接，再判断哪些问题值得安排复现。",
+      "inputLabel": "要调查哪个产品和版本？",
+      "inputHint": "写清版本号、发布日期、使用平台和导出故障的表现。",
+      "outcome": "附原帖链接的简报，分开列出独立反馈、转载和缺失的来源。"
+    }
+  },
+  "hugohe3/ppt-master": {
+    "en": {
+      "title": "Plan a five-slide budget review",
+      "description": "Choose a decision for the audience before choosing a chart. Ask for page references at the outline stage so reviewers can catch missing units before layout.",
+      "inputLabel": "Which figures belong in the budget review?",
+      "inputHint": "Identify the PDF, relevant pages, comparison period and decision.",
+      "outcome": "An outline for approval, followed by slide previews and an editable PowerPoint deck."
+    },
+    "zh": {
+      "title": "规划五页预算汇报",
+      "description": "先明确听众要做的决定，再选图表。要求在提纲阶段列出原报告页码，方便审核人在排版前发现单位缺失等问题。",
+      "inputLabel": "这次预算汇报要用哪些数字？",
+      "inputHint": "注明 PDF、相关页码、比较期间和需要做出的决定。",
+      "outcome": "先交付待确认的提纲，确认后再提供幻灯片预览和可编辑的 PowerPoint 文件。"
+    }
+  },
+  "nextlevelbuilder/ui-ux-pro-max": {
+    "en": {
+      "title": "Review a booking form before coding",
+      "description": "A patient picked a time that another person just booked. Decide what the form should remember and what the patient needs to hear before choosing again.",
+      "inputLabel": "Which selection can expire?",
+      "inputHint": "Describe the device width, fixed styles, unavailable option and information to retain.",
+      "outcome": "A state table pairing each message with a focus target and a recovery action. Leave code unchanged."
+    },
+    "zh": {
+      "title": "开发前先推演预约流程",
+      "description": "患者刚选好的时间被别人约走了。先想清楚页面该保留哪些选择，再写出让患者知道预约未成功、可以重新选择的提示。",
+      "inputLabel": "哪项选择可能失效？",
+      "inputHint": "列出设备宽度、固定样式、失效选项和需要保留的信息。",
+      "outcome": "一份状态表，每条提示对应明确的焦点位置和恢复操作，不改代码。"
+    }
+  },
+  "cathrynlavery/diagram-design": {
+    "en": {
+      "title": "Find the handoff that sends a refund back",
+      "description": "A new support agent wants to know who follows up on missing paperwork. Sketch a small example they can trace without opening the whole procedure manual.",
+      "inputLabel": "Who handles each decision?",
+      "inputHint": "List teams in order, name the decision, describe each exit and give the column width.",
+      "outcome": "An HTML swimlane with labeled exits, spacing findings and a note on visual inspection."
+    },
+    "zh": {
+      "title": "找出退款流程在哪一步退回",
+      "description": "新客服想知道缺凭证时由谁跟进。用一个简短案例画清退回路径，让他不用翻完整本操作手册就能找到负责人。",
+      "inputLabel": "每个判断由谁负责？",
+      "inputHint": "按顺序列出团队、判断条件、每个分支的去向和版面栏宽。",
+      "outcome": "一份标清分支的 HTML 泳道图，附间距检查结果和目视复核情况。"
+    }
+  },
+  "tt-a1i/archify": {
+    "en": {
+      "title": "Can one delivery be counted twice?",
+      "description": "An operator scans the same receipt after a connection drops. Show a colleague which branch protects the stock count and which record the operator should see again.",
+      "inputLabel": "What must stay unchanged on a retry?",
+      "inputHint": "Name the lookup key, first action, repeat response and quantity using sample values.",
+      "outcome": "An interactive HTML diagram and a check report, with a single stock increase across two scans."
+    },
+    "zh": {
+      "title": "同一批货会记两次吗？",
+      "description": "网络中断后，操作员又扫了一次同样的收货单。请向同事展示哪条分支能避免重复记账，以及操作员这时应该看到哪张收据。",
+      "inputLabel": "重试时哪些数据应保持不变？",
+      "inputHint": "用示例写明查询编号、首次操作、重复提交时的响应和数量。",
+      "outcome": "一份交互式 HTML 图和检查报告，图中两次扫描只增加一次库存。"
+    }
+  },
+  "microsoft/markitdown": {
+    "en": {
+      "title": "Check one fee before indexing the policy",
+      "description": "A search answer can quote the right amount for the wrong plan. Testing a footnoted row reveals whether the extracted policy is safe to use for price questions.",
+      "inputLabel": "Word file and reference fee",
+      "inputHint": "Provide a sanitized policy.docx, a free policy.md path, the table heading, plan, currency, amount, exception text and footnote marker. Confirm local CLI access.",
+      "outcome": "A Markdown copy and a row and footnote comparison with mismatches marked. A missing reader or occupied output path should stop the run.",
+      "example": "Use the installed MarkItDown CLI only on policy.docx. If policy.md is free, run markitdown policy.docx -o policy.md. Compare my reference plan, fee, currency, exception and footnote marker under the supplied heading. Quote any mismatch. Stop if a dependency is missing. Do not install software or upload the file."
+    },
+    "zh": {
+      "title": "政策入库前先核对一档费率",
+      "description": "即使金额本身正确，检索答案也可能把它配给另一个套餐。先抽查带脚注的一行，判断转换稿能否用于回答价格问题。",
+      "inputLabel": "Word 文件与基准费率",
+      "inputHint": "提供脱敏的 policy.docx 和未占用的 policy.md 路径，写明表格标题、套餐、币种、金额、例外原文及脚注标记，并确认可以调用本地命令行。",
+      "outcome": "交付 Markdown 副本和费率行与脚注的逐项对照结果，标明不一致之处。缺少读取组件或输出文件已存在时停止。",
+      "example": "只使用本机已有的 MarkItDown 命令行处理 policy.docx。确认 policy.md 不存在后，运行 markitdown policy.docx -o policy.md。按我给的标题核对套餐、金额、币种、例外原文和脚注标记，摘出不一致之处。缺少依赖时停止，不安装软件，也不上传文件。"
+    }
+  },
+  "github/spec-kit": {
+    "en": {
+      "title": "Trace the noon refund rule into test tasks",
+      "description": "The most revealing case is a request received exactly at noon. Find the first document where the policy becomes ambiguous before implementation makes that ambiguity expensive.",
+      "inputLabel": "Feature folder and cutoff rule",
+      "inputHint": "Provide the feature folder with spec.md, plan.md and tasks.md, the UTC deadline, whether equality counts and the expected decisions one second either side.",
+      "outcome": "Three rows linking each expected decision to a requirement, implementation choice and test task, with the earliest gap identified.",
+      "example": "Read only spec.md, plan.md and tasks.md in the supplied Spec Kit feature folder. Our example accepts requests through 12:00:00 UTC on March 15, 2027, inclusive. Trace 11:59:59, 12:00:00 and 12:00:01 UTC on that date across all three files. Return a three-row table with expected decisions, specification text, plan choices and test tasks. Identify the first gap or quote the first conflict or flag a missing file. Do not change code or documents."
+    },
+    "zh": {
+      "title": "追踪退款截止时刻对应的测试任务",
+      "description": "最容易产生分歧的是正午整收到的退款请求。先找出哪份文档开始含糊，避免写完代码才发现产品和开发对截止点的理解不同。",
+      "inputLabel": "功能目录和截止规则",
+      "inputHint": "提供含 spec.md、plan.md、tasks.md 的功能目录，写明 UTC 截止时刻、是否包含该时刻，以及前后一秒的预期结果。",
+      "outcome": "交付三行对照表，分别关联预期结果、需求条款、实现方式和测试任务，标出最早出现缺漏的位置。",
+      "example": "只读所给 Spec Kit 功能目录的 spec.md、plan.md 和 tasks.md。示例规定退款受理到 2027 年 3 月 15 日 UTC 12:00:00，含该时刻。追踪同日 11:59:59、12:00:00、12:00:01 在三份文件中的对应内容。输出三行表格，分别列出预期结果、规格条款、技术方案和测试任务。指出首处遗漏或冲突，文件缺失则单独标明。不要改写文档或代码。"
+    }
+  },
+  "multica-ai/karpathy-guidelines": {
+    "en": {
+      "title": "Find where order 00127 loses its zeros",
+      "description": "A raw export separates a data loss bug from a spreadsheet display issue. That distinction determines whether the developer should open a patch at all.",
+      "inputLabel": "Exporter, sample row and test command",
+      "inputHint": "Share an approved exporter path, synthetic row with string ID 00127 and adjacent quantity, raw CSV, focused test command and allowed test file. List any existing changes to preserve.",
+      "outcome": "The first point of divergence, plus a justified diff and before-and-after test results if the exporter is at fault. Flag any unverified step."
+    },
+    "zh": {
+      "title": "查明订单 00127 的前导零在哪里丢失",
+      "description": "对照原始导出文件，就能区分数据真的丢失和表格显示异常。这个判断直接决定开发者是否需要提交补丁。",
+      "inputLabel": "导出模块、样本行和测试命令",
+      "inputHint": "提供可修改的导出路径、含字符串编号 00127 和相邻数量的模拟行、原始 CSV、单项测试命令及允许修改的测试文件。列出必须保留的已有改动。",
+      "outcome": "指出数据首次不一致的位置。若导出模块有误，附修改理由、代码差异和修复前后的测试结果，并标记未验证的步骤。"
+    }
   }
 }

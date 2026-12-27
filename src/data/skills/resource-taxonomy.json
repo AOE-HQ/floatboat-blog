@@ -2033,6 +2033,95 @@
         "architecture",
         "writing"
       ]
+    },
+    "multica-ai/karpathy-guidelines": {
+      "categories": [
+        "coding"
+      ],
+      "tags": [
+        "code-review",
+        "refactoring",
+        "testing"
+      ]
+    },
+    "nextlevelbuilder/ui-ux-pro-max": {
+      "categories": [
+        "design-interfaces"
+      ],
+      "tags": [
+        "interface-design",
+        "accessibility",
+        "component-design"
+      ]
+    },
+    "project:github.com/microsoft/markitdown": {
+      "categories": [
+        "documents"
+      ],
+      "tags": [
+        "word",
+        "pdf",
+        "data-extraction"
+      ]
+    },
+    "tt-a1i/archify": {
+      "categories": [
+        "design-interfaces"
+      ],
+      "tags": [
+        "architecture",
+        "agent-workflows",
+        "interface-design"
+      ]
+    },
+    "project:github.com/github/spec-kit": {
+      "categories": [
+        "development"
+      ],
+      "tags": [
+        "planning",
+        "architecture",
+        "github"
+      ]
+    },
+    "mvanhorn/last30days": {
+      "categories": [
+        "writing-marketing"
+      ],
+      "tags": [
+        "web-research",
+        "marketing",
+        "data-analysis"
+      ]
+    },
+    "hugohe3/ppt-master": {
+      "categories": [
+        "documents"
+      ],
+      "tags": [
+        "presentations",
+        "images",
+        "writing"
+      ]
+    },
+    "cathrynlavery/diagram-design": {
+      "categories": [
+        "design-interfaces"
+      ],
+      "tags": [
+        "architecture",
+        "interface-design",
+        "presentations"
+      ]
+    },
+    "blader/humanizer": {
+      "categories": [
+        "writing-marketing"
+      ],
+      "tags": [
+        "writing",
+        "marketing"
+      ]
     }
   }
 }

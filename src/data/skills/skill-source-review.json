@@ -1535,6 +1535,261 @@
         "searchDemand": "Query intent: vercel-optimize for a deployed project with authorized Vercel metrics and configuration. Volume unknown.",
         "reason": "Use this guide for a ranked cost and performance report linked to signals.json. Trace each proposed change to a gated signal and a verified file or setting."
       }
+    },
+    "multica-ai/karpathy-guidelines": {
+      "repository": "multica-ai/andrej-karpathy-skills",
+      "stars": 243409,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/multica-ai/andrej-karpathy-skills",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Multica publishes multica-ai/andrej-karpathy-skills on GitHub under MIT (README and Skill front matter).",
+        "taskValue": "A focused patch and regression test",
+        "maintenance": "Public main branch, last push 2026-04-20T10:05:04Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/README.md",
+            "sourceUrl": "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md",
+            "setup": "/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills@karpathy-skills",
+            "dependencies": "Claude Code with plugin support, an authorized checkout and an existing test runner.",
+            "permissions": "Modify export code and tests only. Allow local test execution.",
+            "input": "An order export that drops leading zeros",
+            "invocation": "Ask Claude Code to reproduce the failing CSV export and make the smallest targeted correction.",
+            "expectedOutput": "A focused patch and regression test",
+            "verification": "Compare raw CSV identifiers and confirm unrelated fields and files are unchanged."
+          }
+        ],
+        "searchDemand": "Query intent: Karpathy Claude Code guidelines. Volume unknown.",
+        "reason": "Review discipline for a tightly scoped change, distinct from a full development lifecycle."
+      }
+    },
+    "nextlevelbuilder/ui-ux-pro-max": {
+      "repository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 173589,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/nextlevelbuilder/ui-ux-pro-max-skill",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Next Level Builder publishes nextlevelbuilder/ui-ux-pro-max-skill on GitHub under MIT.",
+        "taskValue": "A design brief with interaction and typography choices",
+        "maintenance": "Public main branch, last push 2026-12-27T07:07:35Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md",
+            "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md",
+            "setup": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+            "dependencies": "Python 3 and bundled lookup scripts",
+            "permissions": "Run reviewed local tools and write only to the selected working directory.",
+            "input": "Booking flow, device size and accessibility constraints",
+            "invocation": "Request a booking design system and compare the UX domain recommendations against the form.",
+            "expectedOutput": "A design brief with interaction and typography choices",
+            "verification": "Check focus order, unavailable slots and contrast before adopting the palette."
+          }
+        ],
+        "searchDemand": "Query intent: UI UX Pro Max design system. Volume unknown.",
+        "reason": "Design database searches ground choices before implementation."
+      }
+    },
+    "tt-a1i/archify": {
+      "repository": "tt-a1i/archify",
+      "stars": 114551,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/tt-a1i/archify/blob/main/archify/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/tt-a1i/archify",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "tt-a1i publishes tt-a1i/archify on GitHub under Apache-2.0.",
+        "taskValue": "A standalone workflow diagram",
+        "maintenance": "Public main branch, last push 2026-12-27T14:04:08Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/tt-a1i/archify/blob/main/README.md",
+            "sourceUrl": "https://github.com/tt-a1i/archify/blob/main/archify/SKILL.md",
+            "setup": "npx skills add tt-a1i/archify --skill archify -a codex",
+            "dependencies": "Node.js, npm and Chrome for browser validation.",
+            "permissions": "Run reviewed local tools and write only to the selected working directory.",
+            "input": "An intake process with branches and exception states",
+            "invocation": "Ask Codex for the workflow draft, then finalize the interactive HTML and inspect the validation report.",
+            "expectedOutput": "A standalone workflow diagram",
+            "verification": "Open the HTML and trace both acceptance and failure paths."
+          }
+        ],
+        "searchDemand": "Query intent: Archify workflow to interactive diagram. Volume unknown.",
+        "reason": "An interactive walkthrough lets readers explore a process beyond a single static figure."
+      }
+    },
+    "mvanhorn/last30days": {
+      "repository": "mvanhorn/last30days-skill",
+      "stars": 88014,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/mvanhorn/last30days-skill",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Matt Van Horn publishes mvanhorn/last30days-skill on GitHub under MIT.",
+        "taskValue": "A dated brief with linked findings",
+        "maintenance": "Public main branch, last push 2026-12-27T06:26:00Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/mvanhorn/last30days-skill/blob/main/README.md",
+            "sourceUrl": "https://github.com/mvanhorn/last30days-skill/blob/main/skills/last30days/SKILL.md",
+            "setup": "/plugin marketplace add mvanhorn/last30days-skill\n/plugin install last30days",
+            "dependencies": "Python 3.12+, network access and optional source-specific authentication",
+            "permissions": "Allow network access to selected sources. Enable authenticated sources only with user consent.",
+            "input": "A narrow research topic and comparison window",
+            "invocation": "Run /last30days for the topic and separate primary sources from reposts.",
+            "expectedOutput": "A dated brief with linked findings",
+            "verification": "Open the source links and check dates and coverage gaps."
+          }
+        ],
+        "searchDemand": "Query intent: last30days skill trend research. Volume unknown.",
+        "reason": "Source dates and attribution distinguish recent evidence from topical summaries."
+      }
+    },
+    "hugohe3/ppt-master": {
+      "repository": "hugohe3/ppt-master",
+      "stars": 87182,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/hugohe3/ppt-master",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "HugoHe publishes hugohe3/ppt-master on GitHub under MIT.",
+        "taskValue": "A PowerPoint deck from approved source material",
+        "maintenance": "Public main branch, last push 2026-12-27T12:44:42Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/hugohe3/ppt-master/blob/main/README.md",
+            "sourceUrl": "https://github.com/hugohe3/ppt-master/blob/main/skills/ppt-master/SKILL.md",
+            "setup": "git clone https://github.com/hugohe3/ppt-master.git\ncd ppt-master\npython -m pip install -r requirements.txt\nclaude",
+            "dependencies": "Python 3.10–3.14 and the repository scripts",
+            "permissions": "Run reviewed local tools and write only to the selected working directory.",
+            "input": "A report and a slide brief",
+            "invocation": "Use ppt-master to plan the deck, review one slide and export the presentation.",
+            "expectedOutput": "A PowerPoint deck from approved source material",
+            "verification": "Stop if the attribution guard fails. Check title editing and verify chart data only for supported native objects exported with --native-charts-and-tables."
+          }
+        ],
+        "searchDemand": "Query intent: PPT Master editable PowerPoint. Volume unknown.",
+        "reason": "A slide production workflow with a review point before export."
+      }
+    },
+    "cathrynlavery/diagram-design": {
+      "repository": "cathrynlavery/diagram-design",
+      "stars": 84290,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/cathrynlavery/diagram-design",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Cathryn Lavery publishes cathrynlavery/diagram-design on GitHub under MIT.",
+        "taskValue": "An HTML document containing an SVG diagram",
+        "maintenance": "Public main branch, last push 2026-12-26T19:29:46Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/cathrynlavery/diagram-design/blob/main/README.md",
+            "sourceUrl": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md",
+            "setup": "/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design",
+            "dependencies": "Python 3, Playwright and Chromium for visual inspection",
+            "permissions": "Run reviewed local tools and write only to the selected working directory.",
+            "input": "A handoff with owners and a decision point",
+            "invocation": "Ask Claude Code for a swimlane diagram and run self_check.py and verify_geometry.py on the result.",
+            "expectedOutput": "An HTML document containing an SVG diagram",
+            "verification": "Check lane ownership and inspect arrow routing in a browser."
+          }
+        ],
+        "searchDemand": "Query intent: diagram design skill SVG swimlane. Volume unknown.",
+        "reason": "Produces a legible figure with explicit geometry checks."
+      }
+    },
+    "blader/humanizer": {
+      "repository": "blader/humanizer",
+      "stars": 84867,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/blader/humanizer/blob/main/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://api.github.com/repos/blader/humanizer",
+      "checkedAt": "2026-12-27",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Siqi Chen publishes blader/humanizer on GitHub under MIT.",
+        "taskValue": "A plain English revision with the original claims intact",
+        "maintenance": "Public main branch, last push 2026-12-24T07:18:52Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/blader/humanizer/blob/main/README.md",
+            "sourceUrl": "https://github.com/blader/humanizer/blob/main/SKILL.md",
+            "setup": "npx skills add blader/humanizer --global --agent claude-code",
+            "dependencies": "Node.js for the installer and an English draft",
+            "permissions": "Read the submitted text and return the edit in chat.",
+            "input": "An English paragraph with quotes and numeric claims",
+            "invocation": "Use Humanizer for a style edit. Allow only facts in the supplied draft and flag new details for verification.",
+            "expectedOutput": "A plain English revision with the original claims intact",
+            "verification": "Compare names, figures, quotations and qualifications against the original."
+          },
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/blader/humanizer/blob/main/README.md",
+            "sourceUrl": "https://github.com/blader/humanizer/blob/main/SKILL.md",
+            "setup": "npx skills add blader/humanizer --global --agent codex",
+            "dependencies": "Node.js for the installer and an English draft",
+            "permissions": "Read the submitted text and return the edit in chat.",
+            "input": "An English paragraph with quotes and numeric claims",
+            "invocation": "Use Humanizer for a style edit. Allow only facts in the supplied draft and flag new details for verification.",
+            "expectedOutput": "A plain English revision with the original claims intact",
+            "verification": "Compare names, figures, quotations and qualifications against the original."
+          },
+          {
+            "host": "cursor",
+            "documentationUrl": "https://github.com/blader/humanizer/blob/main/README.md",
+            "sourceUrl": "https://github.com/blader/humanizer/blob/main/SKILL.md",
+            "setup": "npx skills add blader/humanizer --global --agent cursor",
+            "dependencies": "Node.js for the installer and an English draft",
+            "permissions": "Read the submitted text and return the edit in chat.",
+            "input": "An English paragraph with quotes and numeric claims",
+            "invocation": "Use Humanizer for a style edit. Allow only facts in the supplied draft and flag new details for verification.",
+            "expectedOutput": "A plain English revision with the original claims intact",
+            "verification": "Compare names, figures, quotations and qualifications against the original."
+          }
+        ],
+        "searchDemand": "Query intent: Humanizer skill for English editing. Volume unknown.",
+        "reason": "Edits a finished draft while preserving the factual record."
+      }
     }
   }
 }

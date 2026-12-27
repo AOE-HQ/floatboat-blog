@@ -2890,5 +2890,779 @@
         ]
       }
     }
+  },
+  {
+    "slug": "ui-ux-pro-max",
+    "authorHandle": "nextlevelbuilder",
+    "name": "UI UX Pro Max",
+    "publisher": "Next Level Builder",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/.claude/skills/ui-ux-pro-max/SKILL.md",
+    "repositoryUrl": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "UI UX Pro Max for Claude Code",
+        "zh": "在 Claude Code 中使用 UI UX Pro Max"
+      },
+      "description": {
+        "en": "What happens when the last appointment disappears mid-booking? Define the message, recovery action and focus behavior alongside the colors and typography of your booking page.",
+        "zh": "用户刚选好时段，最后一个名额就被抢走了。设计预约页时，除了配色和字体，还要写清提示内容、焦点位置和重新选时段的操作。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "How product context shapes a design system",
+        "paragraphs": [
+          "UI UX Pro Max searches a local collection of product profiles, palettes, font pairings and interaction guidelines. Its Python script can suggest a design system from a short product brief. A second, narrower search can answer a question about a single control, such as how a form should announce a failed submission. Give Claude Code the constraints it cannot infer from a product category. A clinic may already use blue for links and reserve red for errors. Keep those conventions and ask for examples of how the remaining recommendations would change a real screen."
+        ]
+      },
+      "zh": {
+        "title": "产品场景如何影响设计规范",
+        "paragraphs": [
+          "UI UX Pro Max 用 Python 脚本在本地检索产品类型、配色、字体搭配和交互指南。先提供一段产品介绍，生成整套界面建议。如果还想知道表单提交失败后该怎么通知用户，可以只查这一项交互。产品类别无法说明现有网站的全部规则，需要把限制告诉 Claude Code。比如，诊所网站一直用蓝色标记链接，红色只表示出错。保留这两条约定，再让它举例说明其余建议会怎样改变具体页面。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Search product-specific design guidance and document the interaction rules behind a working interface.",
+      "zh": "按产品场景查找界面设计建议，为实际页面写出交互规则。"
+    },
+    "cardDescription": {
+      "en": "Compare color, type and error states against your existing brand rules.",
+      "zh": "对照品牌规范检查配色、字体和错误状态。"
+    },
+    "upstreamInstall": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add nextlevelbuilder/ui-ux-pro-max-skill\n/plugin install ui-ux-pro-max@ui-ux-pro-max-skill"
+      },
+      "note": {
+        "en": "Enter both lines in Claude Code. Allow the installed search script to run locally with Python 3. Its search needs no additional Python packages.",
+        "zh": "在 Claude Code 里依次输入两行命令。允许插件用 Python 3 运行本地检索脚本，检索本身无需另装 Python 包。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to specify a mobile appointment picker",
+        "zh": "如何写一份手机预约控件规范"
+      },
+      "howDescription": {
+        "en": "Work through the moment between choosing a slot and submitting the form. Use one failed booking to see which choices survive and where the next tap should take the patient.",
+        "zh": "从选好时段到提交表单之间，名额可能已经发生变化。拿一次预约失败的情况逐项推演，确定哪些信息能保留、用户接下来点哪里，以及页面该怎样提示。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "UI UX Pro Max use cases",
+        "zh": "UI UX Pro Max 的使用场景"
+      },
+      "description": {
+        "en": "The most useful search terms often come from a concrete complaint. A hard-to-read price and a keyboard trap call for different evidence, even on the same page.",
+        "zh": "从具体反馈中提取检索词，更容易找到合适的设计建议。同一页面上，价格读不清和键盘焦点移不出去是两类问题，需要分别判断原因并给出修改方法。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Make prices easier to compare",
+            "zh": "让套餐价格更容易比较"
+          },
+          "description": {
+            "en": "Send a pricing grid with monthly and annual fees. Ask Claude to compare the type sizes for the amount, billing period and discount. Request a narrow-screen example that keeps each amount beside its unit when the plan name wraps.",
+            "zh": "提供同时展示月费和年费的价格表，比较金额、计费周期和折扣的字号。要求给出窄屏排版示例，检查套餐名换行时金额和对应单位能否留在一起。"
+          }
+        },
+        {
+          "title": {
+            "en": "Plan a keyboard exit",
+            "zh": "给弹窗留出键盘退出路径"
+          },
+          "description": {
+            "en": "Describe a filter dialog that leaves keyboard users at the top of the page after closing. Ask for a focus sequence from the trigger to the first field and back, with a manual test for Escape.",
+            "zh": "关闭筛选弹窗后，键盘用户又回到了页面顶部。把复现过程交给 Claude，写出从触发按钮到首个字段再返回的焦点顺序，并列出按 Escape 键时的检查方法。"
+          }
+        },
+        {
+          "title": {
+            "en": "Choose a chart for missing data",
+            "zh": "区分缺失数据和零值"
+          },
+          "description": {
+            "en": "A weekly report has one day without readings. Compare chart recommendations against a sample containing both zero and missing values. Ask for a gap treatment and legend that let readers distinguish them without relying on color.",
+            "zh": "周报中有一天没有采集到数据。提供同时包含零值和缺失值的样本，对照图表建议确定断点和图例的画法，让读者即使看不出颜色差异也能区分两者。"
+          }
+        },
+        {
+          "title": {
+            "en": "Limit changes to one screen",
+            "zh": "把例外限制在一个页面"
+          },
+          "description": {
+            "en": "An existing dashboard uses compact rows, but its touchscreen kiosk needs more room between actions. Give Claude the shared spacing rules and request a kiosk override. Review which controls change before updating the shared components.",
+            "zh": "后台列表行距紧凑，触摸屏自助机上的按钮却容易误触。提供通用间距规范，单独写出自助机页面的例外规则，先确认哪些控件需要调整，再决定是否要改公共组件。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use UI UX Pro Max to specify a clinic booking form at 360 px. Keep blue links. If the 10 am slot disappears on submission, retain the selected date and offer another time. Give me a state table with visible text, focus destination and next action. Explain one design recommendation you would reject. Leave the code unchanged.",
+        "zh": "用 UI UX Pro Max 为宽 360 像素的诊所预约页写规范。链接保持蓝色。若提交时上午 10 点已约满，保留日期，允许改选时段。用表格列出各状态的可见文案、焦点位置和下一步操作。解释一条不采用的设计建议，暂时不要改代码。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Locate the search script",
+          "zh": "找到检索脚本"
+        },
+        "description": {
+          "en": "After enabling the plugin, have Claude Code check that scripts/search.py and the data folder are both present in the installed Skill directory. Confirm Python 3 can run the script. If it is missing, inspect the installation before accepting any search results.",
+          "zh": "启用插件后，让 Claude Code 在安装目录确认 scripts/search.py 和数据目录都存在，并检查能否用 Python 3 运行。找不到脚本时先排查插件安装情况，暂不采信声称来自检索的结果。"
+        }
+      },
+      {
+        "title": {
+          "en": "Set the constraints for the first search",
+          "zh": "限定首次检索的范围"
+        },
+        "description": {
+          "en": "Supply the screen width and brand rule. From the Skill directory, have Claude run python scripts/search.py \"clinic appointment booking\" --design-system. Ask it to mark suggestions that conflict with the blue link convention.",
+          "zh": "给出屏幕宽度和品牌约定。让 Claude 在 Skill 目录运行 python scripts/search.py \"clinic appointment booking\" --design-system，标记与蓝色链接规范冲突的建议。"
+        }
+      },
+      {
+        "title": {
+          "en": "Look up error recovery separately",
+          "zh": "单独查找错误恢复方式"
+        },
+        "description": {
+          "en": "Search for \"error summary validation\" with --domain ux. Ask Claude to translate the relevant guidance into three rows for choosing a slot, submitting the request and recovering from a lost slot. Name the control that receives focus in each row.",
+          "zh": "用 --domain ux 检索“error summary validation”。要求把相关建议写成选时段、提交中、名额失效三行，每行指出焦点应该落在哪个控件上。"
+        }
+      },
+      {
+        "title": {
+          "en": "Walk through a rejected booking",
+          "zh": "推演一次预约失败"
+        },
+        "description": {
+          "en": "Read the last row as a patient. Can you tell whether the booking succeeded and choose another time on the same date? If it says only “Error,” ask for a specific explanation and a labeled action before handing off the table.",
+          "zh": "站在患者的角度看最后一行，能否判断预约是否成功，能否在同一天改选时段？若只写了“出错”，先补上具体原因和操作按钮的文字，再把规范交给开发人员。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Can I use an existing design system?",
+          "zh": "已有设计系统还能用吗？"
+        },
+        "answer": {
+          "en": "Yes. Share a short list of fixed tokens and ask for conflicts first. A page-specific exception is easier to review than a replacement palette for the whole product.",
+          "zh": "可以。先列出不能改的设计变量，请它找出冲突。只为当前页面提出例外，比替换整个产品的配色更容易审核。"
+        }
+      },
+      {
+        "question": {
+          "en": "Where does --persist save the master design guide?",
+          "zh": "用 --persist 保存的主设计规范在哪里？"
+        },
+        "answer": {
+          "en": "With --persist and --output-dir set to the absolute project root, the script saves design-system/<project-slug>/MASTER.md. It skips an existing file. Read it first and use --force only with explicit permission to overwrite it.",
+          "zh": "启用 --persist，用 --output-dir 指定项目根目录的绝对路径，规范会保存为 design-system/<project-slug>/MASTER.md。已有文件会跳过。请先阅读旧版，明确获准覆盖后才用 --force。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I get CSS variables?",
+          "zh": "能导出 CSS 变量吗？"
+        },
+        "answer": {
+          "en": "Combine --design-system with --tokens css. Compare the resulting names with your theme before importing them to avoid redefining existing variables.",
+          "zh": "检索时同时使用 --design-system 和 --tokens css。引入前对照主题中的已有变量名，避免覆盖原有定义。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why do the suggestions feel generic?",
+          "zh": "推荐结果为什么太笼统？"
+        },
+        "answer": {
+          "en": "A query such as “modern website” omits the product and the decision. Include the industry and task, then narrow the search to typography or UX if only one element needs work.",
+          "zh": "“现代网站”没有交代产品和任务。补充行业与用户要做的事，若只修改局部，再缩小到字体或交互领域。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a search prove the page is accessible?",
+          "zh": "查过指南能证明页面无障碍达标吗？"
+        },
+        "answer": {
+          "en": "No. Test the implemented form with keyboard navigation and assistive technology. A focus sequence written in a table cannot tell you what a browser actually announces.",
+          "zh": "不能。还要用键盘和辅助技术检查实际表单。表格里的焦点顺序无法证明浏览器会怎样朗读错误提示。"
+        }
+      },
+      {
+        "question": {
+          "en": "Do local searches keep the whole session offline?",
+          "zh": "本地检索意味着全程离线吗？"
+        },
+        "answer": {
+          "en": "The Python search reads local data. The host may still send prompts and context to its model provider, so use fictional appointments and omit patient records.",
+          "zh": "Python 检索读取本地数据，宿主仍可能把请求和上下文发给模型服务商。示例请使用虚构预约，别提供患者病历。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "UI UX Pro Max Skill: Design Systems in Claude Code",
+        "zh": "UI UX Pro Max Skill：在 Claude Code 中制定界面设计规范"
+      },
+      "description": {
+        "en": "Install UI UX Pro Max in Claude Code. Look up colors, type and form behavior, then plan a recovery path for a lost booking slot without changing code.",
+        "zh": "在 Claude Code 安装 UI UX Pro Max，按产品类型查配色、字体和表单交互。先不改代码，用状态表推演预约时段已满时如何保留日期并引导用户改选。"
+      },
+      "keywords": {
+        "en": [
+          "UI UX Pro Max Skill",
+          "UI design system",
+          "Claude Code UI design"
+        ],
+        "zh": [
+          "UI UX Pro Max Skill",
+          "界面设计系统",
+          "表单交互设计"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "diagram-design",
+    "authorHandle": "cathrynlavery",
+    "name": "Diagram Design",
+    "publisher": "Cathryn Lavery",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md",
+    "repositoryUrl": "https://github.com/cathrynlavery/diagram-design",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/cathrynlavery/diagram-design/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Diagram Design for workflows and charts",
+        "zh": "用 Diagram Design 绘制流程图和图表"
+      },
+      "description": {
+        "en": "Give Claude Code a list of handoffs and the column width. Build a swimlane diagram in HTML, then check the arrows and labels before sharing it.",
+        "zh": "把交接清单和版面栏宽交给 Claude Code，生成一张可在浏览器打开的 HTML 泳道图，发布前逐条检查箭头和标签。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "When a swimlane tells the story better than a timeline",
+        "paragraphs": [
+          "A timeline tells readers when a refund arrived. A swimlane shows who had to act before it could happen. Cathryn Lavery’s Diagram Design Skill pairs a question like this with a diagram family, an HTML template and drawing rules for the SVG inside it. The agent can use the included Python checks to find layout problems that are hard to spot at full size. A misplaced arrow can still lead to the wrong team even if it clears every label. Read each crossing against the original handoff notes before exporting the figure."
+        ]
+      },
+      "zh": {
+        "title": "什么时候用泳道图比时间线更清楚",
+        "paragraphs": [
+          "时间线能让读者看清退款何时到账，泳道图则能说明之前需要谁接手。Cathryn Lavery 的 Diagram Design 会按读者关心的问题选图形、HTML 模板和内嵌 SVG 的绘制规则。Agent 可以用随附的 Python 脚本找出大图上容易忽略的排版问题。不过，箭头即使避开了所有标签，也可能指向错误的团队。导出插图之前，仍要对照原始交接记录逐条检查跨泳道的连线。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Create branded diagrams in HTML with inline SVG and check the geometry before publication.",
+      "zh": "按照品牌要求绘制内嵌 SVG 的 HTML 图解，刊登前检查图形布局。"
+    },
+    "cardDescription": {
+      "en": "Show who owns a handoff or where two versions of a system differ.",
+      "zh": "看清一次交接由谁接手，或系统改版前后有哪些变化。"
+    },
+    "upstreamInstall": "/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add cathrynlavery/diagram-design\n/plugin install diagram-design@diagram-design"
+      },
+      "note": {
+        "en": "Run both lines in Claude Code. Python 3 runs the bundled checks. A visual pass with Playwright needs an installed browser such as Chromium.",
+        "zh": "在 Claude Code 中依次输入两行命令。随附的检查脚本需要 Python 3，若要用 Playwright 复核画面，还需安装 Chromium 等浏览器。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to draw a refund swimlane with Diagram Design",
+        "zh": "如何用 Diagram Design 画出退款泳道图"
+      },
+      "howDescription": {
+        "en": "Trace one refund from a support ticket to a payment. The missing-receipt branch should return to support without crossing into finance, even after the figure shrinks to column width.",
+        "zh": "从客服登记到财务付款，沿着一次退款逐步检查。缺少凭证时，流程应回到客服补件。即使把插图缩到文章栏宽，读者也能看出这条分支没有经过财务。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Diagram Design use cases",
+        "zh": "Diagram Design 的使用场景"
+      },
+      "description": {
+        "en": "Choose the picture by finishing the sentence “The reader needs to see…” A shift in responsibility, a change in structure and a difference in values each suggest a different layout.",
+        "zh": "画图之前，先补完这句话：“读者看完应该能指出什么？”要交代责任转移、结构调整、数值差距或项目先后顺序，各有更容易读懂的画法。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Show a system migration",
+            "zh": "标明系统迁移的改动"
+          },
+          "description": {
+            "en": "Give the agent old and new service lists plus the connections that changed. Ask for an architecture delta with a legend for added, removed and retained links. Reviewers can spot the one legacy connection that still carries traffic.",
+            "zh": "提交迁移前后的服务清单和连接变更，用架构差异图标明新增、移除和保留的连线。让评审者一眼找到仍有流量经过的旧连接。"
+          }
+        },
+        {
+          "title": {
+            "en": "Compare two measurements per region",
+            "zh": "对比各地区的两次测量"
+          },
+          "description": {
+            "en": "Provide two survey scores per region on the same scale. A dumbbell chart places the two values on one line per region. Label the dates directly so readers can tell a decline from an improvement in grayscale.",
+            "zh": "给出各地区在同一量表上的两次调查分数。哑铃图把同一地区的两个观测值放在一行，直接标注日期，确保灰度打印时仍能看出升降方向。"
+          }
+        },
+        {
+          "title": {
+            "en": "Explain a release delay",
+            "zh": "解释版本为什么延期"
+          },
+          "description": {
+            "en": "A launch calendar mixes fixed dates with estimates. Ask for a Gantt chart that distinguishes confirmed work from tentative blocks. Keep the approval dependency visible so a delayed review explains the shifted start of localization.",
+            "zh": "发布日期表里既有确定日期也有估算。用甘特图区分已确认和暂定的工期，保留审批与翻译之间的依赖，让读者看清审核延期为何会推迟本地化工作。"
+          }
+        },
+        {
+          "title": {
+            "en": "Follow a support escalation",
+            "zh": "追踪工单升级过程"
+          },
+          "description": {
+            "en": "Turn an escalation log into a sequence diagram when the order of messages matters. Use a separate return arrow for the engineer’s reply and check that the customer receives a response only after support gets the finding.",
+            "zh": "工单升级时若重点是消息顺序，可把日志画成时序图。工程师的回复要单独画返回箭头，确认客服收到排查结论之后才向客户答复。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use Diagram Design to create refund.html at 800 px wide with inline SVG and three lanes for Support, Warehouse and Finance. Support logs the case. Warehouse checks the receipt. Missing receipts go back to Support for follow-up. Finance pays only verified claims. Label the exits MISSING and VERIFIED, run the two Python checks and report whether you inspected the rendered figure.",
+        "zh": "用 Diagram Design 制作宽 800 像素的 refund.html，内嵌 SVG，分客服、仓库和财务三条泳道。客服登记，仓库核对凭证。缺凭证退回客服补件，核验通过才由财务付款。分别标注 MISSING 和 VERIFIED，运行两项 Python 检查，并说明是否看过渲染后的图。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Assign each action to a lane",
+          "zh": "按负责人分配动作"
+        },
+        "description": {
+          "en": "In Claude Code, load Diagram Design and supply the refund rules. Ask for an outline with one lane per team and put the receipt decision in Warehouse. If ownership is unclear, settle it before drawing.",
+          "zh": "在 Claude Code 加载 Diagram Design，提供退款规则。先按团队各列一条泳道，把判断凭证是否齐全的节点放在仓库一栏。若负责人不明确，先确认再画。"
+        }
+      },
+      {
+        "title": {
+          "en": "Draw both exits from the receipt check",
+          "zh": "画出凭证检查的两个出口"
+        },
+        "description": {
+          "en": "Request the minimal light template and an HTML file with inline SVG in a writable folder. Label the return arrow “MISSING” and the payment arrow “VERIFIED” for the two outcomes. A color difference alone will disappear in some printed copies.",
+          "zh": "选用浅色简版模板，在可写目录保存内嵌 SVG 的 HTML。回到客服的箭头写“MISSING”（缺凭证），通向付款的箭头写“VERIFIED”（核验通过）。仅靠颜色区分，打印时容易混淆。"
+        }
+      },
+      {
+        "title": {
+          "en": "Measure the spacing",
+          "zh": "检查标签与连线的间距"
+        },
+        "description": {
+          "en": "From the installed Skill directory, run python3 scripts/self_check.py and python3 scripts/verify_geometry.py, each followed by the full path to refund.html. If a label overlaps a box, shorten the label or reroute the line and repeat both checks.",
+          "zh": "在 Skill 安装目录分别运行 python3 scripts/self_check.py 和 python3 scripts/verify_geometry.py，两条命令末尾都加上 refund.html 的完整路径。若标签和方框重叠，缩短标签或改变走线，再跑两项检查。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read the figure at its intended width",
+          "zh": "按版面栏宽读图"
+        },
+        "description": {
+          "en": "Open refund.html at the article’s column width. Follow the missing-receipt path with a finger. If it appears to reach Finance, separate the branches and check again. Record a skipped visual inspection explicitly.",
+          "zh": "按文章实际栏宽打开 refund.html，用手指沿缺凭证的路径移动。若看起来也能走到财务，就把分支拉开后重查。若未进行目视检查，应在交付时明确说明。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Do I need Mermaid source?",
+          "zh": "必须先写 Mermaid 吗？"
+        },
+        "answer": {
+          "en": "A short list of actors, actions and exceptions is enough. If you already have Mermaid, supply the source so the agent can compare each connection with the new drawing.",
+          "zh": "列出角色、动作和例外情况即可。已有 Mermaid 时，可提供源码，方便 Agent 逐条比对新图的连线。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can the diagram use our brand fonts?",
+          "zh": "可以使用公司的品牌字体吗？"
+        },
+        "answer": {
+          "en": "Provide the font names and a permitted fallback. Open the file on the target device because a missing font can change label widths and line breaks.",
+          "zh": "给出字体名称和允许替代的字体。目标设备缺字库时，标签宽度和换行位置可能改变，要在该设备上打开检查。"
+        }
+      },
+      {
+        "question": {
+          "en": "Where is the separate SVG file?",
+          "zh": "为什么找不到独立的 SVG 文件？"
+        },
+        "answer": {
+          "en": "The drawing starts inside the HTML. For a separate file, request an SVG export with the packaged export_svg.py helper and inspect the exported text in the destination editor.",
+          "zh": "图形最初内嵌在 HTML 中。需要独立文件时，要求调用随附的 export_svg.py 导出 SVG，再到目标编辑器检查文字显示。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why did PNG export fail after the HTML opened?",
+          "zh": "网页能打开，为什么导不出 PNG？"
+        },
+        "answer": {
+          "en": "The browser that opens an HTML file may be different from the one Playwright expects. Run /diagram-design:doctor in Claude Code to check Python, Playwright and the Chromium installation.",
+          "zh": "双击 HTML 使用的浏览器可能与 Playwright 需要的浏览器不同。请在 Claude Code 运行 /diagram-design:doctor，检查 Python、Playwright 和 Chromium 的安装情况。"
+        }
+      },
+      {
+        "question": {
+          "en": "How can I fit a long approval chain on a slide?",
+          "zh": "审批链太长，一页幻灯片放不下怎么办？"
+        },
+        "answer": {
+          "en": "Keep the main decision on the slide and move repeated exceptions to a second figure. Preserve the same handoff label in both so the reader can reconnect the paths.",
+          "zh": "在主图保留关键决策，把反复出现的例外移到第二张图。两图交接位置使用相同标签，方便读者接着看。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a geometry check confirm my numbers?",
+          "zh": "布局检查会核实图里的数字吗？"
+        },
+        "answer": {
+          "en": "No. Compare axis units, date ranges and values with the original table. Labels can be perfectly aligned even when a percentage was copied into the wrong row.",
+          "zh": "不会。请用原表核对坐标单位、日期范围和数值。即使标签对齐，百分比仍可能填错行。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Diagram Design Skill: HTML and SVG Diagrams in Claude Code",
+        "zh": "Diagram Design Skill：用 Claude Code 绘制 HTML 和 SVG 图解"
+      },
+      "description": {
+        "en": "Draw a refund swimlane with Diagram Design in Claude Code. Check arrow labels and spacing in the HTML, then export SVG for an article or presentation.",
+        "zh": "在 Claude Code 中用 Diagram Design 将退款记录画成泳道图，检查 HTML 内嵌 SVG 的连线、标签和间距，再为文章或演示文稿导出插图。"
+      },
+      "keywords": {
+        "en": [
+          "Diagram Design Skill",
+          "swimlane diagram",
+          "HTML SVG flowchart"
+        ],
+        "zh": [
+          "Diagram Design Skill",
+          "泳道图",
+          "SVG 流程图"
+        ]
+      }
+    }
+  },
+  {
+    "slug": "archify",
+    "authorHandle": "tt-a1i",
+    "name": "Archify",
+    "publisher": "tt-a1i",
+    "publisherType": "Person",
+    "sourceUrl": "https://github.com/tt-a1i/archify/blob/main/archify/SKILL.md",
+    "repositoryUrl": "https://github.com/tt-a1i/archify",
+    "sourceLinks": [
+      {
+        "label": {
+          "en": "Installation guide",
+          "zh": "安装指南"
+        },
+        "href": "https://github.com/tt-a1i/archify/blob/main/README.md"
+      }
+    ],
+    "hero": {
+      "title": {
+        "en": "Archify interactive workflow diagrams with Codex",
+        "zh": "用 Archify 和 Codex 制作交互式流程图"
+      },
+      "description": {
+        "en": "Trace a warehouse scan from the barcode reader to the inventory ledger. Open the diagram in a browser to see why a duplicate scan leaves stock unchanged.",
+        "zh": "从扫码枪一路追到库存台账。打开交互图，沿着重复扫码的分支查看，弄清为什么第二次扫描不会增加库存。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "What travels with an Archify diagram",
+        "paragraphs": [
+          "Archify gives Codex a choice of diagram types and a Node.js renderer. A workflow can show the decision that stops a duplicate delivery. A sequence diagram can show which service returns the earlier receipt. Both can carry details that readers open in the browser without installing the Skill. For a written procedure, supply the rules you want illustrated. For a claim about running code, provide a permitted checkout so the agent can cite the files behind each connection. An accurate drawing of a written policy alone cannot establish how the software behaves."
+        ]
+      },
+      "zh": {
+        "title": "交互图里能保留哪些信息",
+        "paragraphs": [
+          "Archify 提供多种图形和一个用 Node.js 运行的渲染工具。要说明重复到货为什么被拦截，可以让 Codex 画流程图。要看哪个服务返回原收据，则适合画时序图。读者用浏览器就能点开节点详情，无需安装 Skill。画操作规程时，提供业务规则即可。若要说明程序实际上怎样处理这笔记录，需要提供允许读取的代码副本，让 Agent 为各条连线标出文件出处。仅凭一张符合规程的图，还无法判断软件是否按规程运行。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Visualize a procedure or code path as interactive HTML, with validation results and optional repository references.",
+      "zh": "把操作规程或代码路径画成交互式 HTML，附检查结果，必要时标注代码出处。"
+    },
+    "cardDescription": {
+      "en": "Click through a decision to see where a request succeeds, stops or retries.",
+      "zh": "逐步点开判断节点，看请求何时成功、停止或重试。"
+    },
+    "upstreamInstall": "npx skills add tt-a1i/archify --skill archify -a codex",
+    "installation": {
+      "supportedAgents": [
+        "codex"
+      ],
+      "commands": {
+        "codex": "npx skills add tt-a1i/archify --skill archify -a codex"
+      },
+      "note": {
+        "en": "Run the command in a project terminal with Node.js and npm available. Select the Archify Skill for Codex CLI. Allow a local Chrome session for the browser check.",
+        "zh": "在装有 Node.js 和 npm 的项目终端执行命令，为 Codex CLI 安装 Archify。浏览器检查需要允许程序在本机启动 Chrome。"
+      },
+      "contexts": {
+        "codex": "terminal"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to map a duplicate scan in Archify",
+        "zh": "如何用 Archify 画出重复扫码的处理路径"
+      },
+      "howDescription": {
+        "en": "Compare the first and second scan of a delivery with the same receipt ID. One path should write to the ledger and the other should end at the existing receipt.",
+        "zh": "用同一张收货单的编号连续扫码两次，分别推演两条路径。第一次应写入库存台账，第二次只返回已有收据。沿图检查是否出现多记库存的情况。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Archify use cases",
+        "zh": "Archify 的使用场景"
+      },
+      "description": {
+        "en": "A reviewer tracing a service call needs different details from a teammate planning a release. Start with the question they will ask when they open the file.",
+        "zh": "追查一次服务调用的人想知道响应从哪里回来，安排发布的同事更关心先后顺序。根据读者打开文件时想问的问题，决定用哪种图、保留哪些细节。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Explain a slow checkout",
+            "zh": "解释结账耗时"
+          },
+          "description": {
+            "en": "Give Codex a sanitized trace with start times and durations. Ask for a waterfall diagram of the payment and stock calls. Highlight the wait that prolonged checkout and leave gaps visible wherever the trace is incomplete.",
+            "zh": "给 Codex 脱敏后的调用记录，保留开始时间和耗时。用瀑布图展示支付和库存请求，标出拖慢结账的等待区间。记录不全的地方留空，避免臆测耗时。"
+          }
+        },
+        {
+          "title": {
+            "en": "Check which service owns a retry",
+            "zh": "确认重试由哪个服务发起"
+          },
+          "description": {
+            "en": "Point to the worker and queue handlers in a local checkout. Request a sequence diagram with file references for the timeout and the retry. Open each supporting file before deciding where to change the retry limit.",
+            "zh": "指定本地代码中的任务处理函数和队列处理函数，画出标有超时与重试出处的时序图。打开对应文件核实责任归属，再决定在哪里修改重试次数。"
+          }
+        },
+        {
+          "title": {
+            "en": "Trace a field through an export",
+            "zh": "追踪导出字段的去向"
+          },
+          "description": {
+            "en": "Supply a sample order schema and a redacted report definition. Use a data flow diagram to show where customer identifiers disappear. Ask Codex to flag any transformation for which it has only a field name and no rule.",
+            "zh": "提供订单结构和脱敏的报表定义，用数据流图标出客户标识在哪一步被移除。若只有字段名、缺少转换规则，请 Codex 把这类节点列为待确认项。"
+          }
+        },
+        {
+          "title": {
+            "en": "Teach the stages of a release",
+            "zh": "讲清版本发布状态"
+          },
+          "description": {
+            "en": "Share a release policy with a rollback rule. Request a lifecycle diagram showing which transitions require approval. During onboarding, have a teammate find the route from a failed rollout to the last stable version.",
+            "zh": "提供带回滚条件的发布规定，用生命周期图标出哪些状态转换需要审批。培训时，让新同事在图中找出从发布失败回到上个稳定版本的路径。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Use Archify in Codex to draw an interactive workflow in receipt.html from this rule alone. Receipt R17 adds six units once. A repeat scan returns the old receipt without writing to stock. Show both outcomes and give me the final validation report. Use fictional data only and do not connect to inventory.",
+        "zh": "请在 Codex 中用 Archify 仅按下面的规则绘制交互式流程图，保存为 receipt.html。收货单 R17 首次扫码增加 6 件库存。重复扫码只返回原收据，不再记账。画出两种结果，附最终检查报告。仅使用虚构数据，不连接库存系统。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Define what counts as a duplicate",
+          "zh": "说明怎样识别重复记录"
+        },
+        "description": {
+          "en": "Give Codex the receipt rule and specify that R17 is the key for both scans. Select a workflow from the written brief and request a standalone HTML file in a writable project folder. No warehouse access is needed.",
+          "zh": "提供收货规则，说明两次扫描都用 R17 判断是否重复。让 Codex 按文字要求选择 workflow，在可写的项目目录生成独立 HTML 文件。无需授予仓库系统权限。"
+        }
+      },
+      {
+        "title": {
+          "en": "Separate the two exits",
+          "zh": "拆开两个分支"
+        },
+        "description": {
+          "en": "Ask Codex to run node bin/archify.mjs guide --draft workflow using the installed script path. Have it prepare a workflow JSON file with a decision labeled “Receipt already recorded?” Only the “No” branch should reach the stock update.",
+          "zh": "让 Codex 将脚本路径换成安装位置后，运行 node bin/archify.mjs guide --draft workflow。按指引起草流程 JSON，用“收货单是否已登记”作为判断条件，只有“否”才能进入库存更新节点。"
+        }
+      },
+      {
+        "title": {
+          "en": "Render and read the validation report",
+          "zh": "渲染并查看检查报告"
+        },
+        "description": {
+          "en": "From the tool directory, run node bin/archify.mjs finalize workflow receipt.json receipt.html --quality showcase --json with full file paths. Read stdout or evidence.summaryReceipt. Showcase requires nine passing checks, no composition errors and no warnings. On failure, follow the diagnostics and repair limits before retrying. If an older draft has browser evidence, use the same fresh --out-dir for the new finalize and any visual-check.",
+          "zh": "在工具目录运行 node bin/archify.mjs finalize workflow receipt.json receipt.html --quality showcase --json，文件名换成完整路径。查看标准输出或 evidence.summaryReceipt。Showcase 要求九项检查全部通过，构图错误和警告均为零。失败时按诊断和修复次数限制处理，再决定能否重试。若旧稿已有浏览器记录，新一轮 finalize 和后续 visual-check 要用同一个全新 --out-dir 目录。"
+        }
+      },
+      {
+        "title": {
+          "en": "Replay both scans in the browser",
+          "zh": "在浏览器里走完两条路径"
+        },
+        "description": {
+          "en": "Check that finalize passed before opening the HTML. Both scans together should add six units, never twelve. If the return path rejoins the write step, correct the JSON and render again even when the layout checks passed.",
+          "zh": "确认 finalize 检查通过后打开 HTML。两次扫码合计只应增加 6 件。若返回原收据的路径又汇入记账节点，即使排版检查通过，也要修正 JSON 后重新渲染。"
+        }
+      }
+    ],
+    "faq": [
+      {
+        "question": {
+          "en": "Does the recipient need Codex?",
+          "zh": "读者也要装 Codex 吗？"
+        },
+        "answer": {
+          "en": "Request interactive HTML explicitly. The recipient can open that file in a browser without Codex. External links still require access to their destinations.",
+          "zh": "请明确要求交付交互式 HTML。读者用浏览器就能打开该文件，无需安装 Codex。访问外部链接仍需相应权限。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can Archify start from Mermaid?",
+          "zh": "能直接从 Mermaid 开始吗？"
+        },
+        "answer": {
+          "en": "Yes. Paste the diagram text and identify the behavior to preserve. Compare every decision label and arrow direction after conversion because the layout can change.",
+          "zh": "可以。粘贴图形源码，指出需要保留的行为。转换后布局可能变化，应逐条核对判断条件和箭头方向。"
+        }
+      },
+      {
+        "question": {
+          "en": "When should I use Diagram Design instead?",
+          "zh": "什么时候更适合用 Diagram Design？"
+        },
+        "answer": {
+          "en": "Choose Diagram Design for an editorial figure with specific font and spacing rules. Archify suits a review where readers need to explore paths and open node details in the file.",
+          "zh": "文章配图若有明确的字体和间距要求，可选 Diagram Design。评审时需要沿路径探索、点开节点查看详情，适合用 Archify。"
+        }
+      },
+      {
+        "question": {
+          "en": "What does a passing report establish?",
+          "zh": "检查通过能说明什么？"
+        },
+        "answer": {
+          "en": "It records checks on the submitted diagram and its browser rendering. It cannot confirm that a live inventory system actually rejects duplicate writes.",
+          "zh": "报告记录了对图形和浏览器渲染结果的检查。真实库存系统能否拦住重复写入，仍需另外验证。"
+        }
+      },
+      {
+        "question": {
+          "en": "What should I remove before sharing a repository diagram?",
+          "zh": "分享代码生成的图之前要删掉什么？"
+        },
+        "answer": {
+          "en": "Review file paths, source snippets, internal service names and URLs in the detail panels as well as the canvas. Create a redacted version for readers outside the team.",
+          "zh": "除了画布本身，还要检查详情面板中的文件路径、代码片段、内部服务名和网址。对外分享时另做脱敏版本。"
+        }
+      },
+      {
+        "question": {
+          "en": "Will Archify draw a pull request diagram automatically?",
+          "zh": "会自动生成拉取请求图吗？"
+        },
+        "answer": {
+          "en": "This command selects archify alone. Ask explicitly for a pull request diagram and specify the diff. The optional archify-pr companion can suggest one during PR preparation.",
+          "zh": "本页命令只装 archify。需要拉取请求图时，请明确提出要求并指定变更范围。另装可选的 archify-pr 后，它还可在准备拉取请求时建议画图。"
+        }
+      }
+    ],
+    "seo": {
+      "title": {
+        "en": "Archify Skill: Interactive Workflow Diagrams with Codex",
+        "zh": "Archify Skill：用 Codex 制作交互式流程图"
+      },
+      "description": {
+        "en": "Build an interactive HTML workflow diagram in Codex with Archify. Follow both exits from a duplicate scan, inspect the browser check and share the file.",
+        "zh": "用 Archify 和 Codex 将收货规则绘制成交互式 HTML 流程图，沿着首次扫码和重复扫码分支核对库存变化，查看浏览器检查报告并分享独立文件。"
+      },
+      "keywords": {
+        "en": [
+          "Archify Skill",
+          "interactive workflow diagram",
+          "Codex diagrams"
+        ],
+        "zh": [
+          "Archify Skill",
+          "交互式流程图",
+          "代码可视化"
+        ]
+      }
+    }
   }
 ]

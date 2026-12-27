@@ -281,6 +281,48 @@
       "mattpocock/code-review",
       "mattpocock/tdd",
       "obra/systematic-debugging"
+    ],
+    "multica-ai/karpathy-guidelines": [
+      "mattpocock/tdd",
+      "mattpocock/code-review",
+      "obra/systematic-debugging",
+      "mattpocock/diagnosing-bugs"
+    ],
+    "nextlevelbuilder/ui-ux-pro-max": [
+      "pbakaus/impeccable",
+      "leonxlnx/taste-skill",
+      "anthropics/frontend-design",
+      "vercel-labs/web-design-guidelines"
+    ],
+    "tt-a1i/archify": [
+      "cathrynlavery/diagram-design",
+      "mattpocock/improve-codebase-architecture",
+      "anthropics/frontend-design",
+      "nextlevelbuilder/ui-ux-pro-max"
+    ],
+    "mvanhorn/last30days": [
+      "coreyhaines31/content-strategy",
+      "coreyhaines31/ai-seo",
+      "blader/humanizer",
+      "anthropics/internal-comms"
+    ],
+    "hugohe3/ppt-master": [
+      "anthropics/pptx",
+      "cathrynlavery/diagram-design",
+      "heygen-com/slideshow",
+      "anthropics/docx"
+    ],
+    "cathrynlavery/diagram-design": [
+      "tt-a1i/archify",
+      "hugohe3/ppt-master",
+      "anthropics/pptx",
+      "google-labs-code/design-md"
+    ],
+    "blader/humanizer": [
+      "coreyhaines31/copywriting",
+      "anthropics/internal-comms",
+      "coreyhaines31/content-strategy",
+      "mvanhorn/last30days"
     ]
   },
   "publishers": {
@@ -649,6 +691,48 @@
       "anthropics",
       "emilkowalski",
       "pbakaus"
+    ],
+    "multica-ai": [
+      "mattpocock",
+      "obra",
+      "anthropics",
+      "vercel-labs"
+    ],
+    "nextlevelbuilder": [
+      "pbakaus",
+      "leonxlnx",
+      "anthropics",
+      "vercel-labs"
+    ],
+    "tt-a1i": [
+      "cathrynlavery",
+      "mattpocock",
+      "anthropics",
+      "nextlevelbuilder"
+    ],
+    "mvanhorn": [
+      "coreyhaines31",
+      "blader",
+      "anthropics",
+      "mattpocock"
+    ],
+    "hugohe3": [
+      "anthropics",
+      "cathrynlavery",
+      "heygen-com",
+      "mattpocock"
+    ],
+    "cathrynlavery": [
+      "tt-a1i",
+      "hugohe3",
+      "anthropics",
+      "google-labs-code"
+    ],
+    "blader": [
+      "coreyhaines31",
+      "anthropics",
+      "mvanhorn",
+      "mattpocock"
     ]
   },
   "skill-categories": {

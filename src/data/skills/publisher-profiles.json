@@ -1484,6 +1484,18 @@
           "kind": "浏览器自动化 MCP 服务",
           "description": "通过 MCP 将编码 Agent 连接到 Playwright，执行导航、可访问性快照和浏览器交互，并比较持续会话与独立 Playwright CLI／官方 Skill 的使用方式。"
         }
+      },
+      {
+        "name": "MarkItDown",
+        "url": "https://github.com/microsoft/markitdown",
+        "en": {
+          "kind": "Document conversion",
+          "description": "Extract Markdown from local Office files for search, quoting and analysis."
+        },
+        "zh": {
+          "kind": "文档转换",
+          "description": "从本地 Office 文件提取 Markdown，方便检索、引用和分析。"
+        }
       }
     ],
     "skills": [
@@ -1554,7 +1566,7 @@
       "skillsTitle": "Selected Microsoft Skills",
       "skillsIntro": "Microsoft's selected Skills cover Azure preparation, deployment checks, diagnosis, storage, and AI services. Compare each guide's service boundary with the change you need, using the original source to establish its prerequisites before applying the workflow to an application.",
       "projectsTitle": "Microsoft Open-Source Projects",
-      "projectsIntro": "Explore Microsoft software projects for writing, understanding, and maintaining application code. Review the editor and language tooling below, then visit the repositories for source code, contribution guidance, extension points, and current development documentation.",
+      "projectsIntro": "Choose Visual Studio Code and TypeScript for application work, Playwright MCP for browser interactions, or MarkItDown to extract readable text from documents.",
       "relatedTitle": "More Teams and Creators",
       "relatedDescription": "Explore developer tools, software projects, and Agent Skills from other teams and creators. Compare their areas of focus, representative work, and intended tasks to find more resources for development and collaboration.",
       "faqTitle": "Microsoft FAQ",
@@ -1609,7 +1621,7 @@
       "skillsTitle": "Microsoft 精选 Skills",
       "skillsIntro": "Microsoft 精选 Skills 涉及 Azure 准备、部署、诊断、存储和 AI 服务。以下指引按边界区分，并保留来源，方便结合应用变更核对前提。",
       "projectsTitle": "Microsoft 开源项目",
-      "projectsIntro": "了解 Microsoft 用于编写、理解和维护应用代码的软件项目，比较代码编辑器与语言工具的不同职责，再前往仓库查阅源码、扩展接口、贡献说明和开发文档。",
+      "projectsIntro": "Visual Studio Code 和 TypeScript 用于应用开发，Playwright MCP 负责浏览器操作，MarkItDown 则把文档中的内容提取成便于阅读的 Markdown。",
       "relatedTitle": "其他团队与创作者",
       "relatedDescription": "继续了解其他团队和创作者的开发工具、软件项目与 Agent Skills，比较不同发布者的关注领域、代表作品和适用任务，为自己的开发或协作流程寻找更多资源。",
       "faqTitle": "Microsoft 常见问题",
@@ -4153,6 +4165,18 @@
           "kind": "命令行工具",
           "description": "使用官方命令行工具在终端处理 GitHub 仓库、议题、拉取请求与工作流，并通过扩展补充操作能力。"
         }
+      },
+      {
+        "name": "Spec Kit",
+        "url": "https://github.com/github/spec-kit",
+        "en": {
+          "kind": "Specification toolkit",
+          "description": "Turn feature requirements into a specification, plan and testable tasks in a Git repository."
+        },
+        "zh": {
+          "kind": "规格驱动开发",
+          "description": "在 Git 仓库中把功能要求整理成规格、实施计划和可验收的任务。"
+        }
       }
     ],
     "skills": [
@@ -4197,7 +4221,7 @@
       "aboutTitle": "About GitHub",
       "about": "GitHub provides a platform for hosting code and coordinating software work through repositories, issues, pull requests, and automation. Its public developer tools extend those workflows into terminals and AI applications, helping people work with project context and collaboration records from different interfaces.",
       "projectsTitle": "GitHub Open-Source Projects",
-      "projectsIntro": "Explore GitHub’s official tools for terminal and AI-assisted collaboration. Compare the CLI with the MCP Server, including their interfaces to repositories, issues, pull requests, and platform workflows, to choose an integration that fits your working environment.",
+      "projectsIntro": "Use GitHub CLI for terminal work, the MCP Server for agent access to repository data, or Spec Kit to turn a feature request into a plan before implementation.",
       "skillsTitle": "Selected GitHub Skills",
       "skillsIntro": "The Awesome Copilot community collection includes instructions for commit preparation, project explanations, and code-structure work. Compare their task boundaries against repository conventions, keeping community guidance distinct from the official GitHub software projects listed separately on this page.",
       "relatedTitle": "More Teams and Creators",
@@ -4252,7 +4276,7 @@
       "aboutTitle": "关于 GitHub",
       "about": "GitHub 通过仓库、议题、拉取请求和自动化支持代码托管与软件协作，其公开开发者工具将这些流程延伸到终端和 AI 应用。开发者可以从不同界面处理项目上下文与协作记录，将代码维护连接到团队已有的工作方式。",
       "projectsTitle": "GitHub 开源项目",
-      "projectsIntro": "了解 GitHub 面向终端和 AI 协作的官方工具，比较 CLI 与 MCP Server 在仓库、议题、拉取请求和平台工作流中的接口职责，选择适合当前环境的集成方式。",
+      "projectsIntro": "在终端操作仓库可以用 GitHub CLI，让智能体读取仓库数据可以接入 MCP Server。若要先把功能需求拆成实施计划，则可以从 Spec Kit 开始。",
       "skillsTitle": "GitHub 精选 Skills",
       "skillsIntro": "Awesome Copilot 集合包含提交准备、项目说明和代码结构指引。以下 Skills 结合仓库约定区分任务，同时与本页另列的 GitHub 官方软件保持区别。",
       "relatedTitle": "其他团队与创作者",
@@ -5245,5 +5269,936 @@
       }
     },
     "logo": "/blog/brand/publishers/shadcn-ui.webp"
+  },
+  "multica-ai": {
+    "name": "Multica",
+    "type": "Organization",
+    "profileUrl": "https://github.com/multica-ai",
+    "logo": "/blog/brand/publishers/multica-ai.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/multica-ai",
+        "label": {
+          "en": "Multica on GitHub",
+          "zh": "Multica 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/multica-ai/andrej-karpathy-skills",
+        "label": {
+          "en": "Karpathy Guidelines repository",
+          "zh": "Karpathy Guidelines 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Multica: Karpathy Guidelines for Focused Code Changes",
+      "seoDescription": "Multica maintains the community edition of Karpathy Guidelines. Find the Claude Code plugin, its project rules and the original attribution.",
+      "heroTitle": "Multica",
+      "heroDescription": "Multica maintains the Karpathy Guidelines package for developers who want small patches with explicit assumptions and tests.",
+      "aboutTitle": "From a coding observation to a reviewable patch",
+      "about": "Multica translates observations about coding assistants into instructions that travel with a repository. A reviewer can ask which lines address the request and what would count as proof that the bug is gone.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Multica on Skills Marketplace",
+      "skillsIntro": "Choose these guidelines to constrain a code change when the repository already has its own testing process.",
+      "faq": [
+        {
+          "question": "Who maintains the package?",
+          "answer": "Multica owns the repository. The name credits Andrej Karpathy’s observations and does not imply his endorsement."
+        },
+        {
+          "question": "Which file should I review first?",
+          "answer": "Compare CLAUDE.md with the Skill manifest to avoid loading duplicate instructions."
+        },
+        {
+          "question": "Does the package install a test runner?",
+          "answer": "No. The repository under review supplies its own test commands and fixtures."
+        },
+        {
+          "question": "Can we keep our coding conventions?",
+          "answer": "Keep local style rules in place and resolve any conflicting instructions before a change."
+        },
+        {
+          "question": "Where can I see examples of scope creep?",
+          "answer": "EXAMPLES.md illustrates changes that go beyond the original request."
+        },
+        {
+          "question": "What license does Multica declare?",
+          "answer": "Both the README and the Skill metadata specify MIT. Keep the notice with redistributed copies."
+        }
+      ],
+      "faqTitle": "Multica FAQ",
+      "ctaTitle": "Explore Multica’s coding rules",
+      "ctaDescription": "Compare the plugin with the project-level instructions before choosing one.",
+      "overview": {
+        "title": "From a coding observation to a reviewable patch",
+        "paragraphs": [
+          "The plugin and CLAUDE.md are two ways to deliver Multica’s guidance. The README still uses the former owner handle, forrestchang, in its installation example. Check the destination before installing.",
+          "Multica translates observations about coding assistants into instructions that travel with a repository. A reviewer can ask which lines address the request and what would count as proof that the bug is gone."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/multica-ai#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "Multica：Karpathy Guidelines 与小范围代码修改",
+      "seoDescription": "Multica 维护社区版 Karpathy Guidelines。查看 Claude Code 插件、项目规则与原始观点的出处。",
+      "heroTitle": "Multica",
+      "heroDescription": "Multica 维护 Karpathy Guidelines，帮助开发者在修改代码前讲清假设、限定改动范围，并用测试验证结果。",
+      "aboutTitle": "从编程经验到可复核的补丁",
+      "about": "Multica 把对编程助手的观察整理成可以随仓库使用的指引。审查者能据此追问，哪些改动直接解决了问题，又有什么证据能说明错误已经消失。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Multica 的技能",
+      "skillsIntro": "项目已有测试流程，只需约束代码修改范围时，可以选用这套准则。",
+      "faq": [
+        {
+          "question": "谁在维护这个包？",
+          "answer": "仓库归 Multica。名称说明灵感来自 Andrej Karpathy 的观察，并不代表他为项目背书。"
+        },
+        {
+          "question": "先读哪份规则？",
+          "answer": "先看 CLAUDE.md 里的项目规则，再比对技能清单，避免重复加载。"
+        },
+        {
+          "question": "它会安装测试工具吗？",
+          "answer": "不会。测试命令和样本由正在修改的项目提供。"
+        },
+        {
+          "question": "能保留团队原有规范吗？",
+          "answer": "可以。保留本地风格约定，动手前先消除冲突的指令。"
+        },
+        {
+          "question": "哪里有改动范围失控的例子？",
+          "answer": "仓库的 EXAMPLES.md 展示了哪些修改超出了最初的要求。"
+        },
+        {
+          "question": "Multica 声明了哪种许可？",
+          "answer": "README 和技能元数据均标注 MIT，再分发时应保留许可声明。"
+        }
+      ],
+      "faqTitle": "关于 Multica 的常见问题",
+      "ctaTitle": "了解 Multica 的编程准则",
+      "ctaDescription": "先比较插件和项目级指引，再决定采用哪种方式。",
+      "overview": {
+        "title": "从编程观察到可复核的补丁",
+        "paragraphs": [
+          "插件和 CLAUDE.md 是 Multica 分发这套指引的两种方式。README 的安装示例仍使用旧账号名 forrestchang，安装前请核对实际跳转目标。",
+          "Multica 把对编程助手的观察整理成可以随仓库使用的指引。审查者能据此追问，哪些改动直接解决了问题，又有什么证据能说明错误已经消失。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/multica-ai#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "Coding practices"
+      ],
+      "zh": [
+        "编程规范"
+      ]
+    }
+  },
+  "nextlevelbuilder": {
+    "name": "Next Level Builder",
+    "type": "Organization",
+    "profileUrl": "https://github.com/nextlevelbuilder",
+    "logo": "/blog/brand/publishers/nextlevelbuilder.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/nextlevelbuilder",
+        "label": {
+          "en": "Next Level Builder on GitHub",
+          "zh": "Next Level Builder 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
+        "label": {
+          "en": "UI UX Pro Max repository",
+          "zh": "UI UX Pro Max 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Next Level Builder: UI UX Pro Max Design Resources",
+      "seoDescription": "Explore Next Level Builder’s UI UX Pro Max repository, its Python search scripts and the design data behind its Claude Code plugin.",
+      "heroTitle": "Next Level Builder",
+      "heroDescription": "Next Level Builder pairs searchable design references with agent instructions for choosing type, color and interactions for a specific product.",
+      "aboutTitle": "Design decisions before components",
+      "about": "A booking form and a portfolio need different cues. Next Level Builder organizes interface references by product and design domain so a team can explain why one pattern fits the job better than another.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Next Level Builder on Skills Marketplace",
+      "skillsIntro": "UI UX Pro Max helps teams settle design choices before they commit to a component library.",
+      "faq": [
+        {
+          "question": "Who publishes UI UX Pro Max?",
+          "answer": "The nextlevelbuilder organization maintains the Skill and its design data in one GitHub repository."
+        },
+        {
+          "question": "Where are the design recommendations generated?",
+          "answer": "The search scripts query bundled data. A coding agent applies the results to the product brief."
+        },
+        {
+          "question": "Why does the project offer a CLI installer as well as a plugin?",
+          "answer": "It distributes the same design resources to compatible environments. Check the target agent before installing."
+        },
+        {
+          "question": "What should a bug report include?",
+          "answer": "Include the search terms, domain and returned recommendation so maintainers can reproduce a poor match."
+        },
+        {
+          "question": "Will an update change my live interface?",
+          "answer": "Updating reference data does not deploy your site. Review any generated component changes separately."
+        },
+        {
+          "question": "Does MIT cover every suggested font?",
+          "answer": "MIT covers the repository code. Check the terms of individual fonts and image assets separately."
+        }
+      ],
+      "faqTitle": "Next Level Builder FAQ",
+      "ctaTitle": "Explore the design library",
+      "ctaDescription": "See how product and interaction searches complement each other.",
+      "overview": {
+        "title": "Design decisions before components",
+        "paragraphs": [
+          "Next Level Builder distributes the reference data and Python scripts together. For a specific release, compare the plugin files with the instructions at the same revision so the search options match.",
+          "A booking form and a portfolio need different cues. Next Level Builder organizes interface references by product and design domain so a team can explain why one pattern fits the job better than another."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/nextlevelbuilder#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "Next Level Builder：UI UX Pro Max 界面设计资料库",
+      "seoDescription": "了解 Next Level Builder 的 UI UX Pro Max 仓库、Python 检索脚本和 Claude Code 插件使用的设计数据。",
+      "heroTitle": "Next Level Builder",
+      "heroDescription": "Next Level Builder 将设计资料库和智能体指引结合起来，帮助团队按产品场景选择字体、配色和交互方式。",
+      "aboutTitle": "先确定设计取舍，再写组件",
+      "about": "预约表单和作品集需要的视觉提示不同。Next Level Builder 按产品和设计领域整理参考资料，让团队能说清每种布局适合什么任务。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Next Level Builder 的技能",
+      "skillsIntro": "还没选定组件库时，可以用 UI UX Pro Max 梳理界面设计取舍。",
+      "faq": [
+        {
+          "question": "谁发布 UI UX Pro Max？",
+          "answer": "GitHub 上的 nextlevelbuilder 组织在同一仓库维护技能和设计数据。"
+        },
+        {
+          "question": "设计建议从哪里来？",
+          "answer": "搜索脚本查询随包提供的数据，编程助手再结合产品需求选取建议。"
+        },
+        {
+          "question": "除了插件，项目为什么还提供命令行安装器？",
+          "answer": "安装器负责把同一套资源放到兼容环境，安装前需确认目标宿主。"
+        },
+        {
+          "question": "反馈推荐不准确时要附什么？",
+          "answer": "附上搜索词、查询领域和返回的建议，便于维护者复现。"
+        },
+        {
+          "question": "更新资料库会影响线上界面吗？",
+          "answer": "更新参考数据不会部署网站。助手生成的组件改动仍需单独审核。"
+        },
+        {
+          "question": "推荐字体也都适用 MIT 吗？",
+          "answer": "仓库代码采用 MIT。字体、图片等素材要分别核对各自的使用条件。"
+        }
+      ],
+      "faqTitle": "关于 Next Level Builder 的常见问题",
+      "ctaTitle": "了解设计资料库",
+      "ctaDescription": "查看产品检索和交互检索分别能解决什么问题。",
+      "overview": {
+        "title": "先确定设计取舍，再写组件",
+        "paragraphs": [
+          "Next Level Builder 将参考数据与 Python 脚本一起分发。查看某个版本时，应对照同一版本的插件文件和说明，确保检索参数与脚本匹配。",
+          "预约表单和作品集需要的视觉提示不同。Next Level Builder 按产品和设计领域整理参考资料，让团队能说清每种布局适合什么任务。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/nextlevelbuilder#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "Interface design"
+      ],
+      "zh": [
+        "界面设计"
+      ]
+    }
+  },
+  "tt-a1i": {
+    "name": "tt-a1i",
+    "type": "Person",
+    "profileUrl": "https://github.com/tt-a1i",
+    "logo": "/blog/brand/publishers/tt-a1i.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/tt-a1i",
+        "label": {
+          "en": "tt-a1i on GitHub",
+          "zh": "tt-a1i 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/tt-a1i/archify",
+        "label": {
+          "en": "Archify repository",
+          "zh": "Archify 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "tt-a1i: Archify for Interactive Workflow Diagrams",
+      "seoDescription": "Find the original Archify repository by tt-a1i, distinguish the optional PR companion and check which files a reviewer can open locally.",
+      "heroTitle": "tt-a1i",
+      "heroDescription": "tt-a1i maintains Archify, which turns repository structure and process descriptions into diagrams readers can explore in a browser.",
+      "aboutTitle": "Explaining a system through its paths",
+      "about": "Archify combines a diagram specification with a renderer and validation tools. The source description preserves the underlying relationships when a team wants to revise a label or add an exception path.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "tt-a1i on Skills Marketplace",
+      "skillsIntro": "Choose Archify when a reviewer needs to follow branches interactively rather than read a single printed figure.",
+      "faq": [
+        {
+          "question": "Which Archify repository is upstream?",
+          "answer": "Use tt-a1i/archify. Forks can differ in both their renderer and license notice."
+        },
+        {
+          "question": "What is the purpose of the Skill folder?",
+          "answer": "It gives the agent the authoring sequence and points to the commands that produce the final file."
+        },
+        {
+          "question": "Is a live server required for a reader?",
+          "answer": "The standalone HTML is intended for browser viewing. Test the exported file in the recipient’s environment."
+        },
+        {
+          "question": "What should stay out of a shared diagram?",
+          "answer": "Remove private hostnames, customer identifiers and sensitive labels from the source before rendering."
+        },
+        {
+          "question": "How do I report a layout problem?",
+          "answer": "Share a minimal sanitized diagram, browser version and validation output with the upstream project."
+        },
+        {
+          "question": "Which license applies to the original repository?",
+          "answer": "The upstream project uses Apache 2.0. Review its notice requirements before redistributing modified files."
+        }
+      ],
+      "faqTitle": "tt-a1i FAQ",
+      "ctaTitle": "Explore Archify’s interactive diagrams",
+      "ctaDescription": "The guide follows a workflow from a written rule to a browser check.",
+      "overview": {
+        "title": "Explaining a system through its paths",
+        "paragraphs": [
+          "The tt-a1i account publishes the core Archify Skill and an optional archify-pr companion in the same repository. The main Skill also accepts explicit requests to visualize changes. Diagram Design by Cathryn Lavery focuses on the layout of a single illustration.",
+          "Archify combines a diagram specification with a renderer and validation tools. The source description preserves the underlying relationships when a team wants to revise a label or add an exception path."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/tt-a1i#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "tt-a1i：Archify 交互式流程图",
+      "seoDescription": "找到 tt-a1i 维护的 Archify 原仓库，分清可选的 PR 配套技能，并了解评审者能在本地打开哪些文件。",
+      "heroTitle": "tt-a1i",
+      "heroDescription": "tt-a1i 维护 Archify，让读者能在浏览器里沿着流程分支或代码结构逐层查看细节。",
+      "aboutTitle": "沿着路径理解系统",
+      "about": "Archify 将图解描述、渲染器和校验工具组合起来。团队修改标签或补充异常分支时，能回到源文件核对节点关系。",
+      "projectsTitle": "项目",
+      "skillsTitle": "tt-a1i 的技能",
+      "skillsIntro": "如果评审者需要在浏览器中逐条探索分支，可以选 Archify。单幅印刷插图则可考虑静态图解。",
+      "faq": [
+        {
+          "question": "哪个是上游仓库？",
+          "answer": "认准 tt-a1i/archify。分支仓库的渲染器与许可声明可能不同。"
+        },
+        {
+          "question": "技能目录有什么用？",
+          "answer": "目录说明了编写图解的顺序，并给出生成成品的命令入口。"
+        },
+        {
+          "question": "读者需要搭服务器吗？",
+          "answer": "独立 HTML 可以在浏览器中查看。交付前应在接收方的环境中打开确认。"
+        },
+        {
+          "question": "分享前应删掉什么？",
+          "answer": "渲染前从源文件移除内部主机名、客户标识和敏感标签。"
+        },
+        {
+          "question": "怎么反馈布局问题？",
+          "answer": "向上游提交脱敏后的最小复现图、浏览器版本和校验输出。"
+        },
+        {
+          "question": "原仓库采用什么许可？",
+          "answer": "上游使用 Apache 2.0，分发改过的文件前需核对声明要求。"
+        }
+      ],
+      "faqTitle": "关于 tt-a1i 的常见问题",
+      "ctaTitle": "了解 Archify 交互图解",
+      "ctaDescription": "指南从一条文字规则讲到浏览器中的路径核查。",
+      "overview": {
+        "title": "沿着路径理解系统",
+        "paragraphs": [
+          "tt-a1i 在同一仓库发布 Archify 主技能和可选的 archify-pr 配套技能。主技能也能按明确要求呈现代码变动。Cathryn Lavery 的 Diagram Design 则侧重单幅插图的版面设计。",
+          "Archify 将图解描述、渲染器和校验工具组合起来。团队修改标签或补充异常分支时，能回到源文件核对节点关系。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/tt-a1i#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "Interactive diagrams"
+      ],
+      "zh": [
+        "交互图解"
+      ]
+    }
+  },
+  "mvanhorn": {
+    "name": "Matt Van Horn",
+    "type": "Person",
+    "profileUrl": "https://github.com/mvanhorn",
+    "logo": "/blog/brand/publishers/mvanhorn.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/mvanhorn",
+        "label": {
+          "en": "Matt Van Horn on GitHub",
+          "zh": "Matt Van Horn 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/mvanhorn/last30days-skill",
+        "label": {
+          "en": "Last 30 Days repository",
+          "zh": "Last 30 Days 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Matt Van Horn: Last 30 Days Research Skill",
+      "seoDescription": "Find Matt Van Horn’s Last 30 Days repository and see how its source integrations affect the evidence available for a research brief.",
+      "heroTitle": "Matt Van Horn",
+      "heroDescription": "Matt Van Horn publishes Last 30 Days for readers who need to trace a current claim back to a dated post, paper or announcement.",
+      "aboutTitle": "A time window for research",
+      "about": "The project brings several source types into one research request. A launch announcement can establish timing, while discussions show which details users question. Keeping the two apart makes a briefing easier to challenge.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Matt Van Horn on Skills Marketplace",
+      "skillsIntro": "Last 30 Days suits questions about recent changes where the dates and independence of sources matter.",
+      "faq": [
+        {
+          "question": "Where is the primary release maintained?",
+          "answer": "Matt Van Horn publishes the Skill and its supporting scripts under mvanhorn/last30days-skill."
+        },
+        {
+          "question": "How can I check which sources are supported?",
+          "answer": "Check the README for the installed revision. Available sources can change between releases."
+        },
+        {
+          "question": "Do all sources use one account?",
+          "answer": "Each service sets its own access conditions. An unavailable source can leave gaps in the brief."
+        },
+        {
+          "question": "Is the source list an endorsement?",
+          "answer": "A connector only retrieves material. Check authorship and corroboration before quoting a claim."
+        },
+        {
+          "question": "What belongs in an issue about missing results?",
+          "answer": "Give the topic, date range and affected service. Remove credentials and private search terms."
+        },
+        {
+          "question": "Can I republish every retrieved post?",
+          "answer": "The MIT license applies to the software. Each linked publication retains its own reuse terms."
+        }
+      ],
+      "faqTitle": "Matt Van Horn FAQ",
+      "ctaTitle": "Review the research method",
+      "ctaDescription": "See how the guide handles unavailable sources and repeated reports.",
+      "overview": {
+        "title": "A time window for research",
+        "paragraphs": [
+          "Van Horn keeps the research instructions and the scripts that contact each service in the same project. The release notes and README help explain why two installations can reach different sources.",
+          "The project brings several source types into one research request. A launch announcement can establish timing, while discussions show which details users question. Keeping the two apart makes a briefing easier to challenge."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/mvanhorn#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "Matt Van Horn：Last 30 Days 近期话题研究",
+      "seoDescription": "查看 Matt Van Horn 的 Last 30 Days 仓库，了解来源接入情况如何影响研究简报的证据范围。",
+      "heroTitle": "Matt Van Horn",
+      "heroDescription": "Matt Van Horn 发布的 Last 30 Days 帮助读者沿着日期和引用，找到近期说法背后的帖子、论文或公告。",
+      "aboutTitle": "给研究设定时间范围",
+      "about": "这个项目允许一次研究覆盖多类来源。发布公告能确认时间，社区讨论则能反映用户对哪些细节存疑。简报将两者分开，读者更容易逐条复核。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Matt Van Horn 的技能",
+      "skillsIntro": "要了解近期变化，并检查来源的日期与独立性时，可以选用 Last 30 Days。",
+      "faq": [
+        {
+          "question": "哪个仓库发布主版本？",
+          "answer": "Matt Van Horn 在 mvanhorn/last30days-skill 维护技能和配套脚本。"
+        },
+        {
+          "question": "怎么查可用来源？",
+          "answer": "以所装版本的 README 为准，来源接入情况可能随版本变化。"
+        },
+        {
+          "question": "所有来源共用一个账号吗？",
+          "answer": "各服务的访问条件不同，缺少某个来源可能影响简报的覆盖范围。"
+        },
+        {
+          "question": "接入来源代表作者认可其中观点吗？",
+          "answer": "接入只负责取回材料。引用前还要核对作者和其他来源的佐证。"
+        },
+        {
+          "question": "反馈漏检需要提供什么？",
+          "answer": "说明主题、日期范围和受影响的服务，删去凭据与私密检索词。"
+        },
+        {
+          "question": "抓到的帖子都能转载吗？",
+          "answer": "MIT 许可适用于软件，各篇原文仍有各自的使用条件。"
+        }
+      ],
+      "faqTitle": "关于 Matt Van Horn 的常见问题",
+      "ctaTitle": "了解近期调研方法",
+      "ctaDescription": "查看指南如何处理无法访问的来源和重复报道。",
+      "overview": {
+        "title": "给研究设定时间范围",
+        "paragraphs": [
+          "Van Horn 在同一项目中维护研究指引和连接各项服务的脚本。结合版本记录和 README，可以判断两次安装为何能访问不同的来源。",
+          "这个项目允许一次研究覆盖多类来源。发布公告能确认时间，社区讨论则能反映用户对哪些细节存疑。简报将两者分开，读者更容易逐条复核。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/mvanhorn#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "Source research"
+      ],
+      "zh": [
+        "来源调研"
+      ]
+    }
+  },
+  "hugohe3": {
+    "name": "HugoHe",
+    "type": "Person",
+    "profileUrl": "https://github.com/hugohe3",
+    "logo": "/blog/brand/publishers/hugohe3.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/hugohe3",
+        "label": {
+          "en": "HugoHe on GitHub",
+          "zh": "HugoHe 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/hugohe3/ppt-master",
+        "label": {
+          "en": "PPT Master repository",
+          "zh": "PPT Master 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "HugoHe: PPT Master for PowerPoint Production",
+      "seoDescription": "Explore HugoHe’s PPT Master repository, its presentation scripts and the distinction between slide previews and editable PowerPoint objects.",
+      "heroTitle": "HugoHe",
+      "heroDescription": "HugoHe maintains PPT Master, combining slide planning, local production scripts and PowerPoint export in a single project.",
+      "aboutTitle": "From a report to a slide deck",
+      "about": "PPT Master separates decisions about the narrative from file generation. An editor can catch a misleading chart or an overloaded slide before committing to the full deck.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "HugoHe on Skills Marketplace",
+      "skillsIntro": "Choose PPT Master for a deck that needs an outline review and local export. Check support for the objects you plan to edit.",
+      "faq": [
+        {
+          "question": "Which repository does HugoHe maintain?",
+          "answer": "The upstream project is hugohe3/ppt-master. Look there for the Skill, scripts and dependency list."
+        },
+        {
+          "question": "Can I copy only the instructions?",
+          "answer": "The instructions refer to project files. Keep the scripts and their relative paths available during export."
+        },
+        {
+          "question": "Does this workflow require a hosted editor?",
+          "answer": "The workflow described here runs in a local checkout. It does not require uploading a report to a PPT Master website."
+        },
+        {
+          "question": "Who checks slide accuracy?",
+          "answer": "The person presenting should reconcile totals, units and chart labels with the original report."
+        },
+        {
+          "question": "What helps diagnose an export failure?",
+          "answer": "Record the script version, Python environment and smallest slide that reproduces the error."
+        },
+        {
+          "question": "Can I reuse third-party slide assets?",
+          "answer": "Check fonts, illustrations and template terms separately from the MIT license for the project."
+        }
+      ],
+      "faqTitle": "HugoHe FAQ",
+      "ctaTitle": "Explore PPT Master exports",
+      "ctaDescription": "Compare the preview with the objects you can edit in PowerPoint.",
+      "overview": {
+        "title": "From a report to a slide deck",
+        "paragraphs": [
+          "HugoHe distributes the Skill with the supporting files it references. When comparing releases, check the export options alongside the sample slides. A preview alone cannot show whether a chart has an editable workbook.",
+          "PPT Master separates decisions about the narrative from file generation. An editor can catch a misleading chart or an overloaded slide before committing to the full deck."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/hugohe3#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "HugoHe：PPT Master 演示文稿制作",
+      "seoDescription": "查看 HugoHe 的 PPT Master 仓库和演示文稿脚本，了解幻灯片预览与可编辑 PowerPoint 对象之间的区别。",
+      "heroTitle": "HugoHe",
+      "heroDescription": "HugoHe 维护的 PPT Master 把幻灯片规划、本地制作脚本和 PowerPoint 导出放在同一项目中。",
+      "aboutTitle": "从原始报告到可交付的演示稿",
+      "about": "PPT Master 把内容编排与文件生成分开。编辑可以在制作整套幻灯片之前，先发现图表误导或单页信息过载的问题。",
+      "projectsTitle": "项目",
+      "skillsTitle": "HugoHe 的技能",
+      "skillsIntro": "需要先审提纲再本地导出演示文稿时，可以考虑 PPT Master。请先确认计划修改的对象是否受支持。",
+      "faq": [
+        {
+          "question": "HugoHe 维护哪个仓库？",
+          "answer": "技能、脚本和依赖清单都在 hugohe3/ppt-master。"
+        },
+        {
+          "question": "只复制指引文件够吗？",
+          "answer": "指引需要引用项目文件。导出时要保留脚本及其相对路径。"
+        },
+        {
+          "question": "这套流程需要在线编辑器吗？",
+          "answer": "这里介绍的是本地仓库流程，无需把报告上传到 PPT Master 网站。"
+        },
+        {
+          "question": "谁来核定幻灯片数据？",
+          "answer": "演讲者应对照原报告核定合计值、单位和图表标签。"
+        },
+        {
+          "question": "导出报错时应记录什么？",
+          "answer": "记录脚本版本、Python 环境和能复现错误的最简幻灯片。"
+        },
+        {
+          "question": "第三方素材能复用吗？",
+          "answer": "字体、插图与模板需分别核对授权，不能直接套用项目的 MIT 许可。"
+        }
+      ],
+      "faqTitle": "关于 HugoHe 的常见问题",
+      "ctaTitle": "了解 PPT Master 导出选项",
+      "ctaDescription": "对比预览和 PowerPoint 中实际可编辑的对象。",
+      "overview": {
+        "title": "从原始报告到可交付的演示稿",
+        "paragraphs": [
+          "HugoHe 将技能与所引用的配套文件一起发布。比较版本时，除了看示例幻灯片，也要核对导出选项。仅凭预览无法判断图表是否带有可编辑的工作簿。",
+          "PPT Master 把内容编排与文件生成分开。编辑可以在制作整套幻灯片之前，先发现图表误导或单页信息过载的问题。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/hugohe3#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "Presentations"
+      ],
+      "zh": [
+        "演示文稿"
+      ]
+    }
+  },
+  "cathrynlavery": {
+    "name": "Cathryn Lavery",
+    "type": "Person",
+    "profileUrl": "https://github.com/cathrynlavery",
+    "logo": "/blog/brand/publishers/cathrynlavery.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/cathrynlavery",
+        "label": {
+          "en": "Cathryn Lavery on GitHub",
+          "zh": "Cathryn Lavery 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/cathrynlavery/diagram-design",
+        "label": {
+          "en": "Diagram Design repository",
+          "zh": "Diagram Design 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Cathryn Lavery: Diagram Design for SVG Illustrations",
+      "seoDescription": "Discover Cathryn Lavery’s Diagram Design repository and the templates and layout checks that accompany the SVG illustration workflow.",
+      "heroTitle": "Cathryn Lavery",
+      "heroDescription": "Cathryn Lavery publishes Diagram Design for teams that need to explain handoffs, timelines and system relationships in a single figure.",
+      "aboutTitle": "What a figure needs to explain",
+      "about": "The collection distinguishes the question of who owns a step from the question of when it occurs. Choosing a swimlane or timeline on that basis helps avoid packing every relationship into one drawing.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Cathryn Lavery on Skills Marketplace",
+      "skillsIntro": "Diagram Design fits a figure that must remain readable at a specific column width, from handoffs to timelines.",
+      "faq": [
+        {
+          "question": "Where does Lavery publish the Skill?",
+          "answer": "The manifest lives in the skills/diagram-design folder of cathrynlavery/diagram-design."
+        },
+        {
+          "question": "Is this the interactive Archify project?",
+          "answer": "Archify has a separate maintainer. Choose Lavery’s workflow when one annotated figure needs to carry the explanation."
+        },
+        {
+          "question": "Can a brand guide influence the output?",
+          "answer": "Give the agent permitted colors and type choices, then check whether adjacent regions remain distinguishable."
+        },
+        {
+          "question": "What do the geometry checks establish?",
+          "answer": "They help flag layout defects. A subject expert still needs to confirm the relationships depicted."
+        },
+        {
+          "question": "How can I share a rendering bug?",
+          "answer": "Include a reduced HTML sample and browser details after replacing private labels."
+        },
+        {
+          "question": "Where are the redistribution terms?",
+          "answer": "Start with the repository’s MIT license and review any separately supplied brand material on its own terms."
+        }
+      ],
+      "faqTitle": "Cathryn Lavery FAQ",
+      "ctaTitle": "Check the illustration workflow",
+      "ctaDescription": "See which layout checks run automatically and which need a visual review.",
+      "overview": {
+        "title": "What a figure needs to explain",
+        "paragraphs": [
+          "Lavery publishes the templates alongside scripts that inspect geometry. The template controls presentation, while the checks flag layout problems that can be easy to miss at a reduced size.",
+          "The method distinguishes the question of who owns a step from the question of when it occurs. Choosing a swimlane or timeline on that basis helps avoid packing every relationship into one drawing."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/cathrynlavery#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "Cathryn Lavery：Diagram Design 与 SVG 图解设计",
+      "seoDescription": "查看 Cathryn Lavery 的 Diagram Design 仓库，了解 SVG 插图流程配套的模板与布局检查工具。",
+      "heroTitle": "Cathryn Lavery",
+      "heroDescription": "Cathryn Lavery 发布的 Diagram Design 帮助团队用一张图解释交接、时间线或系统关系。",
+      "aboutTitle": "一张图要讲清什么",
+      "about": "这套方法区分了两个问题，谁负责某个步骤，以及它何时发生。按问题选择泳道图或时间线，可以避免把所有关系挤在一张图里。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Cathryn Lavery 的技能",
+      "skillsIntro": "泳道图或时间线需要在指定栏宽下保持清晰时，可以选择 Diagram Design。",
+      "faq": [
+        {
+          "question": "Lavery 在哪里发布技能清单？",
+          "answer": "清单位于 cathrynlavery/diagram-design 仓库的 skills/diagram-design 目录。"
+        },
+        {
+          "question": "它和 Archify 是同一个项目吗？",
+          "answer": "两者由不同作者维护。要用一幅带标注的图讲清关系时，可以选 Lavery 的方法。"
+        },
+        {
+          "question": "能沿用品牌规范吗？",
+          "answer": "可以提供允许使用的色彩与字体，再检查相邻区域是否仍能分辨。"
+        },
+        {
+          "question": "几何检查能确认什么？",
+          "answer": "它能帮助发现布局缺陷，图中关系是否符合业务实际仍需领域人员确认。"
+        },
+        {
+          "question": "如何向作者反馈渲染问题？",
+          "answer": "替换私密标签后，附上精简的 HTML 样本和浏览器信息。"
+        },
+        {
+          "question": "在哪里查分发条件？",
+          "answer": "先看仓库的 MIT 许可，再单独查阅外部品牌素材的使用条款。"
+        }
+      ],
+      "faqTitle": "关于 Cathryn Lavery 的常见问题",
+      "ctaTitle": "了解图解制作流程",
+      "ctaDescription": "区分可以自动检查的布局问题和需要目视复核的细节。",
+      "overview": {
+        "title": "一张图要讲清什么",
+        "paragraphs": [
+          "Lavery 将模板与几何检查脚本一同发布。模板决定呈现方式，脚本则能提示缩小查看时容易漏掉的布局问题。",
+          "这套方法区分了两个问题，谁负责某个步骤，以及它何时发生。按问题选择泳道图或时间线，可以避免把所有关系挤在一张图里。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/cathrynlavery#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "Information design"
+      ],
+      "zh": [
+        "信息设计"
+      ]
+    }
+  },
+  "blader": {
+    "name": "Siqi Chen",
+    "type": "Person",
+    "profileUrl": "https://github.com/blader",
+    "logo": "/blog/brand/publishers/blader.webp",
+    "projects": [],
+    "links": [
+      {
+        "href": "https://github.com/blader",
+        "label": {
+          "en": "Siqi Chen on GitHub",
+          "zh": "Siqi Chen 的 GitHub 主页"
+        }
+      },
+      {
+        "href": "https://github.com/blader/humanizer",
+        "label": {
+          "en": "Humanizer repository",
+          "zh": "Humanizer 源码仓库"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Siqi Chen: Humanizer for English Editing",
+      "seoDescription": "Identify Siqi Chen’s original Humanizer Skill, read the editing examples and check the limits of using an agent to revise English prose.",
+      "heroTitle": "Siqi Chen",
+      "heroDescription": "Siqi Chen publishes Humanizer under the GitHub handle blader. The Skill helps writers spot inflated claims and vague phrasing in English drafts.",
+      "aboutTitle": "Editorial choices behind Humanizer",
+      "about": "An editor can replace a sweeping statement with a specific action, then check whether the source actually supports that action. Chen’s examples give a team language for discussing revisions without imposing a single house style.",
+      "projectsTitle": "Projects",
+      "skillsTitle": "Siqi Chen on Skills Marketplace",
+      "skillsIntro": "Humanizer suits a writer revising an existing English draft with a distinct voice and a separate fact-checking step.",
+      "faq": [
+        {
+          "question": "How can I identify the original package?",
+          "answer": "Look for blader/humanizer and the SKILL.md at the repository root. Other tools also use the name Humanizer."
+        },
+        {
+          "question": "Is this a human editing service for English drafts?",
+          "answer": "Chen publishes instructions that run in an agent. The writer chooses the host and provides the text."
+        },
+        {
+          "question": "Can a detector score confirm a good edit?",
+          "answer": "No. Compare meaning, precision and voice with the source draft rather than optimizing for a classifier."
+        },
+        {
+          "question": "Will every example transfer to Chinese?",
+          "answer": "Many examples depend on English syntax. A Chinese editor should judge the equivalent issue in context."
+        },
+        {
+          "question": "What feedback helps improve the guide?",
+          "answer": "A short public example and an explanation of what changed in meaning are more useful than a private manuscript."
+        },
+        {
+          "question": "Does the package license cover my source draft?",
+          "answer": "The repository’s MIT license concerns the published package. Check your own rights to the draft and the host’s data policy."
+        }
+      ],
+      "faqTitle": "Siqi Chen FAQ",
+      "ctaTitle": "Explore Chen’s editing approach",
+      "ctaDescription": "Read how the guide separates a writing sample from the material being edited.",
+      "overview": {
+        "title": "Editorial choices behind Humanizer",
+        "paragraphs": [
+          "Chen publishes the instructions and revision examples under the handle blader. The public guide allows the agent to introduce factual details. Writers working from a closed set of sources should explicitly limit the edit to those materials.",
+          "An editor can replace a sweeping statement with a specific action, then check whether the source actually supports that action. Chen’s examples give a team language for discussing revisions without imposing a single house style."
+        ]
+      },
+      "ctaPrimary": {
+        "label": "View the Skill guide",
+        "href": "/skills-marketplace/blader#publisher-skills-title"
+      }
+    },
+    "zh": {
+      "seoTitle": "Siqi Chen：Humanizer 英文编辑方法",
+      "seoDescription": "辨认 Siqi Chen 发布的原版 Humanizer，查看编辑示例，了解用智能体修改英文稿件时需要把握的边界。",
+      "heroTitle": "Siqi Chen",
+      "heroDescription": "Siqi Chen 在 GitHub 上以 blader 的身份发布 Humanizer，帮助写作者找出英文初稿中夸大的判断和含糊的表达。",
+      "aboutTitle": "Humanizer 关注的编辑判断",
+      "about": "把宽泛的判断改成具体动作后，编辑还得回头确认原始材料能否支持这个动作。Chen 的示例让团队能讨论修改理由，同时保留各自的行文风格。",
+      "projectsTitle": "项目",
+      "skillsTitle": "Siqi Chen 的技能",
+      "skillsIntro": "已有英文初稿，希望保留个人语气并能单独核查事实时，可以使用 Humanizer。",
+      "faq": [
+        {
+          "question": "如何辨认原版？",
+          "answer": "同名工具很多，请核对 blader/humanizer 和仓库根目录的 SKILL.md。"
+        },
+        {
+          "question": "作者提供人工英文编辑服务吗？",
+          "answer": "这里收录的是 Chen 编写的智能体指引。使用者自行选择宿主并提供稿件。"
+        },
+        {
+          "question": "检测分数能证明修改质量吗？",
+          "answer": "不能。应对照原稿检查含义、精确度和语气，检测分数无法替代这些判断。"
+        },
+        {
+          "question": "所有示例都能用于中文吗？",
+          "answer": "不少示例依赖英语句法，中文稿需结合具体语境另作判断。"
+        },
+        {
+          "question": "怎样给作者提供有效反馈？",
+          "answer": "提供可公开的短例子，说明改写如何影响原意，避免提交私密原稿。"
+        },
+        {
+          "question": "项目许可涵盖我的稿件吗？",
+          "answer": "MIT 许可针对发布的技能包。稿件使用权和宿主的数据政策需要另行核对。"
+        }
+      ],
+      "faqTitle": "关于 Siqi Chen 的常见问题",
+      "ctaTitle": "了解 Chen 的编辑方法",
+      "ctaDescription": "查看如何区分语气样本与待修改的原稿。",
+      "overview": {
+        "title": "Humanizer 关注的编辑判断",
+        "paragraphs": [
+          "Chen 用账号 blader 发布编辑指引和修订示例。公开指引允许智能体补充事实细节。只能依据指定材料写作时，作者应明确要求限定在这些来源内。",
+          "把宽泛的判断改成具体动作后，编辑还得回头确认原始材料能否支持这个动作。Chen 的示例让团队能讨论修改理由，同时保留各自的行文风格。"
+        ]
+      },
+      "ctaPrimary": {
+        "label": "查看技能指南",
+        "href": "/zh/skills-marketplace/blader#publisher-skills-title"
+      }
+    },
+    "tags": {
+      "en": [
+        "English editing"
+      ],
+      "zh": [
+        "英文编辑"
+      ]
+    }
   }
 }

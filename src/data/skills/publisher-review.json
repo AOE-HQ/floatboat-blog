@@ -152,7 +152,8 @@
         "microsoft/TypeScript",
         "microsoft/azure-skills",
         "microsoft/vscode",
-        "microsoft/playwright-mcp"
+        "microsoft/playwright-mcp",
+        "microsoft/markitdown"
       ]
     },
     "open.feishu.cn": {
@@ -350,7 +351,8 @@
       "repositories": [
         "github/awesome-copilot",
         "github/github-mcp-server",
-        "cli/cli"
+        "cli/cli",
+        "github/spec-kit"
       ]
     },
     "googleworkspace": {
@@ -1353,6 +1355,97 @@
       "reason": "GitHub owner and organization website verified; the official repository contains the shadcn Skill and registry CLI.",
       "repositories": [
         "shadcn-ui/ui"
+      ]
+    },
+    "multica-ai": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "multica-ai/andrej-karpathy-skills",
+      "stars": 243409,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-04-20T10:05:04Z",
+      "reason": "Multica publishes multica-ai/andrej-karpathy-skills on GitHub under MIT (README and Skill front matter). GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "multica-ai/andrej-karpathy-skills"
+      ]
+    },
+    "nextlevelbuilder": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "nextlevelbuilder/ui-ux-pro-max-skill",
+      "stars": 173589,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T07:07:35Z",
+      "reason": "Next Level Builder publishes nextlevelbuilder/ui-ux-pro-max-skill on GitHub under MIT. GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "nextlevelbuilder/ui-ux-pro-max-skill"
+      ]
+    },
+    "tt-a1i": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "tt-a1i/archify",
+      "stars": 114551,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T14:04:08Z",
+      "reason": "tt-a1i publishes tt-a1i/archify on GitHub under Apache-2.0. GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "tt-a1i/archify"
+      ]
+    },
+    "mvanhorn": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "mvanhorn/last30days-skill",
+      "stars": 88014,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T06:26:00Z",
+      "reason": "Matt Van Horn publishes mvanhorn/last30days-skill on GitHub under MIT. GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "mvanhorn/last30days-skill"
+      ]
+    },
+    "hugohe3": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "hugohe3/ppt-master",
+      "stars": 87182,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-27T12:44:42Z",
+      "reason": "HugoHe publishes hugohe3/ppt-master on GitHub under MIT. GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "hugohe3/ppt-master"
+      ]
+    },
+    "cathrynlavery": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "cathrynlavery/diagram-design",
+      "stars": 84290,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-26T19:29:46Z",
+      "reason": "Cathryn Lavery publishes cathrynlavery/diagram-design on GitHub under MIT. GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "cathrynlavery/diagram-design"
+      ]
+    },
+    "blader": {
+      "status": "approved",
+      "checkedAt": "2026-12-27",
+      "representativeRepository": "blader/humanizer",
+      "stars": 84867,
+      "fork": false,
+      "archived": false,
+      "pushedAt": "2026-12-24T07:18:52Z",
+      "reason": "Siqi Chen publishes blader/humanizer on GitHub under MIT. GitHub owner and Skill manifest checked together.",
+      "repositories": [
+        "blader/humanizer"
       ]
     }
   }

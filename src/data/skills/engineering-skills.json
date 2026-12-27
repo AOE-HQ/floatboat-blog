@@ -8474,5 +8474,256 @@
         "zh": "依据 SKILL.md `allowed-tools` 需要 Read、Write、Grep、Glob 与 Bash 权限以执行 `git blame` 并落盘报告；Codex 可直接从官方 plugin marketplace 安装 `differential-review@trailofbits`。"
       }
     }
+  },
+  {
+    "slug": "karpathy-guidelines",
+    "authorHandle": "multica-ai",
+    "name": "Karpathy Guidelines",
+    "publisher": "Multica",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/multica-ai/andrej-karpathy-skills/blob/main/skills/karpathy-guidelines/SKILL.md",
+    "repositoryUrl": "https://github.com/multica-ai/andrej-karpathy-skills",
+    "seo": {
+      "title": {
+        "en": "Karpathy Guidelines Skill: Keep Claude Code Fixes Focused",
+        "zh": "Karpathy Guidelines Skill：让 Claude Code 只改必要的代码"
+      },
+      "description": {
+        "en": "Trace a missing zero in CSV data with the Karpathy Guidelines Skill for Claude Code. Check the viewer first, then test and patch only a confirmed export defect.",
+        "zh": "订单编号 00127 为什么显示成 127？Karpathy Guidelines Skill 引导 Claude Code 先对照原始 CSV 与表格显示，确认导出环节有误后再补测试、改代码。"
+      },
+      "keywords": {
+        "en": [
+          "Karpathy Guidelines",
+          "andrej-karpathy-skills",
+          "Claude Code minimal diff"
+        ],
+        "zh": [
+          "Karpathy Guidelines",
+          "Claude Code 编程规范",
+          "最小代码改动"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Karpathy Guidelines Skill",
+        "zh": "Karpathy Guidelines Skill"
+      },
+      "description": {
+        "en": "A spreadsheet shows 127 where you expected 00127. Ask Claude Code to check the raw CSV before touching the exporter, then justify each changed line if the data really lost its zeros.",
+        "zh": "订单编号本应是 00127，表格却显示 127。让 Claude Code 先读原始 CSV，判断是表格显示异常，还是数据真的丢了前导零。确认需要修复后，再逐处说明修改理由。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "About Karpathy Guidelines",
+        "paragraphs": [
+          "Karpathy Guidelines is a community Skill maintained in Multica’s repository and inspired by Andrej Karpathy’s observations about coding agents. It gives the agent four habits to practice during a change. Surface ambiguous requirements, choose the simplest solution that meets them, leave unrelated code alone and define a check that can fail. In a CSV export bug, the decisive question is where the zeros disappear. If the raw file contains 00127 but a spreadsheet shows 127, the viewer may be interpreting text as a number. Reading that file first can save a needless rewrite of the exporter."
+        ]
+      },
+      "zh": {
+        "title": "关于 Karpathy Guidelines",
+        "paragraphs": [
+          "Karpathy Guidelines 是由 Multica 仓库维护的社区 Skill，灵感来自 Andrej Karpathy 对编程 Agent 的观察。它把四个习惯带进代码修改过程。先说清需求中的歧义，选能解决问题的简单办法，保留无关代码，并提前约定什么结果才算失败。以 CSV 导出为例，关键在于查明前导零是在哪一步消失的。如果原始文件里写着 00127，电子表格却显示 127，可能是查看软件把文本读成了数字。先看一眼原始文件，往往就能避免白改一遍导出程序。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "A community coding Skill for clarifying ambiguous requests and keeping a patch tied to a measurable result.",
+      "zh": "社区编程技能，帮助 Agent 澄清模糊需求，把补丁范围和可验证的结果对应起来。"
+    },
+    "cardDescription": {
+      "en": "Karpathy Guidelines asks a coding agent to justify changes line by line and flag cleanup that belongs in a separate patch.",
+      "zh": "Karpathy Guidelines 让编程 Agent 逐处解释代码改动，把顺手发现的清理工作单独列出。"
+    },
+    "upstreamInstall": "/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills@karpathy-skills",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "note": {
+        "en": "Enter the two commands separately in Claude Code. The upstream README still uses the former forrestchang address. Confirm that it resolves to multica-ai/andrej-karpathy-skills and review the plugin before installing. Stop if the source differs.",
+        "zh": "在 Claude Code 对话中分两次输入命令。上游 README 仍沿用 forrestchang 旧地址。请确认它指向 multica-ai/andrej-karpathy-skills，审阅插件后再安装。来源不符时停止。"
+      },
+      "commands": {
+        "claude-code": "/plugin marketplace add forrestchang/andrej-karpathy-skills\n/plugin install andrej-karpathy-skills@karpathy-skills"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to trace a missing zero with Karpathy Guidelines",
+        "zh": "如何用 Karpathy Guidelines 查清前导零消失的原因"
+      },
+      "howDescription": {
+        "en": "Follow one identifier from the input fixture to the raw output. At each step, use the observed value to decide whether a code change is justified.",
+        "zh": "沿着一个订单编号，从输入样本一直追到原始 CSV。每到一个环节，先看实际值，再判断是否有理由修改代码，避免把表格软件的显示问题误当成导出错误。"
+      }
+    },
+    "useCases": {
+      "title": {
+        "en": "Karpathy Guidelines use cases",
+        "zh": "Karpathy Guidelines 使用场景"
+      },
+      "description": {
+        "en": "The most useful question changes with the assignment. A vague ticket needs a decision, a proposed abstraction needs justification, and a sprawling diff needs a boundary.",
+        "zh": "任务不同，最该问的问题也跟着变。需求单表述含糊时要先定规则，准备新增抽象层时要说明用途，补丁越改越大时则要重新划清范围。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Clarify a date filter",
+            "zh": "澄清日期筛选规则"
+          },
+          "description": {
+            "en": "A ticket asks for orders from last week. Have the agent show which records a rolling seven-day window and a calendar week would include. Let the owner pick one before editing the query.",
+            "zh": "需求单只写了“上周订单”。让 Agent 分别列出按最近七天和按上个自然周会选中的样本，交给需求方确认时间范围，再修改查询。"
+          }
+        },
+        {
+          "title": {
+            "en": "Question a new abstraction",
+            "zh": "判断是否要增加抽象层"
+          },
+          "description": {
+            "en": "A patch introduces a plugin registry for one invoice format. Ask which current requirement needs dynamic loading and compare the design with a direct formatter call before approving the added machinery.",
+            "zh": "目前只支持一种发票格式，补丁却引入了插件注册表。请 Agent 指出哪条现有需求依赖动态加载，再与直接调用格式化函数的做法比较，决定是否保留注册表。"
+          }
+        },
+        {
+          "title": {
+            "en": "Separate an unrelated cleanup",
+            "zh": "分离无关清理"
+          },
+          "description": {
+            "en": "When a parser fix spans several files, match each hunk to the failing input. Put suggestions about old logging calls into a follow-up note, preserving any unrelated edits already in the working tree.",
+            "zh": "解析器修复涉及多个文件时，把每段差异对应到失败输入。旧日志调用的清理建议另列清单，同时保留工作区里原先就有的无关修改。"
+          }
+        },
+        {
+          "title": {
+            "en": "Make a refactor measurable",
+            "zh": "为重构约定验收标准"
+          },
+          "description": {
+            "en": "Before splitting a discount function, collect examples at each pricing threshold. Compare the returned totals before and after the change and report uncovered thresholds separately.",
+            "zh": "拆分折扣函数前，为各个价格门槛准备样本。逐一比对重构前后的应付金额，另外列出缺少样本的临界点，方便评审判断测试范围。"
+          }
+        }
+      ]
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Set the scope in Claude Code",
+          "zh": "在 Claude Code 中划定范围"
+        },
+        "description": {
+          "en": "In Claude Code, enter /andrej-karpathy-skills:karpathy-guidelines with the exporter path, a synthetic order with the string ID 00127, the raw CSV and the focused test command. Identify existing edits to preserve.",
+          "zh": "在 Claude Code 中输入 /andrej-karpathy-skills:karpathy-guidelines，附上导出模块路径、编号为字符串 00127 的模拟订单、原始 CSV 和单项测试命令。指出哪些已有改动必须保留。"
+        }
+      },
+      {
+        "title": {
+          "en": "Locate the first lost zero",
+          "zh": "查明前导零首次消失的位置"
+        },
+        "description": {
+          "en": "Compare the fixture with the raw CSV in a text editor. If both show 00127, stop editing and inspect how the spreadsheet imports that column. If the fixture already contains 127, investigate the input instead.",
+          "zh": "用文本编辑器将原始 CSV 与输入样本对照。若两处均为 00127，停止修改，检查表格软件导入这列时选择的类型。若输入已经变成 127，转查上游数据。"
+        }
+      },
+      {
+        "title": {
+          "en": "Prove a defect in the exporter",
+          "zh": "证明缺陷发生在导出环节"
+        },
+        "description": {
+          "en": "Only if the exporter loses the zeros, add a regression check for the exact ID and an unchanged neighboring quantity. Run it before editing production code. A passing check means the reproduction needs another look.",
+          "zh": "仅在导出时确实丢零的情况下，添加回归检查，断言编号逐字符一致，旁边的数量字段也保持原值。先运行测试，若已经通过，回头核实复现条件。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read the patch against the test",
+          "zh": "对照测试审阅补丁"
+        },
+        "description": {
+          "en": "Ask for the smallest change that preserves the identifier. Rerun the same test and inspect the diff for unrelated formatting or changed quantity handling. Report a blocked test run as unverified.",
+          "zh": "让 Agent 用最小改动保留编号，重新运行同一测试。检查差异中有没有无关排版变更，数量字段的处理逻辑是否被误改。测试受阻时标明尚未验证。"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use karpathy-guidelines on the supplied CSV exporter and synthetic fixture. Trace string ID 00127 to the raw CSV before editing. Stop if the input or spreadsheet explains the issue. If the exporter drops zeros, demonstrate a failing test, change only the exporter and focused test, then rerun my command. Preserve the adjacent quantity and existing edits. Report any missing evidence or blocked command.",
+        "zh": "用 karpathy-guidelines 检查我提供的 CSV 导出模块和模拟样本。动手前先追踪字符串编号 00127 在原始 CSV 中的值。若问题出在输入或表格软件，直接停止。若导出时丢零，先展示失败测试，只改导出模块与对应测试，再重跑我提供的命令。保持相邻数量字段和已有修改不变，列出缺失的证据或受阻的命令。"
+      }
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Did Andrej Karpathy publish this Skill?",
+          "zh": "这份 Skill 是 Andrej Karpathy 发布的吗？"
+        },
+        "answer": {
+          "en": "No. The Multica repository publishes a community interpretation under MIT. Credit the repository for the Skill and Karpathy for the observations that inspired it.",
+          "zh": "不是。Multica 仓库发布的是社区整理版，清单标注 MIT 许可。引用时应区分技能的发布者和原始观点的提出者 Karpathy。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does the Skill block edits outside my scope?",
+          "zh": "Skill 会强制拦截越界修改吗？"
+        },
+        "answer": {
+          "en": "The instructions guide the agent’s decisions. Enforce file access with host permissions and inspect the diff before accepting a patch.",
+          "zh": "这份指令只引导 Agent 做判断。文件访问范围由宿主权限控制，接受补丁前仍需审阅差异。"
+        }
+      },
+      {
+        "question": {
+          "en": "How does it differ from a TDD Skill?",
+          "zh": "它和 TDD Skill 怎么选？"
+        },
+        "answer": {
+          "en": "Choose a dedicated TDD workflow for repeated test and implementation cycles. These guidelines also cover decisions that come earlier, including whether the requested change is necessary at all.",
+          "zh": "需要反复执行测试和实现循环时，可以选专门的 TDD 工作流。这份指南还处理更早的决策，包括眼前这项改动到底有没有必要。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if the smallest fix crosses two modules?",
+          "zh": "最小修复涉及两个模块怎么办？"
+        },
+        "answer": {
+          "en": "Have the agent identify the contract each module must honor and show the failure when either side is omitted. Approve the extra scope only after seeing that link.",
+          "zh": "让 Agent 说明两个模块各自要满足的约定，以及少改任意一边会导致什么错误。确认这种关联后，再批准扩大范围。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I use the guidance during review alone?",
+          "zh": "能否只用它审查代码？"
+        },
+        "answer": {
+          "en": "Give the agent a read-only diff and the original issue. Request a list of changes with no clear connection to the issue and ask which tests would settle uncertain cases.",
+          "zh": "提供只读差异和原始需求单，让 Agent 列出与需求缺少明确关联的改动，并说明哪些测试能帮助判断存疑之处。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if the checkout has no test runner?",
+          "zh": "项目里没有可用的测试工具怎么办？"
+        },
+        "answer": {
+          "en": "Ask for a reproducible input and a manual comparison with expected output. Record what was actually observed and leave the automated regression check open.",
+          "zh": "准备可复现的输入和预期输出，按步骤人工比对。只记录实际观察到的现象，把自动回归检查留作待办。"
+        }
+      }
+    ]
   }
 ]

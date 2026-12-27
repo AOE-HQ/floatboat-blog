@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { VideoLanding } from "@/components/code-to-video/video-landing";
 
-const title = "Code to Video｜用 AI 编写代码，生成可编辑的视频",
+const title = "Code to Video：用 AI 编写代码，生成可编辑的视频｜Floatboat",
   description =
     "在 Floatboat 桌面端描述分镜，添加截图或数据，让 AI 编写动画代码，制作产品演示、数据动画与科普视频。预览后可单独调整节奏、字幕和运镜，渲染导出 MP4 并保留源码。",
   image = "https://floatboat.ai/blog/videos/code-to-video/cover.jpg";
 export const metadata: Metadata = {
-  title,
+  title: { absolute: title },
   description,
   openGraph: {
     title,

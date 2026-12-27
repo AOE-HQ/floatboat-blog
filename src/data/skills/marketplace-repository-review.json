@@ -1215,6 +1215,122 @@
           "claude-code"
         ]
       }
+    },
+    "multica-ai/andrej-karpathy-skills": {
+      "stars": 243409,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "nextlevelbuilder/ui-ux-pro-max-skill": {
+      "stars": 173589,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "microsoft/markitdown": {
+      "stars": 204756,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "Microsoft publishes microsoft/markitdown on GitHub under MIT.",
+        "taskValue": "Readable Markdown for document review",
+        "maintenance": "Public main branch, last push 2026-12-14T08:12:46Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/microsoft/markitdown/blob/main/README.md",
+            "sourceUrl": "https://github.com/microsoft/markitdown/blob/main/packages/markitdown/src/markitdown/__main__.py",
+            "setup": "pip install 'markitdown[docx]'",
+            "dependencies": "Python 3.10–3.14, a shell and the DOCX conversion dependencies",
+            "permissions": "Read the specified DOCX and create a new local Markdown file.",
+            "input": "A local policy.docx with a rate table",
+            "invocation": "Have Codex run markitdown policy.docx -o policy.md.",
+            "expectedOutput": "Readable Markdown for document review",
+            "verification": "Compare heading order, rate labels and numeric values against the Word original."
+          }
+        ],
+        "searchDemand": "Query intent: convert Word to Markdown with MarkItDown. Volume unknown.",
+        "reason": "Converts existing files to text for downstream analysis without editing the original.",
+        "evidence": [
+          "https://github.com/microsoft/markitdown/blob/main/README.md",
+          "https://github.com/microsoft/markitdown/blob/main/packages/markitdown/src/markitdown/__main__.py"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "tt-a1i/archify": {
+      "stars": 114551,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "github/spec-kit": {
+      "stars": 157192,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "reviewedAt": "2026-12-27",
+        "officialIdentity": "GitHub publishes github/spec-kit on GitHub under MIT.",
+        "taskValue": "A versioned specification, design plan and implementation tasks",
+        "maintenance": "Public main branch, last push 2026-12-24T21:53:14Z. Source checked 2026-12-27.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.github.io/spec-kit/integrations/cli.html",
+            "sourceUrl": "https://github.com/github/spec-kit/blob/main/templates/commands/tasks.md",
+            "setup": "uv tool install specify-cli",
+            "dependencies": "Python 3.11+, uv, Git and PowerShell 7+ for Windows scripts",
+            "permissions": "Run reviewed local tools and write only to the selected working directory.",
+            "input": "Refund rules and acceptance examples",
+            "invocation": "Initialize refund-policy with specify init refund-policy --integration codex and ask Codex for the constitution, feature specification, plan and tasks.",
+            "expectedOutput": "A versioned specification, design plan and implementation tasks",
+            "verification": "Follow one refund exception from spec.md to plan.md and tasks.md."
+          }
+        ],
+        "searchDemand": "Query intent: GitHub Spec Kit Codex setup. Volume unknown.",
+        "reason": "Produces linked implementation artifacts before coding.",
+        "evidence": [
+          "https://github.com/github/spec-kit/blob/main/README.md",
+          "https://github.com/github/spec-kit/blob/main/templates/commands/tasks.md",
+          "https://github.com/github/spec-kit/blob/main/docs/integrations/codex.md",
+          "https://github.com/github/spec-kit/blob/main/docs/integrations/cli.md"
+        ],
+        "hosts": [
+          "codex"
+        ]
+      }
+    },
+    "mvanhorn/last30days-skill": {
+      "stars": 88014,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "hugohe3/ppt-master": {
+      "stars": 87182,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "cathrynlavery/diagram-design": {
+      "stars": 84290,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "blader/humanizer": {
+      "stars": 84867,
+      "fork": false,
+      "archived": false,
+      "private": false
     }
   }
 }

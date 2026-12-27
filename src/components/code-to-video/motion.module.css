@@ -15,6 +15,14 @@
 :global(header):has(+ main .page) details summary {
   color: white;
 }
+.trail {
+  --ob-color-muted: #c4c4cc;
+  --ob-color-text: #fff;
+  background: #0c0c0e;
+}
+.trail nav {
+  padding-block: 10px;
+}
 .page {
   background: #0c0c0e;
   color: white;
@@ -37,7 +45,7 @@
 .hero {
   isolation: isolate;
   position: relative;
-  min-height: clamp(600px, calc(100svh - 76px), 1040px);
+  min-height: clamp(600px, calc(100svh - 76px - 44px), 1040px);
   display: grid;
   place-items: center;
   text-align: center;
@@ -627,7 +635,7 @@
   .hero {
     margin: 0;
     border-radius: 0;
-    min-height: max(510px, calc(100svh - 76px));
+    min-height: max(510px, calc(100svh - 76px - 44px));
   }
   .center {
     padding: 24px 10px 92px;
