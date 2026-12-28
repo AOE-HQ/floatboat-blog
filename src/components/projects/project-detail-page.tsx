@@ -1,3 +1,4 @@
+import { GuideCheck } from "@/components/skills/marketplace-guidance";
 import { RequirementsSection } from "@/components/marketing/requirements-section";
 import { StartInFloatboat } from "@/components/conversion/start-in-floatboat";
 import { getResourceStartTask } from "@/lib/resource-start-tasks";
@@ -45,6 +46,7 @@ export function ProjectDetailPage({ project, locale }: { project: ProjectPage; l
     <Breadcrumb label={zh ? "面包屑导航" : "Breadcrumb"} items={breadcrumbs} />
     <MarketingHero layout="centered" title={project.name} description={t.description} />
     <StartInFloatboat key={`${locale}/${resourceId}`} variant="resource" locale={locale} pageId={resourceId} copy={startTask} initialTask={startTask.example ?? ""} resource={{ name: project.name, url: project.repository }} />
+    <GuideCheck locale={locale} id={resourceId} />
     <OverviewSection variant="profile" title={t.overviewTitle} paragraphs={t.overview} identity={{ name: project.name, typeLabel: t.kind, logo: project.logo, tags: [...getResourceLabels(projectResourceId(project.repository), locale), { id: "license", label: project.license }] }} linksTitle={zh ? "项目与来源" : "Project and sources"} links={links} />
     <section aria-labelledby="project-capabilities-title" className="mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16">
       <h2 id="project-capabilities-title" className="font-serif text-3xl tracking-tight sm:text-4xl">{t.capabilitiesTitle}</h2>

@@ -13,6 +13,7 @@ export type StartTaskCopy = {
   inputLabel: string;
   inputHint: string;
   outcome: string;
+  conditions?: string;
 };
 
 type StartInFloatboatProps = {
@@ -41,7 +42,10 @@ export function StartInFloatboat(props: StartInFloatboatProps) {
   const source = props.variant === "resource"
     ? `${zh ? "参考来源" : "Reference"}: ${props.resource.name}\n${props.resource.url}\n\n${zh ? "先阅读原始说明并核对当前环境与依赖。需要安装或连接新工具时，先提出方案。" : "Read the original documentation and check the current environment and dependencies. Propose any new installation or tool connection before proceeding."}\n\n`
     : "";
-  const request = ready ? `${source}${zh ? "我的任务" : "My task"}:\n${task.trim()}\n\n${zh ? "期望交付" : "Expected deliverable"}:\n${copy.outcome}` : "";
+  const conditions = copy.conditions
+    ? `${zh ? "执行条件" : "Execution conditions"}:\n${copy.conditions}\n\n`
+    : "";
+  const request = ready ? `${source}${conditions}${zh ? "我的任务" : "My task"}:\n${task.trim()}\n\n${zh ? "期望交付" : "Expected deliverable"}:\n${copy.outcome}` : "";
   const download = `https://floatboat.ai${zh ? "/zh" : ""}/download/success?from=${encodeURIComponent(pageId)}&download_placement=start_in_floatboat`;
 
   return <section id="start-in-floatboat" data-start-in-floatboat={props.variant} data-resource-id={pageId} data-native-installation={Boolean(nativeInstallation)} aria-labelledby="start-in-floatboat-title" className="mx-auto max-w-7xl scroll-mt-24 px-5 pb-16 sm:px-8 sm:pb-20">
@@ -58,8 +62,11 @@ export function StartInFloatboat(props: StartInFloatboatProps) {
         <div className="min-w-0">
           <label htmlFor={inputId} className="block text-sm font-semibold">{copy.inputLabel}</label>
           <p id={`${inputId}-hint`} className="mt-2 text-sm leading-6 text-[var(--ob-color-text-subtle)]">{copy.inputHint}</p>
-          <textarea id={inputId} aria-describedby={`${inputId}-hint`} value={task} onChange={(event) => setTask(event.target.value)} maxLength={6000} rows={6} className="mt-4 block w-full resize-y rounded-2xl border border-black/15 bg-white p-4 text-base leading-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ob-color-text)]" />
-          <p className="mt-3 text-sm leading-6 text-[var(--ob-color-text-subtle)]">{floatboat ? (zh ? "复制请求，在 Floatboat 新对话中粘贴，并提供所需资料。" : "Copy the request into a new Floatboat conversation and provide the required material.") : (zh ? `复制请求，在 ${agentName} 中粘贴，并提供所需资料与工具权限；请先核对当前版本和环境是否支持此任务。` : `Paste the request into ${agentName} and provide the required material and tool access. Check that its current version and environment support the task.`)}</p>
+          {copy.conditions && <p id={`${inputId}-conditions`} className="my-3 rounded-xl border border-black/10 bg-white/60 p-3 text-sm leading-6">{copy.conditions}</p>}
+          <textarea id={inputId} aria-describedby={copy.conditions ? `${inputId}-hint ${inputId}-conditions` : `${inputId}-hint`} value={task} onChange={(event) => setTask(event.target.value)} maxLength={6000} rows={6} className="mt-4 block w-full resize-y rounded-2xl border border-black/15 bg-white p-4 text-base leading-7 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ob-color-text)]" />
+          <p className="mt-3 text-sm leading-6 text-[var(--ob-color-text-subtle)]">{copy.conditions
+            ? (zh ? `复制前核对执行条件。粘贴到 ${agentName} 不代表同意上传或提交。` : `Review the conditions before copying. Pasting into ${agentName} does not authorize a submission or upload.`)
+            : floatboat ? (zh ? "复制请求，在 Floatboat 新对话中粘贴，并提供所需资料。" : "Copy the request into a new Floatboat conversation and provide the required material.") : (zh ? `复制请求，在 ${agentName} 中粘贴，并提供所需资料与工具权限；请先核对当前版本和环境是否支持此任务。` : `Paste the request into ${agentName} and provide the required material and tool access. Check that its current version and environment support the task.`)}</p>
           {nativeInstallation && agentId !== "floatboat" && <SkillInstallPanel key={agentId} locale={locale} agentId={agentId} {...nativeInstallation} />}
           {floatboat && <a href={download} data-placement="start_in_floatboat_download" className="mt-3 inline-flex min-h-12 items-center justify-center rounded-full bg-[var(--ob-color-primary)] px-6 py-3 text-sm font-semibold text-[var(--ob-color-text)] transition hover:bg-[var(--ob-color-primary-hover)] focus-visible:outline-2 focus-visible:outline-offset-4">{zh ? "下载 Floatboat" : "Download Floatboat"} <span aria-hidden="true" className="ml-2">↗</span></a>}
         </div>

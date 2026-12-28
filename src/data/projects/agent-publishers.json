@@ -7393,10 +7393,10 @@
       "heroTitle": "fal-ai-community",
       "heroDescription": "Find out whether your terminal or plugin can call a fal model, then check the input fields for the shot you want.",
       "aboutTitle": "About fal-ai-community",
-      "about": "The fal-ai-community profile links to fal.ai. Its MIT Skills library and genmedia CLI have separate repositories. Start with the library to plan a shot and read the current endpoint contract before every call.",
+      "about": "The fal-ai-community profile links to fal.ai. Its Skills library and genmedia CLI have separate repositories. Start with the library to plan a shot and read the current endpoint contract before every call.",
       "projectsTitle": "fal-ai-community projects",
       "skillsTitle": "fal-ai-community Skills",
-      "skillsIntro": "Pick the guide by the number of shots and the type of source material.",
+      "skillsIntro": "The guide listed here covers a single clip. For connected scenes, consult the upstream storyboard instructions.",
       "faq": [
         {
           "question": "What should I look for in a plugin?",
@@ -7412,11 +7412,11 @@
         },
         {
           "question": "What about connected shots?",
-          "answer": "The storyboard-to-short-film guide covers continuity between scenes and characters."
+          "answer": "The upstream repository has a separate storyboard-to-short-film guide. The video guide listed here handles individual clips."
         },
         {
-          "question": "Why are some Skills missing?",
-          "answer": "Check which bundle you installed. The default Codex hybrid bundle has six entry points. The full library contains 36 Skills."
+          "question": "Why can a loaded guide still fail to run?",
+          "answer": "Check whether the host can access genmedia or fal MCP tools and whether the relevant account is configured."
         },
         {
           "question": "Can I budget from a guide?",
@@ -7432,10 +7432,10 @@
       "heroTitle": "fal-ai-community",
       "heroDescription": "先确认终端或插件能否调用 fal 模型，再核对目标镜头需要的输入字段。",
       "aboutTitle": "关于 fal-ai-community",
-      "about": "fal-ai-community 主页链接到 fal.ai。采用 MIT 许可的指令库与 genmedia 命令行工具分别维护在两个仓库。先用指令库规划镜头，每次调用前再查当前端点的输入要求。",
+      "about": "fal-ai-community 主页链接到 fal.ai。指令库与 genmedia 命令行工具分别维护在两个仓库。先用指令库规划镜头，每次调用前再查当前端点的输入要求。",
       "projectsTitle": "fal-ai-community 的项目",
       "skillsTitle": "fal-ai-community 的 Skills",
-      "skillsIntro": "根据镜头数量和素材类型选择指南。",
+      "skillsIntro": "本站视频指南聚焦单条片段。连续场景另查上游分镜指引。",
       "faq": [
         {
           "question": "插件里要找什么？",
@@ -7451,11 +7451,11 @@
         },
         {
           "question": "连续镜头怎么处理？",
-          "answer": "storyboard-to-short-film 指南讨论场景与角色的连续性。"
+          "answer": "上游仓库另有 storyboard-to-short-film 指引。本站列出的单镜头指南只处理片段。"
         },
         {
-          "question": "为什么有些 Skill 不在列表里？",
-          "answer": "先检查安装包类型。Codex 默认的混合包有六个入口，完整库包含 36 个 Skill。"
+          "question": "为什么安装指引后仍无法调用？",
+          "answer": "检查宿主能否找到 genmedia 或 fal MCP 工具，以及相应账户是否已经配置。"
         },
         {
           "question": "能用指南里的报价做预算吗？",
@@ -7608,7 +7608,7 @@
       "heroTitle": "Runway",
       "heroDescription": "Which parts of a Runway setup come from GitHub, and which depend on your API workspace?",
       "aboutTitle": "About Runway",
-      "about": "Runway maintains its command-line client under runwayml on GitHub. The repository provides the client code and links to builds for different platforms. Your active API profile determines the account used for requests. Check that profile before working on another team’s brief.",
+      "about": "Runway maintains its command-line client under runwayml on GitHub. The repository provides the client code and links to builds for different platforms. Check the API key source in order of precedence. An explicit --profile wins, followed by RUNWAYML_API_SECRET and then the active stored profile. Never display the key.",
       "projectsTitle": "Runway projects",
       "skillsTitle": "Runway Skills",
       "skillsIntro": "Browse Skills for Runway.",
@@ -7647,7 +7647,7 @@
       "heroTitle": "Runway",
       "heroDescription": "准备使用 Runway 时，哪些内容从 GitHub 获取，哪些取决于 API 工作区？",
       "aboutTitle": "关于 Runway",
-      "about": "Runway 在 GitHub 的 runwayml 组织下维护命令行客户端。仓库提供客户端代码和各平台发行版的链接。请求使用哪个账户取决于当前的 API 配置。接手另一个团队的需求时，先核对这项配置。",
+      "about": "Runway 在 GitHub 的 runwayml 组织下维护命令行客户端。仓库提供客户端代码和各平台发行版的链接。核对实际凭据来源时，先看显式 --profile，再看 RUNWAYML_API_SECRET 环境变量，最后看当前保存的配置。只确认来源，不展示密钥。",
       "projectsTitle": "Runway 的项目",
       "skillsTitle": "Runway Skills",
       "skillsIntro": "浏览与 Runway 相关的 Skill。",

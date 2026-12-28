@@ -4,7 +4,7 @@ import { ALL_FEATURED_SKILLS } from "@/lib/skills/featured-skills";
 import { ALL_PROJECTS } from "@/lib/projects/project-pages";
 
 const text = z.string().trim().min(1);
-const copy = z.object({ title: text, description: text, inputLabel: text, inputHint: text, outcome: text, example: text.optional() }).strict().superRefine((task, ctx) => {
+const copy = z.object({ title: text, description: text, inputLabel: text, inputHint: text, outcome: text, conditions: text.optional(), example: text.optional() }).strict().superRefine((task, ctx) => {
   const normalize = (value: string) => value.replace(/\s+/g, "").toLowerCase();
   const description = normalize(task.description);
   if ((task.example && description === normalize(task.example))
@@ -16,6 +16,11 @@ const tasks = z.record(z.object({ en: copy, zh: copy }).strict()).parse(data);
 const resources = [...ALL_FEATURED_SKILLS.map((skill) => `${skill.authorHandle}/${skill.slug}`), ...ALL_PROJECTS.map((project) => `${project.author}/${project.slug}`)];
 for (const id of resources) if (!tasks[id]) throw new Error(`Missing page-specific conversion task: ${id}`);
 for (const id of Object.keys(tasks)) if (!resources.includes(id)) throw new Error(`Conversion task has no resource detail page: ${id}`);
+for (const [id, task] of Object.entries(tasks)) {
+  if (Boolean(task.en.conditions) !== Boolean(task.zh.conditions)) {
+    throw new Error(`Execution conditions must be bilingual: ${id}`);
+  }
+}
 for (const locale of ["en", "zh"] as const) {
   for (const field of ["title", "description", "outcome"] as const) {
     const values = Object.values(tasks).map((task) => task[locale][field]);

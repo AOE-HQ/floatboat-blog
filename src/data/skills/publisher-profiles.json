@@ -1776,7 +1776,7 @@
       "seoTitle": "Feishu Open Platform: CLI Tools and Office Workflow Skills",
       "seoDescription": "Find Feishu document, table, calendar, wiki, and meeting Skills alongside the Lark / Feishu CLI. Check account access before planning connected office operations.",
       "heroTitle": "Feishu Open Platform",
-      "heroDescription": "Explore Feishu Open Platform Skills and the official Lark / Feishu CLI for workplace collaboration. Discover document, table, calendar, knowledge-base, and meeting workflows, and understand how platform APIs and agent instructions connect to the tools your team already uses.",
+      "heroDescription": "Use this reference to trace cloud document, calendar and meeting workflows to Feishu Open Platform documentation and the Lark CLI. Check the permissions for your workspace.",
       "overview": {
         "title": "About Feishu Open Platform",
         "paragraphs": [
@@ -1831,7 +1831,7 @@
       "seoTitle": "飞书开放平台：CLI 工具与文档、日程和协作 Skills",
       "seoDescription": "查找飞书文档、表格、日程、知识库与会议工作流 Skills，了解它们如何配合 Lark / Feishu CLI。规划在线操作前核对账户、工作空间和对应访问权限。",
       "heroTitle": "飞书开放平台",
-      "heroDescription": "了解飞书开放平台的精选 Skills 与官方 CLI，探索云文档、多维表格、日历、知识库和会议整理等办公流程，结合开放接口、账户授权与原始说明，把 Agent 指引连接到团队正在使用的协作工具。",
+      "heroDescription": "从这份历史资料追溯飞书开放平台的文档和 Lark CLI 来源，核对云文档、日历与会议整理需要的工作区权限。",
       "overview": {
         "title": "关于 飞书开放平台",
         "paragraphs": [
@@ -1967,7 +1967,7 @@
       "seoTitle": "Remotion: React Video Tools and Composition Skills",
       "seoDescription": "Explore Remotion’s React video framework and Skills for project creation, markup, animation, and rendering. Plan editable compositions with the original documentation.",
       "heroTitle": "Remotion",
-      "heroDescription": "Explore Remotion video tools and Agent Skills for creating motion graphics with React. Discover how project setup, visual composition, preview, rendering, and application integration fit together, then use official sources to plan a video workflow that remains editable as code.",
+      "heroDescription": "Trace React video compositions to Remotion’s documentation. Check current setup and rendering instructions at the source before reusing an older workflow.",
       "overview": {
         "title": "About Remotion",
         "paragraphs": [
@@ -2022,7 +2022,7 @@
       "seoTitle": "Remotion：React 视频工具与场景合成 Skills",
       "seoDescription": "了解 Remotion 的 React 视频框架，以及项目创建、场景标记、动画与渲染 Skills。结合原始文档规划可编辑合成，区分制作指引、运行工具与最终视频交付。",
       "heroTitle": "Remotion",
-      "heroDescription": "了解 Remotion 基于 React 的视频制作工具与 Agent Skills，探索项目创建、画面编排、交互预览、视频渲染和应用集成，结合官方文档与代码仓库，建立可以持续编辑和复用的视频工作流程。",
+      "heroDescription": "从这份历史资料查找 Remotion 的 React 视频合成文档。复用旧流程前，请回到原始来源核对安装和渲染要求。",
       "overview": {
         "title": "关于 Remotion",
         "paragraphs": [
@@ -4401,7 +4401,7 @@
       "seoTitle": "Google Workspace: gws CLI and Document, Mail, Calendar Skills",
       "seoDescription": "Explore Drive, Gmail, Calendar, and Sheets Skills with the gws CLI. The repository is not officially supported by Google; verify account scopes and service access.",
       "heroTitle": "Google Workspace",
-      "heroDescription": "Explore Google Workspace developer resources and Agent Skills for Drive, Gmail, Calendar, and Sheets. Understand how API access, the gws CLI, and task instructions fit together when connecting everyday office work to programmable workflows.",
+      "heroDescription": "Use the original Google Workspace developer documentation to check Drive and Gmail access scopes before revisiting a saved workflow.",
       "aboutTitle": "About Google Workspace",
       "about": "Google Workspace connects collaboration apps with developer APIs. The googleworkspace organization publishes integration resources, including gws CLI and task instructions for Agent workflows.",
       "overview": {
@@ -4456,7 +4456,7 @@
       "seoTitle": "Google Workspace：gws CLI 与文档、邮件和日程 Skills",
       "seoDescription": "了解 Drive、Gmail、Calendar 与 Sheets Skills 及 gws CLI 的配合方式。该仓库并非 Google 官方支持产品；使用前需核对账户授权、服务访问范围与具体操作要求。",
       "heroTitle": "Google Workspace",
-      "heroDescription": "了解 Google Workspace 的开发资源与 Agent Skills，探索 Drive、Gmail、Calendar 和 Sheets，区分 API 访问、gws 命令行工具与任务指引，为日常办公建立可以编程连接的协作流程。",
+      "heroDescription": "这里保留 Google Workspace 开发资料来源。复用旧工作流前，先到开发文档核对 Drive 和 Gmail 的授权范围。",
       "aboutTitle": "关于 Google Workspace",
       "about": "Google Workspace 将协作应用连接到开发者 API。googleworkspace 组织发布集成资源，包括 gws CLI 与面向 Agent 工作流的任务指引。",
       "overview": {
