@@ -1,11 +1,12 @@
+import review from "@/data/skills/review-guidance.json";
 import media from "@/data/skills/media-guidance.json";
 import Link from "next/link";
 import type { SkillLocale } from "@/lib/skills/featured-skills";
 import type { getStoreCatalog } from "@/lib/skills/skill-categories";
 
 type Entries = ReturnType<typeof getStoreCatalog>;
-const resources: Record<string, (typeof media.resources)[keyof typeof media.resources]> = media.resources;
-const publishers: Record<string, (typeof media.publishers)[keyof typeof media.publishers]> = media.publishers;
+const resources: Record<string, (typeof media.resources)[keyof typeof media.resources]> = {...media.resources, ...review.resources};
+const publishers: Record<string, (typeof media.publishers)[keyof typeof media.publishers]> = {...media.publishers, ...review.publishers};
 const frame = "mx-auto max-w-7xl px-5 sm:px-8";
 const link = "underline underline-offset-4 decoration-black/35 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4";
 const heading = "font-serif text-3xl tracking-tight sm:text-4xl";
@@ -21,11 +22,22 @@ function JumpLinks({locale, items}: {locale: SkillLocale; items: string[][]}) {
   </nav>;
 }
 
-export function CategoryGuide({locale, entries, video}: {locale: SkillLocale; entries: Entries; video: boolean}) {
+export function CategoryGuide({locale, entries, slug}: {locale: SkillLocale; entries: Entries; slug: string}) {
+  const video = slug === "video-production";
+  const reviewing = slug === "code-review";
   const zh = locale === "zh";
   const skills = entries.filter(e => e.entryType === "skill").length;
   const projects = entries.length - skills;
-  const rows = [
+  const rows = reviewing ? [
+    ["knowifylab/understand-diff", zh ? "暂存差异" : "Staged edits", zh ? "列出直接关联的调用方。" : "Map neighboring callers.", zh ? "核对图谱版本与写入范围。" : "Check graph freshness and write scope."],
+    ["mattpocock/code-review", zh ? "工作区与工单" : "Working tree and ticket", zh ? "分列规范和需求缺口。" : "Separate conventions from missing behavior.", zh ? "核准基准、工作区改动和未跟踪文件的读取及委派范围。" : "Verify the base and permission to read and delegate edits and untracked files."],
+    ["obra/requesting-code-review", zh ? "实现摘要" : "Change summary", zh ? "交给独立审阅者核对。" : "Brief a separate reviewer.", zh ? "限定可共享材料。" : "Limit shared material."],
+    ["obra/receiving-code-review", zh ? "PR 评论" : "PR comments", zh ? "按评论编号核实建议。" : "Evaluate each numbered suggestion.", zh ? "区分分析、修复和回复权限。" : "Separate review, edit and reply permissions."],
+    ["reviewdog/reviewdog", zh ? "检查器输出" : "Linter output", zh ? "按新增行筛选诊断。" : "Filter findings to added lines.", zh ? "先选本地输出，确认路径格式。" : "Start locally and check path format."],
+    ["bachmann1234/diff-cover", zh ? "覆盖率 XML" : "Coverage XML", zh ? "列出未执行的修改行。" : "List untested changes.", zh ? "报告和补丁必须来自同一版本。" : "Match report and patch revisions."],
+    ["dietrichgebert/ponytail", zh ? "字段改名" : "A field rename", zh ? "沿调用方查遗漏。" : "Trace readers of the old name.", zh ? "核对宿主的插件命令。" : "Check host plugin commands."],
+    ["obra/superpowers", zh ? "跨模块计划" : "Cross-module plan", zh ? "按任务安排回归验证。" : "Plan regression checks by task.", zh ? "确认宿主能力和操作授权。" : "Check host capabilities and permissions."],
+  ] : [
     [fal, zh ? "可上传的商品照片" : "Product still cleared for upload", zh ? "让 Agent 先查图生视频端点的输入要求。" : "Ask the agent to check the image-to-video endpoint’s required fields.", zh ? "确认素材可上传，再核对单次费用。" : "Clear the upload and the cost of one run."],
     [runway, zh ? "五秒文字脚本" : "Five-second brief", zh ? "在终端预检画幅和时长，保留请求正文。" : "Preview the ratio and duration in a terminal and keep the request body.", zh ? "预检不提交。真实生成使用 Runway 账户。" : "A dry run stops locally. Generation uses a Runway account."],
     [ltx, zh ? "禁止上传的照片" : "No upload permitted", zh ? "先选本地 Qwen 助手和本地视频模型，再附图。" : "Select local Qwen and a local video model before attaching the image.", zh ? "先核对设备兼容性与模型访问权。" : "Check device compatibility and model access."],
@@ -37,27 +49,27 @@ export function CategoryGuide({locale, entries, video}: {locale: SkillLocale; en
   ];
   return <div className={frame} data-category-size={entries.length}>
     <JumpLinks locale={locale} items={[
-      ...(video ? [["compare", zh ? "比较制作方式" : "Compare workflows"]] : []),
+      ...(video || reviewing ? [["compare", reviewing ? (zh ? "比较审查方式" : "Compare review methods") : zh ? "比较制作方式" : "Compare workflows"]] : []),
       ...(skills ? [["category-skills", skills + (skills === 1 ? " Skill" : " Skills")]] : []),
       ...(projects ? [["category-projects", zh ? projects + " 个独立项目" : projects + (projects === 1 ? " project" : " projects")]] : []),
       ["choose",zh ? "跳至场景建议" : "Jump to scenarios"],
     ]} />
-    {video && <section id="compare" className="scroll-mt-24 pt-6">
-      <h2 className={heading}>{zh ? "先选素材，再看运行条件" : "Match your footage to a workflow"}</h2>
-      <p className="mt-3 max-w-3xl leading-7">{zh ? "同一段需求可以交给 Agent 拆解，也可以直接操作软件。以下比较的是开工前的第一步，实际生成还需要准备相应工具。" : "A Skill guides an agent. A project gives you software to run. Compare the first step for each input before committing to a render."}</p>
+    {(video || reviewing) && <section id="compare" className="scroll-mt-24 pt-6">
+      <h2 className={heading}>{reviewing ? (zh ? "按现有材料选择审查方式" : "Choose a review by input") : zh ? "先选素材，再看运行条件" : "Match your footage to a workflow"}</h2>
+      <p className="mt-3 max-w-3xl leading-7">{reviewing ? (zh ? "只有补丁时先看修改范围。手里有测试报告或检查器输出时，再按行号对照。托管 Agent 可能将上下文发送给服务商，交接前核实代码访问权限。" : "Start with the patch. Add coverage or lint results when you need line-level evidence. Check which code a hosted agent can share with its provider.") : zh ? "同一段需求可以交给 Agent 拆解，也可以直接操作软件。以下比较的是开工前的第一步，实际生成还需要准备相应工具。" : "A Skill guides an agent. A project gives you software to run. Compare the first step for each input before committing to a render."}</p>
       <div className="mt-6 overflow-hidden rounded-2xl border border-black/10">
         <table className="block w-full text-left text-sm leading-6 md:table md:table-fixed">
-          <caption className="sr-only">{zh ? "按输入比较视频工作流" : "Video workflows by input"}</caption>
+          <caption className="sr-only">{reviewing ? (zh ? "按输入比较审查方式" : "Review methods by input") : zh ? "按输入比较视频工作流" : "Video workflows by input"}</caption>
           <thead className="sr-only bg-black/[.04] md:not-sr-only md:table-header-group"><tr>
             {(zh ? ["输入","资源","第一步","运行前确认"] : ["Input","Resource","First step","Before running"]).map(label => <th key={label} scope="col" className="p-4">{label}</th>)}
           </tr></thead>
           <tbody className="block md:table-row-group">{rows.map(([id,input,action,limit]) => {
             const entry = entries.find(e => e.href === path(locale,id));
-            if (!entry) throw new Error("Review video comparison target " + id);
+            if (!entry) throw new Error("Missing category comparison target " + id);
             return <tr key={id} data-compare={id} className="block border-t border-black/10 p-4 first:border-0 md:table-row">
               <th scope="row" className="block align-top md:table-cell md:p-4">{input}</th>
               <td className="block py-2 align-top md:table-cell md:p-4"><Link className={link} href={entry.href}>{entry.name}</Link>
-                <span className="ml-2 text-xs md:ml-0 md:block">{entry.entryType === "skill" ? "Skill" : zh ? "独立软件" : "Software"}</span></td>
+                <span className="ml-2 text-xs md:ml-0 md:block">{entry.entryType === "skill" ? "Skill" : id === "obra/superpowers" ? (zh ? "插件框架" : "Plugin framework") : id === "dietrichgebert/ponytail" ? (zh ? "插件" : "Plugin") : zh ? "独立软件" : "Software"}</span></td>
               <td className="block align-top md:table-cell md:p-4">{action}</td>
               <td className="block pt-2 align-top md:table-cell md:p-4"><span className="font-medium md:hidden">{zh ? "运行前 · " : "Before running · "}</span>{limit}</td>
             </tr>;
@@ -70,6 +82,7 @@ export function CategoryGuide({locale, entries, video}: {locale: SkillLocale; en
 
 export function GuideCheck({locale, id}: {locale: SkillLocale; id: string}) {
   const zh = locale === "zh";
+  const reviewing = Object.hasOwn(review.resources, id);
   const resource = resources[id];
   const guide = resource?.[locale];
   if (!guide && ![fal, runway, ltx].includes(id)) return null;
@@ -100,7 +113,7 @@ export function GuideCheck({locale, id}: {locale: SkillLocale; id: string}) {
     <JumpLinks locale={locale} items={[["check-title",zh ? "开始前" : "Before you start"],["use-cases",zh ? "场景" : "Use cases"],["how-to",zh ? "操作步骤" : "Steps"]]} />
     <h2 id="check-title" className={heading+" scroll-mt-24 pt-5"}>{guide?.title ?? (skill ? (zh ? "让 Agent 先核对瓶身标签" : "Brief your agent on the jar label") : terminal ? (zh ? "提交前核对终端和账户" : "Check the terminal and account before submitting") : (zh ? "让素材留在工作站" : "Keep the shot on your workstation"))}</h2>
     <dl className="my-6 grid gap-x-10 md:grid-cols-2">{fields.map(([label,value]) => <div key={label} className="border-t border-black/10 py-5"><dt className="font-medium">{label}</dt><dd className="mt-2 max-w-prose leading-7">{value}</dd></div>)}</dl>
-    <Link className={link} href={path(locale,"categories/video-production")+"#compare"}>{zh ? "比较其他素材与制作方式" : "Compare other inputs and workflows"}</Link>
+    <Link className={link} href={path(locale,reviewing ? "categories/code-review" : "categories/video-production")+"#compare"}>{reviewing ? (zh ? "比较其他代码审查方式" : "Compare code review methods") : zh ? "比较其他素材与制作方式" : "Compare other inputs and workflows"}</Link>
   </section>;
 }
 

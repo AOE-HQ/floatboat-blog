@@ -1752,5 +1752,135 @@
         }
       ]
     }
+  },
+  "code-review": {
+    "label": {
+      "zh": "代码审查流程",
+      "en": "Code Review Workflows"
+    },
+    "seo": {
+      "en": {
+        "title": "Code Review: Branch Diffs, Diagnostics and Test Coverage",
+        "description": "Start with a patch and choose a Skill or CLI to check requirements, filter warnings, locate untested lines or respond to PR feedback."
+      },
+      "zh": {
+        "title": "代码审查：比较分支、诊断与测试覆盖",
+        "description": "从一个补丁开始，选择适合的 Skill 或命令行工具，核对需求、筛选新增警告、查找漏测行并处理 PR 反馈。"
+      }
+    },
+    "hero": {
+      "en": {
+        "title": "What should you check in this change?",
+        "description": "A requirement, a lint report and a review comment call for different evidence. Start with the question you need answered."
+      },
+      "zh": {
+        "title": "这次代码改动需要查什么？",
+        "description": "一条需求、一份检查报告和一条评审意见需要不同的证据。先确定要回答的问题，再选工具。"
+      }
+    },
+    "overviewTitle": {
+      "zh": "先定审查范围",
+      "en": "Choose a comparison scope"
+    },
+    "intro": {
+      "zh": "假设购物车的免邮条件从大于 50 改成大于等于 50。你可以沿调用关系检查结算页是否同步更新，也可以核对 50 元这笔订单有没有测试。只有把提交、样本和预期结果写在一起，下一位审阅者才能重现你的判断。",
+      "en": "Suppose free shipping now starts at exactly 50 instead of just above it. Trace the checkout callers to find affected screens, then check whether a test actually covers an order worth 50. Record the revision, fixture and expected total together so another reviewer can reproduce the decision."
+    },
+    "cta": {
+      "en": {
+        "title": "Hand off one review question",
+        "description": "Share the approved diff, expected behavior and checks performed. Identify anything that remains unverified."
+      },
+      "zh": {
+        "title": "把问题交给下一位审阅者",
+        "description": "附上获准共享的差异、预期行为和验证记录，说明还有哪些条件没有核实。"
+      }
+    },
+    "decisions": [
+      {
+        "en": {
+          "title": "The scope is unclear",
+          "description": "Use Understand Diff to locate direct callers. Bring the product rule to Code Review to check omissions."
+        },
+        "zh": {
+          "title": "还没弄清影响范围",
+          "description": "用 Understand Diff 查直接调用方。再把产品规则交给 Code Review，对照修改和遗漏。"
+        }
+      },
+      {
+        "en": {
+          "title": "CI produced two reports",
+          "description": "Send line diagnostics to reviewdog and coverage XML to diff-cover. Match both reports to the patch."
+        },
+        "zh": {
+          "title": "流水线给了两类报告",
+          "description": "把带行号的检查器消息交给 reviewdog，把覆盖率 XML 交给 diff-cover。两者需要与补丁对应。"
+        }
+      },
+      {
+        "en": {
+          "title": "Reviewers disagree",
+          "description": "Use Receiving Code Review to check each suggestion against counterexamples. Request an independent review if needed."
+        },
+        "zh": {
+          "title": "评审者提出相反意见",
+          "description": "用 Receiving Code Review 逐条核对要求和反例。需要另一位审阅者时再发起独立复核。"
+        }
+      }
+    ],
+    "faq": {
+      "en": [
+        {
+          "question": "How do I limit the review to staged changes?",
+          "answer": "Inspect git diff --cached and use --staged with Understand Diff. Comparing two commits omits pending edits. Matt Pocock’s Code Review checks the working tree and lists untracked files."
+        },
+        {
+          "question": "How can I find an omitted requirement?",
+          "answer": "Give Code Review the original ticket and a fixed baseline. If the specification check is skipped, completeness remains unknown."
+        },
+        {
+          "question": "How do coverage and lint results differ?",
+          "answer": "An exercised line can still trigger a warning. A well-formatted line may never run. Inspect both reports separately."
+        },
+        {
+          "question": "Can silence count as approval?",
+          "answer": "Confirm a nonempty patch, readable reports and matching paths. Leave the result open if the intended lines were never checked."
+        },
+        {
+          "question": "Can I request advice only?",
+          "answer": "Specify read-only access and permitted material. Writing reports, editing code, replying and merging are separate actions."
+        },
+        {
+          "question": "What if the branch changes after review?",
+          "answer": "Keep the reviewed commit ID and inspect subsequent changes. Re-establish the baseline after a rebase."
+        }
+      ],
+      "zh": [
+        {
+          "question": "只有暂存的修改，怎样避免混入其他文件？",
+          "answer": "用 git diff --cached 核对文件，再让 Understand Diff 使用 --staged。指定两个提交比较会排除本地改动。Matt Pocock 的 Code Review 还会检查工作区并列出未跟踪文件。"
+        },
+        {
+          "question": "怎么找到漏掉的业务要求？",
+          "answer": "向 Code Review 提供原始工单和固定比较点。若需求轴被跳过，报告应说明原因，不能据此认定功能完整。"
+        },
+        {
+          "question": "测试覆盖和检查器警告有什么区别？",
+          "answer": "新增行可能执行过但仍有检查器警告。也可能格式正确却从未执行。分开查看两份报告。"
+        },
+        {
+          "question": "没有输出就能批准吗？",
+          "answer": "先确认比较范围非空、报告可读且路径能匹配。若工具没有检查到目标行，保留待核状态。"
+        },
+        {
+          "question": "能否只拿建议，不改文件？",
+          "answer": "明确限制为只读，注明可传递的资料。写报告文件、修改源码、回复评论和合并都需要各自的权限。"
+        },
+        {
+          "question": "审查后分支又更新了怎么办？",
+          "answer": "保留原报告对应的提交编号，检查新增差异。若变基改写了历史，就重新确定比较点再审。"
+        }
+      ]
+    }
   }
 }

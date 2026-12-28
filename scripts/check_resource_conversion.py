@@ -61,6 +61,7 @@ class Page(HTMLParser):
 
 def main():
     guided = json.loads(Path("src/data/skills/media-guidance.json").read_text())["resources"]
+    guided.update(json.loads(Path('src/data/skills/review-guidance.json').read_text())['resources'])
     tasks = json.loads(Path('src/data/resource-start-tasks.json').read_text())
     expected = {(f'{prefix}/skills-marketplace/{key}', key, locale)
                 for key in tasks for prefix, locale in [('', 'en'), ('/zh', 'zh')]}

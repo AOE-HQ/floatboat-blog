@@ -86,7 +86,7 @@ export function SkillCategoryDetail({ locale, slug }: { locale: SkillLocale; slu
     <MarketingHero layout="centered" title={category.hero[locale].title} description={category.hero[locale].description} />
     <OverviewSection variant="prose" id="category-introduction" title={category.overviewTitle[locale]} paragraphs={[category.intro[locale]]} />
 
-    <CategoryGuide locale={locale} entries={entries} video={slug === "video-production"} />
+    <CategoryGuide locale={locale} entries={entries} slug={slug} />
     <section id="choose" className="scroll-mt-24 mx-auto max-w-7xl px-5 py-14 sm:px-8 sm:py-16"><h2 className="font-serif text-3xl tracking-tight sm:text-4xl">{labels.choice}</h2><div className="mt-7 grid gap-4 md:grid-cols-3">{category.decisions.map((decision) => <article key={decision.en.title} className="rounded-2xl border border-black/[0.08] bg-white/60 p-6"><h3 className="font-serif text-2xl tracking-tight">{decision[locale].title}</h3><p className="mt-3 leading-7 text-[var(--ob-color-text-subtle)]">{decision[locale].description}</p></article>)}</div></section>
     {([{ type: "skill", title: labels.skills, items: skills }, { type: "project", title: labels.projects, items: projects }] as const).filter((group) => group.items.length > 0).map((group) => <section key={group.type} id={`category-${group.type}s`} aria-labelledby={`category-${group.type}s-title`} className="px-5 py-14 sm:px-8 sm:py-16"><div className="mx-auto max-w-7xl">
       <h2 id={`category-${group.type}s-title`} className="font-serif text-3xl tracking-tight sm:text-4xl">{group.title}</h2>

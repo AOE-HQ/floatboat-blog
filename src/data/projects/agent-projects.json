@@ -14754,5 +14754,463 @@
         "有剧本、希望逐镜回看的团队适合这条路径。若已有定稿分镜且每段时长都已确定，逐镜安排制作更便于控制。手上已有实拍素材时，可以直接从剪辑工具开始。"
       ]
     }
+  },
+  {
+    "author": "reviewdog",
+    "slug": "reviewdog",
+    "name": "reviewdog",
+    "repository": "https://github.com/reviewdog/reviewdog",
+    "website": "https://github.com/reviewdog/reviewdog",
+    "documentation": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-29",
+    "related": [
+      "bachmann1234/diff-cover",
+      "dietrichgebert/ponytail",
+      "obra/superpowers",
+      "openai/codex"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/cmd/reviewdog/main.go",
+        "label": {
+          "en": "CLI entry point",
+          "zh": "命令入口"
+        }
+      },
+      {
+        "href": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/LICENSE",
+        "label": {
+          "en": "MIT",
+          "zh": "许可"
+        }
+      },
+      {
+        "href": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/filter/diff_filter.go",
+        "label": {
+          "en": "Line filters",
+          "zh": "行筛选模式"
+        }
+      }
+    ],
+    "zh": {
+      "seoTitle": "reviewdog：按新增行过滤检查结果",
+      "seoDescription": "先用一条已知旧警告和一条新增警告校准过滤范围，再处理整份报告。",
+      "description": "同一份检查报告里有旧文件的历史警告，也有刚刚引入的问题。reviewdog 读取诊断位置，按 Git 差异过滤，先在终端显示本次涉及的行。",
+      "kind": "增量诊断工具",
+      "overviewTitle": "从一长串警告中定位本次改动",
+      "overview": [
+        "检查器负责发现问题，reviewdog 负责决定哪些诊断落在目标差异里。先用原有检查器生成带文件名、行号和列号的报告，再把它交给命令行。",
+        "例如购物车模块第 8 行有一条旧警告，第 24 行刚加了一次没有使用的赋值。两条消息都应该在原始报告里。限定到新增行后，预期只看到第 24 行。",
+        "过滤掉旧警告不代表它已经解决。交接时保留原始报告、比较的两个提交和过滤模式，便于其他人解释结果为什么变少。"
+      ],
+      "capabilitiesTitle": "控制哪些诊断能被看到",
+      "capabilitiesIntro": "读入格式、行范围和输出位置分别决定检查结果能否复现。",
+      "capabilities": [
+        {
+          "title": "读入诊断",
+          "description": "用 -efm 描述自定义行格式。报告如果没有列号，就要调整格式，别直接套用带列号的样例。"
+        },
+        {
+          "title": "选择范围",
+          "description": "added 聚焦新增行，diff_context 可包括上下文，file 扩展到有变更的文件。"
+        },
+        {
+          "title": "分离输出",
+          "description": "local 输出供作者先看。需要发布到代码托管平台时，再核对报告器、权限和目标 PR。"
+        }
+      ],
+      "useCases": {
+        "title": "何时需要过滤报告？",
+        "description": "同一份诊断可以回答不同的问题，先明确团队想检查的范围。",
+        "items": [
+          {
+            "title": "接手旧仓库",
+            "description": "保留完整警告作为基线，只把新增行的警告交给当前作者，避免把积压任务算到本次提交。"
+          },
+          {
+            "title": "定位规则升级影响",
+            "description": "用同一个版本的检查器重新产生报告，区分规则升级暴露的问题和本次新增的问题。"
+          },
+          {
+            "title": "检查邻近行",
+            "description": "若修改了函数调用，比较 added 与 diff_context 输出，查看附近参数声明的旧警告。"
+          },
+          {
+            "title": "复盘流水线拦截",
+            "description": "对照本地报告和流水线的失败等级，查清是过滤后发现问题，还是解析过程出错。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "用两条诊断验证过滤范围",
+        "description": "在仓库根目录使用支持标准输入重定向的终端。可用 go install github.com/reviewdog/reviewdog/cmd/reviewdog@latest 安装，安装前先确认 Go 环境与联网权限。",
+        "items": [
+          {
+            "title": "核对补丁",
+            "description": "运行 git diff main...HEAD，确认 src/cart.ts 第 24 行带加号、第 8 行未变。若行号不同，按真实差异改用对应样例。"
+          },
+          {
+            "title": "传入报告",
+            "description": "核对 lint.txt 包含类似 src/cart.ts:24:3: unused 的记录。运行 reviewdog -efm=\"%f:%l:%c: %m\" -diff=\"git diff main...HEAD\" -filter-mode=added -reporter=local < lint.txt"
+          },
+          {
+            "title": "核对保留行",
+            "description": "查看第 24 行的消息是否保留。若两条都消失，先检查路径前缀和输入格式，再解释检查结果。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "它可以替代检查器吗？",
+          "answer": "需要检查器先生成诊断，只有 Git 差异无法产生示例中的未使用变量警告。"
+        },
+        {
+          "question": "退出码为零代表没有问题吗？",
+          "answer": "默认 -fail-level=none 时，有诊断也可能正常退出。请同时核对报告内容和失败策略。"
+        },
+        {
+          "question": "旧警告为什么不见了？",
+          "answer": "added 模式按补丁行筛选。查看原始报告，确认该警告所在行是否在本次修改范围外。"
+        },
+        {
+          "question": "可以只在本机查看吗？",
+          "answer": "已安装工具并备齐本地输入后，本例使用 local 报告器，不需要向 PR 发送评论。"
+        },
+        {
+          "question": "路径对不上怎么办？",
+          "answer": "从仓库根目录核对报告中的相对路径和补丁前缀。容器内的绝对路径可能需要先映射。"
+        },
+        {
+          "question": "能判断需求是否遗漏吗？",
+          "answer": "它能筛选已有诊断。要发现没有实现的业务行为，还需把需求与实际改动逐项对照。"
+        }
+      ]
+    },
+    "en": {
+      "seoTitle": "reviewdog: Filter diagnostics to added lines",
+      "seoDescription": "Calibrate the filter with one old warning and one new warning before trusting the full report.",
+      "description": "A lint report can contain years of warnings. Give reviewdog the report and a Git diff to see which diagnostics land on lines introduced by this change.",
+      "kind": "Diff filtering CLI",
+      "overviewTitle": "How reviewdog narrows a report",
+      "overview": [
+        "A linter produces the findings. Reviewdog reads the reported paths and positions and matches them to a patch. Start with a report from the same revision as the new side of the diff.",
+        "Imagine an old warning at line 8 in the cart module and an unused assignment introduced at line 24. Both should appear in the raw report. With added-line filtering, only the second should survive.",
+        "Filtering out a warning leaves the underlying code untouched. Keep the original report, resolved commits and filter mode so a teammate can explain why the list shrank."
+      ],
+      "capabilitiesTitle": "Controls that change the result",
+      "capabilitiesIntro": "Parsing, line selection and destination each affect how you interpret the run.",
+      "capabilities": [
+        {
+          "title": "Parse positions",
+          "description": "Use -efm to describe custom lines. A report without column numbers needs a different pattern from the example below."
+        },
+        {
+          "title": "Select lines",
+          "description": "Choose added for new lines, diff_context for surrounding context or file for findings across changed files."
+        },
+        {
+          "title": "Choose a destination",
+          "description": "Use local for a private first pass. Before publishing, check the platform reporter, its permissions and the target PR."
+        }
+      ],
+      "useCases": {
+        "title": "When to filter a report",
+        "description": "Decide which part of the backlog belongs in the current discussion.",
+        "items": [
+          {
+            "title": "Adopting a legacy repository",
+            "description": "Keep a full baseline and give the author warnings on added lines so the current change can be reviewed separately."
+          },
+          {
+            "title": "Upgrading a rule set",
+            "description": "Regenerate the report with a fixed linter version to separate newly visible diagnostics from new code."
+          },
+          {
+            "title": "Inspecting nearby context",
+            "description": "Compare added and diff_context after editing a call to see whether nearby argument declarations carry older warnings."
+          },
+          {
+            "title": "Explaining a failed check",
+            "description": "Compare the local output and CI failure threshold to distinguish findings from parser failures."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to test the filter with two warnings",
+        "description": "Use a shell with input redirection at the repository root. Installation via go install github.com/reviewdog/reviewdog/cmd/reviewdog@latest requires Go and permission to access the network.",
+        "items": [
+          {
+            "title": "Inspect the patch",
+            "description": "Run git diff main...HEAD. Check that line 24 of src/cart.ts is added and line 8 is unchanged. Adjust the sample to match the actual patch."
+          },
+          {
+            "title": "Feed the report",
+            "description": "Check for a record like src/cart.ts:24:3: unused in lint.txt. Run reviewdog -efm=\"%f:%l:%c: %m\" -diff=\"git diff main...HEAD\" -filter-mode=added -reporter=local < lint.txt"
+          },
+          {
+            "title": "Check what survived",
+            "description": "Look for the line 24 message. If both disappear, inspect the path prefix and input format before interpreting the result."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Does it replace my linter?",
+          "answer": "A linter must produce the diagnostics. The patch alone cannot identify the unused assignment in this example."
+        },
+        {
+          "question": "Does exit code zero mean no findings?",
+          "answer": "With the default -fail-level=none, a run with findings can still exit successfully. Inspect the report and policy together."
+        },
+        {
+          "question": "Why did an old warning disappear?",
+          "answer": "Added-line filtering can omit unchanged lines. Check the source report and locate that line in the patch."
+        },
+        {
+          "question": "Can I preview this locally?",
+          "answer": "With the tool and inputs available, the local reporter can display results without posting a PR comment."
+        },
+        {
+          "question": "What if filenames differ?",
+          "answer": "Compare repository-relative paths and patch prefixes. Absolute paths inside a container may need mapping first."
+        },
+        {
+          "question": "Can this catch a missing requirement?",
+          "answer": "It filters existing diagnostics. Identifying omitted behavior requires comparing the change with the original requirements."
+        }
+      ]
+    }
+  },
+  {
+    "author": "bachmann1234",
+    "slug": "diff-cover",
+    "name": "diff-cover",
+    "repository": "https://github.com/Bachmann1234/diff_cover",
+    "website": "https://github.com/Bachmann1234/diff_cover",
+    "documentation": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/README.rst",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-29",
+    "related": [
+      "reviewdog/reviewdog",
+      "dietrichgebert/ponytail",
+      "obra/superpowers",
+      "openai/codex"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/diff_cover/diff_cover_tool.py",
+        "label": {
+          "en": "CLI entry point",
+          "zh": "命令入口"
+        }
+      },
+      {
+        "href": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/LICENSE",
+        "label": {
+          "en": "Apache-2.0",
+          "zh": "许可"
+        }
+      },
+      {
+        "href": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/pyproject.toml",
+        "label": {
+          "en": "Package requirements",
+          "zh": "安装要求"
+        }
+      }
+    ],
+    "zh": {
+      "seoTitle": "diff-cover：检查新增代码的测试覆盖率",
+      "seoDescription": "用同一版本的补丁和测试报告核对三行新增逻辑，找出还要补测的条件。",
+      "description": "整个仓库的覆盖率几乎没变，新增的退款分支却可能一行都没跑过。用 diff-cover 对照已有覆盖率报告和补丁，找出这次修改里没有执行过的行。",
+      "kind": "增量覆盖率工具",
+      "overviewTitle": "先弄清分母",
+      "overview": [
+        "diff-cover 读取测试工具已经生成的覆盖率数据。它把补丁新版本里的行号与覆盖率报告中的可执行行对应起来，计算这部分代码的覆盖比例。",
+        "假设退款逻辑新增三行可执行代码，XML 中三行都有记录，其中一行没有命中。预期报告应指出那一行，另外两行已覆盖。注释和空行无需凑入分母。",
+        "若 XML 根本没有这个文件，先查报告是否来自另一个提交或不同的工作目录。空结果无法说明退款逻辑已经通过验证。"
+      ],
+      "capabilitiesTitle": "决定比较方式",
+      "capabilitiesIntro": "明确补丁、报告来源和检查门槛，让团队能重复同一项测量。",
+      "capabilities": [
+        {
+          "title": "固定差异",
+          "description": "使用 --diff-file 指定保存的统一差异，方便在分支继续更新后复核同一个补丁。"
+        },
+        {
+          "title": "合并测试结果",
+          "description": "同一版本的多份 XML 可以合并。只要一份报告覆盖某行，该行便可记为已覆盖。"
+        },
+        {
+          "title": "设置阈值",
+          "description": "用 --fail-under 指定最低百分比。先确认报告确实匹配到了目标代码，再解释返回状态。"
+        }
+      ],
+      "useCases": {
+        "title": "从报告找到下一条测试",
+        "description": "读未覆盖行时，先判断缺的是测试、测量数据还是路径映射。",
+        "items": [
+          {
+            "title": "补测退款失败分支",
+            "description": "顺着未覆盖的返回语句找到触发条件，设计一个支付方拒绝退款的样本并写出预期余额。"
+          },
+          {
+            "title": "合并不同测试套件",
+            "description": "把单元测试和集成测试的 XML 对到同一个提交，检查原来未覆盖的行是否被另一个套件执行过。"
+          },
+          {
+            "title": "复核发布门槛",
+            "description": "保留原始比例和最低要求。若新代码没有达到门槛，先展示缺失行，再决定应添加哪些用例。"
+          },
+          {
+            "title": "排查容器路径",
+            "description": "对照 XML 文件名与补丁相对路径，定位报告中多出来的构建目录前缀。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "用保存的补丁检查三行代码",
+        "description": "本例使用已安装的 diff-cover。当前源码要求 Python 3.11 或更高版本。需要安装时先确认环境，再用 pip install diff-cover。",
+        "items": [
+          {
+            "title": "核对输入版本",
+            "description": "在仓库根目录核对 changes.diff 的目标提交、coverage.xml 的测试版本和 refunds.py 的相对路径。"
+          },
+          {
+            "title": "生成报告",
+            "description": "确认 review.json 尚不存在并允许写入，然后运行 diff-cover coverage.xml --diff-file=changes.diff --format json:review.json。"
+          },
+          {
+            "title": "解释未覆盖行",
+            "description": "对照 XML 的命中记录，确认有效行数为三。找出漏掉的条件，写下能触发它的输入和预期结果。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "它会运行测试吗？",
+          "answer": "先由项目自己的测试工具生成报告，再用 diff-cover 计算改动范围内的覆盖率。"
+        },
+        {
+          "question": "为什么补丁有五行，报告只有三行？",
+          "answer": "只有能够与报告中的执行数据对应的行才计入。先检查另外两行是否属于注释或空行。"
+        },
+        {
+          "question": "没有覆盖信息代表全部通过吗？",
+          "answer": "缺少匹配数据时无法得出结论。先检查文件是否被测量，以及报告和差异是否使用同一路径。"
+        },
+        {
+          "question": "怎样比较两个分支？",
+          "answer": "可以用 --compare-branch 指定比较分支。需要复现历史结果时，另存实际提交和差异文件。"
+        },
+        {
+          "question": "满分能证明行为正确吗？",
+          "answer": "命中一行只能说明它执行过。还要核对断言能否发现错误的退款金额或状态。"
+        },
+        {
+          "question": "只有检查器警告该用什么？",
+          "answer": "要按新增行筛选检查器消息，可使用 reviewdog。测量测试覆盖率还需要测试报告。"
+        }
+      ]
+    },
+    "en": {
+      "seoTitle": "diff-cover: Measure test coverage on changed lines",
+      "seoDescription": "Match a patch and test report from one revision to locate a missing case in three new lines.",
+      "description": "A repository-wide average can hide an untested refund path. Compare a coverage report with a patch in diff-cover to see which changed lines the tests missed.",
+      "kind": "Diff coverage CLI",
+      "overviewTitle": "Which lines count?",
+      "overview": [
+        "Diff-cover consumes coverage data from a previous test run. It matches the new side of a patch against measurable lines in the report and calculates coverage for the overlap.",
+        "Suppose a refund change adds three executable lines recorded in the XML. If two have hits and one has none, expect that last line to appear as missing. Blank lines and comments need not count.",
+        "If the XML lacks the file entirely, check the revision and working directory first. An empty comparison leaves the refund behavior unverified."
+      ],
+      "capabilitiesTitle": "Choose how to compare",
+      "capabilitiesIntro": "Record the patch, report source and threshold so another developer can reproduce the measurement.",
+      "capabilities": [
+        {
+          "title": "Freeze the diff",
+          "description": "Use --diff-file to supply a saved unified diff and revisit it after a branch moves."
+        },
+        {
+          "title": "Combine test runs",
+          "description": "Combine XML reports from the same revision. A hit in any of the reports can count for that line."
+        },
+        {
+          "title": "Set a threshold",
+          "description": "Use --fail-under to set a minimum percentage. Establish that the intended lines matched before interpreting the exit status."
+        }
+      ],
+      "useCases": {
+        "title": "From a report to a test case",
+        "description": "Decide whether the gap comes from a missing test, missing instrumentation or a path mismatch.",
+        "items": [
+          {
+            "title": "A declined refund",
+            "description": "Trace an uncovered return to its condition. Plan a declined payment response and specify the expected balance."
+          },
+          {
+            "title": "Split test suites",
+            "description": "Align unit and integration XML files to one commit and check whether the other suite exercised a missing line."
+          },
+          {
+            "title": "Release thresholds",
+            "description": "Keep the measured percentage alongside the required minimum. Show missing lines before proposing additional cases."
+          },
+          {
+            "title": "Container paths",
+            "description": "Compare XML filenames with relative patch paths to locate a build directory prefix introduced by the container."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to check three lines in a saved patch",
+        "description": "This example assumes diff-cover is installed. The reviewed source requires Python 3.11 or later. Check the environment before installing with pip install diff-cover.",
+        "items": [
+          {
+            "title": "Align the inputs",
+            "description": "At the repository root compare the target commit of changes.diff with the tested revision and the path to refunds.py in coverage.xml."
+          },
+          {
+            "title": "Generate the report",
+            "description": "Confirm review.json is a new, permitted destination. Run diff-cover coverage.xml --diff-file=changes.diff --format json:review.json."
+          },
+          {
+            "title": "Explain the uncovered line",
+            "description": "Check that three lines qualify against the XML hit counts. Identify the missing condition and write down an input and expected result."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Does it execute the tests?",
+          "answer": "Generate a report with the project’s test tool first. Diff-cover measures coverage within the change."
+        },
+        {
+          "question": "Why do five added lines become three?",
+          "answer": "Only measurable lines matched to the report count. Check whether the other two are comments or spacing."
+        },
+        {
+          "question": "Does a missing report mean full coverage?",
+          "answer": "Without matches there is no basis for a verdict. Check instrumentation and paths in both inputs."
+        },
+        {
+          "question": "Can I compare branches directly?",
+          "answer": "Use --compare-branch to name the baseline. Keep the actual commit IDs and patch for later reproduction."
+        },
+        {
+          "question": "Does full coverage prove correctness?",
+          "answer": "A hit means the line ran. Inspect the assertions to see whether they catch an incorrect amount or status."
+        },
+        {
+          "question": "What if I only have lint warnings?",
+          "answer": "Use reviewdog to filter diagnostics by added line. Measuring test coverage also requires coverage data."
+        }
+      ]
+    }
   }
 ]

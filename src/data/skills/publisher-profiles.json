@@ -778,12 +778,12 @@
       "aboutTitle": "About Matt Pocock",
       "about": "Matt Pocock is a TypeScript educator and developer. Alongside his engineering Skills, he publishes tools and libraries for working with TypeScript and coding agents.",
       "projectsTitle": "Matt Pocock’s Tools and Libraries",
-      "skillsTitle": "Matt Pocock’s Engineering Skills",
+      "skillsTitle": "Engineering Skills by Matt Pocock",
       "skillsIntro": "Configure repository conventions, clarify the problem, and move from evidence to implementation. These guides cover the setup, issue triage, architecture, tests, and handoff decisions that keep engineering work grounded.",
       "faq": [
         {
           "question": "What does Matt Pocock’s work cover beyond Skills?",
-          "answer": "The projects highlighted here include TypeScript-oriented tooling and coding-agent orchestration. Sandcastle concerns running sandboxed agents; ts-reset concerns the types exposed by common JavaScript APIs."
+          "answer": "His other repositories include Sandcastle for running sandboxed coding agents and ts-reset for adjusting TypeScript declarations. Both are external to this list of Skills."
         },
         {
           "question": "When is ts-reset relevant to a TypeScript project?",
@@ -806,7 +806,7 @@
           "answer": "Use Matt Pocock’s linked project repositories. Read each README and contribution guide separately, because ts-reset, Sandcastle, and the Skills collection have different installation paths and purposes."
         }
       ],
-      "ctaTitle": "Explore Matt Pocock’s Engineering Skills",
+      "ctaTitle": "Explore Engineering Skills by Matt Pocock",
       "ctaDescription": "Start with the engineering task you need to clarify: questioning requirements, building through tests, or investigating a bug. Then review the corresponding Skill and its source before adding it to your project’s working instructions.",
       "overview": {
         "title": "About Matt Pocock",
@@ -821,7 +821,7 @@
       "relatedDescription": "Compare other creators working on developer tools, interfaces, and Agent Skills. Following the author helps connect individual resources to the problems they investigate, rather than treating every repository or instruction as an interchangeable tool.",
       "faqTitle": "Questions About Matt Pocock’s Work",
       "ctaPrimary": {
-        "label": "Explore Matt Pocock’s Skills",
+        "label": "Explore Skills by Matt Pocock",
         "href": "/skills-marketplace/mattpocock#publisher-skills-title"
       }
     },
@@ -838,7 +838,7 @@
       "faq": [
         {
           "question": "Matt Pocock 除了 Skills 还发布哪些作品？",
-          "answer": "这里展示的项目涉及 TypeScript 工具与编程 Agent 编排。Sandcastle 关注隔离环境中的 Agent 运行，ts-reset 关注常见 JavaScript API 的类型定义。"
+          "answer": "除本页的 Skills 外，他还在 GitHub 上维护其他项目。Sandcastle 关注隔离环境中的 Agent 运行，ts-reset 关注常见 JavaScript API 的类型定义。"
         },
         {
           "question": "TypeScript 项目什么时候适合了解 ts-reset？",
@@ -3365,6 +3365,22 @@
           "en": "Match completion claims to fresh verification results, checking command output and exit status before reporting that a change works or a task is finished.",
           "zh": "在汇报完成前运行对应检查，核对输出与退出状态，让变更有效和任务完成的结论有证据支持。"
         }
+      },
+      {
+        "name": "Requesting Code Review",
+        "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md",
+        "description": {
+          "en": "Send a reviewer two commits and a business rule for a ranked assessment.",
+          "zh": "把两个提交和一条业务规则交给独立审阅者，取得分级报告。"
+        }
+      },
+      {
+        "name": "Receiving Code Review",
+        "url": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+        "description": {
+          "en": "Check whether an older client still relies on a field a reviewer wants deleted.",
+          "zh": "查清旧客户是否仍依赖即将移除的字段，再决定如何回应。"
+        }
       }
     ],
     "projects": [
@@ -3417,13 +3433,13 @@
         "paragraphs": [
           "Jesse Vincent is the developer publishing as obra on GitHub and the creator behind Superpowers, a framework and methodology for coding agents. His public work also includes tools for reading video material as text and a private-journaling MCP server. These projects span development practice, information access, and agent tooling rather than a single instruction collection.",
           "Superpowers organizes software work around understanding the request, describing the design, writing an implementation plan, and carrying out tasks with testing and review. Its composable Skills address different moments in that process. Brainstorming clarifies the intended outcome, while planning, debugging, and verification guide the work that follows.",
-          "The broader project provides the framework and installation integrations; an individual Skill describes a specific practice within it. That distinction helps when deciding whether to adopt the complete workflow or study one technique. The selected projects below show other parts of Jesse’s work alongside the engineering Skills for which obra is widely recognized."
+          "The broader project provides the framework and installation integrations; an individual Skill describes a specific practice within it. That distinction helps when deciding whether to adopt the complete workflow or study one technique. This directory lists Superpowers alongside its individual Skills. The video and journaling tools are separate works on GitHub."
         ]
       },
       "skillsTitle": "Selected Jesse Vincent Skills",
       "skillsIntro": "Jesse Vincent's Agent Skills cover distinct engineering stages, including design clarification and systematic debugging. Compare the work each instruction prepares and the decisions it expects, using the task-specific guides rather than replacing an entire project method with one Skill.",
-      "projectsTitle": "Jesse Vincent Open-Source Projects",
-      "projectsIntro": "Jesse Vincent's representative projects include runnable tools, development frameworks, and supporting instructions. Compare those software roles with the method you want to reuse, keeping repository setup and maintenance information separate from the task guidance shown in individual Skill pages.",
+      "projectsTitle": "Superpowers by Jesse Vincent",
+      "projectsIntro": "Open the Superpowers project guide to check installation options and host support. Follow one change from the initial plan through testing and review, then use the individual Skills to focus on a particular handoff.",
       "relatedTitle": "More Teams and Creators",
       "relatedDescription": "Discover other publishers of developer tools, open-source projects, and Agent Skills. Compare their areas of focus, representative work, and practical methods to find useful tools and references for your next task.",
       "faqTitle": "Jesse Vincent FAQ",
@@ -3453,8 +3469,8 @@
           "answer": "The owner and source matter. obra/superpowers is the engineering methodology described here; other publishers can use the same repository name for unrelated collections."
         }
       ],
-      "ctaTitle": "Explore Jesse Vincent Projects and Skills",
-      "ctaDescription": "Start with a concrete task in agent engineering, compare the selected instructions and software projects, and understand how their different roles can support the way you plan, build, and review your work.",
+      "ctaTitle": "Explore Superpowers and Its Skills",
+      "ctaDescription": "Use Superpowers to coordinate a change across planning, testing and review. If you already have a patch or reviewer feedback, open the Skill that matches the material you have.",
       "ctaPrimary": {
         "label": "Browse selected Skills",
         "href": "/skills-marketplace/obra#publisher-skills-title"
@@ -3472,13 +3488,13 @@
         "paragraphs": [
           "Jesse Vincent 是以 obra 为 GitHub 账号发布作品的开发者，也是 Superpowers 编程 Agent 框架与开发方法的创作者。他的公开项目还包括将视频材料转换为文本网页的工具，以及私有日志 MCP 服务，关注范围涵盖软件开发实践、信息阅读和 Agent 工具。",
           "Superpowers 将软件工作组织为理解需求、明确设计、编写实施计划，以及结合测试和审查推进任务的流程。不同 Skill 分别处理其中的具体环节：Brainstorming 用于澄清目标，计划编写、系统调试与完成前验证则为后续执行提供可复用的方法。",
-          "完整项目提供框架和不同编程环境的安装集成，单个 Skill 则说明其中一项实践。理解两者的区别，有助于选择整体采用还是先研究某个方法。下方除工程 Skills 外，也收录 Jesse 的其他代表作品，展现其在不同工具方向上的探索。"
+          "完整项目提供框架和不同编程环境的安装集成，单个 Skill 则说明其中一项实践。理解两者的区别，有助于选择整体采用还是先研究某个方法。本页收录 Superpowers 和其中的工程 Skills。视频和日志工具属于他在 GitHub 上的其他作品。"
         ]
       },
       "skillsTitle": "Jesse Vincent 精选 Skills",
       "skillsIntro": "Jesse Vincent 的 Skills 涉及设计澄清、系统调试等工程阶段。以下指引说明任务和所需决定，便于按具体缺口选用，而非用单项 Skill 代替完整项目方法。",
-      "projectsTitle": "Jesse Vincent 开源项目",
-      "projectsIntro": "Jesse Vincent 的代表作品包含可运行工具、开发框架和配套指引。以下项目按软件职责比较，帮助选择可复用方法，并将仓库配置及维护信息与单项 Skill 的任务说明分开。",
+      "projectsTitle": "Jesse Vincent 的 Superpowers",
+      "projectsIntro": "先打开 Superpowers 项目指南，核对安装方式与宿主支持。以一次修改为例，从制定计划跟到测试和审阅，再选取单项 Skill 查看某个交接环节。",
       "relatedTitle": "其他团队与创作者",
       "relatedDescription": "了解其他开发者工具、开源项目与 Agent Skills 的提供者，比较不同团队和创作者的关注领域、代表作品与工作方法，围绕当前任务继续寻找实用的工具和参考。",
       "faqTitle": "Jesse Vincent 常见问题",
@@ -3509,7 +3525,7 @@
         }
       ],
       "ctaTitle": "探索 Jesse Vincent 的项目与 Skills",
-      "ctaDescription": "从Agent 工程的具体问题出发，比较精选指引与开源项目的不同作用，了解它们如何参与实际工作，再根据项目环境与当前目标选择适合自己的实践方法。",
+      "ctaDescription": "用 Superpowers 串起计划、测试和审查。手上已有补丁或审阅意见时，可直接按材料选择发起审阅或处理反馈的 Skill。",
       "ctaPrimary": {
         "label": "浏览精选 Skills",
         "href": "/zh/skills-marketplace/obra#publisher-skills-title"

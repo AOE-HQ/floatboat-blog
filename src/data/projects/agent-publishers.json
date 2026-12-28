@@ -1168,7 +1168,7 @@
       "seoTitle": "DietrichGebert: Ponytail Rules for Reuse-First Coding",
       "seoDescription": "Explore DietrichGebert’s Ponytail rules and plugins for existing coding agents. Study reuse-first changes, repository audits, and host-specific instruction loading.",
       "heroTitle": "DietrichGebert: Ponytail and Coding Workflows",
-      "heroDescription": "Explore DietrichGebert’s open-source work, its underlying methods, and the conditions for adapting them. Creates Ponytail: reuse-first coding rules, change reviews, and repository audits for existing agents.",
+      "heroDescription": "DietrichGebert maintains Ponytail for coding agents. Explore its rules for reusing existing code and compare a review of one change with an audit of the whole repository.",
       "overview": {
         "title": "About DietrichGebert",
         "paragraphs": [
@@ -7807,6 +7807,234 @@
       ],
       "ctaTitle": "安装前检查工作站",
       "ctaDescription": "列出操作系统、处理器、可用内存和模型权限。下载大文件前标出尚未满足的条件。"
+    }
+  },
+  "reviewdog": {
+    "name": "reviewdog",
+    "type": "Organization",
+    "profileUrl": "https://github.com/reviewdog",
+    "logo": "/blog/brand/publishers/reviewdog.webp",
+    "links": [
+      {
+        "href": "https://github.com/reviewdog",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://github.com/reviewdog/reviewdog",
+        "label": {
+          "en": "reviewdog/reviewdog",
+          "zh": "reviewdog/reviewdog"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "reviewdog",
+        "url": "https://github.com/reviewdog/reviewdog",
+        "en": {
+          "kind": "Diff filtering CLI",
+          "description": "A lint report can contain years of warnings. Give reviewdog the report and a Git diff to see which diagnostics land on lines introduced by this change."
+        },
+        "zh": {
+          "kind": "增量诊断工具",
+          "description": "同一份检查报告里有旧文件的历史警告，也有刚刚引入的问题。reviewdog 读取诊断位置，按 Git 差异过滤，先在终端显示本次涉及的行。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "reviewdog: From Linter Output to Diff Reports",
+      "seoDescription": "The reviewdog organization maintains a command-line tool and CI integrations. Trace the source of the report before choosing where to show findings.",
+      "heroTitle": "reviewdog",
+      "heroDescription": "The reviewdog organization maintains a command-line tool and CI integrations. Trace the source of the report before choosing where to show findings.",
+      "aboutTitle": "Linter, filter and reporter",
+      "about": "When a warning looks wrong, locate it in the original linter output. The linter defines the rule. Reviewdog maps the reported position to a patch and sends matches to a reporter. Give maintainers a redacted diagnostic, minimal patch and tool version to show where parsing, filtering or publishing lost a result.",
+      "projectsTitle": "reviewdog projects",
+      "skillsTitle": "reviewdog Skills",
+      "skillsIntro": "Choose instructions for the task.",
+      "faq": [
+        {
+          "question": "Who maintains the CLI?",
+          "answer": "The reviewdog organization publishes the repository on GitHub. Consult its commits and releases for contributors and changes."
+        },
+        {
+          "question": "Where should a false positive go?",
+          "answer": "If the original report already contains the incorrect judgment, send a minimal example to the linter maintainers."
+        },
+        {
+          "question": "When is a reviewdog issue appropriate?",
+          "answer": "For a misplaced diagnostic after parsing or filtering, include its format, file path and a matching patch excerpt."
+        },
+        {
+          "question": "How do I identify the installed version?",
+          "answer": "Record reviewdog -version and compare it with Releases. Note any separately pinned CI integration version."
+        },
+        {
+          "question": "Which permissions do integrations need?",
+          "answer": "Local output and public comments have different requirements. Check the selected reporter before granting platform write access."
+        },
+        {
+          "question": "Does MIT apply to every input tool?",
+          "answer": "MIT covers the applicable repository code. External linters, rule sets and hosting services have their own terms."
+        }
+      ],
+      "ctaTitle": "Start with the local reporter",
+      "ctaDescription": "Use a known added-line finding as a control before moving the same comparison into CI."
+    },
+    "zh": {
+      "seoTitle": "reviewdog：从检查器输出到差异报告",
+      "seoDescription": "reviewdog 组织维护同名命令行工具及多种持续集成入口。先核对报告如何产生，再选择在哪里显示诊断。",
+      "heroTitle": "reviewdog",
+      "heroDescription": "reviewdog 组织维护同名命令行工具及多种持续集成入口。先核对报告如何产生，再选择在哪里显示诊断。",
+      "aboutTitle": "检查器、过滤器与报告器",
+      "about": "遇到一条可疑的警告，先在检查器原始输出中查找它。规则由检查器定义，reviewdog 读取消息位置并按补丁筛选。向组织反馈问题时，附上已脱敏的消息、最小差异和工具版本，说明是在解析、筛选还是发布阶段丢失了结果。",
+      "projectsTitle": "reviewdog 的项目",
+      "skillsTitle": "reviewdog Skills",
+      "skillsIntro": "按任务选择指引。",
+      "faq": [
+        {
+          "question": "谁维护命令行工具？",
+          "answer": "GitHub 上的 reviewdog 组织发布同名仓库。具体贡献与版本变化可在提交和发布记录中查看。"
+        },
+        {
+          "question": "某条规则误报应找谁？",
+          "answer": "如果原始报告已经包含错误判断，先向相应检查器的维护者提供最小示例。"
+        },
+        {
+          "question": "哪些情况适合反馈给 reviewdog？",
+          "answer": "同一条消息在解析或差异匹配后位置异常时，附上输入格式、路径和补丁片段。"
+        },
+        {
+          "question": "怎样确认使用的版本？",
+          "answer": "记录 reviewdog -version 的结果，再对照仓库 Releases，另记流水线集成所固定的版本。"
+        },
+        {
+          "question": "组织提供的集成需要哪些权限？",
+          "answer": "本地输出与公开评论要求不同。启用具体集成前，按所选报告器核对平台写入范围。"
+        },
+        {
+          "question": "MIT 许可也适用于输入工具吗？",
+          "answer": "MIT 适用于该仓库的相应代码。外部检查器、规则集与托管平台分别适用各自的条款。"
+        }
+      ],
+      "ctaTitle": "先核对本地结果",
+      "ctaDescription": "拿一条已知新增行的消息作对照，再考虑是否把同一范围交给持续集成。"
+    }
+  },
+  "bachmann1234": {
+    "name": "Matt Bachmann",
+    "type": "Person",
+    "profileUrl": "https://github.com/Bachmann1234",
+    "logo": "/blog/brand/publishers/bachmann1234.webp",
+    "links": [
+      {
+        "href": "https://github.com/Bachmann1234",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://github.com/Bachmann1234/diff_cover",
+        "label": {
+          "en": "Bachmann1234/diff_cover",
+          "zh": "Bachmann1234/diff_cover"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "diff-cover",
+        "url": "https://github.com/Bachmann1234/diff_cover",
+        "en": {
+          "kind": "Diff coverage CLI",
+          "description": "A repository-wide average can hide an untested refund path. Compare a coverage report with a patch in diff-cover to see which changed lines the tests missed."
+        },
+        "zh": {
+          "kind": "增量覆盖率工具",
+          "description": "整个仓库的覆盖率几乎没变，新增的退款分支却可能一行都没跑过。用 diff-cover 对照已有覆盖率报告和补丁，找出这次修改里没有执行过的行。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Matt Bachmann: diff-cover and Changed-Line Coverage",
+      "seoDescription": "Matt Bachmann uses the GitHub handle Bachmann1234. His diff_cover repository connects the coverage tool to its source, releases and contributors.",
+      "heroTitle": "Matt Bachmann",
+      "heroDescription": "Matt Bachmann uses the GitHub handle Bachmann1234. His diff_cover repository connects the coverage tool to its source, releases and contributors.",
+      "aboutTitle": "Match the repository to the package",
+      "about": "The repository uses an underscore in diff_cover. Installation examples use diff-cover. The package declares two commands. One consumes coverage reports and the other maps quality checks to changed lines. Record the command and producer version so contributors can distinguish a missing measurement from a mismatched path.",
+      "projectsTitle": "Matt Bachmann projects",
+      "skillsTitle": "Matt Bachmann Skills",
+      "skillsIntro": "Choose instructions for the task.",
+      "faq": [
+        {
+          "question": "Who is Bachmann1234?",
+          "answer": "This is Matt Bachmann’s personal GitHub account. The repository history also records work by other contributors."
+        },
+        {
+          "question": "Where can I verify the commands?",
+          "answer": "Inspect pyproject.toml in the source repository for each installed command and its Python entry point."
+        },
+        {
+          "question": "Is diff-quality a separate project?",
+          "answer": "The distribution declares both diff-quality and diff-cover. The quality checker still depends on your configuration."
+        },
+        {
+          "question": "Which version supports my Python runtime?",
+          "answer": "Read the metadata of the intended release. The main branch may require a different runtime from an older installation."
+        },
+        {
+          "question": "What helps maintainers reproduce an issue?",
+          "answer": "Share sanitized paths, patch positions, the coverage producer and version details. Keep private reports out of public issues."
+        },
+        {
+          "question": "How is the source licensed?",
+          "answer": "The repository uses Apache-2.0. Check the license and notices of the chosen release before redistributing it."
+        }
+      ],
+      "ctaTitle": "Inspect one test report",
+      "ctaDescription": "Compare a patch with its XML report in the project guide and choose a regression case to add."
+    },
+    "zh": {
+      "seoTitle": "Matt Bachmann：diff-cover 和增量测试覆盖",
+      "seoDescription": "Matt Bachmann 在 GitHub 使用 Bachmann1234 账号。通过他名下的 diff_cover 仓库，可以追踪增量覆盖率工具的源码、发行记录和贡献者。",
+      "heroTitle": "Matt Bachmann",
+      "heroDescription": "Matt Bachmann 在 GitHub 使用 Bachmann1234 账号。通过他名下的 diff_cover 仓库，可以追踪增量覆盖率工具的源码、发行记录和贡献者。",
+      "aboutTitle": "认清仓库名与安装名",
+      "about": "仓库名 diff_cover 使用下划线，安装时常写 diff-cover。项目配置列出两个命令。一个读取测试覆盖率报告，另一个把质量检查结果对应到改动行。定位问题前先记录使用的命令和输入工具版本，便于维护者区分测量数据缺失与差异匹配错误。",
+      "projectsTitle": "Matt Bachmann 的项目",
+      "skillsTitle": "Matt Bachmann Skills",
+      "skillsIntro": "按任务选择指引。",
+      "faq": [
+        {
+          "question": "Bachmann1234 是谁？",
+          "answer": "这是 Matt Bachmann 在 GitHub 上的个人账号。仓库的维护历史也包含其他贡献者的工作。"
+        },
+        {
+          "question": "在哪里确认软件入口？",
+          "answer": "查看源码仓库的 pyproject.toml，核对安装包声明的命令及其对应的 Python 入口。"
+        },
+        {
+          "question": "diff-quality 要另装一个项目吗？",
+          "answer": "同一发行包声明了 diff-quality 和 diff-cover。采用哪套质量检查器仍取决于团队配置。"
+        },
+        {
+          "question": "哪个版本支持我的 Python？",
+          "answer": "先读目标版本的包元数据。主分支的 Python 要求可能与机器上的历史版本不同。"
+        },
+        {
+          "question": "报告出错时要提供什么？",
+          "answer": "提供脱敏的相对路径、补丁行号、覆盖率生成器和软件版本。避免把完整私有报告贴到公开讨论。"
+        },
+        {
+          "question": "仓库采用什么许可？",
+          "answer": "当前仓库采用 Apache-2.0。分发时请核对所选版本的许可文本和随附声明。"
+        }
+      ],
+      "ctaTitle": "核对一次测试报告",
+      "ctaDescription": "在项目指南里对照一份补丁和 XML，选出下一条需要补充的回归用例。"
     }
   }
 }

@@ -346,7 +346,8 @@
     "project:github.com/dietrichgebert/ponytail": {
       "categories": [
         "coding",
-        "development"
+        "development",
+        "code-review"
       ],
       "tags": [
         "code-review",
@@ -428,7 +429,8 @@
     "project:github.com/obra/superpowers": {
       "categories": [
         "development",
-        "testing-debugging"
+        "testing-debugging",
+        "code-review"
       ],
       "tags": [
         "planning",
@@ -979,7 +981,8 @@
     "mattpocock/code-review": {
       "categories": [
         "coding",
-        "development"
+        "development",
+        "code-review"
       ],
       "tags": [
         "code-review",
@@ -2201,7 +2204,8 @@
     "knowifylab/understand-diff": {
       "categories": [
         "development",
-        "coding"
+        "coding",
+        "code-review"
       ],
       "tags": [
         "code-review",
@@ -2395,6 +2399,46 @@
         "video",
         "generative-media",
         "agent-workflows"
+      ]
+    },
+    "obra/requesting-code-review": {
+      "categories": [
+        "development",
+        "code-review"
+      ],
+      "tags": [
+        "code-review",
+        "multi-agent"
+      ]
+    },
+    "obra/receiving-code-review": {
+      "categories": [
+        "development",
+        "code-review"
+      ],
+      "tags": [
+        "code-review",
+        "handoffs"
+      ]
+    },
+    "project:github.com/reviewdog/reviewdog": {
+      "categories": [
+        "development",
+        "code-review"
+      ],
+      "tags": [
+        "code-review",
+        "github"
+      ]
+    },
+    "project:github.com/bachmann1234/diff_cover": {
+      "categories": [
+        "testing-debugging",
+        "code-review"
+      ],
+      "tags": [
+        "code-review",
+        "testing"
       ]
     }
   }

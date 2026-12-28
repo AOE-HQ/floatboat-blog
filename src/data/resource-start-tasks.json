@@ -359,14 +359,16 @@
       "description": "Identify a fixed comparison point and the requirements the change must satisfy. Prepare a review request that separates convention from missing behavior, with findings linked to relevant diffs and evidence rather than broad impressions about code quality.",
       "inputLabel": "Which branch and specification should be compared?",
       "inputHint": "Name the base branch, requirement file, and changes excluded from review.",
-      "outcome": "Separate standards and specification findings, tied to the relevant changed lines."
+      "outcome": "Separate standards and specification findings, tied to the relevant changed lines.",
+      "conditions": "Read only. Check the baseline, local changes and untracked paths. Stop on a scope mismatch or empty diff. Confirm permission for delegation and external ticket access. Flag missing specs."
     },
     "zh": {
       "title": "对照需求审查实现差异",
       "description": "指定固定比较点和修改需要满足的要求，将审阅请求区分为规范检查与行为缺口。发现应关联相关差异及证据，而不是只给出笼统的代码质量印象，方便随后决定具体修复。",
       "inputLabel": "要比较哪个分支和需求文件？",
       "inputHint": "说明基准分支、需求文档和不在审查范围内的改动。",
-      "outcome": "分别报告规范与需求问题，并关联相关修改行。"
+      "outcome": "分别报告规范与需求问题，并关联相关修改行。",
+      "conditions": "只读。先核对基准、工作区改动和未跟踪文件清单，范围不符或差异为空就停。委派、读取外部工单前确认权限。缺规格须标明。"
     }
   },
   "mattpocock/handoff": {
@@ -602,7 +604,8 @@
       "inputLabel": "Which change needs a disciplined review?",
       "inputHint": "Provide the diff, chosen review depth, and rules that the current agent can actually load.",
       "outcome": "Prioritized review findings that distinguish required fixes from optional cleanup.",
-      "example": "Read Ponytail’s rules and host-specific installation notes. Help review my import-module diff at a depth appropriate to its risk. Check which instructions are usable in the current environment, report findings first, and do not install hooks or change files without my go-ahead."
+      "example": "Read Ponytail’s rules and host-specific installation notes. Help review my import-module diff at a depth appropriate to its risk. Check which instructions are usable in the current environment, report findings first, and do not install hooks or change files without my go-ahead.",
+      "conditions": "Inspect only the specified diff and related callers. Do not install hooks, change files or post comments."
     },
     "zh": {
       "title": "为一次改动建立一致的审查要求",
@@ -610,7 +613,8 @@
       "inputLabel": "哪项改动需要严格审查？",
       "inputHint": "提供差异、期望审查深度，以及当前 Agent 实际能加载的规则。",
       "outcome": "按优先级整理的问题，分别说明必要修复与可选清理。",
-      "example": "阅读 Ponytail 的规则与宿主安装说明，按导入模块改动的风险选择审查深度。先核对当前环境能使用的指引，报告问题，未经我同意不安装 hooks 或修改文件。"
+      "example": "阅读 Ponytail 的规则与宿主安装说明，按导入模块改动的风险选择审查深度。先核对当前环境能使用的指引，报告问题，未经我同意不安装 hooks 或修改文件。",
+      "conditions": "只读检查指定差异与相关调用方，不安装钩子、不改文件、不发评论。"
     }
   },
   "milind-soni/mausbot": {
@@ -1010,7 +1014,8 @@
       "inputLabel": "Which approved change should the agent implement?",
       "inputHint": "Provide the repository, acceptance criteria and relevant test commands.",
       "outcome": "A reviewable plan and patch with fresh test evidence.",
-      "example": "Check that Superpowers is available in this coding agent. Turn my approved change into file-level steps and show me the plan. After I approve implementation, add the regression test, record the failing and passing runs, and share the resulting diff and fresh verification output."
+      "example": "Check that Superpowers is available in this coding agent. Turn my approved change into file-level steps and show me the plan. After I approve implementation, add the regression test, record the failing and passing runs, and share the resulting diff and fresh verification output.",
+      "conditions": "Show the plan first. Confirm scope before editing, testing or delegating. Do not commit, push or merge."
     },
     "zh": {
       "title": "用 Superpowers 计划并核验一次改动",
@@ -1018,7 +1023,8 @@
       "inputLabel": "这次获准实施哪项改动？",
       "inputHint": "提供仓库、验收条件和相关测试命令。",
       "outcome": "一份可复核的计划、补丁和本次运行取得的测试证据。",
-      "example": "先检查当前编程 Agent 是否已安装 Superpowers。把我批准的改动拆成文件级步骤并展示计划。我确认实施后，先添加回归测试，记录失败和通过两次结果，再交付差异和最新验证输出。"
+      "example": "先检查当前编程 Agent 是否已安装 Superpowers。把我批准的改动拆成文件级步骤并展示计划。我确认实施后，先添加回归测试，记录失败和通过两次结果，再交付差异和最新验证输出。",
+      "conditions": "先交计划。修改、运行测试和委派前确认范围，不自行提交、推送或合并。"
     }
   },
   "garrytan/qa-only": {
@@ -2015,14 +2021,16 @@
       "description": "Check the staged threshold edit against direct graph neighbors. Identify checkout paths that need a test just below, at and above the cutoff.",
       "inputLabel": "Staged diff and project graph",
       "inputHint": "Name the fee function and repository root. Supply the existing graph and its revision if known.",
-      "outcome": "A map of direct neighbors and unmapped files, graph warnings and tests at $49.99, $50 and $50.01."
+      "outcome": "A map of direct neighbors and unmapped files, graph warnings and tests at $49.99, $50 and $50.01.",
+      "conditions": "Limit the scope to staged changes. Write only the overlay. Preserve freshness warnings. Do not edit source or rebuild the graph."
     },
     "zh": {
       "title": "正好 50 美元能免运费吗？",
       "description": "对照图谱里的直接相邻节点检查暂存的门槛改动，找出需要测试低于、等于和高于门槛三种情况的结账路径。",
       "inputLabel": "暂存差异与项目图谱",
       "inputHint": "指出运费函数和仓库根目录，提供已有图谱，知道版本时一并注明。",
-      "outcome": "一份直接关联与未匹配文件清单、图谱警告和 49.99、50、50.01 美元三组测试建议。"
+      "outcome": "一份直接关联与未匹配文件清单、图谱警告和 49.99、50、50.01 美元三组测试建议。",
+      "conditions": "只分析暂存改动。仅允许写覆盖图数据，保留时效警告，不改源码或重建图谱。"
     }
   },
   "anthropics/slack-gif-creator": {
@@ -2377,6 +2385,82 @@
       "outcome": "可播放的试片、镜头编号和衔接记录，或说明停止阶段的报告。",
       "example": "在指定的 ViMax 源码目录中，按获准的行李交接剧本、风格和机位准备 Script2Video。使用我指定的空输出目录。列出服务和预算控制方式，隐藏密钥。确认后在限额内运行一次，对照合成 MP4 和编号片段检查交接。无法限制费用或服务失败就停下。",
       "conditions": "先检查服务配置和预算硬限额。一次运行可能触发多次外部调用，获准前停在配置检查。成片可用时完整回放，记录首次异常或确认通过。"
+    }
+  },
+  "obra/requesting-code-review": {
+    "zh": {
+      "title": "委派一次退款复核",
+      "description": "留下起止提交、退款要求和已运行的测试，让没有参与修改的审阅者独立判断。",
+      "inputLabel": "退款改动的比较范围",
+      "inputHint": "提供两个提交、验收条件和允许阅读的文件。",
+      "conditions": "只读审阅。先确认允许委派和共享的材料。不要改文件、提交、发评论或合并。",
+      "outcome": "一份带提交范围、分级问题和合并建议的报告。"
+    },
+    "en": {
+      "title": "Delegate a refund review",
+      "description": "Give a fresh reviewer the commit range, refund requirement and existing test results to assess independently.",
+      "inputLabel": "Which refund changes should be reviewed?",
+      "inputHint": "Supply both commit IDs, the acceptance rule and the files the reviewer may read.",
+      "conditions": "Review only. Confirm delegation and the material I allow you to share. Do not edit, commit, post comments or merge.",
+      "outcome": "A report with the commit range, ranked findings and a merge recommendation."
+    }
+  },
+  "obra/receiving-code-review": {
+    "zh": {
+      "title": "整理导入器的两条反馈",
+      "description": "将每条意见还原成可以核对的行为，找出会影响旧客户的改动。",
+      "inputLabel": "需要核实哪些建议？",
+      "inputHint": "粘贴评论原文、字段契约和脱敏样本，并标明可读范围。",
+      "conditions": "只读核对。遇到有歧义的意见先提问，未获许可不改代码、不回复或关闭讨论。",
+      "outcome": "按原评论编号整理的处理意见，附兼容性证据、待确认问题和测试建议。"
+    },
+    "en": {
+      "title": "Triage two importer comments",
+      "description": "Translate each comment into a behavior you can check against the contracts of existing clients.",
+      "inputLabel": "Which suggestions need checking?",
+      "inputHint": "Include the comments, field contract, redacted examples and permitted files.",
+      "conditions": "Check the evidence in read-only mode. Ask about ambiguous feedback. Wait for approval before editing, replying or closing threads.",
+      "outcome": "A numbered decision log with compatibility evidence, clarification questions and suggested tests."
+    }
+  },
+  "reviewdog/reviewdog": {
+    "zh": {
+      "title": "筛选这次提交的警告",
+      "description": "先用一条已知旧警告和一条新增警告校准过滤范围，再处理整份报告。",
+      "inputLabel": "差异与诊断来自哪里？",
+      "inputHint": "给出两端提交、报告路径、行列格式及新增行示例。",
+      "conditions": "只读本地报告，使用 local 输出。不要安装工具、推送、发评论或上传代码。",
+      "example": "用 reviewdog 检查 lint.txt。该报告对应 HEAD，格式为文件:行:列: 消息。以 main 和 HEAD 的合并基点为准，src/cart.ts 第 8 行未变，第 24 行是新增行。核对过滤前后两条警告并解释退出码。路径或版本不符就停。",
+      "outcome": "一份新增行诊断清单，附原始行号、比较范围和未匹配项。"
+    },
+    "en": {
+      "title": "Isolate warnings on changed lines",
+      "description": "Calibrate the filter with one old warning and one new warning before trusting the full report.",
+      "inputLabel": "Which diff and report should I compare?",
+      "inputHint": "Give the revisions, report path, line format and a known added line.",
+      "conditions": "Read local inputs with the local reporter. Do not install tools, push, post comments or upload code.",
+      "example": "Use reviewdog on lint.txt for HEAD in file:line:column: message format. Compare HEAD with its merge base with main. In src/cart.ts line 8 is unchanged and line 24 is new. Check both warnings before and after filtering and explain the exit code. Stop on a path or revision mismatch.",
+      "outcome": "Added-line diagnostics with source locations, comparison range and unmatched inputs."
+    }
+  },
+  "bachmann1234/diff-cover": {
+    "zh": {
+      "title": "检查退款分支的覆盖缺口",
+      "description": "用同一版本的补丁和测试报告核对三行新增逻辑，找出还要补测的条件。",
+      "inputLabel": "要比对哪两份文件？",
+      "inputHint": "提供 coverage.xml、changes.diff、对应提交和允许写入的报告路径。",
+      "conditions": "只读输入。仅允许写入指定的新报告，目标已存在或没有可匹配行时停下说明原因。不要重跑测试或上传。",
+      "example": "用 diff-cover 比较 coverage.xml 和 changes.diff。核对 refunds.py 新增的三行可执行代码。若路径一致，写入新的 review.json。按文件列出未覆盖行和建议的测试，不把没有数据算作通过。",
+      "outcome": "一份增量覆盖报告，附有效行数、未覆盖位置和待补测试。"
+    },
+    "en": {
+      "title": "Check coverage on the refund path",
+      "description": "Match a patch and test report from one revision to locate a missing case in three new lines.",
+      "inputLabel": "Which two files should I compare?",
+      "inputHint": "Provide coverage.xml, changes.diff, the matching revision and a permitted report path.",
+      "conditions": "Read the inputs and write only the agreed new report. Stop on an existing destination or no matching lines. Do not rerun tests or upload files.",
+      "example": "Use diff-cover on coverage.xml and changes.diff. Check three new executable lines in refunds.py. If paths agree, write a new review.json. List uncovered lines and suggested tests by file. Treat missing data as inconclusive.",
+      "outcome": "A diff coverage report with the eligible line count, uncovered locations and proposed tests."
     }
   }
 }
