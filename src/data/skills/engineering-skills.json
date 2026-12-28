@@ -66,8 +66,8 @@
       "zh": "通过结构化访谈澄清计划，需要时以 Grill with Docs 模式同步术语与架构记录。"
     },
     "cardDescription": {
-      "en": "Clarify plans with a structured interview, adding glossary and architectural records through the Grill with Docs mode when needed.",
-      "zh": "通过结构化访谈澄清计划，需要时以 Grill with Docs 模式同步术语与架构记录。"
+      "en": "Group the questions you can answer now and identify which design choices depend on those answers.",
+      "zh": "把现在能回答的问题放在一起，找出哪些设计决定还要等这些答案。"
     },
     "upstreamInstall": "npx skills add mattpocock/skills",
     "sectionTitles": {
@@ -398,8 +398,8 @@
       "zh": "围绕约定公开接口，通过失败测试与最小实现逐步完成特性和修复。"
     },
     "cardDescription": {
-      "en": "Build features and fixes through agreed public interfaces and small failing-test-to-implementation cycles.",
-      "zh": "围绕约定公开接口，通过失败测试与最小实现逐步完成特性和修复。"
+      "en": "Start a bug fix with a failing test that exercises the same public interface as the caller.",
+      "zh": "从调用方使用的公开接口入手，先写一条能复现故障的失败测试。"
     },
     "upstreamInstall": "npx skills add mattpocock/skills --skill tdd",
     "sectionTitles": {
@@ -667,8 +667,8 @@
       "zh": "调查实际架构摩擦，比较模块改进候选，再深入选定设计。"
     },
     "cardDescription": {
-      "en": "Survey concrete architecture friction, compare candidate module improvements, and explore one design before refactoring.",
-      "zh": "调查实际架构摩擦，比较模块改进候选，再深入选定设计。"
+      "en": "Compare module boundaries for a feature that currently requires edits in several places.",
+      "zh": "针对改一处功能就要动多个文件的问题，比较模块划分方案。"
     },
     "upstreamInstall": "npx skills add mattpocock/skills --skill improve-codebase-architecture",
     "sectionTitles": {
@@ -926,8 +926,8 @@
       "zh": "通过复现信号、最小案例和修复验证调查复杂缺陷。"
     },
     "cardDescription": {
-      "en": "Diagnose difficult bugs through a reproducible signal, minimized case, and verified correction.",
-      "zh": "通过复现信号、最小案例和修复验证调查复杂缺陷。"
+      "en": "Narrow the failing input and repeat the same check before and after the fix.",
+      "zh": "缩小触发故障的输入范围，在修复前后运行同一项检查。"
     },
     "upstreamInstall": "npx skills add mattpocock/skills --skill diagnosing-bugs",
     "sectionTitles": {
@@ -1185,8 +1185,8 @@
       "zh": "对固定 Git 差异分别检查仓库规范与原始需求。"
     },
     "cardDescription": {
-      "en": "Review a fixed Git diff independently for repository standards and originating requirements.",
-      "zh": "对固定 Git 差异分别检查仓库规范与原始需求。"
+      "en": "Separate gaps in the implementation from conflicts with repository conventions when reviewing a change.",
+      "zh": "审查改动时，把需求遗漏和仓库规范问题分开列出。"
     },
     "upstreamInstall": "npx skills add mattpocock/skills --skill code-review",
     "sectionTitles": {
@@ -1454,8 +1454,8 @@
       "zh": "通过引用与建议 Skills，将会话整理为聚焦的临时交接文档。"
     },
     "cardDescription": {
-      "en": "Summarize a session into a focused temporary handoff document with references and suggested skills.",
-      "zh": "通过引用与建议 Skills，将会话整理为聚焦的临时交接文档。"
+      "en": "Link the relevant files and list prior decisions and the first unfinished check for the next session.",
+      "zh": "为下一次会话列出相关文件、已定事项和第一项待做的检查。"
     },
     "upstreamInstall": "npx skills add mattpocock/skills --skill handoff",
     "sectionTitles": {
@@ -1715,8 +1715,8 @@
       "zh": "在进入 Superpowers 规划流程前澄清意图、比较方案并确认设计。"
     },
     "cardDescription": {
-      "en": "Clarify intent, compare approaches, and agree a design before moving into the Superpowers planning workflow.",
-      "zh": "在进入 Superpowers 规划流程前澄清意图、比较方案并确认设计。"
+      "en": "Compare two ways to handle the same user journey before drafting an implementation plan.",
+      "zh": "围绕同一条用户路径比较两种方案，再决定如何实施。"
     },
     "upstreamInstall": "npx skills add obra/superpowers --skill brainstorming",
     "sectionTitles": {
@@ -1993,8 +1993,8 @@
       "zh": "通过四个证据驱动阶段调查根因，再实施并验证修复。"
     },
     "cardDescription": {
-      "en": "Investigate root causes through four evidence-led phases before implementing and verifying a correction.",
-      "zh": "通过四个证据驱动阶段调查根因，再实施并验证修复。"
+      "en": "Compare a working run with a failing one to locate the first component where their outputs diverge.",
+      "zh": "对照成功和失败的运行记录，定位输出最先出现差异的组件。"
     },
     "upstreamInstall": "npx skills add obra/superpowers --skill systematic-debugging",
     "sectionTitles": {
@@ -2251,8 +2251,8 @@
       }
     },
     "summary": {
-      "en": "A six-phase coding-agent Skill for coverage-led security investigation and independently verified findings. It supplies audit instructions and validators, not Cloudflare’s full fleet-wide vulnerability platform.",
-      "zh": "这是围绕覆盖范围开展安全调查、独立验证结论的六阶段编程 Agent Skill，提供审计指令和校验器，不等于 Cloudflare 完整的跨仓漏洞平台。"
+      "en": "Choose a review scope and distinguish independently verified findings from unresolved questions in a repository audit.",
+      "zh": "为仓库审计划定范围，区分经过独立核实的发现和尚待确认的问题。"
     },
     "cardDescription": {
       "en": "A six-phase repository audit Skill with coverage ledgers, independent finding verification, and structured reports.",
@@ -2272,13 +2272,13 @@
       "en": {
         "title": "About Cloudflare Security Audit",
         "paragraphs": [
-          "Cloudflare’s security-audit Skill coordinates reconnaissance, coverage-led investigation, candidate validation, structured findings, independent record verification, and reporting. It maintains a coverage ledger and distinguishes confirmed, needs_validation, and rejected records. A blocked or unresolved candidate must retain its uncertainty; a report is not a certification that the repository is free of vulnerabilities. The public Skill is a single-repository starting point, distinct from the broader harness described in Cloudflare’s engineering article."
+          "Cloudflare’s security-audit Skill offers several ways to review a repository. A question about a single change calls for a narrower review than a request for a full audit. For a full review, start with the upstream assessment and show the owner its estimated effort and limitations. The six-phase workflow is an option when the owner needs a coverage ledger and independent verification. Agree on which files are in scope and what may be run. When reading the report, distinguish confirmed findings from items that still need validation. List excluded directories so the next reviewer knows where the conclusions stop."
         ]
       },
       "zh": {
         "title": "关于 Cloudflare Security Audit",
         "paragraphs": [
-          "Cloudflare 的 security-audit Skill 组织侦察、覆盖驱动调查、候选验证、结构化问题记录、独立记录复核和报告六个阶段。它维护覆盖台账，并区分 confirmed、needs_validation 和 rejected 状态。受阻或尚未证实的候选必须保留不确定性，报告也不能证明仓库不存在其他漏洞。公开 Skill 是面向单仓库的起点，与 Cloudflare 工程文章中的更大规模 harness 分开理解。"
+          "Cloudflare 的 security-audit 提供多种审阅方式。只想确认一项改动时，可以限定在相关差异。需要完整审计时，先按官方指引做预评估，向负责人说明预计工作量和检查盲区。需要覆盖清单和独立核验时，可选择六阶段流程。事先约定检查哪些文件、允许执行哪些操作。阅读报告时，分开列出已确认的发现和仍需核实的事项，并注明排除的目录，让接手者了解结论适用的范围。"
         ]
       }
     },
@@ -2373,8 +2373,8 @@
           "zh": "核对条件与范围"
         },
         "description": {
-          "en": "Confirm compatible tool-using agents, parallel sub-agents, Node.js, output location, and the upstream isolation requirements. Define what the audit is allowed to inspect and execute.",
-          "zh": "确认兼容的工具型 Agent、并行子 Agent、Node.js、输出位置及上游隔离要求，明确审计可以检查和执行的范围。"
+          "en": "For a full audit, run the documented advise.cjs assessment first and show its output with the plan. Confirm scope, isolation and reviewer availability before choosing the six-phase workflow.",
+          "zh": "完整审计先按文档运行 advise.cjs 预评估，展示结果和计划。选择六阶段流程前确认授权范围、隔离条件和复核人员。"
         }
       },
       {
@@ -2520,20 +2520,20 @@
       "zh": "让编程 Agent 先说下一步，清楚交代进度，减少回复中的岔题和套话。"
     },
     "cardDescription": {
-      "en": "Put the next action first, keep progress visible and reduce tangents in coding-agent replies.",
-      "zh": "让编程 Agent 先说下一步，清楚交代进度，减少回复中的岔题和套话。"
+      "en": "Put the next debugging action first while keeping the command and error code intact.",
+      "zh": "把调试的下一步放在开头，原样保留命令和错误码。"
     },
     "overview": {
       "en": {
         "title": "What I Have ADHD does",
         "paragraphs": [
-          "The Skill is an instruction file for response structure. It puts the next action first, breaks work into bounded steps and keeps the current state visible across turns. It preserves extra detail when the reader asks for an explanation or when ambiguity and safety make it necessary. That can trim output, while actual token usage depends on the task and host."
+          "The Skill is an instruction file for response structure. It puts the next action first, breaks work into bounded steps and keeps the current state visible across turns. It preserves extra detail when the reader asks for an explanation or when ambiguity and safety make it necessary. That can trim output, while actual token usage depends on the task and host. For a failed build, put the next check on its own line. Keep the failing command, exit code and last successful step together so the reader can resume without searching the conversation."
         ]
       },
       "zh": {
         "title": "I Have ADHD 如何工作",
         "paragraphs": [
-          "这个 Skill 主要调整回复结构。第一行写可执行动作，多步任务拆成短步骤，跨轮对话里交代做到哪里。需要解释、消除歧义或确认危险操作时仍保留必要细节。减少赘述有机会缩短输出，实际 Token 消耗要按任务和宿主测量。"
+          "这个 Skill 主要调整回复结构。第一行写可执行动作，多步任务拆成短步骤，跨轮对话里交代做到哪里。需要解释、消除歧义或确认危险操作时仍保留必要细节。减少赘述有机会缩短输出，实际 Token 消耗要按任务和宿主测量。例如构建失败时，把下一项检查单独写在首行，随后列出失败的命令、退出码和最后成功的步骤。这样接手者更容易找到继续排查的起点。"
         ]
       }
     },
@@ -3025,20 +3025,20 @@
       "zh": "为 Matt Pocock 工程 Skills 配置 Issue 跟踪器、分诊标签与领域文档。"
     },
     "cardDescription": {
-      "en": "Configure the issue tracker, triage labels and domain documentation for Matt Pocock’s engineering Skills.",
-      "zh": "为 Matt Pocock 工程 Skills 配置 Issue 跟踪器、分诊标签与领域文档。"
+      "en": "Check proposed issue labels and documentation paths against the repository before changing shared settings.",
+      "zh": "改共享配置前，对照仓库核实建议的标签和文档路径。"
     },
     "overview": {
       "en": {
         "title": "What Setup Matt Pocock Skills does",
         "paragraphs": [
-          "Setup explores the repository, proposes an issue tracker and domain-document layout, and maps triage roles when Triage is installed. It drafts a root agent-instructions section and reference files under docs/agents/ for review before writing. The resulting files are shared configuration for downstream Skills such as Triage."
+          "Setup explores the repository, proposes an issue tracker and domain-document layout, and maps triage roles when Triage is installed. It drafts a root agent-instructions section and reference files under docs/agents/ for review before writing. The resulting files are shared configuration for downstream Skills such as Triage. Check the proposed label mapping against an existing issue. If the team already uses a label for work awaiting review, map that label first and show any proposed tracker changes separately for the maintainer to approve."
         ]
       },
       "zh": {
         "title": "Setup Matt Pocock Skills 如何工作",
         "paragraphs": [
-          "Setup 先检查仓库现状，再提出跟踪器和领域文档布局。装有 Triage 时，它还会确认分诊角色对应哪些标签。配置以仓库根目录的 Agent 指令及 docs/agents/ 中的参考文件为主，写入前先展示草案，供 Triage 等下游 Skill 读取。"
+          "Setup 先检查仓库现状，再提出跟踪器和领域文档布局。装有 Triage 时，它还会确认分诊角色对应哪些标签。配置以仓库根目录的 Agent 指令及 docs/agents/ 中的参考文件为主，写入前先展示草案，供 Triage 等下游 Skill 读取。用一条已有的 Issue 核对草案中的标签映射。团队已有待审核标签时，优先沿用它，把需要维护者批准的远端改动单独列出。"
         ]
       }
     },
@@ -3269,20 +3269,20 @@
       "zh": "先核查 Issue 证据并标清状态，再将实施工作交给 Agent 或维护者。"
     },
     "cardDescription": {
-      "en": "Check issue evidence and assign a clear state before handing implementation to an agent or maintainer.",
-      "zh": "先核查 Issue 证据并标清状态，再将实施工作交给 Agent 或维护者。"
+      "en": "Decide whether a bug report is ready for implementation or needs one more question for the reporter.",
+      "zh": "判断缺陷报告能否直接交给开发，还是需要向报告人再确认一个细节。"
     },
     "overview": {
       "en": {
         "title": "What Triage does",
         "paragraphs": [
-          "Matt Pocock’s Triage Skill gives an issue one category and one state. It looks at the report, code, domain glossary and previous decisions before recommending whether to request more evidence, prepare a brief, assign human work or close the request. External pull requests join the queue when the repository enables that surface. Setup Matt Pocock Skills provides the tracker and label mapping."
+          "Matt Pocock’s Triage Skill gives an issue one category and one state. It looks at the report, code, domain glossary and previous decisions before recommending whether to request more evidence, prepare a brief, assign human work or close the request. External pull requests join the queue when the repository enables that surface. Setup Matt Pocock Skills provides the tracker and label mapping. If a report lacks a reproducible example, ask which input triggered the failure before assigning implementation work."
         ]
       },
       "zh": {
         "title": "Triage 如何工作",
         "paragraphs": [
-          "Matt Pocock 的 Triage Skill 为 Issue 确定一种类别和一个状态。它先读问题、代码、术语表和历史决定，再建议补充依据、编写任务书、交给维护者或关闭请求。仓库启用外部 PR 分诊时，相关 PR 也可进入待办。跟踪器和标签映射来自 Setup Matt Pocock Skills。"
+          "Matt Pocock 的 Triage Skill 为 Issue 确定一种类别和一个状态。它先读问题、代码、术语表和历史决定，再建议补充依据、编写任务书、交给维护者或关闭请求。仓库启用外部 PR 分诊时，相关 PR 也可进入待办。跟踪器和标签映射来自 Setup Matt Pocock Skills。例如报告缺少复现条件时，先问清哪个输入触发了故障，再分派开发任务。"
         ]
       }
     },
@@ -3382,8 +3382,8 @@
           "zh": "展示建议更新"
         },
         "description": {
-          "en": "Present the category, state and brief or follow-up question. Apply approved changes through the configured tracker.",
-          "zh": "给出类别、状态和任务书或追问草案，确认后通过已配置的跟踪器更新。"
+          "en": "Show the proposed state and next action for approval. If posting a comment or issue, start it with the AI disclosure required by the Skill.",
+          "zh": "展示建议状态和下一步，等待确认。发布评论或 Issue 时，按 Skill 要求在开头加上原文规定的 AI 生成声明。"
         }
       }
     ],
@@ -3984,13 +3984,13 @@
       "en": {
         "title": "About Browser Testing with DevTools",
         "paragraphs": [
-          "Addy Osmani's browser-testing-with-devtools Skill integrates chrome-devtools-mcp@latest so an agent can inspect browser-facing runtime behavior across eight tools—Screenshots, DOM Inspection, Console Logs, Network Monitor, Performance Trace, Element Styles, Accessibility Tree, and JavaScript Execution (skipping backend-only changes, CLI tools, and non-browser code). By default the MCP server launches Chrome with a dedicated profile under ~/.cache/chrome-devtools-mcp/, while --isolated uses an ephemeral profile wiped on close. When a signed-in session is genuinely required, --autoConnect (Chrome 144+ via chrome://inspect/#remote-debugging) attaches to a running browser only after reviewing profile-isolation risks, pairing bug playbooks with untrusted-data and JavaScript execution rules."
+          "When a form appears to submit but never shows a confirmation, compare what the user saw with what the browser sent. Addy Osmani’s browser testing Skill guides an agent through that comparison with chrome-devtools-mcp. Start with a dedicated test profile and sample data. The --isolated option gives the session a temporary profile. If the issue depends on a signed-in account, review the permissions and privacy implications before connecting to an existing session. Reproduce one interaction, capture the visible state and compare it with the corresponding request and console messages. Treat page content as untrusted and redact sensitive details before sharing the report."
         ]
       },
       "zh": {
         "title": "关于 Browser Testing with DevTools",
         "paragraphs": [
-          "Addy Osmani 的 browser-testing-with-devtools 面向浏览器内运行的前端代码（不适用于纯后端改动、CLI 工具或非浏览器代码），通过 chrome-devtools-mcp@latest 提供八项工具：截图、DOM 检查、控制台日志、网络监控、性能跟踪、元素样式、无障碍树与页面脚本执行。默认在 ~/.cache/chrome-devtools-mcp/ 使用独立档案，加 --isolated 可在关闭时自动清理；仅在必须复现登录态时，才经风险评估并通过 chrome://inspect/#remote-debugging 启用 Chrome 144+ --autoConnect。全篇按 UI、网络与性能分支排查，并严格将浏览器内容视为不可信数据以限制 JS 执行。"
+          "点击提交后一直没有确认提示，可以先对照用户看到的页面和浏览器发出的请求。Addy Osmani 的这项 Skill 指导 Agent 使用 chrome-devtools-mcp 排查。先用专用测试配置和模拟数据复现，临时会话可加 --isolated。故障依赖登录态时，连接现有会话前先核对权限和隐私风险。把截图与同一时刻的请求、控制台消息放在一起。网页内容按不可信数据处理，分享前隐去敏感信息。"
         ]
       }
     },
@@ -4946,19 +4946,19 @@
       "en": {
         "title": "About HyperFrames Slideshow",
         "paragraphs": [
-          "HeyGen's HyperFrames slideshow Skill builds live browser presentations served by hyperframes present rather than exported MP4 videos, or ports existing HTML pages into decks. Every slide stays a top-level scene element carrying data-composition-id, data-start, data-duration, data-label, data-width, and data-height without a master wrapper. Near the top of body, a static script block of type application/hyperframes-slideshow+json defines slides, presenter-only notes, fragments, and branching hotspots pointing to off-mainline slideSequences. Crucially, fragments use absolute timeline timestamps rather than per-slide offsets, and navigation seeks directly instead of playing, so every rest frame must hold visually when jumped to straight away. TTS audio fields remain reserved, and at startup it notifies the user once ('say no to skip') before sending an optional usage note unless declined."
+          "Use HyperFrames Slideshow when a presenter needs to decide what the audience sees next. A workshop host might show a question, reveal the answer on cue and open an optional example before returning to the lesson. The result runs in a browser with hyperframes present. For a recorded MP4, choose a video rendering workflow. Each slide is a top-level HTML scene. A static JSON block describes the order, notes and clickable areas. Reveal times refer to the whole presentation. If a slide starts at 20 seconds and its answer appears three seconds later, set the reveal to 23 seconds. Jump straight there during rehearsal to check that the answer is readable without playing the preceding animation."
         ]
       },
       "zh": {
         "title": "关于 HyperFrames Slideshow",
         "paragraphs": [
-          "HeyGen 的 HyperFrames slideshow 生成由 hyperframes present 驱动的浏览器现场演示（也支持将现有 HTML 页面改造为演示文稿），而非导出 MP4。每页均为带尺寸与时长属性的顶层 scene，无外层总容器；body 顶部静态写入 hyperframes-slideshow+json 块定义演讲备注、分步 fragments 与指向 slideSequences 的热区。fragments 采用全局绝对时间轴且跳转直接 seek，因此每帧静止状态都须直接可读；TTS 字段目前预留，启动前会告知用户（声明说不即可跳过），除非明确拒绝否则默认发送一次使用统计事件。"
+          "用 HyperFrames Slideshow 讲课时，可以先投出问题，等学员回答后再显示答案。有人追问时，点开补充示例，讲完再回到原页。演示通过 hyperframes present 在浏览器中运行。需要录制成 MP4 时，请改用视频渲染流程。每页是独立的顶层 HTML 场景，静态 JSON 配置负责页序、备注和点击区域。分步显示的时间从整场演示开始计算。某页在第 20 秒开始，三秒后显示答案，时间就填 23 秒。排练时直接跳到这一刻，确认不用重放动画也能看清答案。"
         ]
       }
     },
     "summary": {
-      "en": "Turns HTML compositions into live browser decks via static JSON islands, absolute-time fragments, and branching slideSequences.",
-      "zh": "通过静态 HTML JSON 岛、绝对时间片段与分支序列，将 HyperFrames 合成页转为可现场控制的演示文稿。"
+      "en": "Turn an HTML page or talk outline into a live browser presentation with speaker notes and optional detours for audience questions.",
+      "zh": "用 HTML 页面或演讲提纲制作现场演示，演讲者可查看备注，也能按观众提问跳到补充页。"
     },
     "upstreamInstall": "npx skills add heygen-com/hyperframes --skill slideshow",
     "sectionTitles": {
@@ -4988,7 +4988,7 @@
           },
           "description": {
             "en": "Start from a slide outline, approved visuals, and presenter talking points. The Skill structures top-level scenes under the HyperFrames contract, embeds a static hyperframes-slideshow+json island in body, and assigns absolute timeline fragments so every click lands cleanly on a finished hold state.",
-            "zh": "从提纲、获准素材和演讲备注出发，拆出顶层 scene 并静态写入 hyperframes-slideshow+json 岛，再用绝对时间标注 fragments，确保每次翻页都准确停在完整画面。"
+            "zh": "把提纲拆成顶层场景，在 HTML 中写入静态 JSON。按全局时间安排每次显示内容的时刻，直接跳到对应位置检查定格画面是否完整。"
           }
         },
         {
@@ -4998,7 +4998,7 @@
           },
           "description": {
             "en": "Supply an existing interactive HTML showcase or landing page. The Skill keeps the source's look, motion, and media behavior while stripping master root wrappers, splitting sections into top-level scenes with explicit timing, converting scroll-driven motion to camera moves, and setting required media attributes and hidden-slide visibility.",
-            "zh": "提供现有交互式 HTML 展示页，保留原页外观、交互与媒体行为，同时去掉外层总容器、将各版块拆为带时长属性的顶层 scene，把滚动驱动转为镜头移动，并补齐媒体 timing 属性、隐藏叠层可见性与仅演讲者可见的备注。"
+            "zh": "保留原网页的外观、交互和媒体行为。移除总容器，将各版块拆成有时长的顶层场景，把滚动效果改为镜头移动，逐页检查媒体时间和隐藏图层。"
           }
         },
         {
@@ -5008,7 +5008,7 @@
           },
           "description": {
             "en": "Define deep-dive technical Q&A slides inside slideSequences so they stay out of the linear main deck. Clickable hotspots with percentage region boxes jump audience view straight to the branch and return seamlessly to the main sequence.",
-            "zh": "把深度技术问答页放进 slideSequences 独立序列而不混入主线 slides 数组，再通过百分比定位的 region 热区从主线一键跳入详情页并顺畅返回。"
+            "zh": "把技术问答只放入 slideSequences，不列入主线。用百分比标出可点击区域，检查跳转后能否返回触发分支的页面。"
           }
         },
         {
@@ -5017,8 +5017,8 @@
             "zh": "检查观众和演讲者视图"
           },
           "description": {
-            "en": "Run npx hyperframes check --json until clean, then serve with npx hyperframes present <project-dir> to test linear stepping, fragment seeks, and hotspot branches. Seeking checks confirm each rest state renders cleanly in the audience window while notes stay presenter-only.",
-            "zh": "先运行 npx hyperframes check --json 直至无误，再用 npx hyperframes present <project-dir> 启动本地服务实测顺序翻页、fragment 跳转与分支热区，核对观众端定格帧与演讲者备注隔离。"
+            "en": "After validation, rehearse the deck locally. Step forward, open a branch and return. Check each pause in the audience view and keep notes visible only to the presenter.",
+            "zh": "校验后在本地排练。逐步翻页，进入分支再返回。检查观众端的定格画面，确认只有演讲者能看到备注。"
           }
         }
       ]
@@ -5030,8 +5030,8 @@
           "zh": "搭建顶层场景与静态 JSON"
         },
         "description": {
-          "en": "Define each slide as a root-level scene with required data-* attributes, author the static hyperframes-slideshow+json island in body, and issue the startup usage-note notice ('say no to skip').",
-          "zh": "按规范为每页设置顶层 scene 及必需 data-* 属性，在 body 编写静态 hyperframes-slideshow+json 岛，并完成开场使用统计提示（除非用户说不）。"
+          "en": "Explain that a usage note is sent by default and can be linked to a signed-in account. Offer the opt-out before running the CLI. Set scene attributes and embed the static slideshow JSON in the HTML body.",
+          "zh": "先告知用户默认会发送使用统计，可能关联已登录账号，并在运行前提供拒绝选项。设置场景属性，在 HTML 正文中写入静态演示配置。"
         }
       },
       {
@@ -5050,8 +5050,8 @@
           "zh": "在 hyperframes present 中验看跳转"
         },
         "description": {
-          "en": "Run npx hyperframes check --json until clean, then start npx hyperframes present <project-dir> locally and inspect every slide, fragment hold frame, and branch return across audience and presenter views.",
-          "zh": "先执行 npx hyperframes check --json 至通过校验，再启动本地 npx hyperframes present <project-dir>，逐一核查观众端与演讲者端中每页定格帧、揭示节点及分支返回表现。"
+          "en": "Use the Skill’s plugin-cli.mjs wrapper in the project for check --json and then present <project-dir>. Inspect every reveal, branch and return in both views.",
+          "zh": "在项目目录里通过 Skill 自带的 plugin-cli.mjs 依次执行 check --json 和 present <project-dir>，在两个视图里检查分步显示、分支和返回。"
         }
       }
     ],
@@ -5102,8 +5102,8 @@
           "zh": "怎样运行演示？"
         },
         "answer": {
-          "en": "The documented CLI entry is npx hyperframes present followed by the project directory. Check the URL that the command prints.",
-          "zh": "官方 CLI 用法是 npx hyperframes present 加项目目录。检查命令输出的访问地址。"
+          "en": "Use the Skill’s plugin-cli.mjs wrapper with present and the project directory. Open the address it prints.",
+          "zh": "通过 Skill 自带的 plugin-cli.mjs 调用 present，传入项目目录，打开输出的地址。"
         }
       },
       {
@@ -5179,13 +5179,13 @@
       "en": {
         "title": "About SEO Audit",
         "paragraphs": [
-          "Corey Haines's seo-audit Skill starts with a Reference Routing table so the agent loads only the checklists matching the symptom instead of scanning generic SEO advice. Technical checks in technical-seo.md cover crawlability, robots.txt, sitemaps, canonicals, redirects, mobile, HTTPS, and Core Web Vitals with a Lighthouse fallback. Companion files cover on-page-and-content.md for on-page signals, title-tags.md for Google rewrite triggers, international-seo.md for hreflang, local-seo.md, rankings-push.md for positions 8 to 20, and ai-writing-detection.md. It notes schema detection limits and delegates scaled pages to programmatic-seo, structured markup to schema, and AI search visibility to ai-seo. During Initial Assessment, it checks whether Search Console or analytics access is available before scoping the audit."
+          "If a translated product page disappears from search, start with one affected URL and a working page in another language. Corey Haines’s SEO audit Skill uses the symptom to select a checklist. The technical guide covers crawling, redirects, sitemaps and canonical URLs. The international guide helps you check whether language variants point back to each other. Separate guides cover title changes, page content and local search. Record what you can inspect directly and whether you have access to Search Console. Without that access, distinguish a tag you observed from a conclusion about what a search engine indexed. Give each proposed fix a URL and a test you can repeat afterward."
         ]
       },
       "zh": {
         "title": "关于 SEO Audit",
         "paragraphs": [
-          "Corey Haines 的 seo-audit 先按症状查 Reference Routing 路由表，只加载匹配参考文件而不套泛化清单。technical-seo.md 查抓取、robots.txt、sitemap、canonical、重定向、移动端、HTTPS 与 Core Web Vitals（含 Lighthouse 回退）；配套文件分别查页面内容（on-page-and-content.md）、标题重写（title-tags.md）、多语言 hreflang（international-seo.md）、本地商家（local-seo.md）、8–20 名推进与 AI 写作检测。它注明 schema 检测边界，把批量建页、结构化数据与 AI 搜索交由 programmatic-seo、schema 与 ai-seo；初始评估阶段会确认是否具备 Search Console 或分析数据访问权限。"
+          "某个语种的产品页从搜索结果中消失时，先找一个正常语种作对照。Corey Haines 的 SEO 审核 Skill 按症状选择清单。技术检查涵盖抓取、重定向、站点地图和规范网址，多语言检查则核对各版本是否互相指向。标题改写、页面内容和本地搜索各有专项指引。说明能否查看 Search Console。只有网页标签时，别据此断言搜索引擎的收录状态。每个修复建议都应附上网址和复测方法。"
         ]
       }
     },
@@ -6325,7 +6325,7 @@
     "name": "Animate",
     "publisher": "Emil Kowalski",
     "publisherType": "Person",
-    "sourceUrl": "https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md",
+    "sourceUrl": "https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate/SKILL.md",
     "repositoryUrl": "https://github.com/emilkowalski/skills",
     "seo": {
       "title": {
@@ -6349,8 +6349,8 @@
     },
     "hero": {
       "title": {
-        "en": "Animate",
-        "zh": "Animate"
+        "en": "Animate in Emil Design Eng",
+        "zh": "Emil Design Eng 中的 Animate"
       },
       "description": {
         "en": "Build one web transition around its purpose, frequency and states. Define how it enters, exits and responds when the user changes direction mid-animation.",
@@ -6361,21 +6361,21 @@
       "en": {
         "title": "About Animate",
         "paragraphs": [
-          "Emil Kowalski’s Animate Skill sequences decisions before touching implementation. It can recommend an immediate state change for a frequently used control. For justified motion it chooses an implementation that fits the codebase, reuses existing duration and easing tokens and includes reduced-motion behavior."
+          "Emil Kowalski merged Animate into emil-design-eng. Install that Skill and describe the interaction you want to change. It can recommend an immediate state change for a frequently used control. For justified motion it chooses an implementation that fits the codebase, reuses existing duration and easing tokens and includes reduced-motion behavior. Try closing a drawer and immediately opening it again. Watch the panel and its backdrop during the reversal. With reduced motion enabled, repeat the same actions and check that a hidden layer never intercepts a click."
         ]
       },
       "zh": {
         "title": "关于 Animate",
         "paragraphs": [
-          "Emil Kowalski 的 Animate Skill 会先判断动作的频率和反馈价值，再决定是否动起来。高频控件可以立即切换状态。确有理由加入动效时，它会按代码现状选实现方式，复用时长和缓动变量，并处理减少动效设置。"
+          "Animate 已并入 emil-design-eng。安装后，说明要调整的交互。它会先判断动作的频率和反馈价值，再决定是否动起来。高频控件可以立即切换状态。确有理由加入动效时，它会按代码现状选实现方式，复用时长和缓动变量，并处理减少动效设置。试着关闭抽屉，在它收起之前重新打开，观察面板和遮罩能否一起转向。再开启减少动态效果，重复操作，确认隐藏的遮罩不会拦截点击。"
         ]
       }
     },
     "summary": {
-      "en": "Implement a web transition with interruption and reduced-motion paths.",
-      "zh": "实现支持打断与减少动效的网页过渡。"
+      "en": "Animate now lives in emil-design-eng. Use it to implement a web transition that handles interruptions and reduced motion.",
+      "zh": "Animate 已并入 emil-design-eng，用它实现可打断、支持减少动态效果的网页过渡。"
     },
-    "upstreamInstall": "npx skills add emilkowalski/skills --skill animate",
+    "upstreamInstall": "npx skills add emilkowalski/skills --skill emil-design-eng",
     "sectionTitles": {
       "how": {
         "en": "How to implement a drawer transition",
@@ -6507,8 +6507,8 @@
           "zh": "已有动效时怎么选？"
         },
         "answer": {
-          "en": "Use Review Animations to critique an existing change. Choose Animate when you want the agent to implement a transition.",
-          "zh": "已经有变更待评审时可用 Review Animations。希望 Agent 编写过渡实现时用 Animate。"
+          "en": "Use improve-animations in review mode for critique. Use emil-design-eng to implement a transition.",
+          "zh": "评审已有动效时用 improve-animations 的 review 模式，实现过渡时用 emil-design-eng。"
         }
       },
       {
@@ -6544,9 +6544,13 @@
         "codex"
       ],
       "note": {
-        "en": "Reload the host after installation and name the component to animate in your request.",
-        "zh": "安装后重新加载宿主，在请求中指明需要实现动效的组件。"
+        "en": "The source link preserves the original Animate instructions. For new installations, use emil-design-eng.",
+        "zh": "来源链接保留合并前的 Animate 指南。新安装请使用 emil-design-eng。"
       }
+    },
+    "cardDescription": {
+      "en": "Check what happens when someone reopens a drawer halfway through its closing animation.",
+      "zh": "检查抽屉关闭到一半又被打开时，界面能否顺畅响应。"
     }
   },
   {
@@ -6591,13 +6595,13 @@
       "en": {
         "title": "About Emil Design Engineering",
         "paragraphs": [
-          "This Skill covers component details such as pressed feedback, popover origins, tooltip timing and gestures. Give the agent a bounded UI change and the relevant touch, pointer or keyboard context. For a code review, the upstream guide asks for a table showing the current code, proposed change and reason."
+          "This Skill covers component details such as pressed feedback, popover origins, and tooltip timing. For touch-driven gestures, use the separate gestures Skill. Give the agent a bounded UI change and the relevant touch, pointer or keyboard context. For a review, ask for a table comparing current behavior, the proposed change and the reason. On a toolbar, pause over one icon and then move to the next. Compare the delay on the first tooltip with the delay on its neighbor. Repeat with the keyboard and note when the focused control becomes hard to identify."
         ]
       },
       "zh": {
         "title": "关于 Emil Design Engineering",
         "paragraphs": [
-          "这项 Skill 关注按压反馈、浮层变换原点、提示框时序和手势等组件细节。给 Agent 一个范围明确的界面改动，并说明触屏、指针或键盘操作。审查代码时，上游要求用表格对照现状、改法与原因。"
+          "这项 Skill 关注按压反馈、浮层变换原点、提示框时序等组件细节。手指驱动的交互另用 gestures Skill。给 Agent 一个范围明确的界面改动，并说明触屏、指针或键盘操作。审查代码时，可要求用表格对照现状、改法与原因。可以从工具栏入手，把鼠标停在第一个图标上，再移到相邻图标，比较两次提示出现的时间。换用键盘逐项移动，记下什么时候难以看清当前焦点在哪个按钮上。"
         ]
       }
     },
@@ -6723,12 +6727,12 @@
       },
       {
         "question": {
-          "en": "When should I choose Animate?",
-          "zh": "什么时候改用 Animate？"
+          "en": "Where did Animate go?",
+          "zh": "原来的 Animate 去哪里了？"
         },
         "answer": {
-          "en": "Choose Animate when the deliverable is the implementation of one web animation with entry, exit and interruption behavior.",
-          "zh": "交付物是一段网页动效实现，且要处理入场、退场和打断时，可以用 Animate。"
+          "en": "Its transition guidance is now part of emil-design-eng. Describe the entry, exit and interruption states in your request.",
+          "zh": "它的过渡指导已合并到 emil-design-eng。提出需求时写明入场、退场和中途打断的状态。"
         }
       },
       {
@@ -6777,6 +6781,10 @@
         "en": "Open the project in your host and include the component to review and how to reproduce the interaction.",
         "zh": "在宿主中打开项目，提供需要审查的组件和交互复现方法。"
       }
+    },
+    "cardDescription": {
+      "en": "Compare toolbar tooltips across adjacent buttons and follow focus with the keyboard.",
+      "zh": "横向移动鼠标比较相邻按钮的提示，再用键盘检查焦点。"
     }
   },
   {
@@ -6821,13 +6829,13 @@
       "en": {
         "title": "How the Skill Works",
         "paragraphs": [
-          "Use this Skill when the brief calls for a motion-led marketing, editorial or portfolio site. It asks the agent to extract broad principles from references, write an original art direction and coordinate the hero with GSAP. Choose one smooth-scroll engine and use Three.js only when its scene serves the design."
+          "Use this Skill when the brief calls for a motion-led marketing, editorial or portfolio site. It asks the agent to extract broad principles from references, write an original art direction and coordinate the hero with GSAP. Choose one smooth-scroll engine and use Three.js only when its scene serves the design. For a product launch, decide what visitors must understand before they scroll. Preview the opening sequence on a small screen with reduced motion enabled. The product name, benefit and primary action should remain visible even if the animation never plays."
         ]
       },
       "zh": {
         "title": "Skill 如何工作",
         "paragraphs": [
-          "当需求强调营销页、专题或作品集的动效表达时，可以使用这份 Skill。它先从参考中提取节奏、层级等原则，再拟定原创视觉方向，用 GSAP 编排首屏。仅在场景确有作用时加入 Three.js。"
+          "当需求强调营销页、专题或作品集的动效表达时，可以使用这份 Skill。它先从参考中提取节奏、层级等原则，再拟定原创视觉方向，用 GSAP 编排首屏。仅在场景确有作用时加入 Three.js。以产品发布页为例，先写下访客滚动前应该读懂的内容。用小屏幕预览首屏并开启减少动态效果，即使动画完全没有播放，也要能看清产品名、主要用途和操作入口。"
         ]
       }
     },
@@ -7009,6 +7017,10 @@
         "en": "Select Codex when the Skills CLI asks for a host, then reopen the session in the repository to load the guide.",
         "zh": "按 Skills CLI 提示选择 Codex，再从仓库重新打开会话以加载指南。"
       }
+    },
+    "cardDescription": {
+      "en": "Build a launch page whose main message stays readable when visitors reduce motion.",
+      "zh": "制作产品发布页，确保访客开启减少动态效果后仍能读到核心信息。"
     }
   },
   {
@@ -7045,7 +7057,7 @@
         "zh": "Interface Review"
       },
       "description": {
-        "en": "Review what a Git change introduces or regresses across the interface surfaces it touches.",
+        "en": "Trace a Git change to the screens it affects and identify which interface problems it introduced or made worse.",
         "zh": "沿 Git 变更追踪受影响界面，判断哪些问题由本次改动引入或加重。"
       }
     },
@@ -7053,13 +7065,13 @@
       "en": {
         "title": "How the Skill Works",
         "paragraphs": [
-          "Give the agent a branch, pull request or uncommitted diff. Interface Review resolves the comparison, follows changed files into affected screens and classifies findings by their relationship to the change. It uses domain skills for checks such as layout and motion and delegates severity and verdict to better-interface."
+          "Give the agent a branch, pull request or uncommitted diff. Interface Review resolves the comparison, follows changed files into affected screens and classifies findings by their relationship to the change. It uses domain skills for checks such as layout and motion and delegates severity and verdict to better-interface. Compare the same screen at the same width on both revisions. If a long label already wrapped before the change, report what got worse, such as a button that now falls outside the viewport."
         ]
       },
       "zh": {
         "title": "Skill 如何工作",
         "paragraphs": [
-          "给 Agent 一个分支、PR 或未提交差异。Interface Review 确定对比范围，沿改动文件找到受影响的界面，再判断发现的问题与本次变更的关系。布局和动效等规则由配套 Skills 提供，严重程度和结论交给 better-interface。"
+          "给 Agent 一个分支、PR 或未提交差异。Interface Review 确定对比范围，沿改动文件找到受影响的界面，再判断发现的问题与本次变更的关系。布局和动效等规则由配套 Skills 提供，严重程度和结论交给 better-interface。在相同宽度下对照两个版本。长标签原本就换行时，写清这次新增的影响，例如按钮被挤出了可视区域。"
         ]
       }
     },
@@ -7241,6 +7253,10 @@
         "en": "Select Codex when the Skills CLI asks for a host, then reopen the session in the repository to load the guide.",
         "zh": "按 Skills CLI 提示选择 Codex，再从仓库重新打开会话以加载指南。"
       }
+    },
+    "cardDescription": {
+      "en": "Trace a visual regression to a specific change and give the reviewer steps to reproduce it.",
+      "zh": "把界面回归定位到具体改动，并写出复现步骤。"
     }
   },
   {
@@ -7287,13 +7303,13 @@
       "en": {
         "title": "About Supabase Postgres Best Practices",
         "paragraphs": [
-          "Supabase’s supabase-postgres-best-practices Skill is an MIT-licensed optimization and authoring guide for Postgres running anywhere. Rather than dumping generic SQL tips, its SKILL.md organizes 8 categories across 6 impact levels—starting with Critical Query Performance (`query-`), Connection Management (`conn-`), and Security & RLS (`security-`), followed by High Schema Design (`schema-`), Medium-High Concurrency & Locking (`lock-`), Medium Data Access Patterns (`data-`), Low-Medium Monitoring & Diagnostics (`monitor-`), and Low Advanced Features (`advanced-`). Agents consult specific local files under `references/` (such as `references/query-missing-indexes.md`, `references/query-partial-indexes.md`, and `references/_sections.md`) that pair incorrect vs. correct SQL examples with optional `EXPLAIN` output, metrics, and Supabase-specific caveats."
+          "A slow query can look like a missing index even when the real delay comes from waiting for a connection. Supabase’s guide helps you choose which Postgres rule to check first, including on databases hosted elsewhere. It groups eight topics into six impact levels, with query performance, connections and row security at the top. Open the matching local reference and compare its SQL examples with your query. For a proposed index, inspect a plan from a representative test database and record which rows the query needs. Compare the plan after the change under the same conditions. If you also changed a policy, check what each role can read separately. A faster query alone tells you little about permissions."
         ]
       },
       "zh": {
         "title": "关于 Supabase Postgres Best Practices",
         "paragraphs": [
-          "Supabase 维护的 supabase-postgres-best-practices（MIT 许可）面向任意 Postgres 环境，不仅限于托管 Supabase。它将规则按 8 个分类、6 个影响等级组织：Critical（`query-`、`conn-`、`security-`）、High（`schema-`）、Medium-High（`lock-`）、Medium（`data-`）、Low-Medium（`monitor-`）和 Low（`advanced-`）。执行时读取本地 `references/` 文件，对照正反 SQL、`EXPLAIN` 计划与 Supabase 说明检查改库改动。"
+          "查询变慢，可能是缺索引，也可能是等待连接。Supabase 的指南适用于各类 Postgres 环境，按六个影响等级整理八类规则，优先检查查询、连接和行级安全。选出对应的本地参考文件，对照示例检查 SQL。计划加索引时，先在有代表性的测试库查看执行计划，记下要读取的行，再在相同条件下比较改动后的计划。如果还调整了访问策略，另行验证各角色能读到哪些记录。速度提升无法说明权限正确。"
         ]
       }
     },
@@ -7371,32 +7387,32 @@
     "steps": [
       {
         "title": {
-          "en": "Identify the Postgres failure mode or change scope",
-          "zh": "确定数据库改动范围或故障类型"
+          "en": "Choose one symptom",
+          "zh": "选定一个症状"
         },
         "description": {
-          "en": "Classify the task—query/EXPLAIN tuning, connection pooling, RLS policy authoring, schema migration, locking, queues (`pg_cron`/`pgmq`), or `pgvector`—so only matching tiers load.",
-          "zh": "先归类当前需求属于慢查询/`EXPLAIN`、连接池、RLS、表结构、锁竞争还是 `pg_cron`/`pgmq`/`pgvector`，锁定对应优先级分类。"
+          "en": "Start with a slow query, a connection delay or an unexpected row count. Save the SQL, the role and a representative example from a test environment.",
+          "zh": "选定慢查询、连接延迟或行数异常中的一项，记下测试环境中的 SQL、角色和样本。"
         }
       },
       {
         "title": {
-          "en": "Read matching files inside `references/`",
-          "zh": "按前缀读取本地 `references/` 规则"
+          "en": "Read the matching rule",
+          "zh": "查阅对应规则"
         },
         "description": {
-          "en": "Open `references/_sections.md` and the targeted rule files (`query-`, `conn-`, `security-`, `schema-`, `lock-`, `data-`, `monitor-`, `advanced-`) to inspect incorrect vs. correct SQL examples.",
-          "zh": "在已安装目录打开 `references/_sections.md` 及对应前缀（`query-`、`conn-`、`security-` 等）的规则文档，比对反例、正例 SQL 与性能指标。"
+          "en": "Open the relevant file under references/ and compare its examples with the query. Check whether the example assumes a different table size or filter condition.",
+          "zh": "打开 references/ 中的对应示例，核对表规模和筛选条件是否相近。"
         }
       },
       {
         "title": {
-          "en": "Verify against EXPLAIN output and policy tests",
-          "zh": "结合 EXPLAIN 与 RLS 测试复核 SQL"
+          "en": "Repeat the checks",
+          "zh": "复测性能和权限"
         },
         "description": {
-          "en": "Patch the migration, query, or RLS policy, then check `EXPLAIN` plans and multi-tenant visibility tests before running anything on production data.",
-          "zh": "调整迁移脚本、SQL 或 RLS 策略后，用实际 `EXPLAIN` 计划与权限测试用例验证效果，再决定是否合入生产环境。"
+          "en": "Compare EXPLAIN plans for the same query or measure connection wait times under the same load. For policy changes, test both allowed and denied access for each role.",
+          "zh": "同一查询对比执行计划，连接问题则在相同负载下比较等待时间。权限变动时，每个角色都测允许和拒绝两种情况。"
         }
       }
     ],
@@ -7534,13 +7550,13 @@
       "en": {
         "title": "About AI SEO",
         "paragraphs": [
-          "Corey Haines’s MIT-licensed ai-seo Skill focuses on Answer Engine and Generative Engine Optimization across Google AI Overviews, Google AI Mode, ChatGPT, Perplexity, Claude, Gemini, and Copilot. Starting from `.agents/product-marketing.md` (with `.claude/` legacy fallbacks), it routes deep topics to bundled local files in `references/`—explicitly instructing agents to read installed local references rather than fetching remote repository URLs and to avoid turning third-party study numbers (such as KDD 2024 Princeton GEO data) into guaranteed client forecasts. Its core workflow verifies underlying search index coverage (Google, Bing, Brave), audits prompt portfolios across multiple non-deterministic runs, probes `robots.txt` per crawler role via `check-ai-crawlers.mjs`, separates search discovery from model-training opt-outs, strengthens self-contained answer blocks and machine-readable root files (`/pricing.md`, `/llms.txt`), and defers technical audits to `seo-audit` and markup validation to `schema`."
+          "When an answer engine mentions your product but links to another site, log the mention and the citation separately. Corey Haines’s AI SEO Skill starts from the product brief and local reference guides. Pick a question a buyer would ask, repeat it across the services you care about and record the actual links in each answer. Check whether the target page appears in the relevant search index and whether search crawlers can reach it. Keep permissions for training crawlers separate. If an answer quotes an old price, compare the public pricing page with the documentation and any machine-readable price list. Correct the conflicting information and repeat the same sample. A handful of answers can reveal a mismatch, but cannot predict how often future answers will cite you."
         ]
       },
       "zh": {
         "title": "关于 AI SEO",
         "paragraphs": [
-          "Corey Haines 的 ai-seo（MIT 许可）聚焦 Google AI Overviews/AI Mode、ChatGPT、Perplexity、Claude、Gemini 与 Copilot 的引用和推荐优化。任务先读 `.agents/product-marketing.md`（或 `.claude/` 兼容文件），按需查阅本地 `references/`（不以远端仓库替代、也不将研究比例当作增长承诺）。核心先核实页面已被 Google、Bing、Brave 索引，再多次抽样记录提示词引用率，运行 `check-ai-crawlers.mjs` 区分检索与训练爬虫权限，并优化独立答案块及 `/pricing.md`、`/llms.txt`；技术与 Schema 分别交由 `seo-audit` 与 `schema`。"
+          "回答提到产品却链接到别处时，把品牌提及和实际引用分开记录。先读产品简报和本地指南，选一个买家会问的问题，在目标平台重复提问，逐次记下链接。检查目标页是否被相关搜索索引收录、检索爬虫能否访问，另查训练爬虫权限。若回答沿用旧价，对照官网、文档和机器可读的价目表。修正冲突后用同一组问题复测。小样本能揭示偏差，无法预测今后的引用率。"
         ]
       }
     },
@@ -7599,8 +7615,8 @@
             "zh": "缩小“被引用”与“被推荐”之间的落差"
           },
           "description": {
-            "en": "Run key buying prompts 3–5 times per platform to log mention rates (`n=5`), separate citation vs. shortlist rates via `citations-vs-recommendations.md`, and align third-party consensus profiles.",
-            "zh": "对重点购买决策提示词在各平台重复测试 3–5 次并记录抽样比例（如 `n=5`），依据 `citations-vs-recommendations.md` 排查第三方口碑一致性和对比页影响。"
+            "en": "Repeat a buying question three to five times per platform. Record the actual sample size and count mentions, links and recommendations separately.",
+            "zh": "每个平台重复提问三到五次，写清实际样本量，分开统计提及、链接和推荐次数。"
           }
         },
         {
@@ -7618,32 +7634,32 @@
     "steps": [
       {
         "title": {
-          "en": "Load product context and verify index presence",
-          "zh": "读取产品背景并确认底层索引状态"
+          "en": "Establish a baseline",
+          "zh": "建立对照样本"
         },
         "description": {
-          "en": "Check `.agents/product-marketing.md`, read `references/how-ai-search-works.md`, and confirm priority URLs are indexed in Google, Bing, and Brave before tuning content.",
-          "zh": "优先读取 `.agents/product-marketing.md` 与 `references/how-ai-search-works.md`，先核实核心 URL 已被目标回答引擎所依赖的搜索索引收录。"
+          "en": "Read the product brief and pick one public page. Check whether the relevant search index lists that URL and note any access you could not verify.",
+          "zh": "读产品简报，选一个公开网址，核实收录情况，注明查不到的数据。"
         }
       },
       {
         "title": {
-          "en": "Run repeatable citation checks and bot probes",
-          "zh": "执行多轮引用抽样与爬虫探测"
+          "en": "Sample answers and access",
+          "zh": "抽查引用和访问权限"
         },
         "description": {
-          "en": "Sample high-intent buyer queries across multiple runs per engine and inspect `robots.txt` / CDN headers with `check-ai-crawlers.mjs --probe`.",
-          "zh": "针对高意向查询在多平台多次测试记录命中率，并使用 `check-ai-crawlers.mjs --probe` 核查各类搜索与检索爬虫是否被 `robots.txt` 或 WAF 拦截。"
+          "en": "Repeat a buyer question and save the cited URLs for each run. Check search crawler access separately from training permissions with the bundled crawler script.",
+          "zh": "重复提问并逐次记录引用网址。用配套脚本分开核对检索和训练权限。"
         }
       },
       {
         "title": {
-          "en": "Ship extractable content blocks and root spec files",
-          "zh": "重构可提取内容块与站点根文件"
+          "en": "Correct a specific answer",
+          "zh": "修正一处错误信息"
         },
         "description": {
-          "en": "Lead sections with direct answers, replace opaque JS pricing with clean HTML plus `/pricing.md` and `/llms.txt`, and align third-party profiles.",
-          "zh": "将每节首段改为直接结论，用纯语义 HTML 与 `/pricing.md`、`/llms.txt` 公开准确规格与价格，并统一各第三方平台的定位描述。"
+          "en": "Put the answer next to its conditions in visible HTML. Update any matching pricing file, then repeat the question and compare the sources again.",
+          "zh": "在网页上把答案和适用条件写在一起，同步价目表，再次提问并比较来源。"
         }
       }
     ],
@@ -7781,13 +7797,13 @@
       "en": {
         "title": "About Schema Markup",
         "paragraphs": [
-          "Corey Haines’s MIT-licensed schema Skill guides structured-data selection, JSON-LD implementation, and validation for static HTML, React/Next.js SSR components, and CMS setups. Starting from `.agents/product-marketing.md` (or `.claude/` fallbacks), it enforces accuracy first—never marking up invisible content—and prefers JSON-LD placed in `<head>` or the end of `<body>`, combining entities cleanly via `@graph` while referring to `references/schema-examples.md`. Crucially, it requires checking Google’s current supported structured-data gallery before proposing markup: noting that Google stopped FAQ rich results on May 7, 2026 (removing docs in June), retired `HowTo` rich results in September 2023, and retired the `WebSite`/`SearchAction` sitelinks search box in November 2024 (while `WebSite` still supports site names). Agents verify finished output with Schema.org Validator, Google Rich Results Test for supported types, and Search Console."
+          "A product page can contain valid JSON-LD and still show the wrong price to a search engine. Start with the product and variant a visitor actually sees. Corey Haines’s schema Skill helps match those visible fields to a supported type, then combines related entities in an @graph when appropriate. Check the current Google search gallery before choosing a display feature. A type can remain valid in Schema.org after a search engine retires its special display. Compare the rendered markup with the page after a price or availability change. Use the Schema.org validator for vocabulary and syntax, then run Google’s Rich Results Test for the features it supports. Passing both checks does not guarantee a particular appearance in search results."
         ]
       },
       "zh": {
         "title": "关于 Schema Markup",
         "paragraphs": [
-          "Corey Haines 的 schema（MIT 许可）用于为静态站、React/Next.js SSR 与 CMS 设计并校验 JSON-LD。任务先读 `.agents/product-marketing.md`，严格匹配页面可见内容并用 `@graph` 组合多实体（示例见 `references/schema-examples.md`）。它明确区分 Schema.org 语法合法与 Google 展示资格：指出 Google 已于 2026 年 5 月 7 日停止 FAQ 富媒体（6 月下线文档）、2023 年 9 月下线 `HowTo`、2024 年 11 月下线 `SearchAction` 搜索框（`WebSite` 仍支持站点名称），并在上线前用 Schema.org Validator、Rich Results Test 与 Search Console 验证。"
+          "商品页的 JSON-LD 即使语法正确，也可能给出错误价格。先确认访客看到的商品和规格，再把可见字段映射到合适的类型。有关联的实体可用 @graph 组合。选择展示样式前查 Google 当前支持列表，部分类型在搜索展示下线后仍符合词汇规范。价格或库存变化时，对照页面和渲染后的标记。先用 Schema.org 验证器检查语法，再用 Google 富媒体结果测试检查资格。两项通过也无法保证搜索展示效果。"
         ]
       }
     },
@@ -7856,8 +7872,8 @@
             "zh": "排查 Search Console 缺失字段与报错"
           },
           "description": {
-            "en": "Audit required properties on `Product` (`name`, `image`, `offers`), `Article`, or `LocalBusiness` with Rich Results Test and Schema.org Validator, distinguishing blocking errors from recommended-field warnings.",
-            "zh": "利用 Rich Results Test 与 Schema.org Validator 检查 `Product`、`Article`、`LocalBusiness` 的必填属性，区分阻断错误与推荐字段警告。"
+            "en": "Check required fields for the chosen search feature. Separate errors that affect eligibility from warnings about recommended fields.",
+            "zh": "按目标搜索展示形式检查必填项，区分影响资格的错误和推荐字段警告。"
           }
         }
       ]
@@ -7865,32 +7881,32 @@
     "steps": [
       {
         "title": {
-          "en": "Check page type, visible data, and Google eligibility",
-          "zh": "确认页面可见数据与 Google 现行资格"
+          "en": "Choose a supported type",
+          "zh": "核实展示资格"
         },
         "description": {
-          "en": "Confirm what the page visibly displays and check Google’s supported structured-data gallery before choosing types (`Organization`, `Article`, `Product`, `SoftwareApplication`, `BreadcrumbList`, etc.).",
-          "zh": "列出页面确实展示的数据，并在选定 `Article`、`Product`、`SoftwareApplication` 或 `BreadcrumbList` 前先核对 Google 支持列表。"
+          "en": "List the fields a visitor can see and check which Google features support this page type. Decide which details would still help other consumers of the data.",
+          "zh": "列出访客可见字段，查明 Google 支持的展示形式，再考虑其他数据使用方的需要。"
         }
       },
       {
         "title": {
-          "en": "Build valid JSON-LD or `@graph` output",
-          "zh": "编写匹配正文的 JSON-LD 或 @graph"
+          "en": "Connect the entities",
+          "zh": "关联页面实体"
         },
         "description": {
-          "en": "Assemble required properties (using ISO 8601 dates, full URLs, and exact enumerations) referencing `references/schema-examples.md` and emit JSON-LD in SSR HTML.",
-          "zh": "参照 `references/schema-examples.md` 补齐必填项、ISO 8601 日期与完整 URL，通过 SSR 嵌入 `<head>` 或 `<body>` 末尾。"
+          "en": "Build JSON-LD from those fields. Give related entities consistent identifiers in @graph and check that dates and URLs match the rendered page.",
+          "zh": "按可见字段编写 JSON-LD，在 @graph 中统一实体标识，核对日期和网址。"
         }
       },
       {
         "title": {
-          "en": "Run Schema.org Validator and Rich Results Test",
-          "zh": "运行双工具校验并核对一致性"
+          "en": "Validate the rendered result",
+          "zh": "验证渲染结果"
         },
         "description": {
-          "en": "Verify syntax in `validator.schema.org`, test Google-supported types in Google Rich Results Test, fix required-property errors, and confirm parity with rendered HTML.",
-          "zh": "依次用 `validator.schema.org` 检验语法、用 Google Rich Results Test 检验受支持特性，消除必填报错后核对 HTML 渲染一致性。"
+          "en": "Run both validators on the same version. Resolve missing required fields and compare the final output with the page after switching to another product variant.",
+          "zh": "对同一版本运行两项验证，补齐必填字段，切换商品规格后再对照页面复核。"
         }
       }
     ],
@@ -8028,13 +8044,13 @@
       "en": {
         "title": "About Programmatic SEO",
         "paragraphs": [
-          "Corey Haines’s MIT-licensed programmatic-seo Skill guides teams building SEO pages at scale from structured datasets while avoiding doorway pages, keyword cannibalization, and thin content. Reading `.agents/product-marketing.md` first (with `.claude/` fallbacks), it evaluates business fit, search-volume distribution, and a five-level data defensibility hierarchy (Proprietary, Product-derived, User-generated, Licensed, Public). It catalogs 12 playbooks in `references/playbooks.md`—Templates, Curation, Conversions, Comparisons, Examples, Locations, Personas, Integrations, Glossary, Translations, Directory, and Profiles—and walks through keyword-pattern validation, SSR-capable platform choices (`references/implementation-platforms.md`), preferring subfolders over subdomains for internal link inheritance, hub-and-spoke internal linking, selective `noindex` / crawl-budget controls, and pre-/post-launch monitoring."
+          "Before generating a page for every integration in a catalog, compare a well documented pair with one for which you have only two product names. What can a visitor learn on each page? Corey Haines’s guide offers twelve page patterns and ranks data sources by how hard they are to reproduce. Use the product brief to choose a search intent, then identify the fields that make an individual page useful. For an integration that might mean supported actions, setup requirements and a working example. Link the page from a relevant directory and check the rendered HTML. Hold back combinations with no useful detail and track indexing by page type after launch."
         ]
       },
       "zh": {
         "title": "关于 Programmatic SEO",
         "paragraphs": [
-          "Corey Haines 的 programmatic-seo（MIT 许可）用于在规模化建页时防止门口页与薄内容。任务先读 `.agents/product-marketing.md`，按自有 > 产品衍生 > 社区生成 > 授权 > 公开数据五层模型评估壁垒，并对照 `references/playbooks.md` 的 12 类页型设计差异化模板。执行中优先主站子目录路径、Hub-and-Spoke 中心辐射内链与服务端 HTML（`references/implementation-platforms.md`），并以薄页 `noindex` 及独立 XML Sitemap 控制收录。"
+          "为目录里的每对产品生成集成页之前，先对比资料齐全和只有名称的两组样本。访客分别能学到什么？这份指南列出十二类页面，并按复现难度评估数据来源。结合产品简报明确搜索意图，再挑出能让单页独立发挥作用的字段。集成页可写支持的操作、配置条件和可用示例。把页面接入相关目录，核对渲染结果。暂缓生成缺少实质信息的组合，上线后按页型跟踪收录。"
         ]
       }
     },
@@ -8275,13 +8291,13 @@
       "en": {
         "title": "About Differential Review",
         "paragraphs": [
-          "Published by Trail of Bits under CC-BY-SA-4.0, differential-review conducts security-focused differential analysis of pull requests, commits, and diffs across Claude Code and Codex. Instead of triaging by diff size alone, it classifies changes by Risk Level triggers (auth, crypto, external calls, value transfer, validation removal), escalates Red Flags like high blast radius (50+ callers) paired with a HIGH risk change, and scales strategy by Codebase Size—`DEEP` for Small (<20 files), `FOCUSED` for Medium (20–200 files), and `SURGICAL` for Large (200+ files). Its eight-stage workflow runs Pre-Analysis through Phases 0–6 (`methodology.md` for Phases 0–4, `patterns.md` for vulnerability patterns, `adversarial.md` with `differential-review:adversarial-modeler`, and Phase 6: Report via `reporting.md`), outputting a line-and-commit-backed Markdown report (optionally formatted via `issue-writer`)."
+          "A small pull request can affect many teams when it changes a shared validation rule. Trail of Bits’ differential review Skill helps maintainers decide how much review a change needs. Start with a fixed base and target revision. Choose the review depth according to the size of the codebase, then identify the behavior that changed and which callers rely on it. If the author removed a check, read the earlier commit to understand its purpose and look for tests that still cover the intended behavior. Record the relevant lines and revisions in a Markdown report. Separate changes you verified from areas you could not inspect so the next reviewer knows exactly which questions remain open."
         ]
       },
       "zh": {
         "title": "关于 Differential Review",
         "paragraphs": [
-          "Trail of Bits 的 differential-review（CC-BY-SA-4.0）面向 PR、提交与 diff 做安全审计，支持 Claude Code 与 Codex。按鉴权、密码学、外部调用、资产转移与移除校验定级，遇 50+ 调用方叠加 HIGH 风险即升级，依体量切换 `DEEP`（<20 文件）、`FOCUSED`（20–200）或 `SURGICAL`（200+）。流程覆盖 Pre-Analysis 至 Phases 0–6（配合 `methodology.md`、`patterns.md`、`adversarial.md`、`differential-review:adversarial-modeler` 及 `reporting.md`/`issue-writer`），输出带行号与 commit 报告。"
+          "修改共享校验规则时，即使只改几行，也可能影响多个团队。先固定基线和目标提交，按代码库规模选择审阅深度。列明哪些行为发生了变化，以及哪些调用方依赖旧行为。遇到删除的校验，回看引入它的提交，确认原本要保证什么，再查现有测试是否覆盖。把相关行号和提交写入报告，区分已验证的变化和未能检查的范围，方便下一位审阅者接手。"
         ]
       }
     },
@@ -8330,8 +8346,8 @@
             "zh": "按调用影响面分流中大型服务 PR"
           },
           "description": {
-            "en": "On a 20–200 file backend PR modifying helper functions, apply the `FOCUSED` strategy for `MEDIUM` codebases, count transitive callers across the repo, and immediately escalate any function combining 50+ callers with a HIGH risk trigger.",
-            "zh": "面对修改工具函数的中型后端 PR（20–200 文件，`FOCUSED` 策略），先在仓库中统计传递调用方，对同时满足 50+ 调用方与 HIGH 风险触发条件的变更立即升级深度审计。"
+            "en": "For a shared helper in a medium-sized codebase, trace the direct and indirect callers. Prioritize high-risk changes that affect many callers.",
+            "zh": "审查中型代码库里的共享函数时，查明直接和间接调用方，优先复核影响范围广的高风险改动。"
           }
         },
         {
@@ -8359,32 +8375,32 @@
     "steps": [
       {
         "title": {
-          "en": "Triage codebase scale and risk triggers",
-          "zh": "评估代码规模并按风险分流"
+          "en": "Set the scope",
+          "zh": "划定范围"
         },
         "description": {
-          "en": "Determine SMALL (<20), MEDIUM (20–200), or LARGE (200+) scope and flag HIGH triggers (auth, crypto, value transfer, external calls, removed guards) rather than trusting diff size.",
-          "zh": "先确定目标属于 SMALL（<20）、MEDIUM（20–200）还是 LARGE（200+）规模策略，并以鉴权、密码学、价值转移、外部调用与删改校验等触发条件标注 HIGH 风险，而不按行数草率放行。"
+          "en": "Pin both revisions and choose a review depth for the codebase. Flag changes to permissions and shared validation rules even when the diff is short.",
+          "zh": "固定两个版本，按仓库规模确定审阅深度，标出权限和共享校验的变化。"
         }
       },
       {
         "title": {
-          "en": "Trace git blame, caller blast radius, and test gaps",
-          "zh": "核对 git 历史、调用影响面与测试缺口"
+          "en": "Trace the change",
+          "zh": "回溯改动"
         },
         "description": {
-          "en": "Follow Phases 1–4 in `methodology.md` to inspect removed-code history, verify test coverage on modified code, and count transitive callers, consulting `patterns.md` for vulnerability patterns and `audit-context-building` for baseline context.",
-          "zh": "参照 `methodology.md` 执行 Phases 1–4，追踪删改代码的 git 历史、核对修改代码的测试覆盖并统计传递调用方；漏洞模式对照 `patterns.md`，基线上下文可配合 `audit-context-building`。"
+          "en": "Read the relevant commit history and list affected callers. Match each behavior the team expects to keep with a regression test or a documented gap.",
+          "zh": "查提交历史，列出受影响的调用方，逐项对应回归测试或注明缺口。"
         }
       },
       {
         "title": {
-          "en": "Run adversarial analysis and write Markdown report",
-          "zh": "完成对抗推演并生成正式报告文件"
+          "en": "Review assumptions and report",
+          "zh": "复核假设并交付报告"
         },
         "description": {
-          "en": "Model exploits on HIGH risk changes (`differential-review:adversarial-modeler`), then emit `DIFFERENTIAL_REVIEW_REPORT.md` (with `reporting.md` or `issue-writer`) citing exact commits and lines.",
-          "zh": "对 HIGH 风险点调用 `differential-review:adversarial-modeler` 建模，最终按 `reporting.md`（或 `issue-writer`）生成带行号、commit 与覆盖边界的 `DIFFERENTIAL_REVIEW_REPORT.md`。"
+          "en": "For high-risk changes, have a reviewer challenge the assumptions behind the patch. Cite the commit, file and line for each finding and state what remains unverified.",
+          "zh": "请复核者检查高风险改动的前提。报告逐项附上提交、文件和行号，注明未核实范围。"
         }
       }
     ],

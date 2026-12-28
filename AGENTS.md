@@ -85,7 +85,7 @@ Use the shared `Hero` from `@openblog/components`; marketing/blog components are
 
 ## Marketplace publishing SSOT
 
-For any Skills Marketplace page change, read `floatboat-marketplace-publishing-workflow.md` in the Floatboat context repository first (Mac: `~/Documents/Codex/clients/floatboat/`; Windows: `E:\clients\floatboat\`). It owns the page family's intake, copy, structure, component usage, fields, build checks, and release gates, including directory and category changes. Follow its independent editorial review for new or substantially revised copy. Align schemas, templates, and verification with the documented contract when changing it. Use this repository's Git and PR workflow for deployment.
+For any Skills Marketplace page change, read `@CLIENTS_ROOT/floatboat/skills-marketplace/发布工作流.md` in the Floatboat context repository first. It owns the page family's intake, copy, structure, component usage, fields, build checks, and release gates, including directory and category changes. Follow its independent editorial review for new or substantially revised copy. Align schemas, templates, and verification with the documented contract when changing it. Use this repository's Git and PR workflow for deployment.
 
 ## Breadcrumb contract
 

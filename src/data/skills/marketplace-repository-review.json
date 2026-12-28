@@ -1681,6 +1681,144 @@
           "codex"
         ]
       }
+    },
+    "fal-ai-community/skills": {
+      "stars": 301,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "bytedance/agentkit-samples": {
+      "stars": 513,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "modelslab/skills": {
+      "stars": 14,
+      "fork": false,
+      "archived": false,
+      "private": false
+    },
+    "runwayml/cli": {
+      "stars": 4,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "The installed CLI validates the request, submits a task, resumes waiting and saves the rendered video.",
+        "reviewedAt": "2026-12-28",
+        "officialIdentity": "runwayml/cli maintained by GitHub organization runwayml. Apache-2.0 for CLI or application code.",
+        "maintenance": "Public, unarchived main at cab1e43aaf747afb7ee162e95693be52e25e61dc checked 2026-12-28. Releases: https://github.com/runwayml/cli/releases",
+        "taskValue": "Choose this terminal workflow for a timed shot from text. For an existing photo and a local render, see LTX Desktop.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://developers.openai.com/codex/cli/features/",
+            "sourceUrl": "https://github.com/runwayml/cli/blob/cab1e43aaf747afb7ee162e95693be52e25e61dc/src/commands/generate.ts",
+            "setup": "With Node.js 20 or newer, install via npm install -g @runwayml/cli. Run runway auth login privately, then runway models list to check access and pricing for gen4.5. Stop if unavailable.",
+            "dependencies": "The terminal needs the installed CLI, a Runway API account, network access and permission to write the destination file.",
+            "permissions": "Obtain approval for external processing and API spending. Keep credentials in protected local configuration.",
+            "input": "Preview a five-second paper plane crossing in 1280:720. Show the request and price. Wait for my approval before submitting once. Save plane.mp4 so I can check the crossing time.",
+            "invocation": "Run runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane crosses a window from left to right\" --ratio 1280:720 --duration 5 --dry-run and check the printed request.",
+            "expectedOutput": "A five-second MP4 and a note on whether the action finished in time.",
+            "verification": "After approval, replace --dry-run with -o plane.mp4 in the same command. Use an unused filename. Play the file, verify five seconds and mark when the nose passes the right window frame."
+          }
+        ],
+        "searchDemand": "Runway CLI text to video download — Preview a Five-Second Text-to-Video Request (volume unknown)",
+        "reason": "Runway CLI turns a sentence and a duration into a request you can inspect locally. A second run without the preview flag sends it to Runway.",
+        "hosts": [
+          "codex"
+        ],
+        "evidence": [
+          "https://github.com/runwayml/cli/blob/cab1e43aaf747afb7ee162e95693be52e25e61dc/src/commands/generate.ts",
+          "https://github.com/runwayml/cli/blob/cab1e43aaf747afb7ee162e95693be52e25e61dc/README.md",
+          "https://github.com/runwayml/cli/blob/main/README.md#quickstart",
+          "https://github.com/runwayml/cli/blob/main/LICENSE"
+        ]
+      }
+    },
+    "lightricks/ltx-desktop": {
+      "stars": 2596,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "The desktop application maintains an asset library and a local generation queue. Its Explore assistant attaches an image and returns a playable take.",
+        "reviewedAt": "2026-12-28",
+        "officialIdentity": "Lightricks/LTX-Desktop maintained by GitHub organization Lightricks. Apache-2.0 for CLI or application code.",
+        "maintenance": "Public, unarchived main at c2663ddb598add36b6a9964e29b737f70f494e05 checked 2026-12-28. Releases: https://github.com/Lightricks/LTX-Desktop/releases",
+        "taskValue": "Use LTX Desktop when you want to start from a photo in your asset library. Runway CLI suits a text brief that you can send to a hosted service.",
+        "executionPath": [
+          {
+            "host": "ltx-desktop-assistant",
+            "documentationUrl": "https://github.com/Lightricks/LTX-Desktop/blob/main/docs/desktop-assistant.md",
+            "sourceUrl": "https://github.com/Lightricks/LTX-Desktop/blob/c2663ddb598add36b6a9964e29b737f70f494e05/backend/handlers/assistant_tools.py",
+            "setup": "Install LTX Desktop from the official release for your platform. Complete Setup, including gated access where required. Download a compatible local video model. Then get Qwen 3.5 9B from Settings > Models > Assistant models.",
+            "dependencies": "Check GPU or unified memory, disk space and permission to download both models on the selected workstation.",
+            "permissions": "Use an authorized asset, permitted model downloads, local storage and compute. Select local Qwen before attaching the photo.",
+            "input": "Use the attached cup photo as the starting frame for one local clip. Keep the camera fixed. Let steam rise gently and leave the cup and saucer still. Show me the result for review.",
+            "invocation": "Select local Qwen under Settings > General > Assistant. On the approved cup photo in Assets, choose Ask assistant. Request one clip using the photo as the start frame, with steam rising and a fixed camera.",
+            "expectedOutput": "One local video and a review note on movement outside the chosen area.",
+            "verification": "Follow the job in the chat. When it finishes, play the result and mark the first point where the handle shifts relative to the saucer, or note that it stays in place."
+          }
+        ],
+        "searchDemand": "LTX Desktop local image to video assistant — Animate a Photo with the Local Assistant (volume unknown)",
+        "reason": "The assistant interprets the request. A separate video model renders the shot on your machine. Both need to be ready before the café photo can become a clip.",
+        "hosts": [
+          "ltx-desktop-assistant"
+        ],
+        "evidence": [
+          "https://github.com/Lightricks/LTX-Desktop/blob/c2663ddb598add36b6a9964e29b737f70f494e05/backend/handlers/assistant_tools.py",
+          "https://github.com/Lightricks/LTX-Desktop/blob/c2663ddb598add36b6a9964e29b737f70f494e05/README.md",
+          "https://github.com/Lightricks/LTX-Desktop/blob/main/docs/desktop-assistant.md",
+          "https://github.com/Lightricks/LTX-Desktop/blob/main/LICENSE.txt"
+        ]
+      }
+    },
+    "fal-ai-community/genmedia-cli": {
+      "stars": 88,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "The standalone CLI inspects endpoint fields, submits a video for restyling and writes the result. The separately listed Skill plans a product shot from a still.",
+        "reviewedAt": "2026-12-28",
+        "officialIdentity": "fal-ai-community/genmedia-cli maintained by GitHub organization fal-ai-community. MIT for CLI or application code.",
+        "maintenance": "Public, unarchived main at 66f7bf73b973038ecd2975a9fbefa1a3b1752dde checked 2026-12-28. Releases: https://github.com/fal-ai-community/genmedia-cli/releases",
+        "taskValue": "Choose genmedia for a clip you can send to a hosted endpoint. The fal Video Generation Skill covers planning a camera move from a product still.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://developers.openai.com/codex/cli/features/",
+            "sourceUrl": "https://github.com/fal-ai-community/genmedia-cli/blob/66f7bf73b973038ecd2975a9fbefa1a3b1752dde/src/commands/run.ts",
+            "setup": "Install genmedia from the repository’s Install section for your OS. Run genmedia setup privately. Use genmedia schema luma/agent/ray/v3.2/video-to-video to verify prompt and video_url. Check the current rate on fal.",
+            "dependencies": "For a teammate who needs to run the tool, list the requirements separately from the footage: a fal account with API access, a protected key, network access and a writable folder. Never share your key.",
+            "permissions": "Obtain approval for external processing and API spending. Keep credentials in protected local configuration.",
+            "input": "Inspect the Ray 3.2 video-to-video fields and check the price on fal. After I approve the source URL and spend, make one watercolor take. Save it separately and compare the umbrella at my three time marks.",
+            "invocation": "After approval, replace SOURCE_URL with the approved address and run genmedia run luma/agent/ray/v3.2/video-to-video --video_url \"SOURCE_URL\" --prompt \"Watercolor street scene, keep the red umbrella moving past the drainpipe\" --async in a fresh directory. Save the returned request_id.",
+            "expectedOutput": "A separate rendered clip and a comparison of subject position at all three marks.",
+            "verification": "Create an empty takes folder. Replace ID with request_id in genmedia status luma/agent/ray/v3.2/video-to-video ID --download \"./takes/{index}.{ext}\". If unfinished, check the same ID later. When the file is ready, play it and compare the three marked times."
+          }
+        ],
+        "searchDemand": "genmedia CLI video to video download — Restyle a Moving Shot from the Terminal (volume unknown)",
+        "reason": "The terminal tool reads each endpoint’s input fields and can download the returned media. This example uses Luma Ray 3.2 on fal to generate a new version of an existing shot.",
+        "hosts": [
+          "codex"
+        ],
+        "evidence": [
+          "https://github.com/fal-ai-community/genmedia-cli/blob/66f7bf73b973038ecd2975a9fbefa1a3b1752dde/src/commands/run.ts",
+          "https://github.com/fal-ai-community/genmedia-cli/blob/66f7bf73b973038ecd2975a9fbefa1a3b1752dde/README.md",
+          "https://fal.ai/models/luma/agent/ray/v3.2/video-to-video/api",
+          "https://github.com/fal-ai-community/genmedia-cli/blob/main/LICENSE"
+        ]
+      }
     }
   }
 }

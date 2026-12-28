@@ -2316,6 +2316,66 @@
         "web-research",
         "tool-connections"
       ]
+    },
+    "fal-ai-community/fal-video-generation": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "images"
+      ]
+    },
+    "bytedance/byted-seedance-video-generate": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "images"
+      ]
+    },
+    "modelslab/modelslab-video-generation": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "agent-workflows"
+      ]
+    },
+    "project:github.com/runwayml/cli": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "agent-workflows"
+      ]
+    },
+    "project:github.com/lightricks/ltx-desktop": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "images"
+      ]
+    },
+    "project:github.com/fal-ai-community/genmedia-cli": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "agent-workflows"
+      ]
     }
   }
 }

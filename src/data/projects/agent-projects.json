@@ -3700,7 +3700,25 @@
           "question": "How is OpenCut licensed?",
           "answer": "The main OpenCut repository is MIT-licensed. Source code licensing and rights to the clips or audio you use are separate."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Cut a 45-second interview excerpt",
+        "description": "Use OpenCut Classic in the browser. Bring an approved recording and a transcript with timecodes. Check available export options first.",
+        "items": [
+          {
+            "title": "Mark the complete answer",
+            "description": "Write down the source file and the start and end of each sentence. Keep the question if the answer depends on it."
+          },
+          {
+            "title": "Assemble the cut by hand",
+            "description": "Place the chosen clips on the timeline in order. Trim pauses to approach 45 seconds and listen across each cut for clipped words."
+          },
+          {
+            "title": "Check the finished file",
+            "description": "Export a test file in an available format. Open it outside the editor and compare the first word, last word and running time with the cut list."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "OpenCut：开源视频剪辑器、Classic 网页版与 Rust 重写",
@@ -3790,7 +3808,25 @@
           "question": "OpenCut 用的是什么许可证？",
           "answer": "OpenCut 主仓库采用 MIT。用于剪辑的视频、音频及其他素材仍按各自授权处理。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "剪出 45 秒的访谈片段",
+        "description": "在浏览器打开 OpenCut Classic，准备获准使用的录像和带时间码的逐字稿，先检查可用的导出选项。",
+        "items": [
+          {
+            "title": "圈出完整回答",
+            "description": "按句记下源文件和起止时间。回答离不开问题才能听懂时，保留提问。"
+          },
+          {
+            "title": "手动拼接时间线",
+            "description": "按顺序将片段放上时间线，缩短停顿，让总长接近 45 秒。逐处听剪接点，检查有没有吞字。"
+          },
+          {
+            "title": "回放导出文件",
+            "description": "选用可用格式试导出，在编辑器外播放。对照剪辑清单核对首尾语句和实际时长。"
+          }
+        ]
+      }
     }
   },
   {
@@ -3902,7 +3938,25 @@
           "question": "What does the AGPL cover?",
           "answer": "The repository lists GNU AGPL v3 for the source. Footage, fonts and third-party services may have separate terms that need checking for your production."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Plan a vertical product walkthrough",
+        "description": "Start with an approved screen recording and a 45-second target. Check which rendering tools are available before scheduling a render.",
+        "items": [
+          {
+            "title": "Select three moments",
+            "description": "Mark the starting screen, the decisive click and the visible result. Record each time range and the control that must stay in frame."
+          },
+          {
+            "title": "Review the vertical layout",
+            "description": "Give the agent the time ranges and a 9:16 brief. Check a sample frame for each scene and move captions away from the cursor and button."
+          },
+          {
+            "title": "Play the sequence on a phone",
+            "description": "Approve the sample frames and request a preview render. Play it at phone size, check the 45-second target and confirm the click result appears before the caption changes."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "OpenMontage：Agent 视频制作、素材编排与成片验收",
@@ -3996,7 +4050,25 @@
           "question": "AGPL 许可覆盖哪些内容？",
           "answer": "源码仓库列出 GNU AGPL v3。片段、字体及第三方服务可能有各自的条件，制作时应分别核对。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "规划一条竖屏产品演示",
+        "description": "使用获准的录屏，目标时长设为 45 秒。安排渲染前先确认可用工具。",
+        "items": [
+          {
+            "title": "选取三个关键画面",
+            "description": "标出初始界面、关键点击和结果画面的时间段，逐段写明必须看得见的控件。"
+          },
+          {
+            "title": "检查竖屏构图",
+            "description": "把时间段和 9:16 画幅要求交给 Agent。每段抽看一帧，调整字幕位置，避开光标和按钮。"
+          },
+          {
+            "title": "在手机上连看一遍",
+            "description": "确认样帧后请求渲染预览。按手机尺寸播放，核对是否达到 45 秒目标，并确认字幕切换前已经出现点击结果。"
+          }
+        ]
+      }
     }
   },
   {
@@ -4108,7 +4180,25 @@
           "question": "Is a Linux installer available?",
           "answer": "The upstream quickstart currently directs Linux users to run from source. Check the releases page for changes before planning a rollout."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Prototype a three-screen sign-up flow",
+        "description": "Prepare the brand assets and a sample validation error.",
+        "items": [
+          {
+            "title": "Separate shared rules",
+            "description": "Describe type, spacing and button styles in DESIGN.md. List missing assets before choosing a template."
+          },
+          {
+            "title": "Map the screen states",
+            "description": "Describe sign-up, verification and completion, including an invalid code. Ask the agent to build a working prototype with the template and DESIGN.md."
+          },
+          {
+            "title": "Test the return path",
+            "description": "Enter a bad code in the prototype, correct it and check that earlier entries survive. Hand off the editable source with any gaps listed."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "OpenDesign：AI 原型、演示文稿与动效设计工作区",
@@ -4202,7 +4292,25 @@
           "question": "有现成的 Linux 安装包吗？",
           "answer": "上游快速入门目前指引 Linux 用户从源码运行。需要部署前，可以在 GitHub Releases 核对最新支持情况。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "制作三屏注册原型",
+        "description": "准备品牌素材和一条表单报错示例。",
+        "items": [
+          {
+            "title": "提取通用规则",
+            "description": "把字体、间距和按钮样式写入 DESIGN.md，选模板前列出缺少的素材。"
+          },
+          {
+            "title": "列出页面状态",
+            "description": "写明注册、验证和完成的跳转条件及验证码错误提示，让 Agent 按模板和 DESIGN.md 制作可交互原型。"
+          },
+          {
+            "title": "验证纠错路径",
+            "description": "在原型中输错验证码再更正，确认之前填写的资料仍在。交接可编辑源文件并注明未完成项。"
+          }
+        ]
+      }
     }
   },
   {
@@ -4316,7 +4424,25 @@
         }
       ],
       "articleTitle": "Why AI forgets between sessions",
-      "articleDescription": "Learn which decisions and project records help a new session resume work."
+      "articleDescription": "Learn which decisions and project records help a new session resume work.",
+      "howTo": {
+        "title": "Recover a checkout investigation",
+        "description": "Choose the project and time window before searching prior sessions.",
+        "items": [
+          {
+            "title": "Limit what gets recorded",
+            "description": "Exclude private data before capture. If searching existing observations, confirm which records you may read and how long they should be kept."
+          },
+          {
+            "title": "Locate the decision",
+            "description": "Search by the failing test name. Check the timeline around a matching observation and fetch the relevant details by ID."
+          },
+          {
+            "title": "Recheck the current branch",
+            "description": "Compare the remembered decision with the current test and code. Cite the observation ID and flag anything that has changed."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Claude-Mem：编程 Agent 跨会话记忆与分层 MCP 检索",
@@ -4412,7 +4538,25 @@
         }
       ],
       "articleTitle": "AI 为什么在新会话里忘记之前的工作",
-      "articleDescription": "了解哪些决定和项目记录能让新会话接着完成任务。"
+      "articleDescription": "了解哪些决定和项目记录能让新会话接着完成任务。",
+      "howTo": {
+        "title": "接手结账故障排查",
+        "description": "先确定项目和时间范围，再检索历史会话。",
+        "items": [
+          {
+            "title": "划定记录范围",
+            "description": "采集前先排除隐私数据。检索已有记录时，确认允许查阅的范围和保存期限。"
+          },
+          {
+            "title": "查找关键决定",
+            "description": "按失败测试名称检索，查看命中记录前后的时间线，再按编号读取相关详情。"
+          },
+          {
+            "title": "回到当前分支核实",
+            "description": "对照当前测试和代码核实当时的决定，附上记录编号，标明哪些情况已经变化。"
+          }
+        ]
+      }
     },
     "articleSlug": "why-ai-forgets-between-sessions"
   },
@@ -4525,7 +4669,25 @@
           "question": "Which versions use Apache-2.0?",
           "answer": "Upstream applies Apache-2.0 from 3.0.0 onward. Earlier releases retain their shipped terms, and the separately hosted Caveman Cloud has its own commercial terms."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Compare two readings of a build log",
+        "description": "Use a redacted sample with a primary failure and a later error.",
+        "items": [
+          {
+            "title": "Set the baseline",
+            "description": "Ask the agent which command failed first and why. Save the answer, exit code and event order from the original log."
+          },
+          {
+            "title": "Repeat the diagnosis",
+            "description": "Compress the sample with the configured engine. Ask the same question in a fresh session and compare the two diagnoses."
+          },
+          {
+            "title": "Inspect omitted details",
+            "description": "Recover the relevant lines from the original log. Record local token estimates separately from any usage reported by the provider."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Caveman Engine：压缩 Agent 工具输出并保留可恢复原文",
@@ -4619,7 +4781,25 @@
           "question": "哪些版本使用 Apache-2.0？",
           "answer": "仓库从 3.0.0 起采用 Apache-2.0。早期发行版保留当时的条款，单独托管的 Caveman Cloud 适用其商业条款。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "比较压缩前后的构建日志",
+        "description": "准备一份脱敏日志，其中包含首个故障和后续报错。",
+        "items": [
+          {
+            "title": "记录原始判断",
+            "description": "让 Agent 根据原始日志回答哪条命令最先失败、为什么。记下回答、退出码和事件顺序。"
+          },
+          {
+            "title": "用压缩版复查",
+            "description": "用已配置的引擎压缩样本，在新会话提出同一个问题，对比两次判断。"
+          },
+          {
+            "title": "回查缺失细节",
+            "description": "从原始日志找回相关行，把本地估算的词元数和服务商提供的用量分开记。"
+          }
+        ]
+      }
     }
   },
   {
@@ -4870,7 +5050,7 @@
     "name": "Sherlock",
     "repository": "https://github.com/sherlock-project/sherlock",
     "website": "https://sherlockproject.xyz/",
-    "documentation": "https://sherlockproject.xyz/usage",
+    "documentation": "https://github.com/sherlock-project/sherlock#general-usage",
     "license": "MIT",
     "licenseUrl": "https://github.com/sherlock-project/sherlock/blob/master/LICENSE",
     "classification": "agent-tool",
@@ -4973,7 +5153,25 @@
           "question": "Does Sherlock read private profiles?",
           "answer": "The CLI checks public site responses. The findings depend on what each supported website exposes and how its checks work."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Check your own username on selected sites",
+        "description": "List the exact spelling and the sites you have permission to check.",
+        "items": [
+          {
+            "title": "Confirm coverage",
+            "description": "Compare the approved list with sites supported by your installed version. Mark unsupported sites separately."
+          },
+          {
+            "title": "Review the query",
+            "description": "Check the selected sites and output location before running the approved search. Keep timeouts separate from negative results."
+          },
+          {
+            "title": "Verify each link",
+            "description": "Open candidate URLs and compare them with your own account records. A matching handle alone cannot establish ownership."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Sherlock：公开用户名搜索 CLI 与账号核验",
@@ -5067,7 +5265,25 @@
           "question": "Sherlock 能读取私密账号吗？",
           "answer": "命令行工具检查网站公开响应。结果取决于受支持网站的公开范围和对应检查规则。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "在指定网站核对自己的用户名",
+        "description": "列出用户名的准确拼写和获准查询的网站。",
+        "items": [
+          {
+            "title": "核实覆盖范围",
+            "description": "对照当前版本支持的网站，标出无法查询的站点。"
+          },
+          {
+            "title": "核对查询范围",
+            "description": "执行获准的查询前核对站点和输出位置。超时和未找到结果分开记。"
+          },
+          {
+            "title": "逐条核实链接",
+            "description": "打开候选链接，对照自己的账号记录。仅凭同名无法确认归属。"
+          }
+        ]
+      }
     }
   },
   {
@@ -5179,7 +5395,25 @@
           "question": "Who maintains OpenClaw?",
           "answer": "The upstream repository identifies the OpenClaw Foundation as the maintainer and publishes the software under MIT."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Summarize one test log",
+        "description": "Choose a sanitized log and a workspace approved for this task.",
+        "items": [
+          {
+            "title": "Check the runtime",
+            "description": "Verify the selected agent, model connection and file access. Stop if the configured destination would expose the log."
+          },
+          {
+            "title": "Limit the request",
+            "description": "Review the approved log path and run openclaw agent exec to summarize failures without requesting message delivery. Check the exit status."
+          },
+          {
+            "title": "Match the failures",
+            "description": "Compare test names and counts with the source and flag truncated output before sharing the summary."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "OpenClaw：无界面 Agent 执行、Gateway 与自动化",
@@ -5273,7 +5507,25 @@
           "question": "OpenClaw 由谁维护？",
           "answer": "官方仓库列出 OpenClaw Foundation，并公开了项目的 MIT 许可证。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "汇总一份测试日志",
+        "description": "选一份脱敏日志和允许使用的工作区。",
+        "items": [
+          {
+            "title": "确认运行环境",
+            "description": "核对 Agent、模型连接和文件权限。目标服务无权接收日志时停止。"
+          },
+          {
+            "title": "限定执行范围",
+            "description": "核对获准的日志路径，用 openclaw agent exec 执行失败项汇总，不请求发送消息，检查退出状态。"
+          },
+          {
+            "title": "回查失败项",
+            "description": "对照原文核实测试名称和数量，分享摘要前注明输出被截断的部分。"
+          }
+        ]
+      }
     }
   },
   {
@@ -5385,7 +5637,25 @@
           "question": "How do I check a successful install?",
           "answer": "Inspect the host’s plugin or Skill state, then try a bounded task that exercises the capability you enabled."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Preview a Codex configuration change",
+        "description": "Use the installation guide for your ECC version and host.",
+        "items": [
+          {
+            "title": "Check prerequisites",
+            "description": "Confirm the installed Node and Codex versions, then locate the existing configuration and decide the intended scope."
+          },
+          {
+            "title": "Run the preview only",
+            "description": "Confirm that the documented command selects Codex and includes --dry-run. Run only that preview and note any target paths it reports."
+          },
+          {
+            "title": "Separate approval decisions",
+            "description": "Compare proposed writes with existing files. List any hooks requiring trust separately and stop before installation."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "ECC：跨宿主配置、Hooks 与 Codex 安装预演",
@@ -5479,7 +5749,25 @@
           "question": "怎样确认安装成功？",
           "answer": "先查看宿主的插件或 Skill 状态，再用一个范围明确的小任务验证刚启用的能力。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "预演 Codex 配置变更",
+        "description": "按 ECC 版本和宿主选择安装说明。",
+        "items": [
+          {
+            "title": "核对前提",
+            "description": "核对 Node 和 Codex 版本，找到现有配置，确定变更范围。"
+          },
+          {
+            "title": "只执行预演",
+            "description": "确认文档中的命令选中 Codex 并含 --dry-run。只运行预演，记下输出中列出的目标路径。"
+          },
+          {
+            "title": "分开确认后续操作",
+            "description": "对照现有文件检查计划写入项，单列需要信任的钩子，先不安装。"
+          }
+        ]
+      }
     }
   },
   {
@@ -5591,7 +5879,25 @@
           "question": "What belongs in the handoff?",
           "answer": "Keep the artifact reference, selected operation, provider and evidence next to each observation. List unresolved questions so a reviewer can repeat the check."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Confirm a local build target",
+        "description": "Use a build artifact you own and its expected target architecture.",
+        "items": [
+          {
+            "title": "Identify the artifact",
+            "description": "Match the path and build identifier to the release record so you inspect the intended file."
+          },
+          {
+            "title": "Check the layout",
+            "description": "Check which static file details your REA setup exposes. Run an approved read-only inspection if available, without launching the target program."
+          },
+          {
+            "title": "Compare the target",
+            "description": "Compare the reported file format and architecture with the build record. Label any unavailable fields as unknown."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "REA：Agent 逆向分析、二进制检查与证据记录",
@@ -5685,7 +5991,25 @@
           "question": "交接时应保留什么？",
           "answer": "让每条观察带上制品引用、所用操作、分析后端和对应证据，并写明未解决的问题，便于复查。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "核实本地构建目标",
+        "description": "准备自己的构建产物和预期目标架构。",
+        "items": [
+          {
+            "title": "锁定待查文件",
+            "description": "用发布记录核对路径和构建编号，避免检查错版本。"
+          },
+          {
+            "title": "只读查看布局",
+            "description": "先查当前 REA 支持哪些静态文件信息。若有合适的只读检查，确认后执行，全程不运行目标程序。"
+          },
+          {
+            "title": "对照构建目标",
+            "description": "把报告中的文件格式和架构与构建记录对照，未提供的字段标为未知。"
+          }
+        ]
+      }
     }
   },
   {
@@ -5797,7 +6121,25 @@
           "question": "Is there a separate guide for debugging?",
           "answer": "Yes. The marketplace’s Systematic Debugging guide covers root-cause investigation. The suite page explains how that investigation fits into planning and verification."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Fix one regression with a test",
+        "description": "Agree on the expected behavior and a small change boundary.",
+        "items": [
+          {
+            "title": "Approve a file plan",
+            "description": "Check the installed Skills and review the proposed test file, implementation file and verification command."
+          },
+          {
+            "title": "Observe the failure",
+            "description": "After approval, add a regression test. Confirm it fails for the expected reason before changing the implementation."
+          },
+          {
+            "title": "Verify the patch",
+            "description": "Run the same test after the fix and repeat the relevant suite. Review the diff for unrelated changes."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Superpowers：编程 Agent 的实施计划、测试与验收",
@@ -5891,7 +6233,25 @@
           "question": "系统化调试有单独指南吗？",
           "answer": "有。市场的 Systematic Debugging 指南聚焦根因调查，套件页解释调查结果如何进入计划与验证。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "用测试验证一处回归修复",
+        "description": "约定预期行为和允许改动的范围。",
+        "items": [
+          {
+            "title": "确认文件级计划",
+            "description": "检查已安装的 Skills，核对测试文件、实现文件和验证命令。"
+          },
+          {
+            "title": "复现原始失败",
+            "description": "确认后添加回归测试，检查失败原因是否符合预期，再改实现。"
+          },
+          {
+            "title": "验证补丁",
+            "description": "修复后重跑原测试和相关测试集，查看差异中是否混入无关改动。"
+          }
+        ]
+      }
     }
   },
   {
@@ -6003,7 +6363,25 @@
           "question": "What license applies to the main repository?",
           "answer": "Firecrawl publishes the main repository under AGPL-3.0. Its README separately identifies MIT licensing for SDKs and some UI components, and hosted access has separate conditions."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Extract a small product table",
+        "description": "Pick an approved public page and define the fields to collect.",
+        "items": [
+          {
+            "title": "Inspect one page",
+            "description": "Check available Firecrawl tools and usage limits. Fetch the sample and confirm the response contains the right product."
+          },
+          {
+            "title": "Define each row",
+            "description": "Keep one variant per row with price, currency and source URL. Leave missing values empty."
+          },
+          {
+            "title": "Check a price",
+            "description": "Compare a row with the displayed offer and note any regional or promotional conditions before expanding the sample."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Firecrawl：MCP 网页搜索、抓取与结构化提取",
@@ -6097,7 +6475,25 @@
           "question": "主仓使用什么许可证？",
           "answer": "Firecrawl 主仓采用 AGPL-3.0。README 对 SDK 与部分界面组件另行标注 MIT，托管服务也有单独的访问条件。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "提取一张商品信息表",
+        "description": "选择获准读取的公开页面，列明要提取的字段。",
+        "items": [
+          {
+            "title": "先看一个样本",
+            "description": "核对可用工具和用量限制，读取样本，确认返回内容属于目标商品。"
+          },
+          {
+            "title": "确定每行含义",
+            "description": "每行对应一个规格，填写价格、币种和来源网址，缺失值留空。"
+          },
+          {
+            "title": "抽查一条价格",
+            "description": "对照页面报价抽查一行，记下地区和促销条件，再决定是否扩大样本。"
+          }
+        ]
+      }
     }
   },
   {
@@ -6209,7 +6605,25 @@
           "question": "Is this the same as installing Supabase Agent Skills?",
           "answer": "MCP gives the Agent a live connection and tools. The standalone Skills supply guidance, and a plugin may package guidance with a connection setup."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Check a development schema",
+        "description": "Use a read-only connection to an approved development project.",
+        "items": [
+          {
+            "title": "Confirm the project",
+            "description": "Match the project reference to the development environment and check the tools available in this session."
+          },
+          {
+            "title": "Compare column definitions",
+            "description": "Inspect the selected table metadata and compare column names, types and nullability with the migration file."
+          },
+          {
+            "title": "Document differences",
+            "description": "Report each mismatch with the table name and migration reference. Leave schema changes for a separate review."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Supabase：用 MCP 只读核对 Postgres 数据库",
@@ -6303,7 +6717,25 @@
           "question": "接入 MCP 与安装 Supabase Agent Skills 有何区别？",
           "answer": "MCP 提供可执行工具与实时连接，独立 Skills 提供任务指引。官方插件可把指引与接入配置放到一起。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "核对开发库表结构",
+        "description": "使用获准开发项目的只读连接。",
+        "items": [
+          {
+            "title": "确认目标项目",
+            "description": "核对项目标识是否对应开发环境，查看本次会话可用的工具。"
+          },
+          {
+            "title": "比对字段定义",
+            "description": "查看目标表的元数据，对照迁移文件检查列名、类型和是否允许空值。"
+          },
+          {
+            "title": "记录差异",
+            "description": "逐项写明差异所在的表和迁移文件，结构变更留待单独审批。"
+          }
+        ]
+      }
     }
   },
   {
@@ -6415,7 +6847,25 @@
           "question": "Can I run the default setup on a Mac?",
           "answer": "The official setup requires a single NVIDIA GPU. The README lists community ports for other platforms and documents their separate setup."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Evaluate one training change",
+        "description": "Read program.md and confirm the GPU, dataset and time budget.",
+        "items": [
+          {
+            "title": "Measure the baseline",
+            "description": "Run the original setup after approval and record val_bpb and peak memory for comparison."
+          },
+          {
+            "title": "Change one variable",
+            "description": "Edit one setting in train.py and run the candidate with the same evaluation data and time budget."
+          },
+          {
+            "title": "Log the outcome",
+            "description": "Compare validation scores and memory use. Record the decision in results.tsv and distinguish a crashed run from a completed trial."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Autoresearch：单 GPU 训练实验、基线与 val_bpb",
@@ -6509,7 +6959,25 @@
           "question": "Mac 能运行官方默认配置吗？",
           "answer": "官方默认配置需要一张 NVIDIA GPU。其他平台可查看 README 所列的社区移植和各自的环境说明。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "评估一项训练改动",
+        "description": "阅读 program.md，确认显卡、数据集和时间预算。",
+        "items": [
+          {
+            "title": "测量基线",
+            "description": "经确认后运行原始配置，记录 val_bpb 和显存峰值。"
+          },
+          {
+            "title": "只调整一个变量",
+            "description": "在 train.py 中改一项设置，用相同的评估数据和时间预算运行修改版。"
+          },
+          {
+            "title": "登记结果",
+            "description": "比较验证分数和显存占用，在 results.tsv 写下取舍，区分运行崩溃和正常完成的实验。"
+          }
+        ]
+      }
     }
   },
   {
@@ -6621,7 +7089,25 @@
           "question": "Can the agent approve the study or verify its findings?",
           "answer": "Use the Skill to draft or run a bounded workflow. The research team reviews assumptions, evidence, and conclusions before relying on the output."
         }
-      ]
+      ],
+      "howTo": {
+        "title": "Choose a Skill for a research brief",
+        "description": "Describe the question, available data and expected deliverable.",
+        "items": [
+          {
+            "title": "Match the task",
+            "description": "Compare catalog descriptions with the desired output and read the selected SKILL.md for input requirements."
+          },
+          {
+            "title": "Check dependencies",
+            "description": "Review the license, packages and external services. For local work, exclude options that require sending data elsewhere."
+          },
+          {
+            "title": "Propose a small trial",
+            "description": "Specify a synthetic input, the expected output format and a check a reviewer can repeat before approving installation."
+          }
+        ]
+      }
     },
     "zh": {
       "seoTitle": "Scientific Agent Skills：科研工作流与任务选择",
@@ -6715,7 +7201,25 @@
           "question": "Agent 能代替研究者审批方案或验证结论吗？",
           "answer": "Skill 可以辅助起草或执行有边界的流程。研究团队仍需复核假设、证据与结论，再决定是否采纳。"
         }
-      ]
+      ],
+      "howTo": {
+        "title": "为研究简报选一项 Skill",
+        "description": "说明研究问题、可用数据和交付形式。",
+        "items": [
+          {
+            "title": "匹配任务",
+            "description": "对照预期产出查找目录，阅读候选 SKILL.md 中的输入要求。"
+          },
+          {
+            "title": "检查依赖",
+            "description": "核对许可、软件包和外部服务。要求本地处理时，排除需要外发数据的方案。"
+          },
+          {
+            "title": "设计小样本试验",
+            "description": "写明模拟输入、预期输出格式和复核方法，交由审阅者确认后再安装。"
+          }
+        ]
+      }
     }
   },
   {
@@ -7469,7 +7973,7 @@
         }
       ],
       "howTo": {
-        "title": "通过 Markdown 获取提取三个产品页",
+        "title": "从三个产品页的 Markdown 中提取信息",
         "description": "提供三个公开产品 URL、名称／价格／库存字段、目标地区或规格，以及允许样本和用量上限。首轮统一使用文档中的 scrape_as_markdown，不为每页不断改选其他产品。",
         "items": [
           {
@@ -7482,7 +7986,7 @@
           },
           {
             "title": "用来源证据核对代表值",
-            "description": "至少选一条完整记录，对照获取内容中的价格和库存片段并保留证据。已有用户提供的浏览器参考时，再对照相同地区和规格。证据缺失或冲突的记录标为未解决，不能只凭表格格式正确就通过。"
+            "description": "至少选一条完整记录，对照获取内容中的价格和库存片段，把相应原文附在该行旁边。已有用户提供的浏览器参考时，再对照相同地区和规格。证据缺失或冲突的记录标为未解决，不能只凭表格格式正确就通过。"
           },
           {
             "title": "处理失败页面而不无限重试",
@@ -13337,6 +13841,672 @@
         {
           "question": "两个日期冲突怎么办？",
           "answer": "保留两处日期标签，确认是否发生改期。不要根据网页更新时间推断新的活动日期。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "runwayml",
+    "slug": "runway-cli",
+    "name": "Runway CLI",
+    "repository": "https://github.com/runwayml/cli",
+    "website": "https://runwayml.com",
+    "documentation": "https://github.com/runwayml/cli#readme",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/runwayml/cli/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-28",
+    "related": [
+      "lightricks/ltx-desktop",
+      "fal-ai-community/genmedia-cli",
+      "comfy-org/comfyui",
+      "calesthio/openmontage"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/runwayml/cli/blob/main/src/commands/generate.ts",
+        "label": {
+          "en": "Task implementation",
+          "zh": "任务实现代码"
+        }
+      },
+      {
+        "href": "https://github.com/runwayml/cli/blob/main/src/commands/tasks.ts",
+        "label": {
+          "en": "Task recovery",
+          "zh": "恢复任务"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Runway CLI: Preview a Five-Second Text-to-Video Request",
+      "seoDescription": "Check a five-second text-to-video request locally with Runway CLI. Review the price before submitting and download the approved take as an MP4.",
+      "description": "Can a paper plane cross the window before the cut? Check the exact request in the terminal before you pay for a take.",
+      "kind": "Preview a Five-Second Text-to-Video Request",
+      "overviewTitle": "What the preview tells you",
+      "overview": [
+        "A wrong aspect ratio can waste a take before an editor even sees it. The dry run shows the request body, so you can check the frame shape, duration and wording together. It cannot predict whether the plane will clear the window. Decide where the nose must be at the cut and check that frame in the downloaded file.",
+        "Runway CLI turns a sentence and a duration into a request you can inspect locally. A second run without the preview flag sends it to Runway.",
+        "Choose this terminal workflow for a timed shot from text. For an existing photo and a local render, see LTX Desktop."
+      ],
+      "capabilitiesTitle": "What to keep with the edit",
+      "capabilitiesIntro": "The terminal needs the installed CLI, a Runway API account, network access and permission to write the destination file.",
+      "capabilities": [
+        {
+          "title": "Request body",
+          "description": "Save the approved wording and frame dimensions without credentials."
+        },
+        {
+          "title": "Task record",
+          "description": "Pair any returned ID with the take name to avoid confusing alternate renders."
+        },
+        {
+          "title": "Timing note",
+          "description": "Write down the first usable cut point and flag a missing crossing."
+        }
+      ],
+      "useCases": {
+        "title": "Four shots with a deadline inside the frame",
+        "description": "Set one visible cue for each cut. A completed download only proves the file arrived.",
+        "items": [
+          {
+            "title": "Title reveal",
+            "description": "Ask for mist to clear from a hilltop. Pause where the title starts and see whether the upper third is clear enough for two lines of type."
+          },
+          {
+            "title": "Sound cue",
+            "description": "Describe a single drop striking a metal tray. Mark the first frame of contact and compare it with the planned sound cue before mixing."
+          },
+          {
+            "title": "Match cut",
+            "description": "Request a ball rolling off the right edge. Compare its last visible height with the entry point in the next shot to decide whether the cut will work."
+          },
+          {
+            "title": "Hold for a logo",
+            "description": "Prompt a curtain to settle after opening. Count the still frames at the end so the designer knows how long the logo can stay on screen."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to check the request and save the take",
+        "description": "Use Codex CLI in a writable directory. Keep authentication and spending approval under your control.",
+        "items": [
+          {
+            "title": "Prepare the workspace",
+            "description": "With Node.js 20 or newer, install via npm install -g @runwayml/cli. Run runway auth login privately, then runway models list to check access and pricing for gen4.5. Stop if unavailable."
+          },
+          {
+            "title": "Inspect without submitting",
+            "description": "Run runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane crosses a window from left to right\" --ratio 1280:720 --duration 5 --dry-run and check the printed request."
+          },
+          {
+            "title": "Download one take",
+            "description": "After approval, replace --dry-run with -o plane.mp4 in the same command. Use an unused filename. Play the file, verify five seconds and mark when the nose passes the right window frame."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Does the preview reserve credits?",
+          "answer": "No. Local validation submits no generation task. Run runway auth status to check the active profile and credit balance."
+        },
+        {
+          "question": "Where is my key stored?",
+          "answer": "Interactive login saves credentials in the local Runway configuration. Keep that file and the key out of shared project folders and prompts."
+        },
+        {
+          "question": "What if I close the terminal?",
+          "answer": "If you have the task ID, use runway tasks get <task-id> to check it. Use runway tasks wait <task-id> -o ./outputs/ to resume waiting and download. Check before starting another paid take."
+        },
+        {
+          "question": "Can I return immediately and save a file?",
+          "answer": "The CLI rejects --no-wait with -o. Choose --no-wait alone to get an ID and retrieve the file later."
+        },
+        {
+          "question": "Will Ctrl+C cancel the render?",
+          "answer": "While waiting, Ctrl+C detaches the client and prints recovery commands with the task ID. Check the task state before using runway tasks cancel <task-id>."
+        },
+        {
+          "question": "Does the CLI license cover the hosted service?",
+          "answer": "Apache 2.0 covers the CLI code. Check the service terms and workspace permissions before sending a client brief."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "Runway CLI：预检五秒文生视频请求",
+      "seoDescription": "用 Runway CLI 在本地核对五秒文生视频请求。提交前查看价格，获准后生成并下载 MP4。",
+      "description": "纸飞机能在切镜前飞过窗口吗？先在终端看清将要提交的请求，再决定是否付费生成。",
+      "kind": "预检五秒文生视频请求",
+      "overviewTitle": "预检能看出什么",
+      "overview": [
+        "如果画幅填错了，剪辑师还没看到画面就已经浪费了一次生成。预检会显示请求正文，可以一起核对画幅、时长和描述。但纸飞机能否飞过窗口，仍要看成片。先定下切镜时机头应该出现的位置，下载后再停在那一帧检查。",
+        "Runway CLI 把一句描述和时长整理成可在本地核对的请求。去掉预检选项再执行，才会把请求发给 Runway。",
+        "只有文字、镜头时长已定时，可在终端走这条流程。有首帧照片并希望本地生成时，可看 LTX Desktop。"
+      ],
+      "capabilitiesTitle": "剪辑交接要保留什么",
+      "capabilitiesIntro": "终端需要已安装的 CLI、Runway API 账户、网络访问权和目标文件写入权限。",
+      "capabilities": [
+        {
+          "title": "请求正文",
+          "description": "保存获准使用的描述与画面尺寸，去掉凭据。"
+        },
+        {
+          "title": "任务记录",
+          "description": "把返回的编号和样片名称配对，避免混淆不同版本。"
+        },
+        {
+          "title": "时间记录",
+          "description": "记下第一个可用的切点，若未越界则注明。"
+        }
+      ],
+      "useCases": {
+        "title": "四种需要卡准时间的镜头",
+        "description": "为每个切点选一个能看见的信号。文件下载完成后，还要核对动作时机。",
+        "items": [
+          {
+            "title": "片名出现",
+            "description": "让山顶的雾慢慢散开。在片名出现的位置暂停，看看画面上方三分之一区域能否放下两行字。"
+          },
+          {
+            "title": "音效落点",
+            "description": "描述一滴水落在金属托盘上的动作。标出第一次接触托盘的帧，在混音前与预定的音效落点对齐。"
+          },
+          {
+            "title": "动作接剪",
+            "description": "让球滚出画面右侧。比较球消失前的高度和下一镜的入画位置，判断动作能否接上。"
+          },
+          {
+            "title": "给标志留时间",
+            "description": "让幕布拉开后静止。数一数结尾有多少帧保持稳定，让设计师知道标志能停留多久。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何核对请求并保存样片",
+        "description": "在可写目录中使用 Codex CLI。由你本人登录并决定是否付费。",
+        "items": [
+          {
+            "title": "准备工作区",
+            "description": "准备 Node.js 20 或更高版本，用 npm install -g @runwayml/cli 安装。私下执行 runway auth login 登录，再用 runway models list 核对 gen4.5 的可用性和价格。不可用就停下。"
+          },
+          {
+            "title": "只预检，先不提交",
+            "description": "执行 runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane crosses a window from left to right\" --ratio 1280:720 --duration 5 --dry-run，检查打印出的请求。"
+          },
+          {
+            "title": "下载一条样片",
+            "description": "获准后，把同一命令中的 --dry-run 换成 -o plane.mp4。确保文件名未被占用。播放文件，核对时长是否为五秒，标出机头越过右侧窗框的时刻。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "预检会预留点数吗？",
+          "answer": "不会。本地校验不会提交生成任务。用 runway auth status 检查当前使用的配置和点数余额。"
+        },
+        {
+          "question": "密钥存在哪里？",
+          "answer": "交互登录会将凭据存入本机 Runway 配置。不要把配置文件或密钥放进共享项目目录或提示词。"
+        },
+        {
+          "question": "关掉终端怎么办？",
+          "answer": "如果留有任务编号，用 runway tasks get <task-id> 查询，再用 runway tasks wait <task-id> -o ./outputs/ 继续等待并下载。先查询，再决定是否另付费生成。"
+        },
+        {
+          "question": "能立即返回并同时保存文件吗？",
+          "answer": "CLI 不允许同时使用 --no-wait 和 -o。单用 --no-wait 可先取得编号，稍后取回文件。"
+        },
+        {
+          "question": "按 Ctrl+C 会取消生成吗？",
+          "answer": "等待时按 Ctrl+C 会断开客户端，并显示带有任务编号的恢复命令。先确认任务状态，再决定是否执行 runway tasks cancel <task-id>。"
+        },
+        {
+          "question": "命令行工具的许可覆盖托管服务吗？",
+          "answer": "Apache 2.0 适用于 CLI 代码。发送客户需求前，另行核对服务条款和工作区权限。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "lightricks",
+    "slug": "ltx-desktop",
+    "name": "LTX Desktop",
+    "repository": "https://github.com/Lightricks/LTX-Desktop",
+    "website": "https://www.lightricks.com",
+    "documentation": "https://github.com/Lightricks/LTX-Desktop#readme",
+    "license": "Apache-2.0",
+    "licenseUrl": "https://github.com/Lightricks/LTX-Desktop/blob/main/LICENSE.txt",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-28",
+    "related": [
+      "runwayml/runway-cli",
+      "fal-ai-community/genmedia-cli",
+      "comfy-org/comfyui",
+      "calesthio/openmontage"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/Lightricks/LTX-Desktop/blob/main/backend/handlers/assistant_tools.py",
+        "label": {
+          "en": "Task implementation",
+          "zh": "任务实现代码"
+        }
+      },
+      {
+        "href": "https://github.com/Lightricks/LTX-Desktop/blob/main/docs/desktop-assistant.md",
+        "label": {
+          "en": "Assistant tools and privacy",
+          "zh": "助手工具与隐私"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "LTX Desktop: Animate a Photo with the Local Assistant",
+      "seoDescription": "Use LTX Desktop with local Qwen to queue an image-to-video shot from an asset. Check model readiness, thumbnail privacy and the resulting clip.",
+      "description": "Can the steam rise while the cup stays still? Attach a café photo to the desktop assistant and ask for one local shot.",
+      "kind": "Animate a Photo with the Local Assistant",
+      "overviewTitle": "Which part of the job stays local?",
+      "overview": [
+        "The assistant submits an image-to-video job using the selected asset as a starting frame. The video renders locally even if Gemini handles the conversation. For a photo that must stay on the workstation, choose local Qwen before attaching anything. Once the clip is ready, compare the cup handle with the original. A moving handle can make a locked camera look unsteady.",
+        "The assistant interprets the request. A separate video model renders the shot on your machine. Both need to be ready before the café photo can become a clip.",
+        "Use LTX Desktop when you want to start from a photo in your asset library. Runway CLI suits a text brief that you can send to a hosted service."
+      ],
+      "capabilitiesTitle": "Finding a stalled shot",
+      "capabilitiesIntro": "Check GPU or unified memory, disk space and permission to download both models on the selected workstation.",
+      "capabilities": [
+        {
+          "title": "Chat provider",
+          "description": "Check which assistant is selected before attaching the image again."
+        },
+        {
+          "title": "Asset selection",
+          "description": "Confirm the intended photograph is attached to the current message."
+        },
+        {
+          "title": "Generation queue",
+          "description": "Look for the original job before requesting another render."
+        }
+      ],
+      "useCases": {
+        "title": "When only one detail should move",
+        "description": "Choose a fixed object beside the moving detail. It gives the reviewer a reference throughout the shot.",
+        "items": [
+          {
+            "title": "Window scene",
+            "description": "Animate rain on the glass and compare the corners of the window frame at the beginning and end. Reject a take if the room appears to tilt."
+          },
+          {
+            "title": "Food styling",
+            "description": "Ask for a candle to flicker beside a cake. Pause at the brightest frame and check whether the icing still spells the same name."
+          },
+          {
+            "title": "Outdoor portrait",
+            "description": "With permission to use the portrait, ask for a scarf to lift in the wind. Inspect the jawline where the fabric passes it before sharing the clip."
+          },
+          {
+            "title": "Hotel brochure",
+            "description": "Move the reflections in a pool while the deck stays fixed. Compare the spacing of the tiles to catch a subtle zoom before placing the loop on a display."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to queue a photo from the asset library",
+        "description": "Use the built-in Explore assistant. Make the provider choice before starting a conversation about private material.",
+        "items": [
+          {
+            "title": "Prepare both models",
+            "description": "Install LTX Desktop from the official release for your platform. Complete Setup, including gated access where required. Download a compatible local video model. Then get Qwen 3.5 9B from Settings > Models > Assistant models."
+          },
+          {
+            "title": "Attach the starting photo",
+            "description": "Select local Qwen under Settings > General > Assistant. On the approved cup photo in Assets, choose Ask assistant. Request one clip using the photo as the start frame, with steam rising and a fixed camera."
+          },
+          {
+            "title": "Review the job card",
+            "description": "Follow the job in the chat. When it finishes, play the result and mark the first point where the handle shifts relative to the saucer, or note that it stays in place."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Can the assistant install a missing model?",
+          "answer": "Download missing models in Settings yourself. The assistant cannot download them or change the provider setting."
+        },
+        {
+          "question": "What would Gemini receive?",
+          "answer": "Messages, chat history, asset metadata and small thumbnails of attached or viewed assets can go to Google. Confirm permission before choosing Gemini."
+        },
+        {
+          "question": "Does local mode switch to Gemini on failure?",
+          "answer": "Local Qwen has no automatic cloud fallback. Check model availability and memory before trying again."
+        },
+        {
+          "question": "Can I specify a last frame too?",
+          "answer": "The assistant accepts a start and an end frame. Pick the two images carefully because this tool does not place additional intermediate frames."
+        },
+        {
+          "question": "Is a successful launch enough on a Mac?",
+          "answer": "Local generation requires Apple Silicon and macOS 26 or later. Check the hardware table for your memory and shot settings before downloading weights."
+        },
+        {
+          "question": "Does the app license include all downloads?",
+          "answer": "The application code uses Apache 2.0. Read the terms for each model separately and check access to gated weights on Hugging Face."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "LTX Desktop：用本地助手让照片动起来",
+      "seoDescription": "在 LTX Desktop 中用本地 Qwen 助手把一张素材照片排入图生视频队列，核对模型准备情况、缩略图去向和成片效果。",
+      "description": "能否只让热气升起，让杯子留在原位？把咖啡馆照片附给桌面助手，请它在本机生成一个镜头。",
+      "kind": "用本地助手让照片动起来",
+      "overviewTitle": "任务的哪些环节在本机完成？",
+      "overview": [
+        "助手用所选素材作首帧，提交图生视频任务。即便对话由 Gemini 处理，助手发起的视频生成仍在本地完成。若照片不能离开工作站，添加素材前就要选好本地 Qwen。片段完成后，对照原图查看杯柄。杯柄一旦移动，原本固定的机位就会显得不稳。",
+        "助手负责理解要求，另一个视频模型在本机生成画面。要把咖啡馆照片变成片段，两者都得准备好。",
+        "希望从素材库中的照片开始时，可用 LTX Desktop。如果手头只有文字描述且允许发到托管服务，可看 Runway CLI。"
+      ],
+      "capabilitiesTitle": "镜头迟迟未完成时检查哪里",
+      "capabilitiesIntro": "检查所选工作站的显存或统一内存、磁盘空间和两种模型的下载权限。",
+      "capabilities": [
+        {
+          "title": "对话提供方",
+          "description": "再次附图前检查当前选用的助手。"
+        },
+        {
+          "title": "素材选择",
+          "description": "确认目标照片已附在当前消息中。"
+        },
+        {
+          "title": "生成队列",
+          "description": "要求重新生成之前，先在队列中找原任务。"
+        }
+      ],
+      "useCases": {
+        "title": "只让一处细节动起来",
+        "description": "在运动细节旁选一个固定物体，让审核者从头到尾都有参照。",
+        "items": [
+          {
+            "title": "窗边场景",
+            "description": "让雨滴沿玻璃滑落，对比开头和结尾的窗框四角。如果房间看起来倾斜了，就淘汰这条样片。"
+          },
+          {
+            "title": "餐食摆拍",
+            "description": "让蛋糕旁的烛光闪动。在最亮的一帧暂停，检查糖霜写出的名字有没有变。"
+          },
+          {
+            "title": "户外人像",
+            "description": "取得人像使用许可后，让围巾随风扬起。分享片段前，检查布料掠过下颌时轮廓是否稳定。"
+          },
+          {
+            "title": "酒店宣传册",
+            "description": "让泳池倒影流动，池边保持不动。在展示屏上循环播放前，对比地砖间距，排查细微的画面缩放。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "怎样从素材库提交一张照片",
+        "description": "使用内置的 Explore 助手。涉及私有素材时，先选择助手提供方，再开始对话。",
+        "items": [
+          {
+            "title": "准备两种模型",
+            "description": "从官方发行页安装适合本机的 LTX Desktop，完成首次设置，按需取得受限模型访问权。下载兼容的本地视频模型，再到 Settings > Models > Assistant models 下载助手所需的 Qwen 3.5 9B。"
+          },
+          {
+            "title": "附上首帧照片",
+            "description": "在 Settings > General > Assistant 选择本地 Qwen。在素材库中找到获准使用的杯子照片，选择 Ask assistant。要求以此图作首帧，只生成一个热气上升、机位固定的片段。"
+          },
+          {
+            "title": "检查任务卡片",
+            "description": "在对话中查看任务。完成后播放结果，标出杯柄相对杯碟首次移动的位置。若没有移动，也请注明。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "助手能安装缺失的模型吗？",
+          "answer": "需要自己到设置中下载。助手不能下载模型，也不能更换提供方。"
+        },
+        {
+          "question": "改用 Gemini 会发送哪些内容？",
+          "answer": "消息、对话历史、素材元数据，以及已附加或查看素材的小缩略图都可能发给 Google。选择 Gemini 前先核对权限。"
+        },
+        {
+          "question": "本地模式失败后会自动改用 Gemini 吗？",
+          "answer": "本地 Qwen 不会自动切到云端。重试前先检查模型是否就绪、内存是否充足。"
+        },
+        {
+          "question": "还能指定尾帧吗？",
+          "answer": "助手支持首帧和尾帧。请仔细选好两张图，这个工具不能再插入其他指定的中间参考帧。"
+        },
+        {
+          "question": "Mac 上能打开应用就能本地生成吗？",
+          "answer": "本地生成需要 Apple 芯片和 macOS 26 或更新版本。下载权重前还要按本机内存和镜头设置查硬件表。"
+        },
+        {
+          "question": "应用许可涵盖所有下载内容吗？",
+          "answer": "应用代码采用 Apache 2.0。还要分别阅读各模型条款，并在 Hugging Face 核对受限权重的访问权限。"
+        }
+      ]
+    }
+  },
+  {
+    "author": "fal-ai-community",
+    "slug": "genmedia-cli",
+    "name": "genmedia CLI",
+    "repository": "https://github.com/fal-ai-community/genmedia-cli",
+    "website": "https://fal.ai",
+    "documentation": "https://github.com/fal-ai-community/genmedia-cli#readme",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/fal-ai-community/genmedia-cli/blob/main/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-28",
+    "related": [
+      "runwayml/runway-cli",
+      "lightricks/ltx-desktop",
+      "comfy-org/comfyui",
+      "calesthio/openmontage"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/fal-ai-community/genmedia-cli/blob/main/src/commands/run.ts",
+        "label": {
+          "en": "Task implementation",
+          "zh": "任务实现代码"
+        }
+      },
+      {
+        "href": "https://fal.ai/models/luma/agent/ray/v3.2/video-to-video/api",
+        "label": {
+          "en": "Video endpoint inputs",
+          "zh": "视频端点参数"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "genmedia CLI: Restyle a Moving Shot from the Terminal",
+      "seoDescription": "Send one approved video URL to a fal video-to-video endpoint with genmedia CLI, download the result and compare the motion with the source.",
+      "description": "Will a red umbrella follow the same path in a watercolor version of the shot? Use the original clip as input and compare both takes at the same three moments.",
+      "kind": "Restyle a Moving Shot from the Terminal",
+      "overviewTitle": "What survives a change of style?",
+      "overview": [
+        "A painted version may look convincing while the umbrella changes hands or reaches the doorway too soon. Before submitting the clip, mark where the umbrella enters, passes a drainpipe and leaves. Keep those times with the source. The new render has to work against the same edit, so check the path as well as the palette.",
+        "The terminal tool reads each endpoint’s input fields and can download the returned media. This example uses Luma Ray 3.2 on fal to generate a new version of an existing shot.",
+        "Choose genmedia for a clip you can send to a hosted endpoint. The fal Video Generation Skill covers planning a camera move from a product still."
+      ],
+      "capabilitiesTitle": "What to record for another operator",
+      "capabilitiesIntro": "For a teammate who needs to run the tool, list the requirements separately from the footage: a fal account with API access, a protected key, network access and a writable folder. Never share your key.",
+      "capabilities": [
+        {
+          "title": "Endpoint",
+          "description": "Keep the exact endpoint ID because similarly named routes can accept different media."
+        },
+        {
+          "title": "Style instruction",
+          "description": "Record the prompt beside the take so a reviewer can spot a change in direction."
+        },
+        {
+          "title": "Delivery",
+          "description": "Share the approved file location and keep restricted URLs out of the review notes."
+        }
+      ],
+      "useCases": {
+        "title": "Four reasons to use a moving reference",
+        "description": "Pick a detail whose timing or position matters to the next person working on the shot.",
+        "items": [
+          {
+            "title": "Dance rehearsal",
+            "description": "Try a charcoal treatment on an approved rehearsal clip. Compare foot contact with the beat before using the new version in a music video."
+          },
+          {
+            "title": "Passing vehicle",
+            "description": "Turn a street scene into a night illustration. Pause as the car passes behind a post and see whether the same vehicle emerges on the other side."
+          },
+          {
+            "title": "Product rotation",
+            "description": "Give a turntable shot a paper texture. Note when the front label faces the camera and compare it with the planned product callout."
+          },
+          {
+            "title": "Scene transition",
+            "description": "Restyle a shot where a sleeve fills the frame. Check that it still covers the entire image at the cut or the next scene may appear too early."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to submit one clip and keep the original",
+        "description": "Use Codex CLI with an approved, service-accessible URL for a five-second source clip. Keep the original outside the output folder.",
+        "items": [
+          {
+            "title": "Check the required fields",
+            "description": "Install genmedia from the repository’s Install section for your OS. Run genmedia setup privately. Use genmedia schema luma/agent/ray/v3.2/video-to-video to verify prompt and video_url. Check the current rate on fal."
+          },
+          {
+            "title": "Generate the watercolor take",
+            "description": "After approval, replace SOURCE_URL with the approved address and run genmedia run luma/agent/ray/v3.2/video-to-video --video_url \"SOURCE_URL\" --prompt \"Watercolor street scene, keep the red umbrella moving past the drainpipe\" --async in a fresh directory. Save the returned request_id."
+          },
+          {
+            "title": "Retrieve and compare",
+            "description": "Create an empty takes folder. Replace ID with request_id in genmedia status luma/agent/ray/v3.2/video-to-video ID --download \"./takes/{index}.{ext}\". If unfinished, check the same ID later. When the file is ready, play it and compare the three marked times."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Can I use a path on my laptop?",
+          "answer": "This example expects a URL the endpoint can read. An upload to the fal CDN needs separate permission to share the file."
+        },
+        {
+          "question": "How long is the generated shot?",
+          "answer": "The Ray 3.2 endpoint lists a five-second default and a ten-second option. Check its current schema before matching a longer edit."
+        },
+        {
+          "question": "What do the braces in the filename mean?",
+          "answer": "The CLI fills {index} with a media index and {ext} with the extension. Keep a separate folder for each approved run."
+        },
+        {
+          "question": "How can I retrieve a completed job again?",
+          "answer": "Replace ID with the original request ID and run genmedia status luma/agent/ray/v3.2/video-to-video ID --download ./recovered/ while the result remains available."
+        },
+        {
+          "question": "Does the terminal run the model locally?",
+          "answer": "The CLI sends the input to fal. Confirm the service can process the footage under your agreement before sending its URL."
+        },
+        {
+          "question": "What does the MIT license cover?",
+          "answer": "It applies to the genmedia CLI code. Check endpoint pricing, service terms and the rights to the original footage separately."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "genmedia CLI：在终端重绘一段运动镜头",
+      "seoDescription": "用 genmedia CLI 将获准使用的视频网址提交给 fal 视频转视频端点，下载结果，对照原片检查运动轨迹。",
+      "description": "镜头改成水彩风格后，红伞还会沿原来的路线移动吗？用原片作为输入，对照两个版本中相同的三个时刻。",
+      "kind": "在终端重绘一段运动镜头",
+      "overviewTitle": "换了画风，哪些动作还能保留？",
+      "overview": [
+        "画面即使很像水彩，红伞也可能换了手，或是过早到达门口。提交前，标出伞入画、经过落水管和离开画面的时刻，把时间记录和原片放在一起。新版本还要接回同一段剪辑，所以除了色调，也要检查运动路线。",
+        "这个终端工具能查询各端点的输入字段，并下载返回的媒体文件。这里使用 fal 上的 Luma Ray 3.2，基于已有镜头生成新版本。",
+        "已有视频且允许交给托管端点处理时，可用 genmedia。若要从商品静态图规划运镜，可看 fal Video Generation Skill。"
+      ],
+      "capabilitiesTitle": "交给下一位操作者的信息",
+      "capabilitiesIntro": "若接手的人也要运行工具，请在素材之外单列所需条件，包括开通 API 的 fal 账户、妥善保管的密钥、网络连接和可写目录。不要分享自己的密钥。",
+      "capabilities": [
+        {
+          "title": "端点",
+          "description": "保存完整端点标识，相似名称的接口可能接受不同类型的素材。"
+        },
+        {
+          "title": "风格要求",
+          "description": "把提示词和样片放在一起，方便回看时识别创作方向的变化。"
+        },
+        {
+          "title": "交付",
+          "description": "交接获准分享的文件位置，不把受限网址写进审核记录。"
+        }
+      ],
+      "useCases": {
+        "title": "四种需要动态参考的场景",
+        "description": "选一个会影响后续制作的细节，明确要保留它的位置还是时机。",
+        "items": [
+          {
+            "title": "舞蹈排练",
+            "description": "把获准使用的排练片段改成炭笔画风。放入音乐视频前，检查脚落地的时刻是否仍对得上节拍。"
+          },
+          {
+            "title": "车辆经过",
+            "description": "把街景改成夜间插画。车辆经过立柱时暂停，检查从另一侧驶出的是否还是同一辆车。"
+          },
+          {
+            "title": "商品旋转",
+            "description": "让转台镜头呈现纸张质感。记下正面标签朝向镜头的时间，与商品标注预定出现的时刻对照。"
+          },
+          {
+            "title": "场景转接",
+            "description": "重绘一段衣袖遮满画面的镜头。检查切点处是否仍然完全遮挡画面，以免下一场提前露出。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "怎样提交一段视频并保留原片",
+        "description": "在 Codex CLI 中使用一条获准提供给服务方且可访问的五秒原片网址。原片放在输出目录之外。",
+        "items": [
+          {
+            "title": "核对必填字段",
+            "description": "按仓库 Install 一节选择适合系统的安装方式。私下执行 genmedia setup。用 genmedia schema luma/agent/ray/v3.2/video-to-video 核对 prompt 和 video_url，再到 fal 查现价。"
+          },
+          {
+            "title": "生成水彩版本",
+            "description": "获准后，将 SOURCE_URL 替换为核准的网址，在新目录中执行 genmedia run luma/agent/ray/v3.2/video-to-video --video_url \"SOURCE_URL\" --prompt \"Watercolor street scene, keep the red umbrella moving past the drainpipe\" --async。保存返回的 request_id。"
+          },
+          {
+            "title": "取回并对照",
+            "description": "新建空目录 takes。把 genmedia status luma/agent/ray/v3.2/video-to-video ID --download \"./takes/{index}.{ext}\" 中的 ID 换成 request_id。若尚未完成，稍后用同一编号查询。文件就绪后播放并对照三个标记时刻。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "能直接填笔记本上的路径吗？",
+          "answer": "本例需要端点能读取的网址。若要把文件上传到 fal CDN，需另行获得分享许可。"
+        },
+        {
+          "question": "生成的镜头多长？",
+          "answer": "Ray 3.2 端点列出的默认时长是五秒，也可选十秒。要匹配较长的剪辑，先核对当前参数定义。"
+        },
+        {
+          "question": "文件名里的花括号代表什么？",
+          "answer": "CLI 用媒体序号替换 {index}，用扩展名替换 {ext}。每次获准生成时都使用单独的文件夹。"
+        },
+        {
+          "question": "怎样再次取回已完成的任务结果？",
+          "answer": "在结果仍然可用时，将 ID 换成原请求编号，执行 genmedia status luma/agent/ray/v3.2/video-to-video ID --download ./recovered/。"
+        },
+        {
+          "question": "是在本机终端运行模型吗？",
+          "answer": "CLI 把输入发给 fal。发送网址前，确认协议允许服务方处理这段素材。"
+        },
+        {
+          "question": "MIT 许可覆盖哪些内容？",
+          "answer": "它适用于 genmedia CLI 代码。端点定价、服务条款和原片权利需要分别核对。"
         }
       ]
     }

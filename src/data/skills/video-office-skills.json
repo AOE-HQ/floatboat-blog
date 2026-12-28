@@ -49,19 +49,19 @@
       "en": {
         "title": "About HyperFrames Skill",
         "paragraphs": [
-          "The HyperFrames Skill guides agents through making and editing HTML video projects, while the HyperFrames CLI performs setup, inspection, preview, and rendering. The normal workflow combines four core instructions: hyperframes for composition, hyperframes-cli for tool operations, hyperframes-registry for reusable visual blocks, and media-use for media tasks. Install this set together so cross-Skill calls and relative references remain available. This guide connects those roles in one production workflow; the software and its rendering dependencies still need separate setup. Start with the subject, assets, timing, and output format, review scene frames and a preview, then verify an exported file when delivery is requested."
+          "The HyperFrames Skill guides agents through making and editing HTML video projects, while the HyperFrames CLI performs setup, inspection, preview, and rendering. The normal workflow combines four core instructions: hyperframes for composition, hyperframes-cli for tool operations, hyperframes-registry for reusable visual blocks, and media-use for media tasks. Install this set together so cross-Skill calls and relative references remain available. This guide connects those roles in one production workflow; check the CLI and rendering dependencies before you begin. Start with the subject, assets, timing, and output format, review scene frames and a preview, then verify an exported file when delivery is requested."
         ]
       },
       "zh": {
         "title": "关于 HyperFrames Skill",
         "paragraphs": [
-          "HyperFrames Skill 指导 Agent 制作和编辑 HTML 视频项目，HyperFrames CLI 则执行初始化、检查、预览与渲染。常规流程结合四项核心指令：hyperframes 负责合成，hyperframes-cli 负责工具操作，hyperframes-registry 负责复用视觉部件，media-use 负责媒体任务。应一并安装这套核心集合，保留跨 Skill 调用与相对参考路径。本指南将这些职责串成一条制作流程；软件及渲染依赖仍需另行准备。使用时明确题材、素材、时长和输出格式，检查真实场景画面与预览，再在需要交付文件时导出，并核对最终结果。"
+          "HyperFrames Skill 指导 Agent 制作和编辑 HTML 视频项目，HyperFrames CLI 则执行初始化、检查、预览与渲染。常规流程结合四项核心指令：hyperframes 负责合成，hyperframes-cli 负责工具操作，hyperframes-registry 负责复用视觉部件，media-use 负责媒体任务。应一并安装这套核心集合，保留跨 Skill 调用与相对参考路径。本指南将这些职责串成一条制作流程；开始前先检查 CLI 和渲染依赖。使用时明确题材、素材、时长和输出格式，检查真实场景画面与预览，再在需要交付文件时导出，并核对最终结果。"
         ]
       }
     },
     "summary": {
-      "en": "The HyperFrames Skill guides agents through making and editing HTML video projects, while the HyperFrames CLI performs setup, inspection, preview, and rendering. The normal workflow combines four core instructions: hyperframes for composition, hyperframes-cli for tool operations, hyperframes-registry for reusable visual blocks, and media-use for media tasks. Install this set together so cross-Skill calls and relative references remain available. This guide connects those roles in one production workflow; the software and its rendering dependencies still need separate setup. Start with the subject, assets, timing, and output format, review scene frames and a preview, then verify an exported file when delivery is requested.",
-      "zh": "HyperFrames Skill 指导 Agent 制作和编辑 HTML 视频项目，HyperFrames CLI 则执行初始化、检查、预览与渲染。常规流程结合四项核心指令：hyperframes 负责合成，hyperframes-cli 负责工具操作，hyperframes-registry 负责复用视觉部件，media-use 负责媒体任务。应一并安装这套核心集合，保留跨 Skill 调用与相对参考路径。本指南将这些职责串成一条制作流程；软件及渲染依赖仍需另行准备。使用时明确题材、素材、时长和输出格式，检查真实场景画面与预览，再在需要交付文件时导出，并核对最终结果。"
+      "en": "Plan scenes and timing for a product demo from screenshots, then use the HyperFrames CLI to preview and render the video.",
+      "zh": "把产品截图编排成有明确时长的演示镜头，再用 HyperFrames CLI 预览并渲染视频。"
     },
     "cardDescription": {
       "en": "Create editable HTML videos with the HyperFrames core Skills, CLI checks, preview, and verified export.",
@@ -147,8 +147,8 @@
           "zh": "制作、检查与预览"
         },
         "description": {
-          "en": "Inspect an existing project with info and timeline --json. Follow the composition, registry, and media guidance; use npx hyperframes check --json, inspect snapshot frames, and review the preview while correcting issues.",
-          "zh": "已有项目先用 info 与 timeline --json 检查。按合成、注册表与媒体指引制作，运行 npx hyperframes check --json，查看 snapshot 画面与 preview 预览，并修正发现的问题。"
+          "en": "Use the Skill’s plugin-cli.mjs wrapper to inspect the existing timeline and run check --json. Review sample frames and preview the transitions before rendering.",
+          "zh": "用 Skill 自带的 plugin-cli.mjs 检查已有时间线并运行 check --json，渲染前抽看画面并预览转场。"
         }
       },
       {
@@ -157,8 +157,8 @@
           "zh": "导出并核对文件"
         },
         "description": {
-          "en": "Use npx hyperframes render when the brief requires a file or the user approves export. Confirm the file opens, compare its duration, and inspect frames and audio against the reviewed preview.",
-          "zh": "需求要求文件或用户确认导出后，使用 npx hyperframes render。确认文件可打开、时长正确，并将画面与声音同已审阅预览核对。"
+          "en": "When export is approved, run render through the same wrapper. Open the file, check the duration and compare the picture and sound with the preview.",
+          "zh": "确认导出后通过同一入口调用 render。打开成片，核对时长，对照预览检查画面和声音。"
         }
       }
     ],
@@ -245,8 +245,8 @@
           "zh": "所有命令都必须用 npx hyperframes 吗？"
         },
         "answer": {
-          "en": "The source uses npx hyperframes by default, but says to use a project-provided wrapper when one exists. Read the relevant reference before choosing flags.",
-          "zh": "原文默认使用 npx hyperframes；项目提供包装命令时应采用项目方式。选择参数前要读取相关参考。"
+          "en": "The Skill uses that notation as shorthand. Run commands through the installed Skill’s plugin-cli.mjs from the project directory. Avoid invoking a project’s own scripts.",
+          "zh": "文档中这是简写。在项目目录中通过已安装 Skill 的 plugin-cli.mjs 运行命令，避免调用项目自带脚本。"
         }
       },
       {
@@ -2293,6 +2293,750 @@
         "answer": {
           "en": "The manual setup guide lists Playwright Chromium for PDF generation. A text brief can be reviewed without taking the PDF export route.",
           "zh": "手动安装指南把 Playwright Chromium 列为生成 PDF 的依赖。阅读文字简报时可以不走 PDF 导出流程。"
+        }
+      }
+    ]
+  },
+  {
+    "authorHandle": "fal-ai-community",
+    "slug": "fal-video-generation",
+    "name": "fal Video Generation",
+    "publisher": "fal-ai-community",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/fal-ai-community/skills/blob/main/skills/fal-video-generation/SKILL.md",
+    "repositoryUrl": "https://github.com/fal-ai-community/skills",
+    "seo": {
+      "title": {
+        "en": "fal Video Generation: Animate One Product Photo",
+        "zh": "fal Video Generation：让一张商品图动起来"
+      },
+      "description": {
+        "en": "Create an image-to-video shot with Claude Code and genmedia. Inspect the fal endpoint, approve the upload and cost, then check the label across frames.",
+        "zh": "用 Claude Code 和 genmedia 从商品照片生成一个镜头。先查 fal 端点的输入要求，确认上传权限与费用，再抽取三帧检查包装文字。"
+      },
+      "keywords": {
+        "en": [
+          "fal Video Generation",
+          "fal image to video"
+        ],
+        "zh": [
+          "fal Video Generation",
+          "让一张商品图动起来"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "fal Video Generation",
+        "zh": "fal Video Generation"
+      },
+      "description": {
+        "en": "Give a jam jar a slow camera push while keeping its label legible. The Skill directs Claude Code through endpoint selection and a single approved fal request.",
+        "zh": "给一瓶果酱拍一段缓慢推进的镜头，让标签始终清晰可读。用这份指令让 Claude Code 选择端点，获准后只提交一次。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "What the first frame controls",
+        "paragraphs": [
+          "A photograph fixes the starting composition, but the model still has to invent what happens as the camera moves. A small push can turn a straight label into a curve or introduce a second lid. The fal community Skill helps a terminal agent find a model that accepts an image, read its current input contract and submit a short motion prompt through genmedia. The file leaves your machine when you upload it. Keep the original beside the returned clip so a reviewer can compare the same letters at three points."
+        ]
+      },
+      "zh": {
+        "title": "首帧能约束哪些细节",
+        "paragraphs": [
+          "照片确定了开始时的构图，镜头移动后露出的细节仍由模型补全。即使只向前推进一点，原本平直的标签也可能弯曲，瓶盖边缘还可能多出一层。fal 社区的这份指令会引导终端里的 Agent 找到接受图片的模型，读取当前输入要求，再通过 genmedia 提交简短的动作描述。上传会把图片发到外部服务。请保留原图，回看成片时在开头、中间和结尾对照同一行包装文字。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Use the fal Skill to find a compatible image endpoint. Compare three sampled frames with the original label after rendering.",
+      "zh": "用 fal Skill 选择兼容的图片端点，生成后抽取三帧与原图标签对照。"
+    },
+    "cardDescription": {
+      "en": "Turn a still into a product shot and flag a sampled frame where the lettering changes.",
+      "zh": "从静物图制作商品镜头，标出包装文字发生变化的位置。"
+    },
+    "upstreamInstall": "npx skills add fal-ai-community/skills --skill fal-video-generation -a claude-code",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "npx skills add fal-ai-community/skills --skill fal-video-generation -a claude-code"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      },
+      "note": {
+        "en": "Select the individual Skill. The terminal workflow also needs genmedia, a fal account and permission to spend credits.",
+        "zh": "选择单独的 Skill。终端流程还需 genmedia、fal 账户和使用额度的授权。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to make one slow push with genmedia",
+        "zh": "如何用 genmedia 生成一次缓慢推进"
+      },
+      "howDescription": {
+        "en": "Keep the still, the approved endpoint and the returned file together for comparison.",
+        "zh": "把原图、确认过的端点名称和返回文件放在一起，便于回看。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Inspect an image endpoint",
+          "zh": "核对图片端点"
+        },
+        "description": {
+          "en": "In Claude Code, load fal-video-generation. Run genmedia models \"image to video\", then genmedia run ENDPOINT --help with the chosen ID. Check the image field and supported duration.",
+          "zh": "在 Claude Code 加载 fal-video-generation。先运行 genmedia models \"image to video\"，再用选中的端点 ID 替换 genmedia run ENDPOINT --help 中的 ENDPOINT，查图片字段和可用时长。"
+        }
+      },
+      {
+        "title": {
+          "en": "Approve one submission",
+          "zh": "确认一次提交"
+        },
+        "description": {
+          "en": "Show the endpoint price, asset destination and prompt. Once approved, pass the authorized still and motion through the listed fields of genmedia run.",
+          "zh": "先展示端点价格、图片去向和动作描述。获准后按刚查到的字段用 genmedia run 提交原图和动作。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read the label again",
+          "zh": "抽取三帧核对标签"
+        },
+        "description": {
+          "en": "Save the returned video and compare the first, middle and final frames with the photograph. If the lid doubles, mark the first bad frame before proposing a retry.",
+          "zh": "保存返回的视频，把首帧、中间帧和末帧与原图并排比较。瓶盖若出现重影，标出首次出错的位置，再决定要不要重新生成。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "Four ways to judge a product shot",
+        "zh": "商品镜头的四种验收方法"
+      },
+      "description": {
+        "en": "Choose one detail that must survive the move before paying for a render.",
+        "zh": "生成前先定下必须保留的一处细节，方便判断这次生成是否值得采用。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Shoe seams",
+            "zh": "鞋面接缝"
+          },
+          "description": {
+            "en": "Start with a side view of a running shoe. Track the gap between sole and upper as the camera moves. Send a marked still to the designer if the seam separates.",
+            "zh": "用跑鞋侧面照观察鞋底和鞋面之间的接缝。镜头移动时如果出现开裂，截取对应画面，标明位置后交给设计师。"
+          }
+        },
+        {
+          "title": {
+            "en": "Shelf placement",
+            "zh": "货架陈列"
+          },
+          "description": {
+            "en": "Use a shelf photo with two neighboring products. Request a gentle push and count the visible items at the end before accepting the clip for a retail screen.",
+            "zh": "选一张主商品旁边还有两件商品的货架照。镜头轻推后清点末帧中的商品，确认数量和前后关系，再决定是否用于门店屏幕。"
+          }
+        },
+        {
+          "title": {
+            "en": "Reflective surfaces",
+            "zh": "反光材质"
+          },
+          "description": {
+            "en": "Follow the highlight on a metal cap as the camera moves. A reflection that jumps across the rim is a reason to try a smaller move.",
+            "zh": "镜头移动时，观察金属瓶盖上的高光能否顺着边缘连续变化。如果反光突然跳到另一侧，下轮尝试减小运动幅度。"
+          }
+        },
+        {
+          "title": {
+            "en": "Headline clearance",
+            "zh": "标题留白"
+          },
+          "description": {
+            "en": "Place a mock headline above the preview in your editor. Check whether the advancing product enters that area and return the last usable frame to the editor.",
+            "zh": "在剪辑软件中把标题样稿放到预览画面的上方。查看商品靠近镜头时何时侵入标题区，把最后一个可用帧的位置交给剪辑师。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Plan a slow push from the approved jam jar photo. Show me the fal endpoint and cost before upload. After approval, submit once and flag any altered letters.",
+        "zh": "请为获授权的果酱瓶照片设计一次缓慢推进。上传前列明 fal 端点和费用，等我同意后只提交一次，标出字形变化。"
+      }
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Does installing the Skill include genmedia?",
+          "zh": "装好 Skill 就有 genmedia 吗？"
+        },
+        "answer": {
+          "en": "The instructions and executable ship separately. Confirm the CLI is available and authenticated in the terminal Claude Code uses.",
+          "zh": "指令和可执行程序分别提供。需要在 Claude Code 所用的终端确认 CLI 可用并已完成认证。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why is the Skill missing from my bundle?",
+          "zh": "为什么安装包里找不到这条指令？"
+        },
+        "answer": {
+          "en": "Some bundles expose a smaller set of workflows. Check the installed names and select the individual source Skill if it is missing.",
+          "zh": "部分安装包只提供精选入口。先查看已安装名称，缺少时再从源码仓选择这一条。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I use an unpublished photo?",
+          "zh": "未发布的商品照能用吗？"
+        },
+        "answer": {
+          "en": "Only send it with permission for external processing. A local motion brief can be prepared without uploading the asset.",
+          "zh": "先取得外部处理授权。若没有授权，只在本地整理运镜说明，暂不提交图片。"
+        }
+      },
+      {
+        "question": {
+          "en": "Who sets the price?",
+          "zh": "生成价格由谁决定？"
+        },
+        "answer": {
+          "en": "The selected fal endpoint determines billing. Read its current terms and check the requested duration before approving a run.",
+          "zh": "费用取决于选中的 fal 端点。确认生成前核对当前计费规则和申请的时长。"
+        }
+      },
+      {
+        "question": {
+          "en": "Will the logo stay exact?",
+          "zh": "标志能保证完全一致吗？"
+        },
+        "answer": {
+          "en": "Generated frames can alter small text. For exact artwork, keep the approved label as a separate layer in your editor.",
+          "zh": "生成帧可能改动小字。有严格要求时，请在剪辑软件中保留独立的定稿标签图层。"
+        }
+      },
+      {
+        "question": {
+          "en": "When is a storyboard a better fit?",
+          "zh": "什么情况更适合用分镜？"
+        },
+        "answer": {
+          "en": "Use a storyboard workflow when the jar moves between locations and each cut needs continuity across multiple clips.",
+          "zh": "瓶子需要跨越多个场景，且每个切点都要保持商品与环境连续时，更适合分镜流程。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/fal-ai-community/skills/blob/main/docs/install.md",
+        "label": {
+          "en": "Workflow reference",
+          "zh": "工作流参考"
+        }
+      }
+    ]
+  },
+  {
+    "authorHandle": "bytedance",
+    "slug": "byted-seedance-video-generate",
+    "name": "Seedance Video Generate",
+    "publisher": "ByteDance",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/bytedance/agentkit-samples/blob/main/skills/byted-seedance-video-generate/SKILL.md",
+    "repositoryUrl": "https://github.com/bytedance/agentkit-samples",
+    "seo": {
+      "title": {
+        "en": "Seedance Video Generate: Connect Two Keyframes",
+        "zh": "Seedance Video Generate：用首尾帧控制一个镜头"
+      },
+      "description": {
+        "en": "Give the AgentKit Seedance script two image URLs and a motion prompt. Check the hinge path between the closed and open positions of a watch box.",
+        "zh": "为 AgentKit 的 Seedance 脚本提供两张图片的网址和动作描述，检查表盒从合上到打开时的铰链运动。"
+      },
+      "keywords": {
+        "en": [
+          "Seedance Video Generate",
+          "Seedance first and last frame"
+        ],
+        "zh": [
+          "Seedance Video Generate",
+          "用首尾帧控制一个镜头"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Seedance Video Generate",
+        "zh": "Seedance Video Generate"
+      },
+      "description": {
+        "en": "A closed box opens to reveal a watch. Give Claude Code the starting and ending frames, then review how the lid moves between them.",
+        "zh": "盒盖缓缓打开，露出一块手表。把首尾两张图片交给 Claude Code，重点检查中间的开盖动作。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Why two images can still produce a bad reveal",
+        "paragraphs": [
+          "The first photo shows a closed lid. The second fixes the intended resting angle and the position of the watch. Between them the model must invent a plausible hinge movement. A good first and last frame can hide a jump in the middle. This AgentKit Skill pairs a prompt with frame URLs and sends the request to Volcengine Ark through a Python helper. Pick an enabled model that accepts both frames before sending anything. The introduction and the script default refer to different model generations."
+        ]
+      },
+      "zh": {
+        "title": "为什么首尾都对，中间仍会穿帮",
+        "paragraphs": [
+          "第一张图里盒盖合上，第二张图确定了打开角度和手表的位置。中间的铰链运动需要由模型补全，即使首尾都符合预期，盒盖也可能在中途突然跳动。这份 AgentKit 指令通过随附的 Python 脚本把动作描述和图片网址一起交给火山方舟（Ark）。清单开头提到的模型代际与脚本默认值有差异，请先确认账户中实际可用且支持首尾帧的模型，再提交素材。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "The AgentKit helper pairs two frame URLs with a motion prompt so you can check whether Seedance preserves the path between them.",
+      "zh": "AgentKit 脚本把首尾帧网址和动作描述组合起来，便于检查 Seedance 生成的过渡轨迹。"
+    },
+    "cardDescription": {
+      "en": "Check the path between a closed box and an open lid with two Seedance frame references.",
+      "zh": "给 Seedance 两张参考图，检查从合盖到开盖的运动轨迹。"
+    },
+    "upstreamInstall": "npx skills add bytedance/agentkit-samples --skill byted-seedance-video-generate -a claude-code",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "npx skills add bytedance/agentkit-samples --skill byted-seedance-video-generate -a claude-code"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      },
+      "note": {
+        "en": "Run from the Skill folder with Python and httpx. Set ARK_API_KEY in an authorized environment and verify the model and cost before submission.",
+        "zh": "在 Skill 目录使用 Python 和 httpx。在获准环境配置 ARK_API_KEY，提交前核实模型与费用。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to submit one two-frame shot",
+        "zh": "如何提交一次首尾帧生成"
+      },
+      "howDescription": {
+        "en": "Work from the installed Skill directory in a terminal with Python, httpx and authorized Ark access.",
+        "zh": "在已安装的 Skill 目录中操作，终端需要 Python、httpx 和已授权的方舟访问权限。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Prepare the pair",
+          "zh": "准备配对图片"
+        },
+        "description": {
+          "en": "Confirm Ark may fetch both URLs and show the price and selected model ID. Keep keys out of the conversation. Stop if the model accepts only a first frame.",
+          "zh": "确认方舟有权读取两个网址，列明价格和模型 ID。密钥留在本机环境中。如果模型只接受首帧，就暂停提交。"
+        }
+      },
+      {
+        "title": {
+          "en": "Submit both frames",
+          "zh": "提交首尾帧"
+        },
+        "description": {
+          "en": "After approval, run python scripts/video_generate.py -m MODEL -p \"Open lid slowly\" -n reveal -f START -l END with the model ID and approved URLs substituted.",
+          "zh": "经同意后，把实际模型 ID 和授权图片网址分别填入 MODEL、START、END，再执行 python scripts/video_generate.py -m MODEL -p \"Open lid slowly\" -n reveal -f START -l END。"
+        }
+      },
+      {
+        "title": {
+          "en": "Recover a pending job",
+          "zh": "找回等待中的任务"
+        },
+        "description": {
+          "en": "For a pending ID use python scripts/video_generate.py -q TASK_ID with the returned ID. Open the success URL and scrub through the hinge movement before saving the take.",
+          "zh": "如任务仍在进行，把返回的编号代入 python scripts/video_generate.py -q TASK_ID。打开成功结果中的视频链接，逐帧查看铰链运动后再保存。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "When both ends of a shot matter",
+        "zh": "哪些镜头需要明确首尾状态"
+      },
+      "description": {
+        "en": "Choose two views that agree on the camera position, then define the one change that should connect them.",
+        "zh": "选择机位一致的两张图，明确中间只允许发生哪一种变化。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Stage curtain",
+            "zh": "舞台幕布"
+          },
+          "description": {
+            "en": "Use photos of the same stage with the curtain closed for the first frame and open for the last. Generate the transition and check whether scenery shows through the fabric.",
+            "zh": "用同一舞台的两张照片，幕布合拢的作首帧，打开的作尾帧。生成过渡片段，检查布景是否透过布料显现。"
+          }
+        },
+        {
+          "title": {
+            "en": "Lighting cue",
+            "zh": "灯光变化"
+          },
+          "description": {
+            "en": "Use photographs of the same room with the lamp off and on. Check the window frame during the fade to rule out accidental camera movement.",
+            "zh": "拍下同一房间关灯和开灯的画面。光线变化时盯住窗框，判断是否出现机位漂移。"
+          }
+        },
+        {
+          "title": {
+            "en": "Stop at a mark",
+            "zh": "定点停车"
+          },
+          "description": {
+            "en": "Photograph a toy car at each end of a tabletop track. Confirm it stops at the second mark without reversing just before the cut.",
+            "zh": "将玩具车分别放在桌面轨道两端各拍一张照片。回看最后几帧，确认车辆停在标线处，剪切前没有突然后退。"
+          }
+        },
+        {
+          "title": {
+            "en": "Match an edit",
+            "zh": "匹配剪辑点"
+          },
+          "description": {
+            "en": "Use the incoming shot as the end reference. Overlay its first frame on the generated ending and measure whether the subject shifts across the cut before accepting it.",
+            "zh": "把下一镜的首帧作为结束参考。将它与生成片段的末帧叠放，观察切换时主体是否偏移，判断切点是否可用。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Show me which model supports both box photos before spending. Once approved, generate a single reveal. I will check that the watch stays in its recess.",
+        "zh": "扣费前告诉我哪个模型能接收表盒的两张照片。获准后生成一个开盖镜头，由我检查手表是否始终留在凹槽里。"
+      }
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Is the default model always available?",
+          "zh": "默认模型一定能用吗？"
+        },
+        "answer": {
+          "en": "The script has a default model ID. The account must still have access and the model must accept both reference frames.",
+          "zh": "脚本提供默认模型 ID，但账户仍需开通对应模型，模型也必须接受首尾两张图片。"
+        }
+      },
+      {
+        "question": {
+          "en": "What do -f and -l mean?",
+          "zh": "参数 -f 和 -l 分别表示什么？"
+        },
+        "answer": {
+          "en": "They supply the first and last frame URLs. The last frame describes the desired ending of the same shot.",
+          "zh": "前者指定首帧网址，后者指定末帧网址，两者描述同一镜头的起点与终点。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I pass a local filename?",
+          "zh": "可以直接传本地文件名吗？"
+        },
+        "answer": {
+          "en": "The frame arguments expect URLs that Ark can read. Use an approved hosting method with an appropriate access window.",
+          "zh": "这两个参数需要方舟可以读取的网址。请用获准的托管方式，并设置足够的访问时间。"
+        }
+      },
+      {
+        "question": {
+          "en": "Why keep the same camera angle?",
+          "zh": "为什么保持相同机位？"
+        },
+        "answer": {
+          "en": "Changing the viewpoint in both references can make a camera jump look like a problem with the hinge.",
+          "zh": "两张参考图的视角不同，机位跳动就可能被误判为铰链运动异常。"
+        }
+      },
+      {
+        "question": {
+          "en": "How do I save the generated clip?",
+          "zh": "如何保存生成的片段？"
+        },
+        "answer": {
+          "en": "Read the URL returned on success and save the file to an approved location.",
+          "zh": "成功后读取返回的视频网址，把文件保存到获准使用的位置。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a longer prompt replace the ending photo?",
+          "zh": "加长提示词能替代结束图吗？"
+        },
+        "answer": {
+          "en": "Words can describe the movement, but a photo gives a visible target for the final angle of the lid.",
+          "zh": "文字可以说明动作，结束图则为盒盖最终角度提供了可见的参照。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/bytedance/agentkit-samples/blob/main/skills/byted-seedance-video-generate/scripts/video_generate.py",
+        "label": {
+          "en": "Workflow reference",
+          "zh": "工作流参考"
+        }
+      }
+    ]
+  },
+  {
+    "authorHandle": "modelslab",
+    "slug": "modelslab-video-generation",
+    "name": "ModelsLab Video Generation",
+    "publisher": "ModelsLab",
+    "publisherType": "Organization",
+    "sourceUrl": "https://github.com/ModelsLab/skills/blob/main/video-generation/SKILL.md",
+    "repositoryUrl": "https://github.com/ModelsLab/skills",
+    "seo": {
+      "title": {
+        "en": "ModelsLab Video Generation: Track a Video Fusion Job",
+        "zh": "ModelsLab Video Generation：追踪 Video Fusion 生成任务"
+      },
+      "description": {
+        "en": "Follow a ModelsLab v7 text-to-video request from the initial prompt through processing to a playable output URL. Recover a pending job without resubmitting it.",
+        "zh": "从文字描述开始，追踪 ModelsLab v7 文生视频请求的处理进度，找到可播放的结果网址，避免在等待时重复提交。"
+      },
+      "keywords": {
+        "en": [
+          "ModelsLab Video Generation",
+          "ModelsLab video fusion fetch"
+        ],
+        "zh": [
+          "ModelsLab Video Generation",
+          "追踪 Video Fusion 生成任务"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "ModelsLab Video Generation",
+        "zh": "ModelsLab Video Generation"
+      },
+      "description": {
+        "en": "Ask Claude Code for one shot of ink dispersing in water. Keep the ModelsLab job ID so you can check its status while the video is processing.",
+        "zh": "请 Claude Code 生成一段墨水在清水中散开的镜头。保留 ModelsLab 任务编号，就能在任务处理过程中继续查询。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Why a successful submission can lack a video",
+        "paragraphs": [
+          "The first response to a video request can contain a job number while the model is still working. Saving that number gives you a way to check the same render later. The ModelsLab Skill includes Python examples for creating a text-to-video request and fetching its status. Read the response state before looking for an output link. An estimate tells you when to check again. Only a completed result with a working media URL is ready for an editor to inspect. Hand off the ID with the prompt."
+        ]
+      },
+      "zh": {
+        "title": "为什么提交成功却还没有视频",
+        "paragraphs": [
+          "视频请求第一次返回时，模型可能还在工作，响应中可能已有任务编号，但没有视频链接。保存这个编号，稍后就可以继续查询同一次生成。ModelsLab 的指令提供了用 Python 创建文生视频请求和读取状态的示例。先检查响应状态，再查找输出链接。预计等待时间只能帮助安排下一次查询。只有任务已经完成、返回的网址确实能播放对应素材，剪辑师才能验收。交接时请将任务编号和生成描述一起留下，方便定位原始请求。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "ModelsLab Video Fusion v7 separates job creation from retrieval. A saved ID lets an editor check an unfinished render later.",
+      "zh": "ModelsLab Video Fusion v7 将创建与查询分开。保存任务编号后，剪辑师可以稍后查看生成进度。"
+    },
+    "cardDescription": {
+      "en": "Trace a text prompt through the v7 API and recover the output from its request ID.",
+      "zh": "用 v7 API 查询文生视频进度，用任务编号找回输出。"
+    },
+    "upstreamInstall": "npx skills add ModelsLab/skills --skill modelslab-video-generation -a claude-code",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "npx skills add ModelsLab/skills --skill modelslab-video-generation -a claude-code"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      },
+      "note": {
+        "en": "Use Python with requests and approved ModelsLab API access. The example calls a paid external service.",
+        "zh": "需要 Python、requests 和获准的 ModelsLab API 访问权。示例调用外部付费服务。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to retrieve a text-to-video result",
+        "zh": "如何取回文生视频结果"
+      },
+      "howDescription": {
+        "en": "Use the Python requests examples in the installed Skill with an authorized ModelsLab account.",
+        "zh": "在已获准的 ModelsLab 账户下，使用指令中的 Python requests 示例。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Select a text model",
+          "zh": "选择文生视频模型"
+        },
+        "description": {
+          "en": "Ask Claude Code to inspect the v7 text-to-video example. Confirm an enabled model_id, prompt and price. Supply the key through protected local configuration.",
+          "zh": "请 Claude Code 阅读 v7 文生视频示例，确认可用的 model_id、提示词和价格。通过受保护的本地配置提供密钥。"
+        }
+      },
+      {
+        "title": {
+          "en": "Read the first response",
+          "zh": "读取首次响应"
+        },
+        "description": {
+          "en": "After approval, POST once to https://modelslab.com/api/v7/video-fusion/text-to-video with key, model_id, prompt and any chosen negative_prompt. Stop on error. On success check output[0]. For pending work save id.",
+          "zh": "获准后向 https://modelslab.com/api/v7/video-fusion/text-to-video 发送一次 POST 请求，带上 key、model_id、prompt 和选用的 negative_prompt。报错即停，成功时检查 output[0]，任务未完成则保存 id。"
+        }
+      },
+      {
+        "title": {
+          "en": "Fetch the same job",
+          "zh": "查询同一任务"
+        },
+        "description": {
+          "en": "For a pending job, replace {id} in https://modelslab.com/api/v7/video-fusion/fetch/{id} with the job ID and POST the API key in the key field. Stop on error or timeout. On success play output[0] to check the ink dispersal.",
+          "zh": "任务仍在处理时，用任务编号替换 https://modelslab.com/api/v7/video-fusion/fetch/{id} 中的 {id}，通过 POST 在 key 字段提交 API 密钥。报错或超时即停。成功后播放 output[0]，检查墨水扩散效果。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "Four decisions after submission",
+        "zh": "提交后要做的四个判断"
+      },
+      "description": {
+        "en": "Keep the production decision tied to the individual render that produced the evidence.",
+        "zh": "把每个制作决定与对应的那次生成关联起来。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Choose a loop",
+            "zh": "选择循环素材"
+          },
+          "description": {
+            "en": "Request a rotating paper star. Attach the job ID to the take and compare its opening and closing angles before placing it on a looping display.",
+            "zh": "生成一段纸星旋转的画面。把任务编号附在样片旁，对照开始和结束时的角度，确认适合在屏幕上循环播放。"
+          }
+        },
+        {
+          "title": {
+            "en": "Resume after a disconnect",
+            "zh": "断线后继续"
+          },
+          "description": {
+            "en": "If the terminal closes after submission, retrieve the saved identifier and fetch the current state. A completed response may spare a second paid request.",
+            "zh": "提交后终端关闭时，找出之前保存的编号并重新读取状态。如果任务已经完成，可以直接取回结果，避免为同一段画面再次付款。"
+          }
+        },
+        {
+          "title": {
+            "en": "Separate similar takes",
+            "zh": "区分相似的样片"
+          },
+          "description": {
+            "en": "For two approved prompts that differ only in stage lighting, log each prompt with its job ID. Use that record to find the video link for the blue lighting.",
+            "zh": "两条已获批准的提示词只有舞台灯光不同。分别记录提示词和对应的任务编号，据此找到蓝色灯光样片的链接。"
+          }
+        },
+        {
+          "title": {
+            "en": "Handle a failed request",
+            "zh": "处理请求失败"
+          },
+          "description": {
+            "en": "Keep the service message and model ID. Review the error before requesting approval for another attempt.",
+            "zh": "保留服务返回的错误信息和模型编号。查明原因后再申请重试。"
+          }
+        }
+      ]
+    },
+    "example": {
+      "prompt": {
+        "en": "Prepare one locked shot of blue ink in water. Show the cost first. On approval submit once, save the ID and retrieve the same job until completion or timeout.",
+        "zh": "准备一段蓝墨水在水中散开的固定镜头。先展示费用，获准后提交一次，保存编号并查到任务完成或超时。"
+      }
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Do I need a local video GPU?",
+          "zh": "需要本机显卡推理吗？"
+        },
+        "answer": {
+          "en": "ModelsLab hosts generation. Your local Python client handles the network request and reads the result.",
+          "zh": "生成在 ModelsLab 服务端进行，本地 Python 客户端负责提交网络请求和读取结果。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is the estimated time a deadline?",
+          "zh": "预估时间就是完成时间吗？"
+        },
+        "answer": {
+          "en": "An estimate can change while the request is processing. Read the next status before promising delivery.",
+          "zh": "任务处理期间预估时间可能变化。承诺交付时间前，请先读取最新状态。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I submit a picture to this endpoint?",
+          "zh": "这个入口能直接提交图片吗？"
+        },
+        "answer": {
+          "en": "Use the separate image-to-video example for a still. Its init_image field expects an array of image URLs.",
+          "zh": "使用静帧时应切换到图生视频示例，其 init_image 字段接收图片网址数组。"
+        }
+      },
+      {
+        "question": {
+          "en": "Where should the key go?",
+          "zh": "密钥放在哪里？"
+        },
+        "answer": {
+          "en": "Let a protected client fill the key field. Remove credentials from shared requests, logs and handoff notes.",
+          "zh": "让受保护的客户端填充 key 字段。分享请求、日志与交接记录前移除凭据。"
+        }
+      },
+      {
+        "question": {
+          "en": "What should I check before playing the video?",
+          "zh": "播放视频前要检查什么？"
+        },
+        "answer": {
+          "en": "Confirm that the status is success and that output[0] contains a video URL.",
+          "zh": "确认状态为 success，且 output[0] 中有视频链接。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is a job ID a download link?",
+          "zh": "任务编号是下载链接吗？"
+        },
+        "answer": {
+          "en": "The ID identifies the job for a status query. The completed response supplies a separate media URL.",
+          "zh": "编号用于定位任务和查询状态，完成后的响应会另外提供媒体网址。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://docs.modelslab.com/",
+        "label": {
+          "en": "Workflow reference",
+          "zh": "工作流参考"
         }
       }
     ]

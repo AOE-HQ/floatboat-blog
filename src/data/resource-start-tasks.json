@@ -1034,14 +1034,14 @@
   "addyosmani/browser-testing-with-devtools": {
     "en": {
       "title": "Capture browser evidence for a failed interaction",
-      "description": "Reproducing one failing quote request first proves your chrome-devtools-mcp profile isolation, network capture, and secret redaction work before running broader browser checks.",
+      "description": "Reproduce one failed quote request with sample data. Check profile isolation separately and redact sensitive details before sharing the captured request.",
       "inputLabel": "What interaction should the browser reproduce?",
       "inputHint": "Provide an approved URL, synthetic data, expected behavior, and the evidence needed.",
       "outcome": "A redacted DevTools report comparing baseline and retry console errors, HTTP statuses, and visible UI states."
     },
     "zh": {
       "title": "收集失败交互的浏览器证据",
-      "description": "先复现一次失败的运费报价请求，能验证当前 chrome-devtools-mcp 的档案隔离、网络抓包与敏感信息脱敏是否可靠，再展开更大范围排查。",
+      "description": "用模拟数据复现一次报价请求失败，单独检查浏览器配置是否隔离。分享请求记录前先隐去敏感信息。",
       "inputLabel": "需要复现哪个交互？",
       "inputHint": "填写获准的测试地址、测试数据、预期行为和所需证据。",
       "outcome": "一份已脱敏的 DevTools 对比记录，包含基线与重试的控制台报错、HTTP 状态和可见界面状态。"
@@ -1098,14 +1098,14 @@
   "heygen-com/slideshow": {
     "en": {
       "title": "Prepare a rehearsable live deck",
-      "description": "Building one small workshop deck with a reveal and branch tests whether your static JSON island and absolute fragment timestamps seek cleanly before you convert a full keynote.",
+      "description": "Rehearse a question with two slides. Reveal the answer, open an optional example and return to the lesson. Check the audience view after returning and confirm that only the presenter can see the notes.",
       "inputLabel": "What is the presentation outline?",
       "inputHint": "Provide approved assets, slides, reveals, and any branching paths.",
       "outcome": "A runnable HyperFrames deck directory with verified fragment seeks, hotspot branching, and presenter notes."
     },
     "zh": {
       "title": "准备可排练的现场幻灯片",
-      "description": "先搭一个带分步揭示和分支的小型工作坊卡组，可以提前验证静态 JSON 岛与全局绝对时间戳能否准确 seek 定格，避免整套大会课件返工。",
+      "description": "先用两页课件排练一次问答。显示答案后打开补充示例，再返回原页，检查观众能否接着看，备注是否只出现在演讲者端。",
       "inputLabel": "本次演示有哪些内容？",
       "inputHint": "给出提纲、获准素材、揭示顺序及分支。",
       "outcome": "一套可运行的工作坊 HyperFrames 演示目录，附带分步揭示、分支跳转与演讲者备注实测记录。"
@@ -1573,7 +1573,7 @@
       "title": "将 Figma 设计稿实现为仓库代码",
       "description": "限定源画板与目标组件后，Agent 才能判断哪些已有界面元素可以直接复用。",
       "inputLabel": "画板与目标组件",
-      "inputHint": "提供含节点 ID 的 Figma 框架链接和目标路由或组件。",
+      "inputHint": "提供含节点 ID 的 Figma 画板链接和目标路由或组件。",
       "outcome": "一份代码差异及渲染对比，列出仍存在的偏差。"
     }
   },
@@ -2207,6 +2207,108 @@
       "inputHint": "提供可公开访问的主办方网址和准备刊登的日期。",
       "outcome": "一条附日期原句、来源链接和待核时区的编辑备注。",
       "example": "用 Agent Reach 阅读我提供的公开活动公告。引用写明开始日期的句子，与稿件日期对照。单列发布日期，没写时区就标为待核。如需登录就停止，不索取 Cookie。"
+    }
+  },
+  "fal-ai-community/fal-video-generation": {
+    "en": {
+      "title": "Animate One Product Photo",
+      "description": "Decide whether a change in letter shape would require a separate artwork layer.",
+      "inputLabel": "Product still and protected detail",
+      "inputHint": "Provide the approved photo and name the line that must remain readable.",
+      "outcome": "One review clip with three frame checks or a specific upload blocker."
+    },
+    "zh": {
+      "title": "让一张商品图动起来",
+      "description": "判断字形变化是否意味着需要单独制作标签图层。",
+      "inputLabel": "商品图与必须保留的细节",
+      "inputHint": "提供已授权的商品图，并指出必须保持清晰的一行字。",
+      "outcome": "一段待审视频和三处画面核对结果，或明确的上传阻碍。"
+    }
+  },
+  "bytedance/byted-seedance-video-generate": {
+    "en": {
+      "title": "Connect Two Keyframes",
+      "description": "Pin the final position of the lid and mark the part of the box that cannot move.",
+      "inputLabel": "Opening and closing references",
+      "inputHint": "Provide two approved URLs and the intended motion.",
+      "outcome": "A clip ready for a midpoint check of the hinge and watch position."
+    },
+    "zh": {
+      "title": "用首尾帧控制一个镜头",
+      "description": "确定盒盖最终角度，并标出盒身必须保持不动的部分。",
+      "inputLabel": "起始与结束参考图",
+      "inputHint": "提供两个已授权网址和预期动作。",
+      "outcome": "一段可供检查中间帧铰链动作和手表位置的视频。"
+    }
+  },
+  "modelslab/modelslab-video-generation": {
+    "en": {
+      "title": "Track a Video Fusion Job",
+      "description": "Choose the visual condition that decides whether a returned clip belongs in the cut.",
+      "inputLabel": "Prompt and waiting limit",
+      "inputHint": "Specify motion, framing and when to stop polling.",
+      "outcome": "A request ID with a checked output link or the latest known status."
+    },
+    "zh": {
+      "title": "追踪 Video Fusion 生成任务",
+      "description": "确定一项可观察的画面条件，用来判断返回片段能否进入剪辑。",
+      "inputLabel": "画面描述与等待上限",
+      "inputHint": "说明动作、构图以及何时停止轮询。",
+      "outcome": "任务编号和已检查的输出链接，或最后一次确认的状态。"
+    }
+  },
+  "runwayml/runway-cli": {
+    "en": {
+      "title": "Preview a Five-Second Text-to-Video Request",
+      "description": "Choose a cut point before requesting a render so the editor can judge the timing.",
+      "inputLabel": "What action must finish before the cut?",
+      "inputHint": "Describe the object, direction of travel and the boundary it must cross.",
+      "outcome": "A five-second MP4 and a note on whether the action finished in time.",
+      "example": "Preview a five-second paper plane crossing in 1280:720. Show the request and price. Wait for my approval before submitting once. Save plane.mp4 so I can check the crossing time."
+    },
+    "zh": {
+      "title": "预检五秒文生视频请求",
+      "description": "生成前先选好切点，方便剪辑师判断动作时机。",
+      "inputLabel": "切镜前必须完成什么动作？",
+      "inputHint": "描述物体、移动方向和必须越过的边界。",
+      "outcome": "五秒 MP4 和一条说明动作是否按时完成的记录。",
+      "example": "预检一段 1280:720、五秒的纸飞机过窗镜头。给我看请求和价格，等我同意再提交一次。保存 plane.mp4，由我检查越过窗框的时刻。"
+    }
+  },
+  "lightricks/ltx-desktop": {
+    "en": {
+      "title": "Animate a Photo with the Local Assistant",
+      "description": "Judge whether the intended motion is isolated enough to use the shot without stabilization.",
+      "inputLabel": "Which detail may move?",
+      "inputHint": "Identify the starting image, the moving detail and a nearby object that should remain fixed.",
+      "outcome": "One local video and a review note on movement outside the chosen area.",
+      "example": "Use the attached cup photo as the starting frame for one local clip. Keep the camera fixed. Let steam rise gently and leave the cup and saucer still. Show me the result for review."
+    },
+    "zh": {
+      "title": "用本地助手让照片动起来",
+      "description": "判断运动是否只发生在预期位置，确定镜头能否直接使用，是否还需要防抖处理。",
+      "inputLabel": "允许哪处细节运动？",
+      "inputHint": "指明首帧图片、要动的细节和旁边应当静止的物体。",
+      "outcome": "一个本地视频片段和一条关于指定区域外是否出现运动的检查记录。",
+      "example": "用所附杯子照片作首帧，在本地生成一个片段。固定机位，让热气缓缓升起，杯子和杯碟保持静止。把结果给我回看。"
+    }
+  },
+  "fal-ai-community/genmedia-cli": {
+    "en": {
+      "title": "Restyle a Moving Shot from the Terminal",
+      "description": "Decide whether the new look will fit the existing cut without retiming the action.",
+      "inputLabel": "Which movement must survive the restyle?",
+      "inputHint": "Supply the approved video URL, the desired look and three time marks.",
+      "outcome": "A separate rendered clip and a comparison of subject position at all three marks.",
+      "example": "Inspect the Ray 3.2 video-to-video fields and check the price on fal. After I approve the source URL and spend, make one watercolor take. Save it separately and compare the umbrella at my three time marks."
+    },
+    "zh": {
+      "title": "在终端重绘一段运动镜头",
+      "description": "判断换了画风的片段能否接回原剪辑，动作时间是否需要调整。",
+      "inputLabel": "重绘时必须保留哪个动作？",
+      "inputHint": "提供获准使用的视频网址、目标画风和三个时间标记。",
+      "outcome": "单独保存的重绘片段，以及三个时刻的主体位置对比记录。",
+      "example": "核对 Ray 3.2 视频转视频的字段，到 fal 查价。等我批准素材网址和费用后，生成一个水彩版本。单独保存，按我标出的三个时刻检查红伞的位置。"
     }
   }
 }

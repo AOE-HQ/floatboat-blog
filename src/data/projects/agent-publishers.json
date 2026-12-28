@@ -7121,7 +7121,7 @@
       "projectsTitle": "DeerFlow agent infrastructure",
       "projectsIntro": "For a first review, trace how a research request reaches a model, which tools can act on it and where the results are stored. Each boundary affects deployment choices.",
       "skillsTitle": "Related Skills",
-      "skillsIntro": "Research Skills can define how delegated tasks should cite the sources behind their findings.",
+      "skillsIntro": "The AgentKit sample connects two reference images through a Seedance task on Ark. Its service access is separate from a DeerFlow installation.",
       "faq": [
         {
           "question": "Which ByteDance project is listed here?",
@@ -7173,7 +7173,7 @@
       "projectsTitle": "DeerFlow 的 Agent 基础设施",
       "projectsIntro": "初次评估时，可以追踪一项调研请求发给哪个模型、哪些工具可以参与，以及结果存在哪里。这些边界都会影响部署选择。",
       "skillsTitle": "相关技能",
-      "skillsIntro": "调研 Skill 可以规定受委派的任务应如何为结论标注出处。",
+      "skillsIntro": "AgentKit 示例通过火山方舟上的 Seedance 任务衔接两张参考图。服务访问权限需要另行开通，安装 DeerFlow 不会自动获得。",
       "faq": [
         {
           "question": "这里收录字节跳动的哪项工作？",
@@ -7350,6 +7350,449 @@
         "href": "/zh/skills-marketplace/panniantong/agent-reach"
       },
       "faqTitle": "Agent Reach 渠道与登录问题"
+    }
+  },
+  "fal-ai-community": {
+    "name": "fal-ai-community",
+    "type": "Organization",
+    "profileUrl": "https://github.com/fal-ai-community",
+    "logo": "/blog/brand/publishers/fal-ai-community.webp",
+    "links": [
+      {
+        "href": "https://github.com/fal-ai-community",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://fal.ai",
+        "label": {
+          "en": "fal.ai",
+          "zh": "fal.ai"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "genmedia CLI",
+        "url": "https://github.com/fal-ai-community/genmedia-cli",
+        "en": {
+          "kind": "Media command-line tool",
+          "description": "Inspect a video endpoint and save a restyled shot with genmedia CLI."
+        },
+        "zh": {
+          "kind": "媒体命令行工具",
+          "description": "用 genmedia CLI 核对视频端点并保存重绘后的镜头。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "fal-ai-community: Choosing genmedia or fal MCP",
+      "seoDescription": "Explore how fal-ai-community organizes production guides, model discovery and command-line tools for working with video endpoints.",
+      "heroTitle": "fal-ai-community",
+      "heroDescription": "Find out whether your terminal or plugin can call a fal model, then check the input fields for the shot you want.",
+      "aboutTitle": "About fal-ai-community",
+      "about": "The fal-ai-community profile links to fal.ai. Its MIT Skills library and genmedia CLI have separate repositories. Start with the library to plan a shot and read the current endpoint contract before every call.",
+      "projectsTitle": "fal-ai-community projects",
+      "skillsTitle": "fal-ai-community Skills",
+      "skillsIntro": "Pick the guide by the number of shots and the type of source material.",
+      "faq": [
+        {
+          "question": "What should I look for in a plugin?",
+          "answer": "Check for the installed fal MCP tools and inspect their current model contracts before a call."
+        },
+        {
+          "question": "Where is the executable?",
+          "answer": "Look in genmedia-cli for installation and command help for terminal users."
+        },
+        {
+          "question": "Which guide covers clip extension?",
+          "answer": "The fal-video-generation guide covers extension and restyling. Confirm support in the endpoint you select."
+        },
+        {
+          "question": "What about connected shots?",
+          "answer": "The storyboard-to-short-film guide covers continuity between scenes and characters."
+        },
+        {
+          "question": "Why are some Skills missing?",
+          "answer": "Check which bundle you installed. The default Codex hybrid bundle has six entry points. The full library contains 36 Skills."
+        },
+        {
+          "question": "Can I budget from a guide?",
+          "answer": "Treat guide prices as dated examples. Verify the endpoint rate on fal.ai before approving a render."
+        }
+      ],
+      "ctaTitle": "Map your fal tools",
+      "ctaDescription": "List the terminal or plugin you use and the model fields you still need to confirm."
+    },
+    "zh": {
+      "seoTitle": "fal-ai-community：选择 genmedia 或 fal MCP",
+      "seoDescription": "了解 fal-ai-community 如何组织制作说明、模型检索和命令行工具，找到适合视频任务的入口。",
+      "heroTitle": "fal-ai-community",
+      "heroDescription": "先确认终端或插件能否调用 fal 模型，再核对目标镜头需要的输入字段。",
+      "aboutTitle": "关于 fal-ai-community",
+      "about": "fal-ai-community 主页链接到 fal.ai。采用 MIT 许可的指令库与 genmedia 命令行工具分别维护在两个仓库。先用指令库规划镜头，每次调用前再查当前端点的输入要求。",
+      "projectsTitle": "fal-ai-community 的项目",
+      "skillsTitle": "fal-ai-community 的 Skills",
+      "skillsIntro": "根据镜头数量和素材类型选择指南。",
+      "faq": [
+        {
+          "question": "插件里要找什么？",
+          "answer": "查找已经安装的 fal MCP 工具，每次调用前先看当前模型接受哪些参数。"
+        },
+        {
+          "question": "在哪里找可执行工具？",
+          "answer": "终端用户可到 genmedia-cli 仓库查看安装方法和命令说明。"
+        },
+        {
+          "question": "哪个指南介绍如何延长片段？",
+          "answer": "fal-video-generation 介绍如何延长片段和变换风格。请先确认所选端点是否支持。"
+        },
+        {
+          "question": "连续镜头怎么处理？",
+          "answer": "storyboard-to-short-film 指南讨论场景与角色的连续性。"
+        },
+        {
+          "question": "为什么有些 Skill 不在列表里？",
+          "answer": "先检查安装包类型。Codex 默认的混合包有六个入口，完整库包含 36 个 Skill。"
+        },
+        {
+          "question": "能用指南里的报价做预算吗？",
+          "answer": "指南价格是当时的示例。批准生成前请到 fal.ai 核对端点现价。"
+        }
+      ],
+      "ctaTitle": "梳理可用的 fal 工具",
+      "ctaDescription": "列出当前终端或插件，并记下仍需核对的模型字段。"
+    }
+  },
+  "modelslab": {
+    "name": "ModelsLab",
+    "type": "Organization",
+    "profileUrl": "https://github.com/ModelsLab",
+    "logo": "/blog/brand/publishers/modelslab.webp",
+    "links": [
+      {
+        "href": "https://github.com/ModelsLab",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://modelslab.com",
+        "label": {
+          "en": "modelslab.com",
+          "zh": "modelslab.com"
+        }
+      }
+    ],
+    "projects": [],
+    "en": {
+      "seoTitle": "ModelsLab: Video Fusion Requests and Job IDs",
+      "seoDescription": "ModelsLab: Find the account dashboard and the Skills repository for text-to-video and image-to-video API examples.",
+      "heroTitle": "ModelsLab",
+      "heroDescription": "Which ModelsLab resource do you need for your Video Fusion setup?",
+      "aboutTitle": "About ModelsLab",
+      "about": "ModelsLab hosts media generation APIs. Start with the ModelsLab dashboard for account access. The skills repository documents separate Video Fusion routes for text and image inputs. Both require an API key.",
+      "projectsTitle": "ModelsLab projects",
+      "skillsTitle": "ModelsLab Skills",
+      "skillsIntro": "Match the request type to the material you have and the response you need.",
+      "faq": [
+        {
+          "question": "What do I save while waiting?",
+          "answer": "Keep the ID returned by the creation request so the fetch operation can locate that job."
+        },
+        {
+          "question": "Which Skill covers video?",
+          "answer": "Look in the video-generation folder for the name modelslab-video-generation."
+        },
+        {
+          "question": "Where do models run?",
+          "answer": "The Video Fusion examples send requests to the hosted ModelsLab service."
+        },
+        {
+          "question": "How can I recognize the result?",
+          "answer": "The v7 example reads the first output URL after success. Check that it opens the requested clip."
+        },
+        {
+          "question": "How does a photo request differ?",
+          "answer": "The image-to-video example sends image URLs in an init_image array in addition to the prompt."
+        },
+        {
+          "question": "Which terms cover the examples?",
+          "answer": "The Skills repository uses MIT. Review the service terms for the models you call."
+        }
+      ],
+      "ctaTitle": "Prepare a ModelsLab handoff",
+      "ctaDescription": "Record the model ID, request ID if returned, and response status. Leave API keys out."
+    },
+    "zh": {
+      "seoTitle": "ModelsLab：Video Fusion 请求与任务编号",
+      "seoDescription": "ModelsLab：查找账户控制台和提供文生视频、图生视频 API 示例的 Skill 仓库。",
+      "heroTitle": "ModelsLab",
+      "heroDescription": "准备使用 Video Fusion 时，该从 ModelsLab 的哪个入口开始？",
+      "aboutTitle": "关于 ModelsLab",
+      "about": "ModelsLab 提供托管的媒体生成 API。账户入口在 ModelsLab 控制台。Skill 仓库介绍了 Video Fusion 的文字和图片输入路径，两者都需要 API 密钥。",
+      "projectsTitle": "ModelsLab 的项目",
+      "skillsTitle": "ModelsLab 的 Skills",
+      "skillsIntro": "根据已有素材和预期响应选择请求类型。",
+      "faq": [
+        {
+          "question": "等待时要保存什么？",
+          "answer": "保留创建请求返回的编号，后续查询才能找到同一任务。"
+        },
+        {
+          "question": "视频功能对应哪个 Skill？",
+          "answer": "在 video-generation 目录中查找名为 modelslab-video-generation 的指令。"
+        },
+        {
+          "question": "模型在哪里运行？",
+          "answer": "Video Fusion 示例把请求发送到 ModelsLab 托管服务。"
+        },
+        {
+          "question": "如何识别生成结果？",
+          "answer": "v7 示例在成功后读取第一个输出链接。打开链接，确认内容与请求生成的镜头一致。"
+        },
+        {
+          "question": "图片请求有什么不同？",
+          "answer": "图生视频示例除了提示词，还要通过 init_image 数组传递图片网址。"
+        },
+        {
+          "question": "示例受什么条款约束？",
+          "answer": "指令仓库采用 MIT 许可。调用模型时还需阅读服务条款。"
+        }
+      ],
+      "ctaTitle": "准备交接 ModelsLab 任务",
+      "ctaDescription": "记录模型编号、响应状态和服务返回的任务编号（如有）。不要写入 API 密钥。"
+    }
+  },
+  "runwayml": {
+    "name": "Runway",
+    "type": "Organization",
+    "profileUrl": "https://github.com/runwayml",
+    "logo": "/blog/brand/publishers/runwayml.webp",
+    "links": [
+      {
+        "href": "https://github.com/runwayml",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://runwayml.com",
+        "label": {
+          "en": "runwayml.com",
+          "zh": "runwayml.com"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "Runway CLI",
+        "url": "https://github.com/runwayml/cli",
+        "en": {
+          "kind": "Command-line client",
+          "description": "Runway CLI lets an operator inspect a video request, send it to Runway and retrieve the resulting file from a terminal."
+        },
+        "zh": {
+          "kind": "命令行客户端",
+          "description": "使用 Runway CLI 可以在终端核对视频请求、提交给 Runway 并取回生成的文件。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Runway: CLI Releases and API Workspace Access",
+      "seoDescription": "Find the Runway GitHub organization, the official CLI package and the account checks that determine which video models your workspace can use.",
+      "heroTitle": "Runway",
+      "heroDescription": "Which parts of a Runway setup come from GitHub, and which depend on your API workspace?",
+      "aboutTitle": "About Runway",
+      "about": "Runway maintains its command-line client under runwayml on GitHub. The repository provides the client code and links to builds for different platforms. Your active API profile determines the account used for requests. Check that profile before working on another team’s brief.",
+      "projectsTitle": "Runway projects",
+      "skillsTitle": "Runway Skills",
+      "skillsIntro": "Browse Skills for Runway.",
+      "faq": [
+        {
+          "question": "Where can I verify the publisher?",
+          "answer": "The runwayml GitHub organization links to runwayml.com. Check the owner on the cli repository before installing."
+        },
+        {
+          "question": "Which npm package belongs to the CLI?",
+          "answer": "The repository lists @runwayml/cli. Its npm installation instructions require Node.js 20 or newer."
+        },
+        {
+          "question": "Do I have to build from source?",
+          "answer": "The Releases page offers precompiled binaries. Choose a build for your operating system and processor."
+        },
+        {
+          "question": "How can I distinguish two accounts?",
+          "answer": "Use a named profile for each account and check the active one with runway auth status."
+        },
+        {
+          "question": "What should I check before estimating a job?",
+          "answer": "Use runway models list for the workspace’s available models and pricing. Confirm the balance separately."
+        },
+        {
+          "question": "Does an Apache license include credits?",
+          "answer": "Apache 2.0 applies to the CLI code. API access and credits belong to the service account."
+        }
+      ],
+      "ctaTitle": "Prepare a Runway workstation",
+      "ctaDescription": "Record the installation source and approved profile name for the next operator. Leave the API key out."
+    },
+    "zh": {
+      "seoTitle": "Runway：命令行工具发行版与 API 工作区权限",
+      "seoDescription": "找到 Runway 的 GitHub 组织和官方 CLI 安装包，了解如何核对工作区可用的视频模型。",
+      "heroTitle": "Runway",
+      "heroDescription": "准备使用 Runway 时，哪些内容从 GitHub 获取，哪些取决于 API 工作区？",
+      "aboutTitle": "关于 Runway",
+      "about": "Runway 在 GitHub 的 runwayml 组织下维护命令行客户端。仓库提供客户端代码和各平台发行版的链接。请求使用哪个账户取决于当前的 API 配置。接手另一个团队的需求时，先核对这项配置。",
+      "projectsTitle": "Runway 的项目",
+      "skillsTitle": "Runway Skills",
+      "skillsIntro": "浏览与 Runway 相关的 Skill。",
+      "faq": [
+        {
+          "question": "在哪里核对发布方？",
+          "answer": "GitHub 上的 runwayml 组织链接到 runwayml.com。安装前检查 cli 仓库的所有者。"
+        },
+        {
+          "question": "CLI 对应哪个 npm 包？",
+          "answer": "仓库列出的包名是 @runwayml/cli。按 npm 方式安装需要 Node.js 20 或更高版本。"
+        },
+        {
+          "question": "必须从源码构建吗？",
+          "answer": "Releases 页面提供预编译文件。按操作系统和处理器选择对应版本。"
+        },
+        {
+          "question": "怎样区分两个账户？",
+          "answer": "给每个账户设置一个具名配置，再用 runway auth status 确认当前使用的是哪一个。"
+        },
+        {
+          "question": "估算费用前先看什么？",
+          "answer": "用 runway models list 查看工作区可用的模型和价格，再单独确认余额。"
+        },
+        {
+          "question": "Apache 许可包含生成点数吗？",
+          "answer": "Apache 2.0 适用于 CLI 代码。API 权限和点数由服务账户管理。"
+        }
+      ],
+      "ctaTitle": "准备 Runway 工作站",
+      "ctaDescription": "为接手的人记录安装来源和获准使用的配置名称，切勿写入 API 密钥。"
+    }
+  },
+  "lightricks": {
+    "name": "Lightricks",
+    "type": "Organization",
+    "profileUrl": "https://github.com/Lightricks",
+    "logo": "/blog/brand/publishers/lightricks.webp",
+    "links": [
+      {
+        "href": "https://github.com/Lightricks",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://www.lightricks.com",
+        "label": {
+          "en": "www.lightricks.com",
+          "zh": "www.lightricks.com"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "LTX Desktop",
+        "url": "https://github.com/Lightricks/LTX-Desktop",
+        "en": {
+          "kind": "Desktop application",
+          "description": "On supported hardware, the LTX Desktop assistant can queue a local video job from a photo in your asset library."
+        },
+        "zh": {
+          "kind": "桌面应用",
+          "description": "硬件满足条件时，LTX Desktop 助手可以把素材库中的照片加入本地图生视频队列。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "Lightricks: LTX Desktop Installers and Model Access",
+      "seoDescription": "Find the LTX Desktop installer, check local video hardware and model access, and choose a provider if you use the optional assistant.",
+      "heroTitle": "Lightricks",
+      "heroDescription": "Can this workstation use the local video tools in LTX Desktop?",
+      "aboutTitle": "About Lightricks",
+      "about": "Lightricks publishes LTX Desktop through its GitHub organization. Start with the installer for your operating system, then compare the hardware table with the machine you will actually use. The application, the video weights and the chat assistant each have their own setup requirements.",
+      "projectsTitle": "Lightricks projects",
+      "skillsTitle": "Lightricks Skills",
+      "skillsIntro": "Browse Skills for Lightricks.",
+      "faq": [
+        {
+          "question": "Where are official builds published?",
+          "answer": "Use Releases in Lightricks/LTX-Desktop on GitHub. The organization profile links to the Lightricks website."
+        },
+        {
+          "question": "Which Linux packages are available?",
+          "answer": "The installation guide lists AppImage and deb packages for x64 and arm64. Check your architecture first."
+        },
+        {
+          "question": "Which Mac requirements matter?",
+          "answer": "The app requires macOS 14 or later. Local generation requires Apple Silicon, macOS 26 or later and sufficient unified memory for the job."
+        },
+        {
+          "question": "Where do I request access to gated weights?",
+          "answer": "Sign in to Hugging Face and follow the access requirements on the relevant model page before downloading."
+        },
+        {
+          "question": "Do I need a cloud chat provider?",
+          "answer": "No. Choose local Qwen before attaching or viewing private assets. If you use Gemini, Google receives messages, chat history, asset metadata and small thumbnails of attached or viewed assets."
+        },
+        {
+          "question": "Which terms cover the desktop code?",
+          "answer": "See LICENSE.txt for Apache 2.0. Check each model’s license separately when preparing a workstation for a team."
+        }
+      ],
+      "ctaTitle": "Check a workstation before installation",
+      "ctaDescription": "List the operating system, processor, available memory and model permissions. Flag any missing requirement before downloading large files."
+    },
+    "zh": {
+      "seoTitle": "Lightricks：LTX Desktop 安装包与模型访问权限",
+      "seoDescription": "查找 LTX Desktop 安装包，核对本地视频生成的硬件条件和模型权限。若使用可选的助手功能，再选择服务提供方。",
+      "heroTitle": "Lightricks",
+      "heroDescription": "这台工作站能使用 LTX Desktop 的本地视频工具吗？",
+      "aboutTitle": "关于 Lightricks",
+      "about": "Lightricks 通过其 GitHub 组织发布 LTX Desktop。先按操作系统找到安装包，再对照硬件表检查实际使用的机器。应用程序、视频权重和对话助手各有准备条件。",
+      "projectsTitle": "Lightricks 的项目",
+      "skillsTitle": "Lightricks Skills",
+      "skillsIntro": "浏览与 Lightricks 相关的 Skill。",
+      "faq": [
+        {
+          "question": "官方安装包在哪里发布？",
+          "answer": "在 GitHub 的 Lightricks/LTX-Desktop 仓库打开 Releases。组织主页也提供 Lightricks 官网入口。"
+        },
+        {
+          "question": "Linux 有哪些安装包？",
+          "answer": "安装指南列出 x64 和 arm64 的 AppImage 与 deb 包。先核对处理器架构。"
+        },
+        {
+          "question": "Mac 上要核对哪些条件？",
+          "answer": "应用需要 macOS 14 或更高版本。本地生成还需要 Apple 芯片、macOS 26 或更高版本，以及能满足任务需要的统一内存。"
+        },
+        {
+          "question": "受限权重从哪里申请？",
+          "answer": "登录 Hugging Face，按相应模型页的访问要求取得权限后再下载。"
+        },
+        {
+          "question": "对话必须接入云端吗？",
+          "answer": "不必。在附加或查看私有素材前选择本地 Qwen。如果使用 Gemini，Google 会收到消息、对话历史、素材元数据以及已附加或查看素材的小缩略图。"
+        },
+        {
+          "question": "桌面端代码采用什么许可？",
+          "answer": "LICENSE.txt 列出 Apache 2.0。为团队配置工作站时，还要单独检查各模型的许可。"
+        }
+      ],
+      "ctaTitle": "安装前检查工作站",
+      "ctaDescription": "列出操作系统、处理器、可用内存和模型权限。下载大文件前标出尚未满足的条件。"
     }
   }
 }

@@ -1588,7 +1588,8 @@
       "pushedAt": "2026-12-27T14:58:40Z",
       "reason": "ByteDance publishes bytedance/deer-flow on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
       "repositories": [
-        "bytedance/deer-flow"
+        "bytedance/deer-flow",
+        "bytedance/agentkit-samples"
       ]
     },
     "panniantong": {
@@ -1602,6 +1603,55 @@
       "reason": "Pnant publishes Panniantong/Agent-Reach on GitHub. The project uses MIT. Checked upstream ownership and execution instructions.",
       "repositories": [
         "Panniantong/Agent-Reach"
+      ]
+    },
+    "fal-ai-community": {
+      "status": "approved",
+      "checkedAt": "2026-12-28",
+      "representativeRepository": "fal-ai-community/skills",
+      "stars": 301,
+      "fork": false,
+      "archived": false,
+      "reason": "fal-ai-community/skills maintained by the GitHub organization fal-ai-community. MIT.",
+      "repositories": [
+        "fal-ai-community/skills",
+        "fal-ai-community/genmedia-cli"
+      ]
+    },
+    "modelslab": {
+      "status": "approved",
+      "checkedAt": "2026-12-28",
+      "representativeRepository": "ModelsLab/skills",
+      "stars": 14,
+      "fork": false,
+      "archived": false,
+      "reason": "ModelsLab/skills maintained by the GitHub organization ModelsLab. MIT.",
+      "repositories": [
+        "ModelsLab/skills"
+      ]
+    },
+    "runwayml": {
+      "status": "approved",
+      "checkedAt": "2026-12-28",
+      "representativeRepository": "runwayml/cli",
+      "stars": 4,
+      "fork": false,
+      "archived": false,
+      "reason": "runwayml/cli maintained by GitHub organization runwayml. Apache-2.0 for CLI or application code.",
+      "repositories": [
+        "runwayml/cli"
+      ]
+    },
+    "lightricks": {
+      "status": "approved",
+      "checkedAt": "2026-12-28",
+      "representativeRepository": "Lightricks/LTX-Desktop",
+      "stars": 2596,
+      "fork": false,
+      "archived": false,
+      "reason": "Lightricks/LTX-Desktop maintained by GitHub organization Lightricks. Apache-2.0 for CLI or application code.",
+      "repositories": [
+        "Lightricks/LTX-Desktop"
       ]
     }
   }
