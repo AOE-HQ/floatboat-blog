@@ -2410,8 +2410,8 @@
           "zh": "抽取三帧核对标签"
         },
         "description": {
-          "en": "Save the returned video and compare the first, middle and final frames with the photograph. If letters distort, review frame by frame to locate the first change. Log the request ID, file path and unchecked frames.",
-          "zh": "保存返回的视频，把首帧、中间帧和末帧与原图并排比较。若字形变了，逐帧回看定位首次变化，记下请求 ID、文件路径和未检查的画面。"
+          "en": "Save the returned video and compare the first, middle and final frames with the photograph. Play the full clip. If letters distort, review frame by frame to locate the first change. Log the request ID, file path and unchecked frames.",
+          "zh": "保存返回的视频，把首帧、中间帧和末帧与原图并排比较，再回放全片。若字形变了，逐帧回看定位首次变化，记下请求 ID、文件路径和未检查的画面。"
         }
       }
     ],
@@ -2469,8 +2469,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Plan a slow push-in on the approved jam jar photo. Ask which line of text must stay readable. Show the endpoint, upload destination and cost. After approval submit once. Compare that line in the first, middle and final frames. Record the request ID, output path and any checks you could not complete.",
-        "zh": "为获准使用的果酱瓶照片设计慢推镜头。先问我哪一行字必须清晰，展示端点、上传去向和费用。经我批准后提交一次。对照首帧、中间帧和末帧的那行字，记录请求 ID、输出路径及未核实的项目。"
+        "en": "Plan a slow push-in on the approved jam jar photo. Ask which line must stay legible. Show the endpoint, upload destination and cost. After approval submit once. Compare that line in the first, middle and final frames and play the full clip. If lettering changes, locate the first defect frame by frame. Record the request ID, output path and unchecked items.",
+        "zh": "为获准使用的果酱瓶照片设计慢推镜头。先问我哪一行字必须清晰，展示端点、上传去向和费用。经我批准后提交一次。对照首帧、中间帧和末帧的那行字，再回放全片。发现字形异常时逐帧定位首次变化。记录请求 ID、输出路径及未核实的项目。"
       }
     },
     "faq": [

@@ -103,7 +103,7 @@ def main():
                 r'currently lists (?:one|[0-9]+) |(?:one|[0-9]+) projects? (?:is|are) currently listed',
                 copy, re.I), (slug, section, 'Derive counts from the catalog')
     def membership(locale):
-        return {(e['id'], e['entryType'], e['authorHandle'], tuple(sorted(e['categories'])))
+        return {(e['id'], e['entryType'], e['authorHandle'], e['href'].removeprefix('/zh/').lstrip('/'), tuple(sorted(e['categories'])))
                 for e in catalog['locales'][locale]['public']}
     assert membership('en') == membership('zh')
     pages = {}
@@ -113,9 +113,12 @@ def main():
         page = Page(file.read_text())
         canonical = find(page.root, 'link', 'rel', 'canonical')
         if canonical:
-            pages[urlsplit(canonical[0].attrs['href']).path] = page.root
+            route = urlsplit(canonical[0].attrs['href']).path
+            assert route not in pages, ('Duplicate canonical', route)
+            pages[route] = page.root
     checked = 0
     comparisons = {}
+    reference_owners = {}
     for route, page in pages.items():
         for anchor in find(page, 'a', 'href'):
             target = urlsplit(urljoin('https://floatboat.ai'+route, anchor.attrs['href']))
@@ -147,6 +150,14 @@ def main():
             rows = find(directory, 'li', 'data-directory-row')
             assert [find(row, 'a')[0].attrs['href'] for row in rows] == expected, (locale, section)
         public_paths = {e['href'] for e in entries}
+        assert len(public_paths) == len(entries) == len({e['id'] for e in entries}), locale
+        assert active_publishers <= {p['handle'] for p in catalog['publishers']}
+        base = f'{prefix}/skills-marketplace/'
+        details = {url for url in pages if url.startswith(base)
+                   and url[len(base):].count('/') == 1 and not url.startswith(base + 'categories/')}
+        references = set()
+        reference_owners[locale] = set()
+        category_paths = set()
         expected_reference_publishers = {
             f"{prefix}/skills-marketplace/{p['handle']}" for p in catalog['publishers']
             if p['handle'] not in active_publishers and not p['organizationProfile']
@@ -165,12 +176,17 @@ def main():
             summary, = find(root, 'div', 'data-publisher-tier', tier)
             assert int(summary.attrs['data-listed']) == len(works), (locale, handle)
             links = [a.attrs['href'] for a in find(summary, 'a')]
+            destinations = [urlsplit(urljoin('https://floatboat.ai' + base + handle, href))
+                            for href in links if not href.startswith('#')]
+            direct = [u.path for u in destinations if u.hostname == 'floatboat.ai']
+            expected_direct = ([base + 'categories'] if not works else
+                               [works[0]['href']] if len(works) == 1 else [])
+            assert direct == expected_direct, (locale, handle, direct)
+            jumps = {href for href in links if href.startswith('#publisher-')}
+            expected_jumps = {f"#publisher-{e['entryType']}s-title" for e in works} if len(works) > 1 else set()
+            assert jumps == expected_jumps, (handle, jumps)
             if not works:
                 assert f'{prefix}/skills-marketplace/categories' in links, handle
-            elif len(works) == 1:
-                assert works[0]['href'] in links, handle
-            else:
-                assert {f"#publisher-{e['entryType']}s-title" for e in works} <= set(links), handle
             expected_references = {
                 e['href'] for e in inventory
                 if e['authorHandle'] == handle and e['href'].startswith('/') and e['href'] not in public_paths
@@ -179,6 +195,10 @@ def main():
             assert len(reference_sections) == bool(expected_references), (locale, handle, 'references')
             if reference_sections:
                 actual = [a.attrs['href'] for a in find(reference_sections[0], 'a')]
+                assert references.isdisjoint(actual), ('Reference listed twice', handle)
+                assert all(url.startswith(base + handle + '/') for url in actual), (handle, actual)
+                reference_owners[locale].update((handle, url[len(base):]) for url in actual)
+                references.update(actual)
                 assert len(actual) == len(expected_references) and set(actual) == expected_references, (locale, handle)
             for kind in ['skill', 'project']:
                 selected = [e for e in entries if e['entryType'] == kind and e['authorHandle'] == handle]
@@ -187,6 +207,8 @@ def main():
                 if selected:
                     cards = find(sections[0], 'article')
                     assert [find(card, 'a')[0].attrs['href'] for card in cards] == [e['href'] for e in selected]
+        assert public_paths.isdisjoint(references)
+        assert details == public_paths | references, (locale, details ^ (public_paths | references))
         for entry in inventory:
             if entry['href'].startswith('/'):
                 assert entry['href'] in pages, ('Missing existing detail route', entry['href'])
@@ -215,11 +237,16 @@ def main():
                 for card, entry in zip(cards, expected):
                     assert find(card, 'h3')[0].text().strip() == entry['name']
                     assert labels(card) == [t['label'] for t in entry['taxonomy']['categories'] + entry['taxonomy']['tags']]
-                    assert find(card, 'a')[0].attrs['href'] == entry['href']
+                    target = find(card, 'a')[0].attrs['href']
+                    assert target == entry['href']
+                    category_paths.add(target)
             schemas = [json.loads(n.data) for n in find(root, 'script', 'type', 'application/ld+json')]
             collection = next(s for s in schemas if s.get('@type') == 'CollectionPage')['mainEntity']
             assert collection['numberOfItems'] == len(selected)
             assert [e['name'] for e in collection['itemListElement']] == [e['name'] for e in selected]
+        assert category_paths == public_paths, (locale, category_paths ^ public_paths)
+        print(f'{locale}: {len(details)} details, {len(public_paths)} listed, '
+              f'{len(references)} references, {len(active_publishers)} active publishers')
         for entry in entries:
             if not entry['href'].startswith('/'):
                 continue
@@ -232,6 +259,7 @@ def main():
             expected = [t['label'] for t in entry['taxonomy']['categories'] + entry['taxonomy']['tags']]
             assert labels(profile[0])[:len(expected)] == expected, entry['href']
             checked += 1
+    assert reference_owners['en'] == reference_owners['zh']
     assert comparisons['en'] == comparisons['zh']
     sitemap = ElementTree.parse('.next/server/app/blog/sitemap.xml.body')
     marketplace_sitemap = {

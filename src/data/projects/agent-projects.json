@@ -13941,7 +13941,7 @@
           },
           {
             "title": "Download one take",
-            "description": "After approval, replace --dry-run with -o plane.mp4 in the same command. Use an unused filename. Play the file, verify five seconds and record whether the nose clears the right window frame by 4 seconds."
+            "description": "After approval, replace --dry-run with -o plane.mp4 in the same command. Use an unused filename. Play the file, verify five seconds and log the first crossing of the right window frame by the nose. Mark it on time by 4 seconds, late after that, or never crossed."
           }
         ]
       },
@@ -14035,7 +14035,7 @@
           },
           {
             "title": "下载一条样片",
-            "description": "获准后，把同一命令中的 --dry-run 换成 -o plane.mp4。确保文件名未被占用。播放文件，核对时长是否为五秒，记录机头是否在第 4 秒结束前越过右侧窗框。"
+            "description": "获准后，把同一命令中的 --dry-run 换成 -o plane.mp4。确保文件名未被占用。播放文件，核对时长是否为五秒，记录机头首次越过右窗框的时刻。4 秒以内为按时，超过 4 秒为迟到，始终未越过则单独注明。"
           }
         ]
       },

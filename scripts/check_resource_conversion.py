@@ -80,6 +80,14 @@ def main():
         assert len(page.ids) == len(set(page.ids)), f'Duplicate IDs: {path}'
         assert page.task.strip() and page.task in page.preview, f'Missing task: {path}'
         assert tasks[key][locale]['outcome'] in page.preview, f'Missing output: {path}'
+        conditions = tasks[key][locale].get('conditions')
+        if key in ('lightricks/ltx-desktop', 'runwayml/runway-cli', 'fal-ai-community/fal-video-generation'):
+            assert conditions, f'Missing execution conditions: {path}'
+        if conditions:
+            assert conditions not in page.task, f'Conditions must survive task edits: {path}'
+            assert page.preview.count(conditions) == 1, path
+            assert page.preview.index(conditions) < page.preview.index(page.task), path
+            assert 'floatboat-task-input-conditions' in page.ids, path
         assert 'https://github.com/' in page.preview, f'Missing upstream reference: {path}'
         assert len(page.downloads) == 1, f'Wrong download count: {path}'
         download = urlsplit(page.downloads[0])

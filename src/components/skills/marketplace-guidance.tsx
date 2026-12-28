@@ -69,12 +69,12 @@ export function GuideCheck({locale, id}: {locale: SkillLocale; id: string}) {
   const fields = skill ? [
     [zh ? "宿主与工具" : "Host and tools", zh ? "终端 Agent 用 genmedia，插件宿主用已配置的 fal MCP 工具。单独加载指引无法发起生成。" : "Use genmedia with a terminal agent or configured fal MCP tools in a plugin host. Loading the instructions alone cannot start a render."],
     [zh ? "输入与授权" : "Input and consent", zh ? "准备有上传权的果酱瓶照片和一条运镜要求。先让 Agent 报出端点、计费单位和一次试片的预估费用。" : "Bring a jam jar photo cleared for upload and one camera move. Ask for the endpoint, billing unit and estimated cost of a single test."],
-    [zh ? "交付示例" : "Example handoff", zh ? "慢推镜头加三张对照帧。若中间帧的标签上的字母变形，即使首尾一致也标为返工。" : "A slow push-in plus three frames. Flag a distorted letter in the middle frame even if both ends match."],
+    [zh ? "交付示例" : "Example handoff", zh ? "慢推镜头附三张对照帧。三帧只能抽查，还要回放全片。发现字形变化时逐帧定位，标记返工。" : "Deliver a slow push-in with three sample frames. Play the full clip too. If a letter changes, locate the first defect frame by frame and flag it for revision."],
     [zh ? "端点不匹配" : "Wrong endpoint", zh ? "若只接受文字，先停下。换用支持首帧的端点后，重新核算费用并请求批准。" : "Stop if the endpoint only accepts text. Recheck cost and approval for an endpoint that accepts a first frame."],
   ] : terminal ? [
     [zh ? "终端环境" : "Terminal setup", zh ? "npm 安装路径需要 Node.js 20 或更高版本。提交前由账户持有人核对 Runway 配置与点数。" : "The npm route requires Node.js 20 or later. Have the account owner verify the Runway profile and credits before submission."],
     [zh ? "本地与云端" : "Local and hosted", zh ? "用 --dry-run 检查请求，确认画幅和五秒时长。只有获准提交后才把描述送往托管服务。" : "Use --dry-run to inspect the ratio and five-second duration locally. Send the prompt to the hosted service only after approval."],
-    [zh ? "交付示例" : "Example handoff", zh ? "交付 plane.mp4、任务 ID 和机头越过右窗框的时间点。到第 4 秒仍未越过就记为未达标。" : "Hand over plane.mp4, the task ID and the time the nose clears the right window frame. Mark a miss if it has not crossed by 4 seconds."],
+    [zh ? "交付示例" : "Example handoff", zh ? "回放完整的五秒样片。交付 plane.mp4、任务 ID 和机头首次越过右窗框的时刻。超过 4 秒或未越过均未达标。" : "Play all five seconds. Deliver plane.mp4, the task ID and the first time the nose clears the right window frame. A crossing after 4 seconds or no crossing counts as a miss."],
     [zh ? "终端断开" : "Lost connection", zh ? "用已保存的任务 ID 查询状态。确认原任务失败并获得新的费用授权后再重试。" : "Look up the saved task ID. Retry only after confirming failure and obtaining approval for another charge."],
   ] : [
     [zh ? "工作站" : "Workstation", zh ? "LTX Desktop 目前为测试版。核对 Windows、Linux 或 Apple 芯片 Mac 对应的发行包和硬件表。先确认生成工具可用，再下载所需权重。" : "LTX Desktop is in beta. Check the release and hardware matrix for Windows, Linux or Apple silicon. Confirm generation is available before downloading weights."],
