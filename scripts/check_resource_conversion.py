@@ -60,6 +60,7 @@ class Page(HTMLParser):
 
 
 def main():
+    guided = json.loads(Path("src/data/skills/media-guidance.json").read_text())["resources"]
     tasks = json.loads(Path('src/data/resource-start-tasks.json').read_text())
     expected = {(f'{prefix}/skills-marketplace/{key}', key, locale)
                 for key in tasks for prefix, locale in [('', 'en'), ('/zh', 'zh')]}
@@ -81,7 +82,7 @@ def main():
         assert page.task.strip() and page.task in page.preview, f'Missing task: {path}'
         assert tasks[key][locale]['outcome'] in page.preview, f'Missing output: {path}'
         conditions = tasks[key][locale].get('conditions')
-        if key in ('lightricks/ltx-desktop', 'runwayml/runway-cli', 'fal-ai-community/fal-video-generation'):
+        if key in guided or key in ('lightricks/ltx-desktop', 'runwayml/runway-cli', 'fal-ai-community/fal-video-generation'):
             assert conditions, f'Missing execution conditions: {path}'
         if conditions:
             assert conditions not in page.task, f'Conditions must survive task edits: {path}'

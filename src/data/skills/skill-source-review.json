@@ -2303,6 +2303,39 @@
         "searchDemand": "ModelsLab video fusion fetch — Track a Video Fusion Job (volume unknown)",
         "reason": "ModelsLab Video Fusion v7 separates job creation from retrieval. A saved ID lets an editor check an unfinished render later."
       }
+    },
+    "fal-ai-community/storyboard-to-short-film": {
+      "repository": "fal-ai-community/skills",
+      "stars": 301,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/storyboard-to-short-film/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/storyboard-to-short-film/SKILL.md",
+      "checkedAt": "2026-12-28",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Official fal-ai-community/skills repository, MIT. The Claude plugin manifest points to the skills directory.",
+        "taskValue": "Produce a timed film from individual boards, check changes across cuts and preserve separate clips.",
+        "maintenance": "Public main at d002845b98ab6c19757cab9d73f5865407baa940 checked 2026-12-28. The CLI runner and guide ship together.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/docs/install.md",
+            "sourceUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/genmedia/scripts/run_plan.py",
+            "setup": "claude --plugin-dir /path/to/skills. Replace /path/to/skills with the reviewed fal skills repository root to load the plugin locally. Install genmedia CLI separately, run genmedia setup privately and use Python 3.10+ for the runner. An editor is needed to join clips.",
+            "dependencies": "Claude Code, full fal plugin, genmedia CLI, Python 3.10+, fal account, editor and approved remote image URLs.",
+            "permissions": "Read approved boards, write state and clips, confirm disclosure to fal and the price before each submission.",
+            "input": "Use storyboard-to-short-film with my three approved courier boards in order. Match my runtime and aspect ratio. Show the shot plan, upload destinations and price against my cap. Wait for approval before each paid stage. Check the red bicycle and parcel across both cuts. Export with my editor if available, otherwise return the reviewed clips and list what remains. Stop if the price is unknown or exceeds the remaining budget. Verify export duration and aspect ratio.",
+            "invocation": "Copy storyboard-to-short-film/assets/plan.json into your project. Replace the examples with one stage per shot using approved URLs and unique IDs. From that folder preview the first stage with python3 /path/to/skills/skills/genmedia/scripts/run_plan.py plan.json --stage shot-01 --state ./courier-state. Replace the path prefix with the repository root and use a fresh state directory. After approval, add --execute once to submit shot-01. Once an asynchronous request has an ID, replace --execute with --poll. Keep the same state directory and poll again later if queued. Play the downloaded take before repeating these steps for each approved shot.",
+            "expectedOutput": "A film with two checked cuts and a shot log, or the completed takes and the precise reason work stopped.",
+            "verification": "Assemble the three approved takes in a local editor. Play across both joins, check the parcel position and measure the exported runtime. Keep the shot table, sources and job IDs with the film."
+          }
+        ],
+        "searchDemand": "storyboard to short film fal / timed multi-shot video (intent only, volume unknown)",
+        "reason": "The animation of a single photo is already covered. This guide adds stage recovery, shot continuity, assembly and export review."
+      }
     }
   }
 }

@@ -886,11 +886,11 @@
       {
         "en": {
           "title": "Animate a still",
-          "description": "For a product shot, set a fixed edge and a moving detail. Compare the first, middle and last frames before approving the result."
+          "description": "For a product shot, set a fixed edge and a moving detail. Compare the first, middle and last frames, then watch the full clip for jitter between samples."
         },
         "zh": {
           "title": "让照片动起来",
-          "description": "为商品选一条不能移动的边缘，再指定一个要动的细节。对照首帧、中间帧和尾帧后再决定是否采用。"
+          "description": "为商品选一条不能移动的边缘，再指定一个要动的细节。对照首帧、中间帧和尾帧，再完整回放，查找抽帧间的抖动。"
         }
       },
       {

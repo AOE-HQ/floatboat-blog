@@ -3932,7 +3932,7 @@
         },
         {
           "question": "Is OpenMontage Studio the same thing as the repository?",
-          "answer": "The public repository documents the source workflow for a coding assistant. The website describes Studio as a Windows desktop app in private alpha."
+          "answer": "The public repository documents the source workflow for a coding assistant. The website describes Studio as a desktop app for Windows and Apple Silicon Macs."
         },
         {
           "question": "What does the AGPL cover?",
@@ -4044,7 +4044,7 @@
         },
         {
           "question": "OpenMontage Studio 和开源仓库是同一个入口吗？",
-          "answer": "公开仓库说明如何从源码在编程 Agent 环境运行；官网介绍的 Studio 是处于私有 Alpha 的 Windows 桌面应用。"
+          "answer": "公开仓库说明如何从源码在编程 Agent 环境运行；官网介绍的 Studio 是支持 Windows 和苹果芯片 Mac 的桌面应用。"
         },
         {
           "question": "AGPL 许可覆盖哪些内容？",
@@ -14508,6 +14508,250 @@
           "question": "MIT 许可覆盖哪些内容？",
           "answer": "它适用于 genmedia CLI 代码。端点定价、服务条款和原片权利需要分别核对。"
         }
+      ]
+    }
+  },
+  {
+    "author": "hkuds",
+    "slug": "vimax",
+    "name": "ViMax",
+    "repository": "https://github.com/HKUDS/ViMax",
+    "website": "https://github.com/HKUDS/ViMax",
+    "documentation": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/readme.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/LICENSE",
+    "classification": "agent-system",
+    "reviewedAt": "2026-12-28",
+    "related": [
+      "calesthio/openmontage",
+      "lightricks/ltx-desktop",
+      "runwayml/runway-cli",
+      "fal-ai-community/genmedia-cli"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/main_script2video.py",
+        "label": {
+          "en": "Script input",
+          "zh": "剧本入口"
+        }
+      },
+      {
+        "href": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/configs/script2video.yaml",
+        "label": {
+          "en": "Pipeline configuration",
+          "zh": "流程配置"
+        }
+      },
+      {
+        "href": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/pipelines/script2video_pipeline.py",
+        "label": {
+          "en": "Shot generation and assembly",
+          "zh": "镜头生成与合成"
+        }
+      },
+      {
+        "href": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/utils/video.py",
+        "label": {
+          "en": "Video export",
+          "zh": "视频导出"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "ViMax: Turn a Screenplay into a Multi-Shot Video",
+      "seoDescription": "Turn a station scene into numbered clips with ViMax Script2Video. Review the final MP4 and choose a fresh directory when the script or settings change.",
+      "description": "Run ViMax’s Python pipeline on a scene and a visual style. Trace a continuity error in the final film back to an individual shot.",
+      "kind": "Script to multi-shot video",
+      "overviewTitle": "From a line of action to a sequence of shots",
+      "capabilitiesTitle": "What ViMax saves during a render",
+      "capabilitiesIntro": "Look at the intermediate files before deciding which part of a scene to change.",
+      "capabilities": [
+        {
+          "title": "Camera plan",
+          "description": "The camera tree groups related shots so a later view can use the first view as a reference."
+        },
+        {
+          "title": "Frame references",
+          "description": "A shot starts with an image. Shots marked for medium or large changes also use a closing frame to guide the motion."
+        },
+        {
+          "title": "Separate video files",
+          "description": "The pipeline keeps video.mp4 inside each numbered shot directory and combines the clips into final_video.mp4."
+        }
+      ],
+      "useCases": {
+        "title": "Scenes worth testing before a longer production",
+        "description": "Choose a scene with an observable change so the review has a clear focus.",
+        "items": [
+          {
+            "title": "An object changes hands",
+            "description": "Write a handoff between two people at a train station. Compare the frame before the cut with the one after it and flag any duplicate suitcase."
+          },
+          {
+            "title": "Reverse angles",
+            "description": "Use a short exchange across a café table. Check whether each character looks toward the other after the camera changes sides and mark confusing eyelines for revision."
+          },
+          {
+            "title": "A change in pace",
+            "description": "Run an approved second version of a chase in a fresh directory with a tighter shot limit. Compare when the pursuer first appears and which version preserves the geography."
+          },
+          {
+            "title": "A break in motion",
+            "description": "If a skater jumps forward at a cut, replay both source clips separately. Note whether the jump occurs inside a generated take or only at the join."
+          }
+        ]
+      },
+      "howTo": {
+        "title": "How to render a station handoff",
+        "description": "Use the source checkout with uv and Python 3.12 or later. Run Python directly or let Codex CLI run it with permission to read the script, write files, access the network and call paid services. Configure provider accounts privately.",
+        "items": [
+          {
+            "title": "Set up the project",
+            "description": "Run uv sync at the repository root. Check the chat, image and video services in configs/script2video.yaml. Point working_dir at an unused directory for this version. The sample uses OpenRouter for chat and Google for images and video. Two image candidates require a vision-capable selector. Set image_selection.num_candidates to 1 to skip that comparison."
+          },
+          {
+            "title": "Write the handoff",
+            "description": "In main_script2video.py replace script with the station scene. Set user_requirement to request a wide view and a close-up. Use style to describe the look of the station."
+          },
+          {
+            "title": "Run one approved trial",
+            "description": "Review the destinations and cost limit. Once approved, use uv run python main_script2video.py. A run can make multiple service calls. Stop on unexpected costs or service errors. Request rate limits do not cap spending. Set a provider limit first because the script can proceed without pausing for each call."
+          },
+          {
+            "title": "Inspect the joined video",
+            "description": "Open final_video.mp4 under working_dir. Compare the handoff with the clips under shots and list any missing action, reversed direction or discontinuity with its shot number."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Which configuration controls this example?",
+          "answer": "The source entry reads configs/script2video.yaml. Editing agent.local.yaml for an interactive session alone will not configure this script."
+        },
+        {
+          "question": "Does one run cost one credit?",
+          "answer": "Planning, image candidates and motion can each trigger requests. Check provider pricing and set an enforceable spending limit at the provider before authorizing a trial."
+        },
+        {
+          "question": "Why did the previous ending return?",
+          "answer": "ViMax can skip an existing clip or final file. Check the working directory and keep changed scripts in a fresh output location."
+        },
+        {
+          "question": "Can I resume an interrupted trial?",
+          "answer": "For an unchanged scene inspect the saved files and provider jobs first. Verify any uncertain charge before reusing the directory or requesting more footage."
+        },
+        {
+          "question": "Is the requested shot count exact?",
+          "answer": "Treat the shot count as a direction. Compare the generated sequence with the brief and record any extra or missing angles."
+        },
+        {
+          "question": "May I publish the result commercially?",
+          "answer": "ViMax code uses MIT. Confirm separate rights for the script, reference assets and output of each service before distributing the film."
+        }
+      ],
+      "overview": [
+        "At a station, a traveler passes a green suitcase to a friend. A wide shot shows who owns it. The close-up needs to show the same case leaving the right hand. ViMax can start from that written action and plan the views before generating footage.",
+        "The Script2Video pipeline connects a chat model with image and video services. It builds character references and groups shots by camera. A shared reference can help the next shot match, but it takes a human review to catch a handle that changes color or a hand that swaps sides.",
+        "Choose this route when you have a script and want to inspect the resulting clips. For a finished storyboard with fixed timing, a shot-by-shot production plan gives you more direct control. For existing footage, start with an editor."
+      ]
+    },
+    "zh": {
+      "seoTitle": "ViMax：把剧本制作成多镜头视频",
+      "seoDescription": "用 ViMax Script2Video 把车站剧本制作成编号片段，检查合成 MP4。剧本或配置有变时，另选输出目录。",
+      "description": "把一场戏和画面风格交给 ViMax 的 Python 流程。从合成片中发现穿帮时，可回查对应镜头。",
+      "kind": "剧本生成多镜头视频",
+      "overviewTitle": "从一句动作描写到一组镜头",
+      "capabilitiesTitle": "渲染时会留下哪些文件",
+      "capabilitiesIntro": "先看中间文件，再决定要调整剧本、关键帧还是剪接点。",
+      "capabilities": [
+        {
+          "title": "机位安排",
+          "description": "机位树把有关联的镜头分组，后续画面可以参考同机位的首个画面。"
+        },
+        {
+          "title": "关键帧参考",
+          "description": "每镜有起始画面。被标为中等或大幅变化的镜头还会使用尾帧来引导动作。"
+        },
+        {
+          "title": "分镜文件",
+          "description": "流程在每个编号镜头目录中保存 video.mp4，再把各段拼成 final_video.mp4。"
+        }
+      ],
+      "useCases": {
+        "title": "适合在长片开工前试做的场景",
+        "description": "选一段变化清晰的戏，让审片时有具体的判断依据。",
+        "items": [
+          {
+            "title": "道具交接",
+            "description": "写一段车站交接行李的戏。对照切换前后的画面，确认箱子从递出者手中移到接手者手中，并标出重复出现的箱子。"
+          },
+          {
+            "title": "正反打",
+            "description": "从咖啡桌两侧的简短对话开始。机位变化后，检查两人的视线是否仍然朝向对方。把容易误解为望向别处的镜头列入修改清单。"
+          },
+          {
+            "title": "节奏试剪",
+            "description": "另开输出目录，在获准后用更少的镜头重做一段追逐戏。比较追赶者第一次出现的时刻，判断哪一版更容易看懂双方位置。"
+          },
+          {
+            "title": "动作断点",
+            "description": "滑板手在剪接处突然向前跳时，分别播放相邻的两个源片段，判断跳变发生在生成镜头内部还是只在拼接后出现。"
+          }
+        ]
+      },
+      "howTo": {
+        "title": "如何生成车站交接场景",
+        "description": "源码版需要 uv 和 Python 3.12 或更新版本。可以直接执行 Python，也可以授权 Codex CLI 读取剧本、写入文件、联网并调用付费服务。私下配置服务账号。",
+        "items": [
+          {
+            "title": "准备工程",
+            "description": "在仓库根目录执行 uv sync。核对 configs/script2video.yaml 中的对话、图片和视频服务，把 working_dir 指向本版专用的空目录。示例分别使用 OpenRouter 对话服务和 Google 图像、视频服务。默认两张候选图需要支持视觉的模型做选择。将 image_selection.num_candidates 设为 1 可跳过比较。"
+          },
+          {
+            "title": "写清交接动作",
+            "description": "将 main_script2video.py 中的 script 替换为车站剧本，在 user_requirement 中写明需要全景和特写，用 style 描述车站的画面风格。"
+          },
+          {
+            "title": "运行一次获准试拍",
+            "description": "确认素材去向和费用上限。获准后执行 uv run python main_script2video.py。一次运行可能发出多次服务请求，遇到费用异常或服务错误就停下。请求频率限制无法控制总支出。脚本可能连续调用服务，不会逐次等待确认，先设服务端限额。"
+          },
+          {
+            "title": "检查合成结果",
+            "description": "打开 working_dir 下的 final_video.mp4，对照 shots 中的片段检查交接过程。把遗漏动作、方向颠倒或衔接问题记在相应的镜头编号下。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "示例读取哪个配置？",
+          "answer": "源码入口读取 configs/script2video.yaml。只改交互会话用的 agent.local.yaml 无法配置这个脚本。"
+        },
+        {
+          "question": "运行一次只扣一个额度吗？",
+          "answer": "规划、候选图片和动态镜头都可能产生请求。授权试拍前先查各服务单价，在服务端设置可执行的费用上限。"
+        },
+        {
+          "question": "为什么看到的还是旧结尾？",
+          "answer": "ViMax 可能跳过已有的片段或成片。核对工作目录，剧本有改动时为新版指定新的输出位置。"
+        },
+        {
+          "question": "能继续中断的试拍吗？",
+          "answer": "剧本未变时，先查已有文件和服务端任务。核清不确定的扣费后，再决定是否复用目录或追加生成。"
+        },
+        {
+          "question": "镜头数会严格符合要求吗？",
+          "answer": "把镜头数当作创作要求。对照任务说明清点结果，标出多余或缺失的机位。"
+        },
+        {
+          "question": "成片能直接商用吗？",
+          "answer": "ViMax 代码采用 MIT 许可。发行前需另行核实剧本、参考素材和各服务生成结果的使用权。"
+        }
+      ],
+      "overview": [
+        "在车站，旅客把绿色行李箱交给朋友。全景要交代箱子原先在谁手里，特写要拍清同一只箱子从右手递出去。ViMax 能从这段动作描写开始，规划机位并生成片段。",
+        "Script2Video 将对话模型、图像和视频服务串起来，先建立人物参考，再按机位组织镜头。共享参考有助于前后衔接，但提手变色、左右手错位仍需人工检查。",
+        "有剧本、希望逐镜回看的团队适合这条路径。若已有定稿分镜且每段时长都已确定，逐镜安排制作更便于控制。手上已有实拍素材时，可以直接从剪辑工具开始。"
       ]
     }
   }

@@ -1,8 +1,11 @@
+import media from "@/data/skills/media-guidance.json";
 import Link from "next/link";
 import type { SkillLocale } from "@/lib/skills/featured-skills";
 import type { getStoreCatalog } from "@/lib/skills/skill-categories";
 
 type Entries = ReturnType<typeof getStoreCatalog>;
+const resources: Record<string, (typeof media.resources)[keyof typeof media.resources]> = media.resources;
+const publishers: Record<string, (typeof media.publishers)[keyof typeof media.publishers]> = media.publishers;
 const frame = "mx-auto max-w-7xl px-5 sm:px-8";
 const link = "underline underline-offset-4 decoration-black/35 hover:decoration-current focus-visible:outline-2 focus-visible:outline-offset-4";
 const heading = "font-serif text-3xl tracking-tight sm:text-4xl";
@@ -27,6 +30,10 @@ export function CategoryGuide({locale, entries, video}: {locale: SkillLocale; en
     [runway, zh ? "五秒文字脚本" : "Five-second brief", zh ? "在终端预检画幅和时长，保留请求正文。" : "Preview the ratio and duration in a terminal and keep the request body.", zh ? "预检不提交。真实生成使用 Runway 账户。" : "A dry run stops locally. Generation uses a Runway account."],
     [ltx, zh ? "禁止上传的照片" : "No upload permitted", zh ? "先选本地 Qwen 助手和本地视频模型，再附图。" : "Select local Qwen and a local video model before attaching the image.", zh ? "先核对设备兼容性与模型访问权。" : "Check device compatibility and model access."],
     [cli, zh ? "待处理的已有片段" : "Existing clip", zh ? "用命令行核对端点是否接受视频输入。" : "Check whether the endpoint accepts video input from the CLI.", zh ? "确认传输权限、文件限制和计价单位。" : "Verify upload rights, file limits and billing units."],
+    ["fal-ai-community/storyboard-to-short-film", zh ? "连续分镜" : "Connected boards", zh ? "逐格标出前后镜头要保留的细节。" : "Mark details that must survive each cut.", zh ? "逐次确认上传和生成费用。" : "Approve uploads and generation costs per action."],
+    ["hkuds/vimax", zh ? "分场剧本" : "Script with scenes", zh ? "核对 Script2Video 的服务与输出目录。" : "Inspect Script2Video services and the output folder.", zh ? "为多次调用设置费用硬上限。" : "Set a hard cap across calls."],
+    ["heygen-com/slideshow", zh ? "现场演讲大纲" : "Live talk outline", zh ? "画出主线和可跳过的附页。" : "Map the main talk and optional slides.", zh ? "确认本地启动权限和外部资源来源。" : "Check local launch permission and external asset sources."],
+    ["jamiepine/voicebox", zh ? "旁白台词" : "Narration script", zh ? "先用一句话试听数字和重音。" : "Test numbers and emphasis in one line.", zh ? "核实声音授权与后端。" : "Check voice rights and the backend."],
   ];
   return <div className={frame} data-category-size={entries.length}>
     <JumpLinks locale={locale} items={[
@@ -63,10 +70,17 @@ export function CategoryGuide({locale, entries, video}: {locale: SkillLocale; en
 
 export function GuideCheck({locale, id}: {locale: SkillLocale; id: string}) {
   const zh = locale === "zh";
-  if (![fal, runway, ltx].includes(id)) return null;
+  const resource = resources[id];
+  const guide = resource?.[locale];
+  if (!guide && ![fal, runway, ltx].includes(id)) return null;
   const skill = id === fal;
   const terminal = id === runway;
-  const fields = skill ? [
+  const fields = guide ? [
+    [zh ? "准备材料" : "What to bring", guide.input],
+    [zh ? "验收方法" : "What to verify", guide.check],
+    [zh ? "出现偏差时" : "If the check fails", guide.recovery],
+    [zh ? "换一种做法" : "Another approach", <Link key={resource.alternate} className={link} href={path(locale,resource.alternate)}>{guide.choice}</Link>],
+  ] as const : skill ? [
     [zh ? "宿主与工具" : "Host and tools", zh ? "终端 Agent 用 genmedia，插件宿主用已配置的 fal MCP 工具。单独加载指引无法发起生成。" : "Use genmedia with a terminal agent or configured fal MCP tools in a plugin host. Loading the instructions alone cannot start a render."],
     [zh ? "输入与授权" : "Input and consent", zh ? "准备有上传权的果酱瓶照片和一条运镜要求。先让 Agent 报出端点、计费单位和一次试片的预估费用。" : "Bring a jam jar photo cleared for upload and one camera move. Ask for the endpoint, billing unit and estimated cost of a single test."],
     [zh ? "交付示例" : "Example handoff", zh ? "慢推镜头附三张对照帧。三帧只能抽查，还要回放全片。发现字形变化时逐帧定位，标记返工。" : "Deliver a slow push-in with three sample frames. Play the full clip too. If a letter changes, locate the first defect frame by frame and flag it for revision."],
@@ -82,9 +96,9 @@ export function GuideCheck({locale, id}: {locale: SkillLocale; id: string}) {
     [zh ? "交付示例" : "Example handoff", zh ? "一条热气上升的片段，附杯柄首次偏离杯碟的时间点。杯柄一直稳定时注明通过。" : "Deliver a steam shot and the first timestamp where the handle shifts against the saucer. Mark a pass if the handle stays fixed."],
     [zh ? "看不到生成工具" : "Generation unavailable", zh ? "核对系统版本、显存或统一内存及模型权限。未经许可，别为绕过设备限制把照片改发到云端。" : "Check the OS, video or unified memory and model access. Ask permission before considering a cloud workflow for the photo."],
   ];
-  return <section className={frame} data-guide={skill ? "skill" : terminal ? "cli" : "desktop"} aria-labelledby="check-title">
+  return <section className={frame} data-guide={resource?.kind ?? (skill ? "skill" : terminal ? "cli" : "desktop")} aria-labelledby="check-title">
     <JumpLinks locale={locale} items={[["check-title",zh ? "开始前" : "Before you start"],["use-cases",zh ? "场景" : "Use cases"],["how-to",zh ? "操作步骤" : "Steps"]]} />
-    <h2 id="check-title" className={heading+" scroll-mt-24 pt-5"}>{skill ? (zh ? "让 Agent 先核对瓶身标签" : "Brief your agent on the jar label") : terminal ? (zh ? "提交前核对终端和账户" : "Check the terminal and account before submitting") : (zh ? "让素材留在工作站" : "Keep the shot on your workstation")}</h2>
+    <h2 id="check-title" className={heading+" scroll-mt-24 pt-5"}>{guide?.title ?? (skill ? (zh ? "让 Agent 先核对瓶身标签" : "Brief your agent on the jar label") : terminal ? (zh ? "提交前核对终端和账户" : "Check the terminal and account before submitting") : (zh ? "让素材留在工作站" : "Keep the shot on your workstation"))}</h2>
     <dl className="my-6 grid gap-x-10 md:grid-cols-2">{fields.map(([label,value]) => <div key={label} className="border-t border-black/10 py-5"><dt className="font-medium">{label}</dt><dd className="mt-2 max-w-prose leading-7">{value}</dd></div>)}</dl>
     <Link className={link} href={path(locale,"categories/video-production")+"#compare"}>{zh ? "比较其他素材与制作方式" : "Compare other inputs and workflows"}</Link>
   </section>;
@@ -106,16 +120,13 @@ export function PublisherGuide({locale, handle, entries, organizationProfile}: {
   const title = tier === "profile" ? (zh ? "组织资料" : "Organization profile")
     : tier === "reference" ? (zh ? "历史资料" : "Historical reference")
     : (zh ? "本站收录" : "Listed here");
-  const decision = handle === "runwayml" ? [
+  const decision = publishers[handle]?.[locale] ?? (handle === "runwayml" ? [
     zh ? "接手团队的 Runway 账户" : "Taking over a team’s Runway setup",
     zh ? "先从 Runway 的 GitHub 组织确认 CLI 的发行来源，再请账户负责人确认允许使用的工作区。交接单只记配置名称、点数审批人和可用的生成范围，密钥由使用者在本机配置。" : "Verify the CLI release through Runway’s GitHub organization. Ask the account owner which workspace to use. Record the profile name, credit approver and permitted jobs in the handoff. Keep credentials on the operator’s machine.",
-  ] : handle === "fal-ai-community" ? [
-    zh ? "从制作要求走到一次调用" : "From a shot brief to a model call",
-    zh ? "还没定镜头时，从视频 Skill 开始，让 Agent 列出首帧约束和验收标准。已有端点与输入文件时，进入 genmedia CLI 核对参数。两条路径都要单独确认上传权限和预算。" : "For an undecided shot, use the video Skill to define first-frame constraints and acceptance criteria. With an endpoint and a file in hand, use genmedia CLI to check parameters. Confirm upload rights and budget on either route.",
   ] : handle === "figma" ? [
     zh ? "把设计交给开发者前" : "Before a design handoff",
     zh ? "从官方 MCP 指南确认客户端的连接方式。先用获准的示例文件测试选中图层的读取权限。需要改动画布时，再核对连接类型、写入工具和编辑授权。把文件链接发给 Agent 不会改变共享设置。" : "Check the client connection in the official MCP guide. Test reading a selected layer in an approved sample file. Before changing the canvas, verify the connection type, available write tools and edit permission. Sharing a link with an agent does not change file permissions.",
-  ] : null;
+  ] : null);
   return <div className={frame+" py-6"} data-publisher-tier={tier} data-listed={count}>
     <div className="rounded-2xl border border-black/10 bg-white/60 p-5 sm:p-7">
       <p className="text-sm font-medium">{title}</p>

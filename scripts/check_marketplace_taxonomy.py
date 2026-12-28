@@ -94,6 +94,8 @@ def main():
     }));
     """
     catalog = json.loads(subprocess.check_output(['node', '--import', 'tsx', '-e', source], text=True))
+    media = json.loads(Path("src/data/skills/media-guidance.json").read_text())
+    assert {k.split("/")[0] for k in media["resources"]} == set(media["publishers"])
     categories = json.loads(Path('src/data/skills/categories.json').read_text())
     for slug, category in categories.items():
         for section in ('hero', 'seo', 'intro', 'faq'):
@@ -129,15 +131,23 @@ def main():
         entries = catalog['locales'][locale]['public']
         inventory = catalog['locales'][locale]['inventory']
         assert all(e['categories'] and set(e['categories']) <= categories.keys() for e in entries), locale
-        for resource, kind in {
+        for handle, copy in media['publishers'].items():
+            publisher = pages[f'{prefix}/skills-marketplace/{handle}']
+            assert any(node.text().strip() == copy[locale][0] for node in find(publisher, 'h2')), handle
+        video_guides = {
+            **{k: v['kind'] for k, v in media['resources'].items()},
             'fal-ai-community/fal-video-generation': 'skill',
             'runwayml/runway-cli': 'cli',
             'lightricks/ltx-desktop': 'desktop',
-        }.items():
+        }
+        for resource, kind in video_guides.items():
             page = pages[f'{prefix}/skills-marketplace/{resource}']
             guide, = find(page, 'section', 'data-guide', kind)
             assert len(find(guide, 'dt')) == len(find(guide, 'dd')) == 4, resource
             assert len(find(guide, 'nav')) == 1
+            if resource in media['resources']:
+                target = prefix + '/skills-marketplace/' + media['resources'][resource]['alternate']
+                assert target in pages and len(find(guide, 'a', 'href', target)) == 1, resource
         hub = pages[f'{prefix}/skills-marketplace']
         active_publishers = {e['authorHandle'] for e in entries}
         hub_sections = {
@@ -217,6 +227,8 @@ def main():
             selected = [e for e in entries if slug in e['categories']]
             panel, = find(root, 'div', 'data-category-size', str(len(selected)))
             if slug == 'video-production':
+                expected_video = {prefix + '/skills-marketplace/' + item for item in video_guides}
+                assert expected_video == {e['href'] for e in selected}, locale
                 ids = [row.attrs['data-compare'] for row in find(panel, 'tr', 'data-compare')]
                 assert len(ids) >= 2 and len(ids) == len(set(ids)), ids
                 comparisons[locale] = ids
@@ -282,7 +294,7 @@ def main():
             if find(a, attr='data-resource-labels'):
                 raise AssertionError(('Metadata links nested inside a resource link', route))
     check_reachability(pages)
-    print(f'OK: {len(pages)} reachable marketplace pages, 14 category pages, {checked} localized detail profiles; exact directory rows, publisher and category cards, metadata, schema and internal links')
+    print(f'OK: {len(pages)} reachable marketplace pages, {len(categories) * 2} localized category pages, {checked} localized detail profiles; exact directory rows, publisher and category cards, metadata, schema and internal links')
 
 
 if __name__ == '__main__':

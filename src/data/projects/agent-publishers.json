@@ -1487,7 +1487,7 @@
         "title": "About Comfy Org",
         "paragraphs": [
           "Comfy Org maintains the ComfyUI ecosystem, including the open core, frontend, and desktop distribution. These components support different parts of node-based media creation: graph editing, workflow execution, and access to a usable local application.",
-          "For work organized in Floatboat, study how a prepared brief becomes a bounded media-generation step and how its outputs return for review. Local execution, paid cloud services, and partner-model API nodes have different requirements. The core license does not grant rights to every model, extension, or generated asset."
+          "Report graph execution issues against the core version and interface problems against the frontend version. For a desktop installation, include the desktop release as well. Check third-party model and extension licenses separately."
         ]
       },
       "aboutTitle": "About Comfy Org",
@@ -1539,7 +1539,7 @@
         "title": "关于 Comfy Org",
         "paragraphs": [
           "Comfy Org 维护 ComfyUI 生态，包括开源核心、前端与桌面发行版。不同组件分别支撑节点图编辑、工作流执行及本地应用使用，围绕生成媒体制作协作。",
-          "在 Floatboat 中组织工作时，可以借鉴它如何把创作需求转换为有边界的生成步骤，再将输出交回审阅。本地运行、付费云服务和合作模型 API 节点有不同条件；核心许可不覆盖所有模型、扩展或生成素材的权利。"
+          "报告流程执行故障时写明核心版本，界面故障写明前端版本。使用桌面安装包时也附上桌面发行版本。第三方模型和扩展的许可需单独核对。"
         ]
       },
       "aboutTitle": "关于 Comfy Org",
@@ -2402,7 +2402,7 @@
         "title": "Calesthio’s work on agent video production",
         "paragraphs": [
           "Calesthio publishes the OpenMontage source repository on GitHub. The project brings instructions and media tools into a production workspace where a coding assistant can read the plan, use approved inputs and record decisions for later review.",
-          "The public repository documents the source workflow and identifies GNU AGPL v3 as its license. The project website presents OpenMontage Studio separately as a private-alpha Windows app. Check the repository for the source setup and the website for Studio access."
+          "The public repository documents the source workflow and identifies GNU AGPL v3 as its license. The project website presents OpenMontage Studio separately as a desktop app for Windows and Apple Silicon Macs. Check the repository for the source setup and the website for Studio access."
         ]
       },
       "aboutTitle": "Calesthio’s work on agent video production",
@@ -2426,7 +2426,7 @@
         },
         {
           "question": "Is the Studio website the source repository?",
-          "answer": "The linked website presents a Windows desktop app in private alpha. The GitHub repository documents the separate source workflow and its prerequisites."
+          "answer": "The linked website presents Studio for Windows and Apple Silicon Macs. The GitHub repository documents the separate source workflow and its prerequisites."
         },
         {
           "question": "Which license applies to OpenMontage?",
@@ -2453,7 +2453,7 @@
         "title": "Calesthio 的 Agent 视频制作项目",
         "paragraphs": [
           "Calesthio 在 GitHub 上发布 OpenMontage 源码。项目将制作说明和媒体工具放在同一个工作目录里，编程 Agent 可以按阶段读取计划、使用获准素材，并记录决定供后续检查。",
-          "公开仓库提供源码工作流，并列出 GNU AGPL v3 许可。项目官网另外介绍了仍处于私有 Alpha 的 Windows 应用 OpenMontage Studio。安装源码工作流查仓库，了解 Studio 的试用状态查官网。"
+          "公开仓库提供源码工作流，并列出 GNU AGPL v3 许可。项目官网另外介绍了适用于 Windows 和苹果芯片 Mac 的 OpenMontage Studio。安装源码工作流查仓库，了解 Studio 的系统要求查官网。"
         ]
       },
       "aboutTitle": "Calesthio 的 Agent 视频制作项目",
@@ -2477,7 +2477,7 @@
         },
         {
           "question": "Studio 官网就是源码入口吗？",
-          "answer": "官网介绍的是私有 Alpha 阶段的 Windows 桌面应用，GitHub 仓库提供独立的源码工作流和运行前提。"
+          "answer": "官网介绍的是面向 Windows 和苹果芯片 Mac 的 Studio 桌面应用，GitHub 仓库提供独立的源码工作流和运行前提。"
         },
         {
           "question": "OpenMontage 源码用什么许可证？",
@@ -6387,24 +6387,37 @@
           "kind": "命令行适配器",
           "description": "将软件操作封装成 Agent 可以调用和测试的命令。"
         }
+      },
+      {
+        "name": "ViMax",
+        "url": "https://github.com/HKUDS/ViMax",
+        "en": {
+          "kind": "Video production",
+          "description": "Start with a screenplay, inspect individual camera shots and review the assembled film."
+        },
+        "zh": {
+          "kind": "视频制作",
+          "description": "从剧本生成分镜片段，逐镜检查后回看合成短片。"
+        }
       }
     ],
     "en": {
-      "seoTitle": "HKUDS: CLI-Anything Adapters and Community Contributions",
-      "seoDescription": "Find the HKUDS source for CLI-Anything, browse existing command-line adapters and learn how to request support for another application.",
-      "heroTitle": "HKUDS and CLI-Anything",
-      "heroDescription": "HKUDS publishes CLI-Anything, a project that gives agents a command-line route into software tasks.",
+      "seoTitle": "HKUDS: CLI-Anything and ViMax Projects",
+      "seoDescription": "Compare HKUDS software adapters and video production pipelines, find their official repositories and check which license covers each project.",
+      "heroTitle": "HKUDS",
+      "heroDescription": "Explore HKUDS projects that give agents different ways to work with software, from operating an existing app to producing a film from a script.",
       "overview": {
-        "title": "How an application gets a command-line interface",
+        "title": "Two ways to give agents a production task",
         "paragraphs": [
-          "The HKUDS repository collects application adapters and the methods used to build them. Each adapter translates part of an application’s behavior into commands with inputs and observable results.",
-          "CLI-Hub lists adapters to try. For example, use the MuseScore adapter on a copy of your score, transpose a passage and export the result. Compare the new notes with a manual edit. The repository links to a wishlist for missing operations."
+          "CLI-Anything collects command-line adapters for existing applications. ViMax manages a video project from story development through shot production and assembly. Each repository has its own setup and releases.",
+          "CLI-Hub lists available adapters. Try transposing a copy of a MuseScore score to another key and exporting a PDF. Compare the new notes with a manual edit.",
+          "For a film, start with a short scene. Compare the character references and exported shots before scaling up. Check which providers receive the script and images."
         ]
       },
-      "aboutTitle": "How an application gets a command-line interface",
-      "about": "HKUDS provides a shared home for command-line adapters and requests for new integrations.",
-      "projectsTitle": "The CLI-Anything adapter collection",
-      "projectsIntro": "Look up the target program and compare its available commands with one operation you can reproduce manually. Check which version of the underlying application the adapter expects.",
+      "aboutTitle": "Two ways to give agents a production task",
+      "about": "HKUDS maintains CLI-Anything and ViMax in separate GitHub repositories.",
+      "projectsTitle": "Choose an HKUDS project",
+      "projectsIntro": "For an existing application, check the adapter’s supported operations and file formats. For ViMax, confirm the image and video services available to your project.",
       "skillsTitle": "Related Skills",
       "skillsIntro": "A test-planning Skill can help compare a manual export with output from an adapter.",
       "faq": [
@@ -6413,24 +6426,24 @@
           "answer": "HKUDS publishes it at HKUDS/CLI-Anything on GitHub. CLI-Hub provides a separate discovery interface."
         },
         {
-          "question": "Does HKUDS distribute the underlying applications?",
-          "answer": "An adapter provides commands for a target program. Check that program’s own installation and licensing requirements."
+          "question": "Where do I check application requirements?",
+          "answer": "Read the selected CLI-Anything adapter’s own instructions and the target application’s installation and license terms."
         },
         {
-          "question": "Can a user request another adapter?",
-          "answer": "The README links to a wishlist. Include the application, an example input and the outcome that would make the command useful."
+          "question": "How can I request another CLI-Anything adapter?",
+          "answer": "Follow the request link in the CLI-Anything README and include a sample input and expected result."
         },
         {
-          "question": "How do community contributions enter the project?",
-          "answer": "HKUDS describes a review and merge process. A proposed integration may still be waiting for review."
+          "question": "Does a request mean an adapter is available?",
+          "answer": "Check the CLI-Hub listing and CLI-Anything source for a working command before planning a production job."
         },
         {
-          "question": "What does Apache 2.0 cover here?",
-          "answer": "The repository declares Apache 2.0 for its code. External applications and sample assets can have their own terms."
+          "question": "Do the repositories share a license?",
+          "answer": "CLI-Anything declares Apache 2.0 and ViMax uses MIT. Check separate terms for connected software, services and media."
         },
         {
-          "question": "Does a listed application support every menu action?",
-          "answer": "Inspect the adapter’s command list and tests for the exact operation. Menu coverage can vary with the application version."
+          "question": "Where are the ViMax setup instructions?",
+          "answer": "See the HKUDS/ViMax readme. Its source pipelines use separate configuration files for different inputs."
         }
       ],
       "ctaTitle": "Check an adapter against your task",
@@ -6439,24 +6452,25 @@
         "label": "Inspect CLI-Anything",
         "href": "/skills-marketplace/hkuds/cli-anything"
       },
-      "faqTitle": "Questions about CLI-Anything contributions"
+      "faqTitle": "HKUDS project questions"
     },
     "zh": {
-      "seoTitle": "HKUDS：CLI-Anything 适配器与社区贡献",
-      "seoDescription": "在 HKUDS 的 CLI-Anything 仓库中查找现有命令行适配器，了解怎样为其他应用提出接入需求。",
-      "heroTitle": "HKUDS 与 CLI-Anything",
-      "heroDescription": "HKUDS 发布 CLI-Anything，为 Agent 提供通过命令行操作软件的方法。",
+      "seoTitle": "HKUDS：CLI-Anything 与 ViMax 项目",
+      "seoDescription": "比较 HKUDS 的软件适配器和视频制作流程，查找对应仓库与许可。",
+      "heroTitle": "HKUDS",
+      "heroDescription": "HKUDS 的项目让 Agent 既能通过命令操作已有应用，也能根据剧本制作多镜头影片。",
       "overview": {
-        "title": "软件怎样获得命令行入口",
+        "title": "两种把制作任务交给 Agent 的方式",
         "paragraphs": [
-          "HKUDS 的仓库收录应用适配器以及构建方法。每个适配器将应用中的一部分操作转成命令，并明确所需输入和可观察的结果。",
-          "CLI-Hub 列出了可试用的适配器。例如，用 MuseScore 适配器在自己的乐谱副本上移调一段旋律，再导出结果，与手动编辑后的音符对照。如果缺少需要的操作，仓库提供了需求清单入口。"
+          "CLI-Anything 收录面向已有应用的命令行适配器。ViMax 管理从故事设计、分镜制作到成片合成的视频流程。两个仓库各自维护安装说明和版本。",
+          "CLI-Hub 列出已有适配器。例如，用 MuseScore 适配器给乐谱副本移调，导出 PDF，再与手动编辑的音符对照。",
+          "制作影片时先选一场短戏，检查人物参考和导出片段，再扩大制作范围。确认剧本与图像会发往哪些服务。"
         ]
       },
-      "aboutTitle": "软件怎样获得命令行入口",
-      "about": "HKUDS 集中维护软件命令行适配器，并收集新增集成需求。",
-      "projectsTitle": "CLI-Anything 适配器集合",
-      "projectsIntro": "先找到目标程序，挑一项能手动复现的操作，对照适配器提供的命令，并核对它要求的底层应用版本。",
+      "aboutTitle": "两种把制作任务交给 Agent 的方式",
+      "about": "HKUDS 在两个独立的 GitHub 仓库中维护 CLI-Anything 和 ViMax。",
+      "projectsTitle": "选择 HKUDS 项目",
+      "projectsIntro": "操作已有软件时，先查适配器支持的动作和文件格式。选择 ViMax 前，先确认项目能用哪些图像和视频服务。",
       "skillsTitle": "相关技能",
       "skillsIntro": "测试规划类 Skill 可以帮助比较手动导出与适配器导出的结果。",
       "faq": [
@@ -6465,24 +6479,24 @@
           "answer": "HKUDS 在 GitHub 的 HKUDS/CLI-Anything 发布项目。CLI-Hub 另提供浏览入口。"
         },
         {
-          "question": "HKUDS 也分发底层应用吗？",
-          "answer": "适配器提供针对目标程序的命令。程序本身怎样安装、需要什么授权，要看原项目说明。"
+          "question": "在哪里核对适配器的运行条件？",
+          "answer": "查看相应 CLI-Anything 适配器的使用说明，同时核对目标应用的安装和许可条件。"
         },
         {
-          "question": "用户能申请新适配器吗？",
-          "answer": "README 提供需求清单入口。请列出应用、示例输入和这条命令应产生的结果。"
+          "question": "如何申请新的 CLI-Anything 适配器？",
+          "answer": "从 CLI-Anything 的 README 打开需求提交入口，附上输入示例和预期结果。"
         },
         {
-          "question": "社区贡献怎样进入项目？",
-          "answer": "HKUDS 公布了审核与合并流程。已提出的集成仍可能处在待审阶段。"
+          "question": "提过需求就代表已有适配器吗？",
+          "answer": "投入正式使用前，请在 CLI-Hub 列表和 CLI-Anything 源码中核对实际可用的命令。"
         },
         {
-          "question": "这里的 Apache 2.0 覆盖什么？",
-          "answer": "仓库为项目代码声明 Apache 2.0 许可。外部应用和样例素材可能另有条件。"
+          "question": "两个仓库使用相同的许可吗？",
+          "answer": "CLI-Anything 使用 Apache 2.0，ViMax 采用 MIT。关联软件、服务和素材的条款需要另行核对。"
         },
         {
-          "question": "列出的应用支持所有菜单操作吗？",
-          "answer": "请查看适配器命令表和测试里是否有目标操作。不同应用版本的覆盖范围可能不同。"
+          "question": "在哪里查看 ViMax 的配置说明？",
+          "answer": "查阅 HKUDS/ViMax 仓库的自述文件。源码中的不同输入流程各有配置文件。"
         }
       ],
       "ctaTitle": "按任务检查适配器",
@@ -6491,7 +6505,7 @@
         "label": "了解 CLI-Anything",
         "href": "/zh/skills-marketplace/hkuds/cli-anything"
       },
-      "faqTitle": "CLI-Anything 社区贡献与支持范围"
+      "faqTitle": "HKUDS 项目常见问题"
     }
   },
   "d4vinci": {
@@ -7396,7 +7410,7 @@
       "about": "The fal-ai-community profile links to fal.ai. Its Skills library and genmedia CLI have separate repositories. Start with the library to plan a shot and read the current endpoint contract before every call.",
       "projectsTitle": "fal-ai-community projects",
       "skillsTitle": "fal-ai-community Skills",
-      "skillsIntro": "The guide listed here covers a single clip. For connected scenes, consult the upstream storyboard instructions.",
+      "skillsIntro": "Choose a single clip or a sequence of connected scenes.",
       "faq": [
         {
           "question": "What should I look for in a plugin?",
@@ -7412,7 +7426,7 @@
         },
         {
           "question": "What about connected shots?",
-          "answer": "The upstream repository has a separate storyboard-to-short-film guide. The video guide listed here handles individual clips."
+          "answer": "Open storyboard-to-short-film in the Skills list and record the start and end state of each shot."
         },
         {
           "question": "Why can a loaded guide still fail to run?",
@@ -7435,7 +7449,7 @@
       "about": "fal-ai-community 主页链接到 fal.ai。指令库与 genmedia 命令行工具分别维护在两个仓库。先用指令库规划镜头，每次调用前再查当前端点的输入要求。",
       "projectsTitle": "fal-ai-community 的项目",
       "skillsTitle": "fal-ai-community 的 Skills",
-      "skillsIntro": "本站视频指南聚焦单条片段。连续场景另查上游分镜指引。",
+      "skillsIntro": "按单条片段或连续场景选择指南。",
       "faq": [
         {
           "question": "插件里要找什么？",
@@ -7451,7 +7465,7 @@
         },
         {
           "question": "连续镜头怎么处理？",
-          "answer": "上游仓库另有 storyboard-to-short-film 指引。本站列出的单镜头指南只处理片段。"
+          "answer": "在 Skills 列表打开 storyboard-to-short-film，记录每个镜头的开始与结束状态。"
         },
         {
           "question": "为什么安装指引后仍无法调用？",

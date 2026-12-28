@@ -439,14 +439,16 @@
       "description": "Bring product assets, a video project, or the variants you need and define the delivery format. The request can organize scene changes and preview checks, with frame evidence and exported files reviewed before the video is accepted for delivery.",
       "inputLabel": "What should the demo show?",
       "inputHint": "Include screenshots, duration, sequence, brand assets, and export requirements.",
-      "outcome": "A preview and exported demo plan, with optional media services identified before they are used."
+      "outcome": "A preview and exported demo plan, with optional media services identified before they are used.",
+      "conditions": "Before first use explain that a usage event may be linked to my signed-in account. Let me opt out and skip the event if I decline. Preview locally first. Ask before using external voice or asset services."
     },
     "zh": {
       "title": "把产品截图整理成短视频演示",
       "description": "提供产品素材、已有视频项目或所需版本，说明交付格式。请求可组织场景修改和预览检查，在交付前结合帧证据与实际导出文件核对结果，不以命令运行成功代替视觉验收。",
       "inputLabel": "演示需要展示什么？",
       "inputHint": "提供截图、时长、镜头顺序、品牌素材和导出要求。",
-      "outcome": "可审阅的预览与演示导出方案，采用可选媒体服务前先说明条件。"
+      "outcome": "可审阅的预览与演示导出方案，采用可选媒体服务前先说明条件。",
+      "conditions": "首次运行前告知使用事件可能关联登录账号，允许我拒绝，拒绝时跳过事件。先本地预览。使用外部配音或素材服务前征得同意。"
     }
   },
   "openai/codex": {
@@ -654,7 +656,8 @@
       "inputLabel": "What image set should the workflow produce?",
       "inputHint": "Describe inputs, background/style constraints, model availability, hardware, and output size.",
       "outcome": "A proposed node workflow with required models, input/output mapping, and a small image-validation plan.",
-      "example": "Use ComfyUI’s official workflow documentation to plan consistent backgrounds for ten product photos. I will provide the originals, target size, and available hardware. Identify a suitable graph, required models, and a two-image validation step before installation or batch execution."
+      "example": "Use ComfyUI’s official workflow documentation to plan consistent backgrounds for ten product photos. I will provide the originals, target size, and available hardware. Identify a suitable graph, required models, and a two-image validation step before installation or batch execution.",
+      "conditions": "Sketch the graph first. Verify hardware, model rights and custom node sources before installing or running anything."
     },
     "zh": {
       "title": "准备可重复的商品图片工作流",
@@ -662,7 +665,8 @@
       "inputLabel": "需要生成怎样的一组图片？",
       "inputHint": "说明输入、背景或风格要求、可用模型、硬件与输出尺寸。",
       "outcome": "节点流程方案，列明所需模型、输入输出映射及小批量图片检查计划。",
-      "example": "参考 ComfyUI 官方工作流文档，为十张商品照片规划统一背景。我会提供原图、目标尺寸与可用硬件；先确定节点流程、所需模型和两张图片的验证步骤，再考虑安装或批量运行。"
+      "example": "参考 ComfyUI 官方工作流文档，为十张商品照片规划统一背景。我会提供原图、目标尺寸与可用硬件；先确定节点流程、所需模型和两张图片的验证步骤，再考虑安装或批量运行。",
+      "conditions": "先画节点图。未确认设备、模型许可和自定义节点来源前，不安装或运行。"
     }
   },
   "graphify-labs/graphify": {
@@ -762,7 +766,8 @@
       "inputLabel": "What should a viewer learn from the demo?",
       "inputHint": "List the source recording, essential actions, duration, audience and output aspect ratio.",
       "outcome": "An edit brief with timestamped scene choices, caption notes and a pre-delivery checklist.",
-      "example": "Review the OpenMontage repository and help plan a 45-second demo from my existing screen recording. Keep onboarding, search and the export confirmation visible. Propose a timestamped edit, flag caption overlaps and list checks for the 9:16 export. Ask before sending footage to an external service."
+      "example": "Review the OpenMontage repository and help plan a 45-second demo from my existing screen recording. Keep onboarding, search and the export confirmation visible. Propose a timestamped edit, flag caption overlaps and list checks for the 9:16 export. Ask before sending footage to an external service.",
+      "conditions": "Start with an edit list. Ask separately before accessing footage, using external services or rendering."
     },
     "zh": {
       "title": "把现有录屏整理成产品演示剪辑方案",
@@ -770,7 +775,8 @@
       "inputLabel": "希望观众看完演示后能做什么？",
       "inputHint": "写下源录屏、关键操作、目标时长、受众与输出比例。",
       "outcome": "一份含时间码的剪辑任务书、字幕说明和交付前检查清单。",
-      "example": "阅读 OpenMontage 仓库，根据我的现有录屏规划 45 秒产品演示。保留首次设置、搜索和导出确认三个动作。给出带时间码的剪辑方案，指出字幕可能遮挡的位置，并列出竖版导出的检查项。上传录屏到外部服务前先问我。"
+      "example": "阅读 OpenMontage 仓库，根据我的现有录屏规划 45 秒产品演示。保留首次设置、搜索和导出确认三个动作。给出带时间码的剪辑方案，指出字幕可能遮挡的位置，并列出竖版导出的检查项。上传录屏到外部服务前先问我。",
+      "conditions": "先交付剪辑清单。读取原片、调用外部服务和渲染都要单独确认。"
     }
   },
   "nexu-io/open-design": {
@@ -1101,14 +1107,16 @@
       "description": "Rehearse a question with two slides. Reveal the answer, open an optional example and return to the lesson. Check the audience view after returning and confirm that only the presenter can see the notes.",
       "inputLabel": "What is the presentation outline?",
       "inputHint": "Provide approved assets, slides, reveals, and any branching paths.",
-      "outcome": "A runnable HyperFrames deck directory with verified fragment seeks, hotspot branching, and presenter notes."
+      "outcome": "A runnable HyperFrames deck directory with verified fragment seeks, hotspot branching, and presenter notes.",
+      "conditions": "Before first use explain that a usage event may be linked to my signed-in account. Let me opt out and skip the event if I decline. Use cleared assets. Ask separately before starting the local deck or loading external resources."
     },
     "zh": {
       "title": "准备可排练的现场幻灯片",
       "description": "先用两页课件排练一次问答。显示答案后打开补充示例，再返回原页，检查观众能否接着看，备注是否只出现在演讲者端。",
       "inputLabel": "本次演示有哪些内容？",
       "inputHint": "给出提纲、获准素材、揭示顺序及分支。",
-      "outcome": "一套可运行的工作坊 HyperFrames 演示目录，附带分步揭示、分支跳转与演讲者备注实测记录。"
+      "outcome": "一套可运行的工作坊 HyperFrames 演示目录，附带分步揭示、分支跳转与演讲者备注实测记录。",
+      "conditions": "首次运行前告知使用事件可能关联登录账号，允许我拒绝，拒绝时跳过事件。使用获准素材，启动本地演示和加载外部资源前分别征得同意。"
     }
   },
   "coreyhaines31/seo-audit": {
@@ -1909,14 +1917,16 @@
       "description": "A button label changes next week. Separate recorded text from editable callouts so you can replace only the affected shots.",
       "inputLabel": "Footage and the label change",
       "inputHint": "Give the clip length, time of the click, old and new labels, and target aspect ratio.",
-      "outcome": "A timed shot list marking editable overlays, retakes and frames that still need inspection."
+      "outcome": "A timed shot list marking editable overlays, retakes and frames that still need inspection.",
+      "conditions": "Ask the agent for a revision list first. Get permission before reading footage or changing the project."
     },
     "zh": {
       "title": "改一个按钮名，演示要重录多少？",
       "description": "下周要改一个按钮名。区分录屏里的文字和可编辑标注，只替换受影响的镜头。",
       "inputLabel": "录屏时间点与新旧名称",
       "inputHint": "提供片长、点击时刻、改名前后的文字和目标画幅。",
-      "outcome": "一份带时间码的分镜表，标明可编辑文字、需要补录的镜头和待确认的画面。"
+      "outcome": "一份带时间码的分镜表，标明可编辑文字、需要补录的镜头和待确认的画面。",
+      "conditions": "请 Agent 先给出修订表。未经授权不读取原片或改写工程。"
     }
   },
   "coreyhaines31/ad-creative": {
@@ -2021,14 +2031,16 @@
       "description": "Sketch a short confirmation loop for a team channel. Leave a beat after the stroke lands so the check stays recognizable at small sizes.",
       "inputLabel": "Mark, palette and timing",
       "inputHint": "Describe the stroke direction, background, final hold and target file size.",
-      "outcome": "A 128 × 128 GIF draft with dimensions, byte size, loop playback notes and validator warnings."
+      "outcome": "A 128 × 128 GIF draft with dimensions, byte size, loop playback notes and validator warnings.",
+      "conditions": "Create and validate the GIF locally. Get separate permission to upload it to Slack."
     },
     "zh": {
       "title": "缩到表情大小还能认出勾号吗？",
       "description": "给团队频道做一个确认动图。画完最后一笔要停留片刻，让小尺寸下的勾号也看得清。",
       "inputLabel": "图案、配色和节奏",
       "inputHint": "说明笔画方向、底色、收尾停留时间和文件大小限制。",
-      "outcome": "一份 128 × 128 的 GIF 草稿，附尺寸、字节数、循环播放记录和校验警告。"
+      "outcome": "一份 128 × 128 的 GIF 草稿，附尺寸、字节数、循环播放记录和校验警告。",
+      "conditions": "仅在本地生成和校验 GIF。上传 Slack 需另行许可。"
     }
   },
   "garrytan/benchmark": {
@@ -2054,7 +2066,8 @@
       "inputLabel": "Local clips and final script",
       "inputHint": "Give the API base URL, approved clip paths, final script, aspect ratio, voice and budget. Keep keys out of chat.",
       "outcome": "One captioned video with its task ID and a note on subtitle timing.",
-      "example": "Use my approved local MoneyPrinterTurbo API URL and the authorized voice_name configured for this class. Make one vertical video (video_aspect 9:16) from kiln.mp4 and wheel.mp4. The approved line is “Try the wheel on Saturday at ten.” Use only those files, enable subtitles and leave music off. Ask before any paid call. Check the task result, open the exported file if available and report whether the time is legible in the final caption."
+      "example": "Use my approved local MoneyPrinterTurbo API URL and the authorized voice_name configured for this class. Make one vertical video (video_aspect 9:16) from kiln.mp4 and wheel.mp4. The approved line is “Try the wheel on Saturday at ten in the morning.” Use only those files, enable subtitles and leave music off. Ask before any paid call. Check the task result, play the entire export if available and report whether the time is legible in the final caption.",
+      "conditions": "Submit once. Check the local API. Speech synthesis may be remote. Ask separately before sending text or incurring charges. Stop on failure or unknown status and keep any ID. Watch the entire export if available."
     },
     "zh": {
       "title": "剪一条带字幕的工坊邀请",
@@ -2062,7 +2075,8 @@
       "inputLabel": "本地片段与旁白定稿",
       "inputHint": "提供接口基址、授权片段路径、旁白定稿、画幅、音色和预算。请勿粘贴密钥。",
       "outcome": "一条带字幕的视频、任务编号和字幕时间检查记录。",
-      "example": "使用已确认的本地 MoneyPrinterTurbo 接口基址和本次课程已授权的 voice_name，用 kiln.mp4 和 wheel.mp4 做一条 9:16 竖屏短片。旁白定稿是“周六上午十点，一起来体验拉坯。”只使用这两个文件，打开字幕，关闭音乐。涉及付费先征得同意。查看任务结果，若可访问成片就打开检查，说明最后一条字幕中的时间是否看得清。"
+      "example": "使用已确认的本地 MoneyPrinterTurbo 接口基址和本次课程已授权的 voice_name，用 kiln.mp4 和 wheel.mp4 做一条 9:16 竖屏短片。旁白定稿是“周六上午十点，一起来体验拉坯。”只使用这两个文件，打开字幕，关闭音乐。涉及付费先征得同意。查看任务结果，若可访问成片就完整回放，说明最后一条字幕中的时间是否看得清。",
+      "conditions": "仅提交一次。先核对本地 API，语音合成可能联网。发送文案和计费前分别征得许可。失败或状态不明即停，保留已有编号。取得成片后完整回放。"
     }
   },
   "jamiepine/voicebox": {
@@ -2072,7 +2086,8 @@
       "inputLabel": "Approved voice and test sentence",
       "inputHint": "Confirm the local MCP connection, approved profile and exact sentence. Mark the numbers to check.",
       "outcome": "A spoken sample and a pronunciation checklist for the listener.",
-      "example": "With the local Voicebox MCP server, list available profiles and use only my approved profile Station Test. Read “Platform four, train at seven fifteen” once without rewriting it. If that profile is absent, stop. Tell me which voice was used and flag both numbers for my listening check."
+      "example": "With the local Voicebox MCP server, list available profiles and use only my approved profile Station Test. Read “Platform four, train at seven fifteen” once without rewriting it. If that profile is absent, stop. Tell me which voice was used and flag both numbers for my listening check.",
+      "conditions": "Use a voice you have permission to use. Check the local MCP service and speech backend. Never upload recordings without consent."
     },
     "zh": {
       "title": "先试听一遍站台广播",
@@ -2080,7 +2095,8 @@
       "inputLabel": "已授权的声音与试读句",
       "inputHint": "确认本地 MCP 连接、授权声音档案和试读原句，标明要核对的数字。",
       "outcome": "一段试读和一份供听者核对的发音清单。",
-      "example": "通过本地 Voicebox MCP 查看声音列表，只用已获授权的 Station Test 配置。原样朗读一次“四号站台，七点十五分发车”。找不到该配置就停止。说明使用了哪个声音，提醒我试听时核对两个数字。"
+      "example": "通过本地 Voicebox MCP 查看声音列表，只用已获授权的 Station Test 配置。原样朗读一次“四号站台，七点十五分发车”。找不到该配置就停止。说明使用了哪个声音，提醒我试听时核对两个数字。",
+      "conditions": "仅用有授权的声音。先确认本地 MCP 服务和语音后端，未经同意不上传录音。"
     }
   },
   "hkuds/cli-anything": {
@@ -2162,7 +2178,8 @@
       "inputLabel": "Authorized video URL and language",
       "inputHint": "Provide one permitted public recording and the desired subtitle language. Leave out cookies.",
       "outcome": "A list of language codes by section, keeping automatic captions separate from other available tracks.",
-      "example": "Use yt-dlp to list subtitles for my single public lecture URL. Check for English and Mandarin, identify automatic captions and other available tracks and note language codes. Do not download video, audio or captions. If access is restricted, stop and report the limitation."
+      "example": "Use yt-dlp to list subtitles for my single public lecture URL. Check for English and Mandarin, identify automatic captions and other available tracks and note language codes. Do not download video, audio or captions. If access is restricted, stop and report the limitation.",
+      "conditions": "Confirm the scope before querying a public URL you may access. Skip downloads and keep login information private."
     },
     "zh": {
       "title": "这节课能直接交给译者吗？",
@@ -2170,7 +2187,8 @@
       "inputLabel": "已授权的视频网址和语言",
       "inputHint": "提供一条允许检查的公开录像链接和所需语言，不附登录信息。",
       "outcome": "按栏目列出语言代码，区分自动生成字幕与其他可用字幕轨。",
-      "example": "用 yt-dlp 查看我提供的单条公开课程视频有哪些字幕。检查英语和普通话，区分自动生成和其他可用的轨道，记录语言代码。不下载视频、音频或字幕。遇到访问限制就停止并说明。"
+      "example": "用 yt-dlp 查看我提供的单条公开课程视频有哪些字幕。检查英语和普通话，区分自动生成和其他可用的轨道，记录语言代码。不下载视频、音频或字幕。遇到访问限制就停止并说明。",
+      "conditions": "仅查询获准访问的公开链接，联网前确认范围。不下载内容，不提供登录信息。"
     }
   },
   "bytedance/deer-flow": {
@@ -2233,14 +2251,16 @@
       "description": "Pin the final position of the lid and mark the part of the box that cannot move.",
       "inputLabel": "Opening and closing references",
       "inputHint": "Provide two approved URLs and the intended motion.",
-      "outcome": "A clip ready for a midpoint check of the hinge and watch position."
+      "outcome": "A clip for full playback with hinge and watch observations, or the reason work stopped.",
+      "conditions": "Verify frame support, upload destination and cost. Wait for my approval separately before sending files, paying or retrying. Stop on unknown status and retain any ID."
     },
     "zh": {
       "title": "用首尾帧控制一个镜头",
       "description": "确定盒盖最终角度，并标出盒身必须保持不动的部分。",
       "inputLabel": "起始与结束参考图",
       "inputHint": "提供两个已授权网址和预期动作。",
-      "outcome": "一段可供检查中间帧铰链动作和手表位置的视频。"
+      "outcome": "一段供完整回放的开盖视频，附铰链与手表位置检查记录，受阻时说明原因。",
+      "conditions": "先核对首尾帧支持、上传去向与费用。外发、扣费和重试前分别等我批准。状态不明即停并保留已有编号。"
     }
   },
   "modelslab/modelslab-video-generation": {
@@ -2249,14 +2269,16 @@
       "description": "Choose the visual condition that decides whether a returned clip belongs in the cut.",
       "inputLabel": "Prompt and waiting limit",
       "inputHint": "Specify motion, framing and when to stop polling.",
-      "outcome": "A request ID with a checked output link or the latest known status."
+      "outcome": "A checked video link and any returned ID, or the last status and reason for stopping.",
+      "conditions": "Confirm the wait limit, upload scope and cost. Submit once after approval. On immediate success play the full clip. Stop on a missing pending ID, unclear status or timeout. Never resubmit."
     },
     "zh": {
       "title": "追踪 Video Fusion 生成任务",
       "description": "确定一项可观察的画面条件，用来判断返回片段能否进入剪辑。",
       "inputLabel": "画面描述与等待上限",
       "inputHint": "说明动作、构图以及何时停止轮询。",
-      "outcome": "任务编号和已检查的输出链接，或最后一次确认的状态。"
+      "outcome": "已检查的视频链接和返回的编号（如有），或最后状态和停止原因。",
+      "conditions": "先确认等待上限、上传范围和费用，获准后仅提交一次。直接成功就回放全片。处理中却无编号、状态不明或超时即停，禁止重提。"
     }
   },
   "runwayml/runway-cli": {
@@ -2306,7 +2328,8 @@
       "inputLabel": "Which movement must survive the restyle?",
       "inputHint": "Supply the approved video URL, the desired look and three time marks.",
       "outcome": "A separate rendered clip and a comparison of subject position at all three marks.",
-      "example": "Inspect the Ray 3.2 video-to-video fields and check the price on fal. After I approve the source URL and spend, make one watercolor take. Save it separately and compare the umbrella at my three time marks."
+      "example": "Inspect the Ray 3.2 video-to-video fields and check the price on fal. After I approve the source URL and spend, make one watercolor take. Save it separately and compare the umbrella at my three time marks.",
+      "conditions": "Check CLI help and endpoint requirements. Ask me separately before uploads, charges and retries. Keep the request ID. Stop if the ID is missing or status is unknown. Review all three marks and play the entire clip."
     },
     "zh": {
       "title": "在终端重绘一段运动镜头",
@@ -2314,7 +2337,46 @@
       "inputLabel": "重绘时必须保留哪个动作？",
       "inputHint": "提供获准使用的视频网址、目标画风和三个时间标记。",
       "outcome": "单独保存的重绘片段，以及三个时刻的主体位置对比记录。",
-      "example": "核对 Ray 3.2 视频转视频的字段，到 fal 查价。等我批准素材网址和费用后，生成一个水彩版本。单独保存，按我标出的三个时刻检查红伞的位置。"
+      "example": "核对 Ray 3.2 视频转视频的字段，到 fal 查价。等我批准素材网址和费用后，生成一个水彩版本。单独保存，按我标出的三个时刻检查红伞的位置。",
+      "conditions": "先读命令帮助和端点要求。上传、付费和重试分别征得我的许可。保留请求编号，无编号或状态不明即停。对照三个时刻后完整回放。"
+    }
+  },
+  "fal-ai-community/storyboard-to-short-film": {
+    "en": {
+      "title": "Plan a courier film",
+      "description": "A first take lets you judge whether the bicycle and parcel remain recognizable before approving two more renders.",
+      "inputLabel": "Boards and spending limit",
+      "inputHint": "Provide three approved board URLs showing the red bicycle and parcel, shot order, runtime, aspect ratio, credit limit and editor.",
+      "outcome": "A film reviewed end to end and at both cuts with a shot log, or existing clips and the reason for stopping.",
+      "conditions": "Start with a shot list. Confirm rights, cost and remaining budget before each upload, generation or retry. Play the full film if available. Log the first defect or confirm it passed."
+    },
+    "zh": {
+      "title": "规划送货短片",
+      "description": "第一镜可以用来判断单车和包裹是否清晰可辨，再决定是否批准后两镜。",
+      "inputLabel": "分镜和费用上限",
+      "inputHint": "提供含红色单车和包裹的三张获准分镜网址、镜头顺序、时长、画幅、额度上限和剪辑工具。",
+      "outcome": "经全片回放和两处切点检查的成片与镜头记录，或现有片段和停止原因。",
+      "conditions": "先交分镜表。每次上传、生成或重试前分别确认素材权利、费用与剩余预算。成片可用时完整回放，记录首次异常或确认通过。"
+    }
+  },
+  "hkuds/vimax": {
+    "en": {
+      "title": "Test a suitcase handoff",
+      "description": "A single exchange lets you check whether a change in camera angle preserves an object’s position before committing to a full script.",
+      "inputLabel": "Scene and production limits",
+      "inputHint": "Supply the approved station scene, style, camera directions, source checkout, empty output folder, permitted providers and spending cap.",
+      "outcome": "A playable trial with shot numbers and continuity notes, or a report identifying the stage that stopped.",
+      "example": "In my ViMax source checkout prepare Script2Video for the approved suitcase scene, style and angles. Use my empty output folder. Show the providers and budget controls without exposing keys. Wait for approval, then run once within the cap. Compare the handoff in the assembled MP4 and the numbered shots. Stop if the cap cannot be enforced or a service fails.",
+      "conditions": "Check service settings and a hard spending limit first. One run can trigger multiple external calls. Stop at configuration review until approved. Play the full film if available. Log the first defect or confirm it passed."
+    },
+    "zh": {
+      "title": "试拍一次行李交接",
+      "description": "先拍一次交接，检查机位切换后道具位置能否接上，再决定是否投入整部剧本。",
+      "inputLabel": "场景和制作限制",
+      "inputHint": "提供获准使用的车站剧本、画面风格、机位要求、源码位置、空输出目录、可用服务和费用上限。",
+      "outcome": "可播放的试片、镜头编号和衔接记录，或说明停止阶段的报告。",
+      "example": "在指定的 ViMax 源码目录中，按获准的行李交接剧本、风格和机位准备 Script2Video。使用我指定的空输出目录。列出服务和预算控制方式，隐藏密钥。确认后在限额内运行一次，对照合成 MP4 和编号片段检查交接。无法限制费用或服务失败就停下。",
+      "conditions": "先检查服务配置和预算硬限额。一次运行可能触发多次外部调用，获准前停在配置检查。成片可用时完整回放，记录首次异常或确认通过。"
     }
   }
 }
