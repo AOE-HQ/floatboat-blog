@@ -8059,8 +8059,8 @@
       "zh": "基于 12 类建页范式与五级数据壁垒模型，设计防薄页的规模化 SEO 模板、子目录架构与内链方案。"
     },
     "cardDescription": {
-      "en": "Turn defensible datasets into non-thin programmatic pages with clear URLs, SSR templates, and indexation rules.",
-      "zh": "用高壁垒数据、子目录 URL 与中心辐射内链打造高质量规模化专题页。"
+      "en": "Plan a page series around unique data, subfolder URLs and links between the hub and individual pages.",
+      "zh": "用独有数据规划系列页面，安排子目录网址和汇总页与各详情页之间的内链。"
     },
     "upstreamInstall": "npx skills add coreyhaines31/marketingskills --skill programmatic-seo",
     "sectionTitles": {

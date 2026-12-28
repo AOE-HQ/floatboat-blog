@@ -2262,17 +2262,17 @@
       "title": "Preview a Five-Second Text-to-Video Request",
       "description": "Choose a cut point before requesting a render so the editor can judge the timing.",
       "inputLabel": "What action must finish before the cut?",
-      "inputHint": "Describe the object, direction of travel and the boundary it must cross.",
-      "outcome": "A five-second MP4 and a note on whether the action finished in time.",
-      "example": "Preview a five-second paper plane crossing in 1280:720. Show the request and price. Wait for my approval before submitting once. Save plane.mp4 so I can check the crossing time."
+      "inputHint": "Give the direction, boundary and deadline in seconds for the nose of the plane.",
+      "outcome": "A five-second MP4, task ID and crossing time, or a note that the plane missed the cut.",
+      "example": "Preview a five-second 1280:720 shot. A paper plane flies left to right and its nose must clear the right window frame by 4 seconds. Show the request and price. Wait for approval to submit once. Save plane.mp4 and the task ID. Report the crossing time and whether it met the deadline."
     },
     "zh": {
       "title": "预检五秒文生视频请求",
       "description": "生成前先选好切点，方便剪辑师判断动作时机。",
       "inputLabel": "切镜前必须完成什么动作？",
-      "inputHint": "描述物体、移动方向和必须越过的边界。",
-      "outcome": "五秒 MP4 和一条说明动作是否按时完成的记录。",
-      "example": "预检一段 1280:720、五秒的纸飞机过窗镜头。给我看请求和价格，等我同意再提交一次。保存 plane.mp4，由我检查越过窗框的时刻。"
+      "inputHint": "说明纸飞机的移动方向、要越过的边界和截止秒数。",
+      "outcome": "五秒 MP4、任务 ID 和越过窗框的时刻，未按时越过则注明未达标。",
+      "example": "预检一条 1280:720、五秒的镜头。纸飞机从左往右飞，机头应在第 4 秒结束前越过右窗框。先展示请求和费用，等我同意再提交一次。保存 plane.mp4 和任务 ID，报告越过时刻及是否按时。"
     }
   },
   "lightricks/ltx-desktop": {
@@ -2280,17 +2280,17 @@
       "title": "Animate a Photo with the Local Assistant",
       "description": "Judge whether the intended motion is isolated enough to use the shot without stabilization.",
       "inputLabel": "Which detail may move?",
-      "inputHint": "Identify the starting image, the moving detail and a nearby object that should remain fixed.",
-      "outcome": "One local video and a review note on movement outside the chosen area.",
-      "example": "Use the attached cup photo as the starting frame for one local clip. Keep the camera fixed. Let steam rise gently and leave the cup and saucer still. Show me the result for review."
+      "inputHint": "Describe the movement in words only. Keep the image in LTX Desktop.",
+      "outcome": "A local shot instruction and a handle-drift check, or the setting that blocks local use.",
+      "example": "Keep the private cup photo in LTX Desktop Assets. Do not request an upload here. Help me check that Explore uses local Qwen and a local video model. Stop if either is unconfirmed. I will select the photo inside Explore only. Prepare a local instruction for one locked shot with rising steam and a still cup and saucer. Include a check for handle drift."
     },
     "zh": {
       "title": "用本地助手让照片动起来",
       "description": "判断运动是否只发生在预期位置，确定镜头能否直接使用，是否还需要防抖处理。",
       "inputLabel": "允许哪处细节运动？",
-      "inputHint": "指明首帧图片、要动的细节和旁边应当静止的物体。",
-      "outcome": "一个本地视频片段和一条关于指定区域外是否出现运动的检查记录。",
-      "example": "用所附杯子照片作首帧，在本地生成一个片段。固定机位，让热气缓缓升起，杯子和杯碟保持静止。把结果给我回看。"
+      "inputHint": "只用文字描述运动要求，图片留在 LTX Desktop。",
+      "outcome": "一条本地镜头指令和杯柄漂移检查方法，或阻碍本地操作的设置。",
+      "example": "私有杯子照片留在 LTX Desktop 素材库，请勿要求我在这里上传。先协助我核对 Explore 是否使用本地 Qwen 和本地视频模型。任何一项未确认就停下。由我仅在 Explore 中选图。请写一条本地生成指令，固定机位，只生成一条热气上升、杯碟静止的片段，并说明如何检查杯柄漂移。"
     }
   },
   "fal-ai-community/genmedia-cli": {

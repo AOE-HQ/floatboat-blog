@@ -13937,11 +13937,11 @@
           },
           {
             "title": "Inspect without submitting",
-            "description": "Run runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane crosses a window from left to right\" --ratio 1280:720 --duration 5 --dry-run and check the printed request."
+            "description": "Run runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane flies left to right, its nose clearing the right window frame by 4 seconds\" --ratio 1280:720 --duration 5 --dry-run and check the printed request."
           },
           {
             "title": "Download one take",
-            "description": "After approval, replace --dry-run with -o plane.mp4 in the same command. Use an unused filename. Play the file, verify five seconds and mark when the nose passes the right window frame."
+            "description": "After approval, replace --dry-run with -o plane.mp4 in the same command. Use an unused filename. Play the file, verify five seconds and record whether the nose clears the right window frame by 4 seconds."
           }
         ]
       },
@@ -14031,11 +14031,11 @@
           },
           {
             "title": "只预检，先不提交",
-            "description": "执行 runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane crosses a window from left to right\" --ratio 1280:720 --duration 5 --dry-run，检查打印出的请求。"
+            "description": "执行 runway generate text-to-video --model gen4.5 --prompt-text \"A paper plane flies left to right, its nose clearing the right window frame by 4 seconds\" --ratio 1280:720 --duration 5 --dry-run，检查打印出的请求。"
           },
           {
             "title": "下载一条样片",
-            "description": "获准后，把同一命令中的 --dry-run 换成 -o plane.mp4。确保文件名未被占用。播放文件，核对时长是否为五秒，标出机头越过右侧窗框的时刻。"
+            "description": "获准后，把同一命令中的 --dry-run 换成 -o plane.mp4。确保文件名未被占用。播放文件，核对时长是否为五秒，记录机头是否在第 4 秒结束前越过右侧窗框。"
           }
         ]
       },
@@ -14174,7 +14174,7 @@
         },
         {
           "question": "What would Gemini receive?",
-          "answer": "Messages, chat history, asset metadata and small thumbnails of attached or viewed assets can go to Google. Confirm permission before choosing Gemini."
+          "answer": "Messages, chat history, asset metadata and small thumbnails of attached or viewed assets are sent to Google. Confirm permission before choosing Gemini."
         },
         {
           "question": "Does local mode switch to Gemini on failure?",
@@ -14268,7 +14268,7 @@
         },
         {
           "question": "改用 Gemini 会发送哪些内容？",
-          "answer": "消息、对话历史、素材元数据，以及已附加或查看素材的小缩略图都可能发给 Google。选择 Gemini 前先核对权限。"
+          "answer": "消息、对话历史、素材元数据，以及已附加或查看素材的小缩略图都会发给 Google。选择 Gemini 前先核对权限。"
         },
         {
           "question": "本地模式失败后会自动改用 Gemini 吗？",

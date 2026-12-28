@@ -1,3 +1,4 @@
+import { GuideCheck } from "@/components/skills/marketplace-guidance";
 import { localizeUseCases } from "@/lib/marketing/use-cases";
 import { StartInFloatboat } from "@/components/conversion/start-in-floatboat";
 import { getResourceStartTask } from "@/lib/resource-start-tasks";
@@ -65,6 +66,7 @@ export function SkillDetailPage({ skill, locale }: { skill: FeaturedSkill; local
         nativeInstallation={{ upstreamInstall: skill.upstreamInstall, installation: skill.installation }}
       />
 
+      <GuideCheck locale={locale} id={resourceId} />
       <OverviewSection variant="profile"
         id="skill-introduction"
         title={overview.title}

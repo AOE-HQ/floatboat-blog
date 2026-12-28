@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check the built marketplace against the shared resource catalog (run after build)."""
 import json
+import re
 import subprocess
 from html.parser import HTMLParser
 from pathlib import Path
@@ -94,6 +95,17 @@ def main():
     """
     catalog = json.loads(subprocess.check_output(['node', '--import', 'tsx', '-e', source], text=True))
     categories = json.loads(Path('src/data/skills/categories.json').read_text())
+    for slug, category in categories.items():
+        for section in ('hero', 'seo', 'intro', 'faq'):
+            copy = json.dumps(category[section], ensure_ascii=False)
+            assert not re.search(
+                r'(?:目前|当前)(?:公开)?收录[一二三四五六七八九十0-9]+个|'
+                r'currently lists (?:one|[0-9]+) |(?:one|[0-9]+) projects? (?:is|are) currently listed',
+                copy, re.I), (slug, section, 'Derive counts from the catalog')
+    def membership(locale):
+        return {(e['id'], e['entryType'], e['authorHandle'], tuple(sorted(e['categories'])))
+                for e in catalog['locales'][locale]['public']}
+    assert membership('en') == membership('zh')
     pages = {}
     for file in Path('.next/server/app').rglob('*.html'):
         if 'skills-marketplace' not in str(file):
@@ -103,9 +115,26 @@ def main():
         if canonical:
             pages[urlsplit(canonical[0].attrs['href']).path] = page.root
     checked = 0
+    comparisons = {}
+    for route, page in pages.items():
+        for anchor in find(page, 'a', 'href'):
+            target = urlsplit(urljoin('https://floatboat.ai'+route, anchor.attrs['href']))
+            if target.netloc == 'floatboat.ai' and target.fragment and target.path in pages:
+                assert len(find(pages[target.path], attr='id', value=unquote(target.fragment))) == 1, (route, target)
+
     for locale, prefix in [('en', ''), ('zh', '/zh')]:
         entries = catalog['locales'][locale]['public']
         inventory = catalog['locales'][locale]['inventory']
+        assert all(e['categories'] and set(e['categories']) <= categories.keys() for e in entries), locale
+        for resource, kind in {
+            'fal-ai-community/fal-video-generation': 'skill',
+            'runwayml/runway-cli': 'cli',
+            'lightricks/ltx-desktop': 'desktop',
+        }.items():
+            page = pages[f'{prefix}/skills-marketplace/{resource}']
+            guide, = find(page, 'section', 'data-guide', kind)
+            assert len(find(guide, 'dt')) == len(find(guide, 'dd')) == 4, resource
+            assert len(find(guide, 'nav')) == 1
         hub = pages[f'{prefix}/skills-marketplace']
         active_publishers = {e['authorHandle'] for e in entries}
         hub_sections = {
@@ -130,6 +159,18 @@ def main():
         for publisher in catalog['publishers']:
             handle = publisher['handle']
             root = pages[f'{prefix}/skills-marketplace/{handle}']
+            works = [e for e in entries if e['authorHandle'] == handle]
+            tier = ('multiple' if len(works) > 1 else 'single' if works else
+                    'profile' if publisher['organizationProfile'] else 'reference')
+            summary, = find(root, 'div', 'data-publisher-tier', tier)
+            assert int(summary.attrs['data-listed']) == len(works), (locale, handle)
+            links = [a.attrs['href'] for a in find(summary, 'a')]
+            if not works:
+                assert f'{prefix}/skills-marketplace/categories' in links, handle
+            elif len(works) == 1:
+                assert works[0]['href'] in links, handle
+            else:
+                assert {f"#publisher-{e['entryType']}s-title" for e in works} <= set(links), handle
             expected_references = {
                 e['href'] for e in inventory
                 if e['authorHandle'] == handle and e['href'].startswith('/') and e['href'] not in public_paths
@@ -152,6 +193,17 @@ def main():
         for slug in categories:
             root = pages[f'{prefix}/skills-marketplace/categories/{slug}']
             selected = [e for e in entries if slug in e['categories']]
+            panel, = find(root, 'div', 'data-category-size', str(len(selected)))
+            if slug == 'video-production':
+                ids = [row.attrs['data-compare'] for row in find(panel, 'tr', 'data-compare')]
+                assert len(ids) >= 2 and len(ids) == len(set(ids)), ids
+                comparisons[locale] = ids
+                for item in ids:
+                    href = f'{prefix}/skills-marketplace/{item}'
+                    assert href in {e['href'] for e in selected}, href
+                    row, = find(panel, 'tr', 'data-compare', item)
+                    assert len(find(row, 'a', 'href', href)) == 1, href
+            assert len(find(root, 'section', 'id', 'choose')) == 1
             for kind in ['skill', 'project']:
                 expected = [e for e in selected if e['entryType'] == kind]
                 sections = find(root, 'section', 'id', f'category-{kind}s')
@@ -180,6 +232,7 @@ def main():
             expected = [t['label'] for t in entry['taxonomy']['categories'] + entry['taxonomy']['tags']]
             assert labels(profile[0])[:len(expected)] == expected, entry['href']
             checked += 1
+    assert comparisons['en'] == comparisons['zh']
     sitemap = ElementTree.parse('.next/server/app/blog/sitemap.xml.body')
     marketplace_sitemap = {
         path for loc in sitemap.findall('.//{*}loc')

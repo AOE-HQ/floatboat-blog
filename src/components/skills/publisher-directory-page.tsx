@@ -1,3 +1,4 @@
+import { PublisherGuide } from "@/components/skills/marketplace-guidance";
 import { MarketplaceReferenceLinks } from "./marketplace-reference-links";
 import { FaqBand } from "@/components/faq-band";
 import { FinalCta } from "@/components/final-cta";
@@ -8,7 +9,7 @@ import { MarketingHero } from "@/components/marketing/marketing-hero";
 import { RelatedPageLinks } from "@/components/related-page-links";
 import type { SkillLocale } from "@/lib/skills/featured-skills";
 import { getPublisherReferences, getStoreCatalog } from "@/lib/skills/skill-categories";
-import { getPublisherProfile, publisherProfilePath } from "@/lib/skills/publisher-profiles";
+import { getPublisherProfile, publisherProfilePath, isOrganizationProfilePublisher } from "@/lib/skills/publisher-profiles";
 import { publisherHeading } from "@/lib/skills/title-case-heading";
 
 const origin = "https://floatboat.ai";
@@ -46,6 +47,7 @@ export function PublisherDirectoryPage({ locale, handle }: { locale: SkillLocale
 
       <MarketingHero layout="centered" title={publisherHeading(locale, t.heroTitle)} description={t.heroDescription} />
 
+      <PublisherGuide locale={locale} handle={handle} entries={entries} organizationProfile={isOrganizationProfilePublisher(handle)} />
       <OverviewSection variant="profile"
 
         title={overview.title}

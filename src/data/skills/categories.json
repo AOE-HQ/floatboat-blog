@@ -850,27 +850,27 @@
     },
     "seo": {
       "en": {
-        "title": "Media Projects and Skills: Image, Video, and Audio Workflows",
-        "description": "Explore ComfyUI, HyperFrames, Remotion, and audio tools with supporting media Skills. Compare generation, editable composition, asset preparation, preview, and export."
+        "title": "Video, Image and Audio Tools: Generation and Editing",
+        "description": "Choose a video workflow from a still, a text brief or existing footage. Compare local generation with hosted requests, then find editing and audio tools for delivery."
       },
       "zh": {
-        "title": "媒体项目与 Skills：图像、视频和音频制作流程",
-        "description": "探索 ComfyUI、HyperFrames、Remotion 与音频工具及配套 Skills，比较媒体生成、可编辑合成、素材准备、预览和导出方式，按交付格式与运行条件规划制作流程。"
+        "title": "图像、视频与音频工具：从生成到剪辑",
+        "description": "从首帧照片、文字脚本或已有素材出发，比较本机生成和托管请求的条件，再选择适合的场景编排、剪辑与音频工具，交付可复核的成片。"
       }
     },
     "hero": {
       "en": {
-        "title": "Image, Video, and Audio Projects and Skills",
-        "description": "Explore ComfyUI, HyperFrames, Remotion, and audio tooling alongside guidance for media selection, composition, preview, and export."
+        "title": "Video, Image and Audio Tools for Generation and Editing",
+        "description": "Choose a video workflow from a still, a text brief or existing footage. Compare local generation with hosted requests, then find editing and audio tools for delivery."
       },
       "zh": {
-        "title": "图像、视频与音频项目及 Skills",
-        "description": "探索 ComfyUI、HyperFrames、Remotion 与音频工具，结合素材选择、场景合成、预览和导出指引，为不同媒体交付物选择工作方式。"
+        "title": "图像、视频与音频工具：从生成到剪辑",
+        "description": "从首帧照片、文字脚本或已有素材出发，比较本机生成和托管请求的条件，再选择适合的场景编排、剪辑与音频工具，交付可复核的成片。"
       }
     },
     "intro": {
-      "en": "Generating an image, composing a React video, and preparing audio for an agent workflow involve different tools and review steps. ComfyUI organizes model-based media graphs; HyperFrames and Remotion work with editable compositions; audio projects address sound-specific inputs and outputs. Match the requested artifact, available assets, and runtime before selecting a project or its supporting Skill.",
-      "zh": "生成图像、用 React 编排视频和准备音频素材，需要的工具与检查方式各不相同。ComfyUI 组织基于模型的媒体节点流程，HyperFrames 与 Remotion 提供可编辑的场景合成方式，音频项目则面向声音输入与输出。选择时应先确定交付格式、现有素材和运行条件，再判断需要独立软件、配套指引，还是两者结合。"
+      "en": "For a product shot, mark the lettering that must survive movement. For a timed cut, specify what should be in frame when it ends. If you already have the footage, start with the edit and avoid paying to generate it again.",
+      "zh": "拍商品时，先圈出运镜后仍要清晰的文字。按时间点切镜时，先说明最后一帧该看见什么。已经有合用的镜头，可以直接从剪辑开始，省下一次生成费用。"
     },
     "cta": {
       "en": {
@@ -885,40 +885,40 @@
     "decisions": [
       {
         "en": {
-          "title": "Generate Media with a Node Graph",
-          "description": "Consider ComfyUI when the work depends on model-based media generation and reusable node workflows. Record the models and custom nodes that the graph needs."
+          "title": "Animate a still",
+          "description": "For a product shot, set a fixed edge and a moving detail. Compare the first, middle and last frames before approving the result."
         },
         "zh": {
-          "title": "通过节点流程生成媒体",
-          "description": "需要基于模型生成媒体并复用节点流程时，可查看 ComfyUI，同时记录流程依赖的模型与自定义节点。"
+          "title": "让照片动起来",
+          "description": "为商品选一条不能移动的边缘，再指定一个要动的细节。对照首帧、中间帧和尾帧后再决定是否采用。"
         }
       },
       {
         "en": {
-          "title": "Build an Editable Video Composition",
-          "description": "Compare HyperFrames and Remotion by the HTML or React editing model, available assets, preview workflow, and output requirements."
+          "title": "Build an editable scene",
+          "description": "Use HyperFrames for an HTML scene. Keep captions and timing editable until the reviewer signs off on line breaks and cuts."
         },
         "zh": {
-          "title": "搭建可编辑的视频场景",
-          "description": "按 HTML 或 React 的编辑方式、现有素材、预览流程和导出要求，比较 HyperFrames 与 Remotion。"
+          "title": "搭建可编辑的场景",
+          "description": "用 HyperFrames 编排 HTML 场景。字幕和时间点先保留可编辑状态，待审阅者确认断行与切镜后再导出。"
         }
       },
       {
         "en": {
-          "title": "Prepare and Inspect Media Assets",
-          "description": "Use media-selection or audio guidance for the assets a composition needs, then inspect the exported image, video, or sound rather than relying on a successful command."
+          "title": "Prepare a sound check",
+          "description": "For narration, compare a short Voicebox sample with the script. Check names, pauses and duration against the cut before producing the full track."
         },
         "zh": {
-          "title": "准备并检查媒体素材",
-          "description": "为场景选择素材或音频处理指引，再检查实际导出的图像、视频与声音，不只依据命令成功判断任务完成。"
+          "title": "准备配音试听",
+          "description": "用 Voicebox 做一小段旁白，对照脚本检查人名、停顿和时长，确认能配合画面再制作整条音轨。"
         }
       }
     ],
     "faq": {
       "en": [
         {
-          "question": "How do ComfyUI, HyperFrames, and Remotion differ?",
-          "answer": "ComfyUI centers on node-based generative-media workflows. HyperFrames builds editable HTML video scenes, while Remotion uses React compositions. Compare the required artifact, model or rendering dependencies, and editing approach before choosing."
+          "question": "When should I use ComfyUI instead of HyperFrames?",
+          "answer": "Use ComfyUI to change a node graph for media generation. Use HyperFrames to adjust the layout or timing of an HTML scene using assets you already have."
         },
         {
           "question": "What does a media Skill add to the underlying project?",
@@ -943,8 +943,8 @@
       ],
       "zh": [
         {
-          "question": "ComfyUI、HyperFrames 与 Remotion 有什么区别？",
-          "answer": "ComfyUI 侧重节点式生成媒体流程，HyperFrames 编排可编辑 HTML 视频场景，Remotion 使用 React 合成。选择时比较交付物、模型或渲染依赖，以及后续需要怎样编辑。"
+          "question": "什么时候选 ComfyUI，什么时候选 HyperFrames？",
+          "answer": "需要调整生成媒体的节点流程时选 ComfyUI。手上已有素材，要改 HTML 场景的排版或时间点时选 HyperFrames。"
         },
         {
           "question": "媒体 Skill 为对应项目补充什么？",
@@ -969,8 +969,8 @@
       ]
     },
     "overviewTitle": {
-      "en": "Choose Between Generation, Composition, and Media Processing",
-      "zh": "区分媒体生成、场景合成与素材处理"
+      "en": "What do you have, and what must stay fixed?",
+      "zh": "手上有什么，画面里什么不能变？"
     }
   },
   "frontend-react": {
@@ -1240,31 +1240,31 @@
     },
     "seo": {
       "en": {
-        "title": "Database Projects: Read-Only Supabase and Postgres Inspection",
-        "description": "Use the Supabase guide for scoped, read-only schema inspection, migration-history comparison, and approved queries. One project is currently listed."
+        "title": "Database Skills and Projects: Postgres, Supabase and SQL",
+        "description": "Review query plans with a Postgres Skill, inspect Supabase migrations or map a business term to reviewed SQL with NVIDIA Auto Ontology. Keep access scoped to the task."
       },
       "zh": {
-        "title": "数据库项目：只读核验 Supabase 与 Postgres",
-        "description": "通过 Supabase 指南盘点限定范围内的表结构、比对迁移历史并执行获准的只读查询。当前收录一个项目。"
+        "title": "数据库 Skills 与项目：Postgres、Supabase 与 SQL",
+        "description": "用 Postgres 指引审查查询计划，核对 Supabase 迁移历史，或用 NVIDIA Auto Ontology 把业务术语对应到审核过的 SQL。按任务限定访问范围。"
       }
     },
     "hero": {
       "en": {
-        "title": "Database Projects for Read-Only Structure and Migration Checks",
-        "description": "Use the Supabase guide for scoped, read-only schema inspection, migration-history comparison, and approved queries. One project is currently listed."
+        "title": "Database Skills and Projects for Postgres, Supabase and SQL",
+        "description": "Review query plans with a Postgres Skill, inspect Supabase migrations or map a business term to reviewed SQL with NVIDIA Auto Ontology. Keep access scoped to the task."
       },
       "zh": {
-        "title": "数据库项目：只读结构与迁移记录核验",
-        "description": "通过 Supabase 指南盘点限定范围内的表结构、比对迁移历史并执行获准的只读查询。当前收录一个项目。"
+        "title": "数据库 Skills 与项目：Postgres、Supabase 与 SQL",
+        "description": "用 Postgres 指引审查查询计划，核对 Supabase 迁移历史，或用 NVIDIA Auto Ontology 把业务术语对应到审核过的 SQL。按任务限定访问范围。"
       }
     },
     "intro": {
-      "en": "The current collection centers on read-only Supabase inspection through MCP. Start with a local or approved development project, confirm the project reference, and enable only the necessary tool groups. Compare table metadata and migration history before considering changes. Any approved query should return only the fields or aggregates required for the question; read-only access can still expose sensitive data. Writes and migration execution are outside the listed Supabase guide’s task scope.",
-      "zh": "当前资源聚焦通过 MCP 只读核验 Supabase。优先选择本地或获准的开发项目，确认项目引用，仅开启必要工具组。先比对表结构与迁移历史，再判断是否需要修改。获准查询只返回问题所需的字段或汇总；只读访问仍可能暴露敏感数据。写入与执行迁移不属于所列 Supabase 指南的任务范围。"
+      "en": "A slow query calls for a plan. A schema discrepancy calls for migration history. If two reports define the same metric differently, trace the business term to the approved tables and SQL before changing either query.",
+      "zh": "查询变慢时先看执行计划。表结构不一致时先查迁移记录。两份报表对同一指标的定义不同时，先追溯业务术语所对应的数据表和 SQL，再决定是否改查询。"
     },
     "overviewTitle": {
-      "en": "Inspect Structure and Migration Records with Read-Only Evidence",
-      "zh": "用只读证据核对结构与迁移记录"
+      "en": "Decide what counts as evidence",
+      "zh": "先确定需要什么证据"
     },
     "cta": {
       "en": {
@@ -1279,52 +1279,52 @@
     "decisions": [
       {
         "en": {
-          "title": "Inventory table structure",
-          "description": "Compare table metadata with the application code without exporting row data."
+          "title": "A query runs slowly",
+          "description": "Use Supabase Postgres Best Practices with a redacted plan. Check the proposed index against the actual filter."
         },
         "zh": {
-          "title": "盘点表结构",
-          "description": "对照表结构元数据与应用代码，无需导出数据行。"
+          "title": "查询速度下降",
+          "description": "带上脱敏的执行计划，用 Supabase Postgres Best Practices 对照实际过滤条件检查索引建议。"
         }
       },
       {
         "en": {
-          "title": "Compare migration history",
-          "description": "Match recorded migrations with repository files and report missing or extra records before any execution."
+          "title": "Environments disagree",
+          "description": "Verify the Supabase project ID, then compare its migration list with the repository history. Stop before applying a migration."
         },
         "zh": {
-          "title": "比对迁移历史",
-          "description": "将已记录迁移与仓库文件对照，执行任何改动前先报告缺失或多出的记录。"
+          "title": "环境之间有差异",
+          "description": "核对 Supabase 项目标识，再将项目端的迁移列表与仓库记录对照。列出差异后停下，暂不执行迁移。"
         }
       },
       {
         "en": {
-          "title": "Check a bounded query",
-          "description": "Review a permitted SELECT and return the minimum aggregate or sanitized output needed to answer the question."
+          "title": "Reports disagree",
+          "description": "Use NVIDIA Auto Ontology to trace the term to reviewed SQL. Have the metric owner verify the date window and exclusions."
         },
         "zh": {
-          "title": "核验有限查询",
-          "description": "审阅获准的 SELECT，只返回回答问题所需的最小汇总或脱敏结果。"
+          "title": "报表数字不一致",
+          "description": "用 NVIDIA Auto Ontology 把术语对应到审核过的 SQL，请指标负责人确认日期范围和排除条件。"
         }
       }
     ],
     "faq": {
       "en": [
         {
-          "question": "Should I inspect schema or query rows first?",
-          "answer": "Start with table metadata when the question concerns columns, types, or relationships. Request an approved, bounded query only when metadata cannot answer the question."
+          "question": "Which inputs should I share?",
+          "answer": "Start with a redacted plan, migration identifiers or a metric definition. Leave access tokens and customer rows out of the request."
         },
         {
           "question": "What can migration history comparison establish?",
           "answer": "It can identify missing or extra migration records relative to repository files. It does not prove that every live table matches the intended schema; compare table metadata separately."
         },
         {
-          "question": "Does this guide authorize migration execution?",
+          "question": "Does the inspection task on the Supabase project page apply migrations?",
           "answer": "No. Its task is read-only inspection and migration-history comparison. Treat writes as a separate task with explicit authorization and independent verification."
         },
         {
-          "question": "What belongs in a database task request?",
-          "answer": "Include schema, intended outcome, sample inputs, role, and verification criteria. Omit credentials and sensitive rows."
+          "question": "Can a query plan prove that an index helps?",
+          "answer": "A plan shows a choice under specific conditions. Compare plans and timing with the same parameters and representative data, and record the cache state."
         },
         {
           "question": "Can read-only inspection validate every access policy?",
@@ -1337,20 +1337,20 @@
       ],
       "zh": [
         {
-          "question": "先查结构，还是先查数据行？",
-          "answer": "列、类型或关联问题先查表结构元数据；只有元数据无法回答时，再申请有明确范围的只读查询。"
+          "question": "应该提供哪些输入？",
+          "answer": "先提供脱敏的执行计划、迁移编号或指标定义。不要把访问令牌和客户数据行放入请求。"
         },
         {
           "question": "迁移历史比对能确认什么？",
           "answer": "它能识别迁移记录相对仓库文件的缺失或多出项，但不能证明全部实际表结构符合预期；表结构需要另行对照。"
         },
         {
-          "question": "Supabase 指南包含迁移执行吗？",
-          "answer": "没有。指南任务是只读检查与迁移历史比对。写入应另立任务，取得明确授权并单独验证。"
+          "question": "Supabase 项目页的核查任务会执行迁移吗？",
+          "answer": "不会。Supabase 项目页的任务只核对表结构和迁移历史。实际写入需要另行授权，并单独验证结果。"
         },
         {
-          "question": "数据库任务请求需要包含什么？",
-          "answer": "提供结构、预期结果、样例输入、角色与验收条件，不附密钥和敏感数据行。"
+          "question": "执行计划能证明索引有效吗？",
+          "answer": "单份计划只能展示特定条件下的选择。用相同参数和有代表性的数据比较前后计划与耗时，并记录缓存状态。"
         },
         {
           "question": "只读检查能验证全部访问策略吗？",
@@ -1500,31 +1500,31 @@
     },
     "seo": {
       "en": {
-        "title": "SEO Audit Skills: Crawlability, Indexing, and Page Evidence",
-        "description": "Use the current SEO Audit guide to organize technical and on-page checks. Distinguish observed page issues from search-performance hypotheses; this category currently lists one Skill."
+        "title": "SEO Skills: Audits, Site Structure and Search Visibility",
+        "description": "Diagnose indexing issues with SEO Audit, plan internal links with Site Architecture, or check structured data with Schema Markup. Choose a guide for the evidence you have."
       },
       "zh": {
-        "title": "SEO 审计 Skills：抓取、索引与页面证据",
-        "description": "通过当前 SEO Audit 指南组织技术与页面检查，区分已观察到的问题和搜索表现假设。本分类目前收录一个 Skill。"
+        "title": "SEO Skills：页面审计、网站结构与搜索可见性",
+        "description": "用 SEO Audit 排查索引问题，用 Site Architecture 规划内链，或用 Schema Markup 核对结构化数据。根据手里的证据和需要交付的结果选择指南。"
       }
     },
     "hero": {
       "en": {
-        "title": "SEO Audit Skills for Crawlability, Indexing, and Content Checks",
-        "description": "Use the current SEO Audit guide to organize technical and on-page checks. Distinguish observed page issues from search-performance hypotheses; this category currently lists one Skill."
+        "title": "SEO Skills for Audits, Site Structure and Search Visibility",
+        "description": "Diagnose indexing issues with SEO Audit, plan internal links with Site Architecture, or check structured data with Schema Markup. Choose a guide for the evidence you have."
       },
       "zh": {
-        "title": "SEO 审计 Skills：抓取、索引与内容检查",
-        "description": "通过当前 SEO Audit 指南组织技术与页面检查，区分已观察到的问题和搜索表现假设。本分类目前收录一个 Skill。"
+        "title": "SEO Skills：页面审计、网站结构与搜索可见性",
+        "description": "用 SEO Audit 排查索引问题，用 Site Architecture 规划内链，或用 Schema Markup 核对结构化数据。根据手里的证据和需要交付的结果选择指南。"
       }
     },
     "intro": {
-      "en": "A page may be crawlable without being indexed, and indexed without attracting the intended queries. The current SEO Audit guide helps organize an investigation rather than promise traffic. Bring the affected URLs, rendered content, canonical and indexing signals, plus Search Console evidence when available. Keep technical defects, content gaps, and unverified ranking explanations separate in the report.",
-      "zh": "页面可抓取不等于已收录，已收录也不等于能获得目标查询的流量。当前 SEO Audit 指南用于组织调查，不承诺流量。准备受影响 URL、渲染正文、canonical 与索引信号，有条件时补充 Search Console 证据。报告中分别记录技术缺陷、内容缺口和未经验证的排名解释。"
+      "en": "Bring a failing URL to SEO Audit. When the issue repeats across a template, compare a working page with a failing one before changing every URL. A crawl can reveal broken paths, but ranking changes need separate evidence.",
+      "zh": "从一条异常网址开始。若同一模板下有多页异常，先选一条正常页面做对照，再决定是否批量修改。抓取可以发现断开的链接，排名变化还需要结合实际搜索数据判断。"
     },
     "overviewTitle": {
-      "en": "Tie SEO Recommendations to Observable Evidence",
-      "zh": "让 SEO 建议对应可观察的证据"
+      "en": "Start with the page or the pattern",
+      "zh": "先判断影响单页还是整套模板"
     },
     "cta": {
       "en": {
@@ -1539,40 +1539,40 @@
     "decisions": [
       {
         "en": {
-          "title": "Pages are not discovered",
-          "description": "Inspect internal links, sitemap entries, and crawl access before rewriting search copy."
+          "title": "An important page is hard to reach",
+          "description": "Use Site Architecture to trace paths from the hub. Run SEO Audit if the page is reachable but its indexing signals disagree."
         },
         "zh": {
-          "title": "页面未被发现",
-          "description": "先检查内链、sitemap 与抓取访问，再决定是否修改搜索文案。"
+          "title": "重要页面很难找到",
+          "description": "用 Site Architecture 从目录入口追踪链接。能到达但索引信号冲突时，转到 SEO Audit。"
         }
       },
       {
         "en": {
-          "title": "Indexing signals conflict",
-          "description": "Compare redirects, canonical, robots directives, and the actual rendered URL."
+          "title": "Search results miss a detail",
+          "description": "Use Schema Markup to compare structured data with visible content. Valid markup alone cannot guarantee a rich result."
         },
         "zh": {
-          "title": "索引信号相互冲突",
-          "description": "对照跳转、canonical、robots 指令和实际渲染地址。"
+          "title": "搜索结果缺少信息",
+          "description": "用 Schema Markup 核对标记与页面可见内容。即使格式有效，也无法保证搜索结果会展示额外信息。"
         }
       },
       {
         "en": {
-          "title": "Traffic has changed",
-          "description": "Segment queries, pages, and dates before attributing the change to a particular edit."
+          "title": "Page series and AI citations",
+          "description": "Use Programmatic SEO to check the distinct value of each page in a series. For AI citations, use AI SEO to record the question, date and sources actually cited."
         },
         "zh": {
-          "title": "搜索流量发生变化",
-          "description": "先按查询、页面和日期拆分数据，再判断变化是否与某次修改有关。"
+          "title": "批量页面与 AI 引用",
+          "description": "建系列页面时，用 Programmatic SEO 逐页检查独特价值。追踪 AI 回答的引用时，用 AI SEO 记录问题、日期和实际来源。"
         }
       }
     ],
     "faq": {
       "en": [
         {
-          "question": "Which SEO Skill is currently available?",
-          "answer": "The public category currently contains SEO Audit. It is a focused starting point, not an exhaustive SEO tool directory."
+          "question": "Does a missing AI citation mean a page is not indexed?",
+          "answer": "A single answer only shows which sources appeared on that occasion. Save the query and response, then check indexing separately in the search engine’s webmaster tools."
         },
         {
           "question": "Does an audit guarantee higher rankings?",
@@ -1597,8 +1597,8 @@
       ],
       "zh": [
         {
-          "question": "当前有哪些 SEO Skill？",
-          "answer": "当前公开条目是 SEO Audit，适合作为专项入口，不是完整 SEO 工具大全。"
+          "question": "AI 回答里没引用我的页面，是否说明页面未收录？",
+          "answer": "一次回答只说明当时展示了哪些来源。保留原问题和回答，另用站长工具核实该网址的索引状态。"
         },
         {
           "question": "审计能保证排名提升吗？",
