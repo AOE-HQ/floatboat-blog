@@ -646,7 +646,7 @@
           "For a production workflow, start by deciding what you need to generate and what you need to compose. Script, source assets, scene timing, and output requirements help determine whether a hosted video request or an HTML-based rendering project is the better starting point. Keep installation instructions and account requirements tied to the chosen tool, then review the resulting video for message, timing, and visual consistency."
         ]
       },
-      "projectsIntro": "HyperFrames provides an HTML scene-rendering route, while HeyGen CLI exposes video API operations. Compare scene composition with service requests and results, including the environment and account conditions each project needs for the production workflow you intend to build.",
+      "projectsIntro": "The project listed here is HyperFrames. Its shared guide covers both the CLI and the companion Skill. HeyGen CLI is a separate API client mentioned for comparison.",
       "relatedTitle": "Explore Other Creative and Developer Publishers",
       "relatedDescription": "Explore teams and creators working on adjacent tools, interfaces, and Agent Skills. Compare their projects with your content workflow to find a useful complement, whether the next task involves creating assets, building an interface, or automating production steps.",
       "faqTitle": "Questions About HeyGen’s Video Tools",
@@ -701,7 +701,7 @@
           "规划制作流程时，应先区分需要生成什么、需要编排什么。脚本、源素材、镜头时序与输出要求，会影响托管视频请求或 HTML 渲染项目哪一种更适合作为起点。安装说明和账号要求应跟随所选工具核对，最终再从信息表达、时间安排和视觉一致性审阅成片，而不是只判断请求是否成功。"
         ]
       },
-      "projectsIntro": "HyperFrames 提供 HTML 场景渲染，HeyGen CLI 连接视频 API。以下项目区分画面编排与服务请求，并说明选择时需要核对的环境、素材和账号条件。",
+      "projectsIntro": "这里收录的项目是 HyperFrames，软件与配套 Skill 共用一份指南。另一个工具 HeyGen CLI 用于调用 API，仅在这里作比较。",
       "relatedTitle": "探索其他创意与开发工具发布者",
       "relatedDescription": "了解在工具、界面与 Agent Skills 等相邻方向创作的团队和个人，比较其项目能否补充当前内容流程。无论下一步是准备素材、构建界面，还是自动执行制作步骤，都应围绕实际任务选择合适的资源。",
       "faqTitle": "HeyGen 视频工具常见问题",
@@ -1094,13 +1094,13 @@
     "projects": [],
     "en": {
       "seoTitle": "Corey Haines: SaaS Marketing, SEO, and Copywriting Skills",
-      "seoDescription": "Find Corey Haines’s Marketing Skills for SEO, copywriting, and content strategy. Learn how they relate to his Conversion Factory services and SwipeFiles publication.",
+      "seoDescription": "Find Marketing Skills by Corey Haines for SEO, copywriting, and content strategy. Learn how they relate to his Conversion Factory services and SwipeFiles publication.",
       "heroTitle": "Corey Haines",
       "heroDescription": "Corey Haines brings together SaaS marketing, writing, and building internet businesses. Explore his agency and publication alongside public Marketing Skills, connecting practical work on positioning, content, and growth with instructions that agents can use for specific marketing assignments.",
       "aboutTitle": "About Corey Haines",
       "about": "Corey Haines works in growth marketing and design. He runs Conversion Factory, writes SwipeFiles, and publishes Marketing Skills for agents. Those are related efforts, not one software product.",
       "projectsTitle": "Corey Haines’s Marketing Projects",
-      "skillsTitle": "Corey Haines’s Marketing Skills",
+      "skillsTitle": "Marketing Skills by Corey Haines",
       "skillsIntro": "SEO diagnosis, page copy, and content planning support different marketing decisions. These Skills work from real audiences, product offers, and source material, helping you choose a method for the current question instead of treating the guides as interchangeable prompts.",
       "faq": [
         {
@@ -1128,7 +1128,7 @@
           "answer": "Choose services when the work needs a team to execute it, a publication when you want examples and analysis, and instructions when an agent already has the inputs needed for a defined task. Check each original site for its current scope."
         }
       ],
-      "ctaTitle": "Explore Corey Haines’s Marketing Skills",
+      "ctaTitle": "Explore Marketing Skills by Corey Haines",
       "ctaDescription": "Choose the marketing question you need to answer, then review the relevant Skill and source. Bring the audience, offer, and supporting evidence with you so the instruction can guide a concrete assignment rather than generate generic advice.",
       "overview": {
         "title": "About Corey Haines",

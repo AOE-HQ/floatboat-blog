@@ -1523,7 +1523,8 @@
       "pushedAt": "2026-11-20T10:05:15Z",
       "reason": "HKUDS publishes HKUDS/CLI-Anything on GitHub. The project uses Apache-2.0. Checked upstream ownership and execution instructions.",
       "repositories": [
-        "HKUDS/CLI-Anything"
+        "HKUDS/CLI-Anything",
+        "HKUDS/ViMax"
       ]
     },
     "d4vinci": {

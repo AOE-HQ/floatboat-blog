@@ -364,8 +364,8 @@
     "zh": "Jamie Pine 开发的 Voicebox 支持本地语音合成与听写。"
   },
   "hkuds": {
-    "en": "HKUDS brings desktop editing and export commands into agent workflows.",
-    "zh": "HKUDS 让 Agent 通过命令行操作桌面软件，完成编辑和导出。"
+    "en": "Find a CLI-Anything adapter for an application or use ViMax to produce a scene from a script.",
+    "zh": "查找 CLI-Anything 的应用适配器，或用 ViMax 把剧本中的一场戏拍成视频。"
   },
   "d4vinci": {
     "en": "Karim Shoair’s Scrapling extracts fields from web pages and saved HTML.",

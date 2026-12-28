@@ -1819,6 +1819,48 @@
           "https://github.com/fal-ai-community/genmedia-cli/blob/main/LICENSE"
         ]
       }
+    },
+    "hkuds/vimax": {
+      "stars": 13775,
+      "private": false,
+      "archived": false,
+      "fork": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "ViMax runs screenplay planning, per-camera frame generation, clip creation and an FFmpeg-based assembly step. Individual numbered clips and the final MP4 belong to the project.",
+        "reviewedAt": "2026-12-28",
+        "officialIdentity": "HKUDS/ViMax is published by the HKUDS organization under MIT. This guide covers the source version of Script2Video.",
+        "maintenance": "Public main at a7bc956e1f1251c15fedd2300505743259d50936 reviewed 2026-12-28. The project metadata declares 1.5.0.",
+        "taskValue": "A single exchange lets you check whether a change in camera angle preserves an object’s position before committing to a full script.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/readme.md",
+            "sourceUrl": "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/main_script2video.py",
+            "setup": "Run uv sync at the repository root. Check the chat, image and video services in configs/script2video.yaml. Point working_dir at an unused directory for this version. The sample uses OpenRouter for chat and Google for images and video. Two image candidates require a vision-capable selector. Set image_selection.num_candidates to 1 to skip that comparison.",
+            "dependencies": "Python 3.12+, uv, compatible model services for chat, images and video, and the configured FFmpeg runtime.",
+            "permissions": "Use the source checkout with uv and Python 3.12 or later. Run Python directly or let Codex CLI run it with permission to read the script, write files, access the network and call paid services. Configure provider accounts privately.",
+            "input": "In my ViMax source checkout prepare Script2Video for the approved suitcase scene, style and angles. Use my empty output folder. Show the providers and budget controls without exposing keys. Wait for approval, then run once within the cap. Compare the handoff in the assembled MP4 and the numbered shots. Stop if the cap cannot be enforced or a service fails.",
+            "invocation": "In main_script2video.py replace script with the station scene. Set user_requirement to request a wide view and a close-up. Use style to describe the look of the station. Review the destinations and cost limit. Once approved, use uv run python main_script2video.py. A run can make multiple service calls. Stop on unexpected costs or service errors. Request rate limits do not cap spending. Set a provider limit first because the script can proceed without pausing for each call.",
+            "expectedOutput": "A playable trial with shot numbers and continuity notes, or a report identifying the stage that stopped.",
+            "verification": "Open final_video.mp4 under working_dir. Compare the handoff with the clips under shots and list any missing action, reversed direction or discontinuity with its shot number."
+          }
+        ],
+        "searchDemand": "ViMax Script2Video screenplay to video (intent only, volume unknown)",
+        "reason": "Script-first planning and numbered render files are distinct from single-take generators and existing-footage editors.",
+        "hosts": [
+          "codex"
+        ],
+        "evidence": [
+          "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/readme.md",
+          "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/main_script2video.py",
+          "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/configs/script2video.yaml",
+          "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/pipelines/script2video_pipeline.py",
+          "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/utils/video.py",
+          "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/LICENSE"
+        ]
+      }
     }
   }
 }

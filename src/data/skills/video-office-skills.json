@@ -9,8 +9,8 @@
     "repositoryUrl": "https://github.com/heygen-com/hyperframes",
     "seo": {
       "title": {
-        "en": "HyperFrames Skill: Editable HTML Video, Preview, and Export",
-        "zh": "HyperFrames Skill：可编辑 HTML 视频、预览与导出"
+        "en": "HyperFrames Skill and CLI: Preview and Export HTML Video",
+        "zh": "HyperFrames Skill 与命令行工具：预览和导出 HTML 视频"
       },
       "description": {
         "en": "Build editable HTML video with HyperFrames Skills and CLI guidance. Connect scene planning, media, checks, and previews, then verify export when a file is requested.",
@@ -37,12 +37,12 @@
     },
     "hero": {
       "title": {
-        "en": "HyperFrames Skill by HeyGen",
-        "zh": "HyperFrames Skill by HeyGen"
+        "en": "HyperFrames CLI and HyperFrames Skill",
+        "zh": "HyperFrames 软件与 HyperFrames Skill"
       },
       "description": {
-        "en": "Use the HyperFrames Skill by HeyGen to create and edit HTML-based videos with its companion CLI, registry, and media instructions. Install the core set, organize scenes around a concrete brief, inspect real frames and a preview, then render and verify the requested deliverable.",
-        "zh": "使用 HeyGen 的 HyperFrames Skill，配合 CLI、素材注册表与媒体指引创建和编辑 HTML 视频。先安装核心指令集合，再围绕具体需求组织场景，通过命令检查、真实画面和预览核对结果，最后按交付要求渲染并验证文件。"
+        "en": "HyperFrames is software for composing HTML video. Use the CLI to inspect, preview and render scenes. This shared guide also covers the companion Skill for agents. Check the source repository for the software and the Skill file for instructions.",
+        "zh": "HyperFrames 是编排 HTML 视频的软件。用命令行工具检查场景、预览和渲染。这里也介绍配套的 Agent Skill。软件安装查来源仓库，给 Agent 的操作指引查 Skill 文件。"
       }
     },
     "overview": {
@@ -2717,8 +2717,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Show me which model supports both box photos before spending. Once approved, generate a single reveal. I will check that the watch stays in its recess.",
-        "zh": "扣费前告诉我哪个模型能接收表盒的两张照片。获准后生成一个开盖镜头，由我检查手表是否始终留在凹槽里。"
+        "en": "Show the model that accepts both watch-box frames, hosting destination and price. Generate once after approval. Inspect the hinge halfway through, watch the whole clip and log when the watch first leaves its recess or confirm it stays in place.",
+        "zh": "列出能接收表盒首尾两张照片的模型、托管位置和价格。获准后只生成一次。检查中间帧铰链并回放全片，标出手表首次脱离凹槽的时刻或确认始终在槽内。"
       }
     },
     "faq": [
@@ -2965,8 +2965,8 @@
     },
     "example": {
       "prompt": {
-        "en": "Prepare one locked shot of blue ink in water. Show the cost first. On approval submit once, save the ID and retrieve the same job until completion or timeout.",
-        "zh": "准备一段蓝墨水在水中散开的固定镜头。先展示费用，获准后提交一次，保存编号并查到任务完成或超时。"
+        "en": "Quote one locked shot of blue ink spreading in water and ask how long to wait. Submit once on approval. Poll only a pending job with an ID. Play the entire clip on success.",
+        "zh": "为蓝墨水在水里扩散的固定镜头列出费用，问我愿意等多久。获准后提交一次。只在处理中有编号时查询原任务。成功后回放全片。"
       }
     },
     "faq": [
@@ -3040,5 +3040,279 @@
         }
       }
     ]
+  },
+  {
+    "authorHandle": "fal-ai-community",
+    "slug": "storyboard-to-short-film",
+    "publisher": "fal-ai-community",
+    "publisherType": "Organization",
+    "name": "Storyboard to Short Film",
+    "sourceUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/storyboard-to-short-film/SKILL.md",
+    "repositoryUrl": "https://github.com/fal-ai-community/skills",
+    "seo": {
+      "title": {
+        "en": "Storyboard to Short Film: Render a Three-Shot Sequence",
+        "zh": "Storyboard to Short Film：用三张分镜图制作短片"
+      },
+      "description": {
+        "en": "Use fal’s storyboard Skill with Claude Code to render a test shot, recover queued clips and check the cuts in a three-shot film.",
+        "zh": "用 Claude Code 和 fal 的分镜 Skill 先试拍一个镜头，按任务编号取回素材，再检查三镜头短片的转场和时长。"
+      },
+      "keywords": {
+        "en": [
+          "Storyboard to Short Film",
+          "fal storyboard video",
+          "genmedia shot plan"
+        ],
+        "zh": [
+          "Storyboard to Short Film",
+          "分镜图生成视频",
+          "多镜头短片"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Storyboard to Short Film",
+        "zh": "Storyboard to Short Film"
+      },
+      "description": {
+        "en": "Turn three approved boards into a short film with Claude Code. Test one camera move before spending credits on the other two shots.",
+        "zh": "用 Claude Code 把三张获准使用的分镜图拍成短片。先试一个运镜，确认效果后再为另外两个镜头花费额度。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Keeping the same bicycle across three shots",
+        "paragraphs": [
+          "A courier rides into frame, stops at a bakery and hands over a parcel. You already have the boards. The challenge is keeping the bicycle red and the parcel on the same side of the rack when the camera moves closer. This fal Skill gives Claude Code a shot table to work from. Each row pairs a clean reference with a duration, an action and a detail to watch across the cut. The genmedia runner submits one stage at a time and records the response. A separate editor joins the approved clips. If you are still deciding what happens in each shot, finish the storyboard before paying for motion."
+        ]
+      },
+      "zh": {
+        "title": "换了机位，红色单车还得接得上",
+        "paragraphs": [
+          "骑手入画，在面包店门前停下，然后递出包裹。分镜已经画好，难点在于切到近景后，单车仍是红色，包裹也还在车架的同一侧。用 fal 的这项 Skill，可以让 Claude Code 按镜头表组织制作。每行写清单独的参考图、时长、动作，以及切换机位时不能变的细节。genmedia 脚本一次提交一个阶段，记录服务返回的结果。通过检查的片段再交给剪辑工具拼接。若每个镜头拍什么都还没定，先完成分镜再付费生成。"
+        ]
+      }
+    },
+    "summary": {
+      "en": "Produce a short film from approved boards with a timed shot list, individual renders and a continuity check.",
+      "zh": "从定稿分镜出发，按时间表逐镜生成，核对动作衔接后剪成短片。"
+    },
+    "cardDescription": {
+      "en": "Check the first take before paying for the rest and keep every clip available for a later recut.",
+      "zh": "先审第一条样片再决定是否继续付费，保留分镜素材方便重剪。"
+    },
+    "upstreamInstall": "claude --plugin-dir /path/to/skills",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "claude --plugin-dir /path/to/skills"
+      },
+      "contexts": {
+        "claude-code": "terminal"
+      },
+      "note": {
+        "en": "Replace /path/to/skills with the reviewed fal skills repository root to load the plugin locally. Install genmedia CLI separately, run genmedia setup privately and use Python 3.10+ for the runner. An editor is needed to join clips.",
+        "zh": "将 /path/to/skills 换成已核对的 fal 指令库根目录，在本地加载插件。另装 genmedia CLI，私下完成 genmedia setup。脚本需要 Python 3.10 或更高版本，合成片段还需剪辑工具。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to cut a three-shot delivery scene",
+        "zh": "如何制作三镜头送货短片"
+      },
+      "howDescription": {
+        "en": "Work from the full fal plugin with the terminal runner. Keep the approved plan and its state directory together.",
+        "zh": "在完整 fal 插件中使用终端脚本。把确认过的计划和对应的状态目录放在一起。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Time the boards",
+          "zh": "给分镜分配时长"
+        },
+        "description": {
+          "en": "Separate the three panels. Mark the bicycle, parcel and travel direction in each row. Set a total runtime, then check the current endpoint schema, supported durations and price with genmedia.",
+          "zh": "把三格分镜拆成单图，逐行标出单车、包裹和行进方向。定好总时长，用 genmedia 核对当前端点字段、可选时长和价格。"
+        }
+      },
+      {
+        "title": {
+          "en": "Preview the first stage",
+          "zh": "预演第一阶段"
+        },
+        "description": {
+          "en": "Copy storyboard-to-short-film/assets/plan.json into your project. Replace the examples with one stage per shot using approved URLs and unique IDs. From that folder preview the first stage with python3 /path/to/skills/skills/genmedia/scripts/run_plan.py plan.json --stage shot-01 --state ./courier-state. Replace the path prefix with the repository root and use a fresh state directory.",
+          "zh": "把 storyboard-to-short-film/assets/plan.json 复制到项目目录。每镜设一个阶段，填入获准网址和独立编号。在项目目录执行 python3 /path/to/skills/skills/genmedia/scripts/run_plan.py plan.json --stage shot-01 --state ./courier-state 预演首镜。将 /path/to/skills 替换为仓库根目录，状态目录须为本次新建。"
+        }
+      },
+      {
+        "title": {
+          "en": "Review one moving shot",
+          "zh": "先看一个动态镜头"
+        },
+        "description": {
+          "en": "After approval, add --execute once to submit shot-01. Once an asynchronous request has an ID, replace --execute with --poll. Keep the same state directory and poll again later if queued. Play the downloaded take before repeating these steps for each approved shot.",
+          "zh": "确认后追加 --execute 提交一次 shot-01。异步请求拿到编号后，将 --execute 换成 --poll。沿用同一状态目录，若仍在排队就稍后再查。回放下载的片段，再逐镜确认并重复上述操作。"
+        }
+      },
+      {
+        "title": {
+          "en": "Compare both cuts",
+          "zh": "逐处检查两次切换"
+        },
+        "description": {
+          "en": "Assemble the three approved takes in a local editor. Play the entire export including both joins, check the parcel position and measure the exported runtime. Keep the shot table, sources and job IDs with the film.",
+          "zh": "在本地剪辑工具中按顺序拼接三条确认过的素材。完整回放成片，尤其留意两处剪接点，核对包裹位置，测量导出时长。随成片保存镜头表、素材和任务编号。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "When to work shot by shot",
+        "zh": "哪些短片适合逐镜制作"
+      },
+      "description": {
+        "en": "Choose what needs to survive each edit before you commission the first take.",
+        "zh": "先确定剪辑时哪些细节必须保留，再开始试拍。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Product reveal",
+            "zh": "产品揭幕"
+          },
+          "description": {
+            "en": "Start with a closed case, a hand lifting the lid and a close-up of the contents. Check the hinge side and opening angle before approving the close-up.",
+            "zh": "从盒盖合拢、手抬盒盖、盒内特写三张图开始。核对铰链在哪侧，开盖角度能否接上，再确认是否采用最后的特写。"
+          }
+        },
+        {
+          "title": {
+            "en": "Dialogue pickup",
+            "zh": "对白补拍"
+          },
+          "description": {
+            "en": "Measure a recorded line against a reaction shot. If a cut clips the last word, revise the hold or trim the next shot before requesting another render.",
+            "zh": "用录好的台词对照听者的反应镜头。若转场切掉最后一个字，先延长停留或缩短下一镜，再判断是否需要付费补拍。"
+          }
+        },
+        {
+          "title": {
+            "en": "Alternate ending",
+            "zh": "替换结尾"
+          },
+          "description": {
+            "en": "Keep two approved opening shots and give the ending a new stage ID. Compare the two closing gestures against the same lead-in and retain both edit decisions.",
+            "zh": "保留已经认可的前两个镜头，为另一版结尾分配新编号。接在相同开场后比较两种收尾动作，并记下各自适用的版本。"
+          }
+        },
+        {
+          "title": {
+            "en": "Localized titles",
+            "zh": "多语言片尾"
+          },
+          "description": {
+            "en": "Render clean picture once. Add each language’s exact text in the editor and time the final hold for the longer translation. Deliver both versions and the clean master.",
+            "zh": "先保留无字画面，在剪辑工具里分别排入两种语言的准确文案。按更长的译文调整片尾停留，交付两个语言版本和无字母版。"
+          }
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Can I submit a contact sheet?",
+          "zh": "可以直接上传分镜总图吗？"
+        },
+        "answer": {
+          "en": "Crop each panel and inspect its edges first. A neighboring frame or panel number can become part of the generated action.",
+          "zh": "先逐格裁切并检查边缘。相邻画面或格号可能被带进生成结果。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is the example plan ready to run?",
+          "zh": "示例计划能照搬吗？"
+        },
+        "answer": {
+          "en": "It contains placeholders. Verify the live input names and price units, then replace the examples with your own stages and authorized media.",
+          "zh": "文件中有占位符。核对当前输入名称和计价单位，再按自己的阶段和获准素材重写。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if submission times out?",
+          "zh": "提交超时怎么办？"
+        },
+        "answer": {
+          "en": "Check the saved state and provider history before retrying. An unanswered submission may already have incurred a charge.",
+          "zh": "先核对本地状态和服务端记录再决定是否重试。即使没有收到回复，也可能已经扣费。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a later shot use a prior frame?",
+          "zh": "能把前一镜的画面带到下一镜吗？"
+        },
+        "answer": {
+          "en": "Review the frame first. If the next endpoint accepts an image URL, supply an approved accessible link in the field its schema specifies.",
+          "zh": "先验看画面。下一端点若支持图片网址，按字段要求传入获准访问的链接。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if I have no editor?",
+          "zh": "没有剪辑工具怎么办？"
+        },
+        "answer": {
+          "en": "Ask for the reviewed takes, shot table and manifest. Final assembly stays pending until a suitable renderer is available.",
+          "zh": "先收取确认过的片段、镜头表和文件清单。具备可用的渲染工具后才能完成合成。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does the MIT license cover my soundtrack?",
+          "zh": "MIT 许可涵盖配乐吗？"
+        },
+        "answer": {
+          "en": "The repository license covers the Skill code. Check your music rights and the selected provider’s output terms separately.",
+          "zh": "仓库许可适用于 Skill 代码。配乐授权和所选服务的输出条款需要分别核对。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/docs/install.md",
+        "label": {
+          "en": "Plugin setup",
+          "zh": "插件配置"
+        }
+      },
+      {
+        "href": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/genmedia/references/production-plans.md",
+        "label": {
+          "en": "Production plans",
+          "zh": "分阶段执行"
+        }
+      },
+      {
+        "href": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/genmedia/scripts/run_plan.py",
+        "label": {
+          "en": "Stage runner",
+          "zh": "执行脚本"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use storyboard-to-short-film with my three approved courier boards in order. Match my runtime and aspect ratio. Show the shot plan, upload destinations and price against my cap. Wait for approval before each paid stage. Check the red bicycle and parcel across both cuts. Export with my editor if available, otherwise return the reviewed clips and list what remains. Stop if the price is unknown or exceeds the remaining budget. Play the full export and verify duration and aspect ratio.",
+        "zh": "用 storyboard-to-short-film 按顺序处理三张获准的送货分镜，遵守指定时长和画幅。先列镜头表、上传去向和费用，对照我的上限。每次付费前等我确认。检查两处剪接点的红色单车和包裹。若指定的剪辑工具可用就导出，否则交付已审片段和待办。无法核价或预计超出剩余额度时停止。导出后完整回放，核对时长和画幅。"
+      }
+    }
   }
 ]

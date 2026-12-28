@@ -2376,6 +2376,26 @@
         "generative-media",
         "agent-workflows"
       ]
+    },
+    "fal-ai-community/storyboard-to-short-film": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "agent-workflows"
+      ]
+    },
+    "project:github.com/hkuds/vimax": {
+      "categories": [
+        "video-production"
+      ],
+      "tags": [
+        "video",
+        "generative-media",
+        "agent-workflows"
+      ]
     }
   }
 }

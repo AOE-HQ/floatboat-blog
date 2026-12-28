@@ -401,6 +401,12 @@
       "bytedance/byted-seedance-video-generate",
       "coreyhaines31/video",
       "heygen-com/slideshow"
+    ],
+    "fal-ai-community/storyboard-to-short-film": [
+      "fal-ai-community/fal-video-generation",
+      "bytedance/byted-seedance-video-generate",
+      "modelslab/modelslab-video-generation",
+      "heygen-com/hyperframes"
     ]
   },
   "publishers": {

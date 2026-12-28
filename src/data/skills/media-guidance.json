@@ -1,0 +1,378 @@
+{
+  "resources": {
+    "heygen-com/hyperframes": {
+      "kind": "skill",
+      "alternate": "heygen-com/slideshow",
+      "zh": {
+        "title": "先让观众看清一次点击",
+        "input": "用三张脱敏截图排一条 15 秒演示，标出要点击的按钮。先查 npx hyperframes --help，核实预览和渲染命令。",
+        "check": "在第 5 秒暂停，确认按钮文字完整。第 10 秒核对结果数字与原图一致。",
+        "recovery": "点击先于按钮出现时，调整时间轴并只预览这一段。保留工程和预览记录。",
+        "choice": "要由讲者控制节奏，改看 Slideshow。"
+      },
+      "en": {
+        "title": "Make one click easy to follow",
+        "input": "Mark the button in three redacted screenshots for a 15-second demo. Check npx hyperframes --help for preview and render commands.",
+        "check": "Pause at five seconds to read the button. At ten seconds match the result to the original figures.",
+        "recovery": "If the click comes too early, adjust its timing and preview that section again. Keep the project and preview notes.",
+        "choice": "For presenter-controlled pacing, try Slideshow."
+      }
+    },
+    "comfy-org/comfyui": {
+      "kind": "nodes",
+      "alternate": "lightricks/ltx-desktop",
+      "zh": {
+        "title": "先拿两张商品图验证节点流程",
+        "input": "从十张照片中挑一张横图和一张竖图，标明要保留的商标边缘。",
+        "check": "画出载入照片、遮罩分离商品、合成新背景、缩放与保存的连线。标明每步的尺寸，检查遮罩边缘是否切掉商标。",
+        "recovery": "逐步查找商标第一次缺边的位置。遮罩处缺边就修正选区，缩放后才被裁掉就调整画布留白。横竖两张都复测通过，再处理其余八张。",
+        "choice": "需要桌面时间线来编排镜头，可看 LTX Desktop。"
+      },
+      "en": {
+        "title": "Test a node graph on two product images",
+        "input": "Pick one landscape and one portrait photo from ten. Mark the edges of the logo that must survive.",
+        "check": "Trace image loading, product masking, background compositing, resizing and saving. Annotate dimensions at each stage and check the mask for clipped logos.",
+        "recovery": "Find the first stage that clips the logo. Refine the selection if the mask cuts it off. If cropping starts at resize, adjust canvas padding. Retest both orientations before processing the other eight.",
+        "choice": "For a desktop shot timeline, see LTX Desktop."
+      }
+    },
+    "calesthio/openmontage": {
+      "kind": "editor",
+      "alternate": "coreyhaines31/video",
+      "zh": {
+        "title": "把录屏交给剪辑师之前",
+        "input": "给出 45 秒录屏的设置、搜索、导出三个时间点，标出含有账号信息的区间。",
+        "check": "每行写入点、出点、保留动作和遮挡要求。逐行对照原片，确认能看到导出结果。",
+        "recovery": "若搜索结果还没出现就切走，向后移出点并重算总时长。",
+        "choice": "还没拍摄时，可先用 Video 规划补拍。"
+      },
+      "en": {
+        "title": "Hand a screen recording to an editor",
+        "input": "Mark setup, search and export in a 45-second capture. Flag any interval that shows account details.",
+        "check": "List in and out points, the action to retain and any masking needed. Check that the export result stays on screen.",
+        "recovery": "If a cut hides the search results, move the out point later and recalculate the running time.",
+        "choice": "Before recording, use Video to plan pickups."
+      }
+    },
+    "harry0703/moneyprinterturbo": {
+      "kind": "api",
+      "alternate": "jamiepine/voicebox",
+      "zh": {
+        "title": "用两段工坊素材核对竖屏邀请函",
+        "input": "准备获准使用的 kiln.mp4 和 wheel.mp4、9:16 画幅、活动时间和可用的 voice_name。",
+        "check": "完整回放，检查窑炉到拉坯的切换。确认最后一行字幕能读清“周六上午十点”，与口播一致。",
+        "recovery": "若时间读错，记录问题并等候修改台词与重新合成的许可。",
+        "choice": "只需检查旁白发音，可看 Voicebox。"
+      },
+      "en": {
+        "title": "Check a vertical workshop invitation",
+        "input": "Prepare the cleared kiln.mp4 and wheel.mp4, a 9:16 frame, the event time and an available voice_name.",
+        "check": "Play the whole export and inspect the cut from kiln to wheel. Check that the last caption clearly matches the spoken Saturday 10 a.m. invitation.",
+        "recovery": "If the time sounds wrong, log the issue and wait for permission to revise and regenerate.",
+        "choice": "For a narration check alone, see Voicebox."
+      }
+    },
+    "jamiepine/voicebox": {
+      "kind": "audio",
+      "alternate": "harry0703/moneyprinterturbo",
+      "zh": {
+        "title": "先听清站台和时间",
+        "input": "只用 Station Test 原样试读一次“四号站台，七点十五分发车”。找不到这个声音就停。",
+        "check": "先不看原文，听完写下站台号和时间，再核对是否为四号和 7:15。",
+        "recovery": "若听成 7:50，记录误听处。改写、第二次试读或分享音频前另行征得许可。",
+        "choice": "要把旁白和字幕合成竖屏短片，可看 MoneyPrinterTurbo。"
+      },
+      "en": {
+        "title": "Listen for the platform and departure time",
+        "input": "Use Station Test for one verbatim reading of “Platform four, train at seven fifteen”. Stop if the profile is missing.",
+        "check": "Without looking at the script, note the platform and time. Compare your notes with platform four and 7:15.",
+        "recovery": "If you hear 7:50, mark the ambiguity. Ask separately before rewriting, recording another take or sharing audio.",
+        "choice": "To combine narration and captions in a vertical clip, see MoneyPrinterTurbo."
+      }
+    },
+    "yt-dlp/yt-dlp": {
+      "kind": "cli",
+      "alternate": "calesthio/openmontage",
+      "zh": {
+        "title": "给公开课程做字幕清单",
+        "input": "选一节课，列出需要的语言和地区变体，保留课程网址。",
+        "check": "把普通字幕轨与自动字幕分栏，抄录语言代码并标出缺项。普通轨也可能来自机器转写。",
+        "recovery": "若查询失败，记录访问错误。不要把查询失败记成没有字幕。",
+        "choice": "已有获授权的本地录屏要剪辑，可看 OpenMontage。"
+      },
+      "en": {
+        "title": "Inventory captions for a public lesson",
+        "input": "Choose one lesson, retain its URL and list the languages and regional variants you need.",
+        "check": "Separate regular tracks from automatic captions. Record language codes and missing matches. Regular tracks can also contain machine transcripts.",
+        "recovery": "If the query fails, log the access error. Leave caption availability unknown.",
+        "choice": "For edits to a cleared local recording, see OpenMontage."
+      }
+    },
+    "fal-ai-community/genmedia-cli": {
+      "kind": "cli",
+      "alternate": "fal-ai-community/storyboard-to-short-film",
+      "zh": {
+        "title": "保住画面里的红伞",
+        "input": "给出片长和目标风格，在开头、中间、结尾标出红伞的位置。",
+        "check": "按端点的计费单位估算一次调用。核对三个标记时刻的伞色、位置和运动方向，再回放全片。",
+        "recovery": "若中段伞柄消失，保留请求编号与问题帧。先判断是否需要缩短区间。",
+        "choice": "要先规划连续镜头，可看 Storyboard to Short Film。"
+      },
+      "en": {
+        "title": "Keep the red umbrella in frame",
+        "input": "Specify duration and style. Mark the umbrella at the start, midpoint and end of the clip.",
+        "check": "Price one call in the endpoint’s billing unit. Check umbrella color, position and motion at all three marks, then play the entire clip.",
+        "recovery": "If the handle vanishes midway, save the request ID and affected frame. Consider shortening the segment before another run.",
+        "choice": "To plan connected shots, see Storyboard to Short Film."
+      }
+    },
+    "heygen-com/slideshow": {
+      "kind": "skill",
+      "alternate": "heygen-com/hyperframes",
+      "zh": {
+        "title": "让现场演示能回到主线",
+        "input": "给出开场、产品演示、问答三页和一张可跳过的技术附页，单列讲者备注。",
+        "check": "按正常顺序讲一次，再从产品页跳到附页并返回，确认问答页只出现一次。",
+        "recovery": "若返回后重复播放开场，记录出错页与目标页，修正导航后重走支线。",
+        "choice": "需要固定时长的成片，改看 HyperFrames。"
+      },
+      "en": {
+        "title": "Return to the main talk after a detour",
+        "input": "Outline an opening, a demo and a Q&A. Add an optional technical slide and separate speaker notes.",
+        "check": "Rehearse straight through, then visit the appendix from the demo and come back. Check that Q&A appears once.",
+        "recovery": "If the opening replays, note the source and destination slides, correct the navigation and repeat the detour.",
+        "choice": "For a fixed-duration video, see HyperFrames."
+      }
+    },
+    "coreyhaines31/video": {
+      "kind": "skill",
+      "alternate": "calesthio/openmontage",
+      "zh": {
+        "title": "按钮改名后，哪些镜头要重拍",
+        "input": "提供旧按钮名、新按钮名和出现时间，分别注明画面、字幕与旁白中的旧称。",
+        "check": "逐处判定补拍、叠字还是重录。若光标指向旧菜单位置，把整个操作列入补拍。",
+        "recovery": "找不到新版界面时先保留待核项，别用叠字掩盖尚未确认的操作。",
+        "choice": "需要处理实际剪辑区间，可看 OpenMontage。"
+      },
+      "en": {
+        "title": "Which shots need a retake after a rename?",
+        "input": "Supply both button names and timestamps. Track old wording separately in the interface, captions and narration.",
+        "check": "Choose a pickup, overlay or new voice line for each occurrence. Reshoot the action if the pointer targets an obsolete menu position.",
+        "recovery": "If the new interface is unavailable, leave the action open for verification. An overlay could conceal an incorrect step.",
+        "choice": "For actual edit ranges, see OpenMontage."
+      }
+    },
+    "anthropics/slack-gif-creator": {
+      "kind": "skill",
+      "alternate": "heygen-com/hyperframes",
+      "zh": {
+        "title": "让勾号在循环末尾停稳",
+        "input": "将 done.gif 设为 128×128、每秒 10 帧，共 12 帧，最后三帧保持完整勾号。",
+        "check": "逐帧检查边缘，循环播放核对最后 0.3 秒。按表情用途运行 is_emoji 校验并记录结果。",
+        "recovery": "边缘被切掉就缩小勾号，保留透明边距，再核对体积和校验结果。",
+        "choice": "要把完成状态放进产品演示，可看 HyperFrames。"
+      },
+      "en": {
+        "title": "Give the check mark time to settle",
+        "input": "Plan done.gif at 128×128 and 10 fps. Hold the finished tick for the last three of twelve frames.",
+        "check": "Inspect the edges frame by frame and watch the final 0.3 seconds on a loop. Record validation results with is_emoji enabled.",
+        "recovery": "If the stroke clips, shrink the tick, leave a transparent margin and recheck file size and validation.",
+        "choice": "To show completion in a product demo, see HyperFrames."
+      }
+    },
+    "bytedance/byted-seedance-video-generate": {
+      "kind": "skill",
+      "alternate": "fal-ai-community/fal-video-generation",
+      "zh": {
+        "title": "用表盒的铰链检查首尾帧",
+        "input": "准备同一机位的闭盒与开盒照片，在两张图上标出铰链和表盘中心。",
+        "check": "让 Agent 写清盒盖转动方向。拿到样片后暂停在中间，检查铰链有没有漂移、表盘有没有翻转。",
+        "recovery": "若机位不同，先重拍尾帧。端点只收一张图时，暂停并重新确认方案。",
+        "choice": "只有一张商品图时，可看 fal 视频生成指南。"
+      },
+      "en": {
+        "title": "Check the hinge between two keyframes",
+        "input": "Use closed and open watch-box photos from one camera position. Mark the hinge and dial center in both.",
+        "check": "Ask the agent to specify the lid’s direction. Pause the sample halfway to check for a drifting hinge or a flipped dial.",
+        "recovery": "Retake the end frame if the camera moved. If the endpoint accepts only one image, pause and revise the plan.",
+        "choice": "For a single product photo, see the fal video guide."
+      }
+    },
+    "modelslab/modelslab-video-generation": {
+      "kind": "skill",
+      "alternate": "bytedance/byted-seedance-video-generate",
+      "zh": {
+        "title": "跟踪一滴墨水的生成任务",
+        "input": "写清固定机位、透明水杯与一滴蓝墨水，指定杯沿在画面中的位置。",
+        "check": "直接成功时检查输出。若仍在处理，凭编号查原任务。完整回放，检查杯沿是否稳定、墨水是否逐渐扩散。",
+        "recovery": "等待过久时记录最后状态与查询时间。查明任务是否结束再决定是否申请重试。",
+        "choice": "需要用两张图约束开合动作，可看 Seedance。"
+      },
+      "en": {
+        "title": "Track one ink-drop generation job",
+        "input": "Describe a locked camera, a clear glass of water and one drop of blue ink. Specify the rim position.",
+        "check": "Inspect immediate output on success. Poll a pending job by its ID. Play the entire clip to check the rim stays fixed as the ink spreads.",
+        "recovery": "If the wait runs long, record the last status and time. Establish whether the job ended before requesting a retry.",
+        "choice": "For a motion bounded by two images, see Seedance."
+      }
+    },
+    "fal-ai-community/storyboard-to-short-film": {
+      "kind": "skill",
+      "alternate": "hkuds/vimax",
+      "zh": {
+        "title": "在两处切点追踪同一个包裹",
+        "input": "给入画、停车和交付三格编号。记录红色单车、包裹在车架上的位置和运动方向。",
+        "check": "列出每格秒数与总时长。对照前镜尾帧和后镜首帧，在两个切点检查包裹位置，再交给剪辑师。",
+        "recovery": "若第二格标签变了，保留其余镜头和任务编号。只为第二格提出重试预算。",
+        "choice": "已有剧本并想自行运行整套流程，可看 ViMax。"
+      },
+      "en": {
+        "title": "Follow one parcel across two cuts",
+        "input": "Number the arrival, stop and delivery. Track the red bicycle, the parcel’s side of the rack and the direction of travel.",
+        "check": "List shot lengths and the total. Compare outgoing and incoming frames at both cuts for parcel position before the editor handoff.",
+        "recovery": "If the label changes in shot two, retain the other shots and job IDs. Quote a retry for shot two alone.",
+        "choice": "For a script and a pipeline you can run yourself, see ViMax."
+      }
+    },
+    "hkuds/vimax": {
+      "kind": "pipeline",
+      "alternate": "fal-ai-community/storyboard-to-short-film",
+      "zh": {
+        "title": "把车站交接写成可追查的镜头",
+        "input": "为 Script2Video 准备 Python 3.12 或以上版本、uv 和新的 working_dir。把进站、递箱、离开分行写入剧本。",
+        "check": "按编号检查各镜头的箱子颜色和接箱人，再对照 final_video.mp4 核实顺序与声音。",
+        "recovery": "若交接时换了人物，记录出错镜头与工作目录。保留中间结果，评估重跑范围与费用。",
+        "choice": "只想先审分镜和切点，可看 Storyboard to Short Film。"
+      },
+      "en": {
+        "title": "Trace a suitcase handoff through the pipeline",
+        "input": "For Script2Video prepare Python 3.12 or later, uv and a fresh working_dir. Separate arrival, handoff and departure in the script.",
+        "check": "Inspect suitcase color and recipient in the numbered shots. Check order and sound in final_video.mp4.",
+        "recovery": "If the recipient changes, log the affected shot and working directory. Keep intermediate files and estimate the scope and cost of a rerun.",
+        "choice": "To review boards and cuts first, see Storyboard to Short Film."
+      }
+    }
+  },
+  "publishers": {
+    "heygen-com": {
+      "zh": [
+        "先决定谁控制播放",
+        "同一套产品截图可以有两种交付。销售现场用 Slideshow，把客户追问做成可跳转的附页。要寄给客户自行播放时，用 HyperFrames 编排时间轴，另行检查导出文件。"
+      ],
+      "en": [
+        "Who controls playback?",
+        "Use Slideshow for a live pitch with optional slides for questions. When customers will watch the same screenshots on their own, arrange them on a HyperFrames timeline and inspect the exported file."
+      ]
+    },
+    "comfy-org": {
+      "zh": [
+        "先看工作流依赖",
+        "分享 ComfyUI 流程时附上节点来源、模型版本和一张测试图。接手人应先检查缺失节点。第三方节点的维护者与核心程序可能不同。"
+      ],
+      "en": [
+        "Check dependencies before sharing",
+        "Send the node sources, model versions and a test image with a ComfyUI workflow. Check for missing nodes on receipt. Third-party extensions can have different maintainers from the core application."
+      ]
+    },
+    "calesthio": {
+      "zh": [
+        "把剪辑决定和渲染环境分开核对",
+        "从 OpenMontage 的操作说明查素材路径和执行条件。交接时附一条带时间码的剪辑决定，便于对方在自己的环境中确认能否复现。"
+      ],
+      "en": [
+        "Can another editor reproduce the cut?",
+        "Check the OpenMontage instructions for media paths and runtime requirements. Include one timecoded edit decision so the next editor can test it in their own environment."
+      ]
+    },
+    "harry0703": {
+      "zh": [
+        "逐项核对短片的素材来源",
+        "MoneyPrinterTurbo 可以把多个环节连起来。查看配置时分别记录视频素材、声音和字幕的来源。即使素材在本机，也要查清语音服务会收到什么文本。"
+      ],
+      "en": [
+        "Trace each part of the short",
+        "When reviewing MoneyPrinterTurbo settings, identify separate sources for footage, voice and captions. Even with local footage, check which text reaches the speech service."
+      ]
+    },
+    "jamiepine": {
+      "zh": [
+        "先选择试听方式",
+        "在 Voicebox 里先确认可用声音，再决定是否让 Agent 通过 MCP 调用。向他人交接时写明声音使用许可和后端，避免把本机声音当作团队共享资产。"
+      ],
+      "en": [
+        "Choose how to audition a voice",
+        "Check available voices in Voicebox before connecting an agent through MCP. Document the backend and voice permissions for collaborators who may lack access to your local voices."
+      ]
+    },
+    "yt-dlp": {
+      "zh": [
+        "把站点变化与工具版本一起记录",
+        "如果同一课程链接突然查不到字幕，先记录 yt-dlp 版本、站点和报错，再对照上游更新记录。报告问题前移除访问令牌和个人网址参数。"
+      ],
+      "en": [
+        "Record the site and tool version together",
+        "If a lesson suddenly loses its caption listing, record the yt-dlp version, site and error. Consult upstream release notes and redact tokens and personal URL parameters before reporting it."
+      ]
+    },
+    "fal-ai-community": {
+      "zh": [
+        "按镜头数量和操作方式选入口",
+        "单条片段从 fal-video-generation 查首帧约束。需要跨镜衔接时用 storyboard-to-short-film 排分镜。已知端点并准备在终端工作时选 genmedia CLI。每条路径都要核对上传范围和调用费用。"
+      ],
+      "en": [
+        "Choose by shot count and interface",
+        "Check first-frame constraints in fal-video-generation for one clip. Use storyboard-to-short-film to coordinate cuts. Choose genmedia CLI for terminal work with a known endpoint. Check upload scope and call costs on every route."
+      ]
+    },
+    "coreyhaines31": {
+      "zh": [
+        "从营销目标倒推拍摄清单",
+        "先写出观众看完后要做的一个动作。把它交给 Video 拆成开场、产品证据与结尾，再请拍摄者标出需要补录的画面。剪辑和导出另行安排。"
+      ],
+      "en": [
+        "Work back from one audience action",
+        "Give Video one action the viewer should take. Review the opening, product evidence and close with the person filming, then mark pickups. Schedule editing and export separately."
+      ]
+    },
+    "anthropics": {
+      "zh": [
+        "按交付文件挑选示例",
+        "制作聊天表情时先找 Slack GIF Creator，核对尺寸与循环节奏。若同一批材料还要做汇报，另选对应文档或演示文稿 Skill，并分别检查成品。"
+      ],
+      "en": [
+        "Match the example to the file",
+        "For a chat reaction, start with Slack GIF Creator and check dimensions and looping. If the same assets also belong in a report, choose a document or presentation Skill separately and inspect each output."
+      ]
+    },
+    "bytedance": {
+      "zh": [
+        "从示例回到实际服务",
+        "先在 AgentKit 样例里查 Seedance 的调用步骤，再回到账号可用的服务核对区域、端点和帧输入。样例能加载时，仍要单独确认调用权限。"
+      ],
+      "en": [
+        "Check the service behind the sample",
+        "Read the Seedance steps in the AgentKit sample, then check region, endpoint and frame inputs for your account. Loading the sample alone says little about service access."
+      ]
+    },
+    "modelslab": {
+      "zh": [
+        "先确认任务怎么返回",
+        "先读 Video Fusion 响应示例。提交后若直接成功，检查输出链接。若仍在处理，凭任务编号查询，交接时附上最后状态。缺少查询编号就停下，不要重提。"
+      ],
+      "en": [
+        "Trace the response before submitting",
+        "Read the Video Fusion response examples first. After submission check the output link on immediate success. For pending work, poll by ID and share the last state at handoff. Stop if the pending ID is missing to avoid a duplicate charge."
+      ]
+    },
+    "hkuds": {
+      "zh": [
+        "先选择剧本入口",
+        "如果已经有分场剧本，从 ViMax 的 Script2Video 入口核对配置。把源码版本、服务清单和输出目录一同记录，便于把生成问题定位到具体阶段。"
+      ],
+      "en": [
+        "Start from the script entry point",
+        "For a script already split into scenes, check the Script2Video configuration in ViMax. Keep the source revision, provider list and output directory together to help locate a failed stage."
+      ]
+    }
+  }
+}
