@@ -383,6 +383,24 @@
       "addyosmani/browser-testing-with-devtools",
       "emilkowalski/fix-layout-shift",
       "anthropics/webapp-testing"
+    ],
+    "fal-ai-community/fal-video-generation": [
+      "bytedance/byted-seedance-video-generate",
+      "modelslab/modelslab-video-generation",
+      "coreyhaines31/video",
+      "heygen-com/slideshow"
+    ],
+    "bytedance/byted-seedance-video-generate": [
+      "fal-ai-community/fal-video-generation",
+      "modelslab/modelslab-video-generation",
+      "coreyhaines31/video",
+      "heygen-com/slideshow"
+    ],
+    "modelslab/modelslab-video-generation": [
+      "fal-ai-community/fal-video-generation",
+      "bytedance/byted-seedance-video-generate",
+      "coreyhaines31/video",
+      "heygen-com/slideshow"
     ]
   },
   "publishers": {
@@ -865,6 +883,30 @@
       "firecrawl",
       "d4vinci",
       "unclecode"
+    ],
+    "fal-ai-community": [
+      "modelslab",
+      "runwayml",
+      "lightricks",
+      "comfy-org"
+    ],
+    "modelslab": [
+      "fal-ai-community",
+      "runwayml",
+      "lightricks",
+      "comfy-org"
+    ],
+    "runwayml": [
+      "lightricks",
+      "comfy-org",
+      "bytedance",
+      "heygen-com"
+    ],
+    "lightricks": [
+      "runwayml",
+      "comfy-org",
+      "bytedance",
+      "heygen-com"
     ]
   },
   "skill-categories": {

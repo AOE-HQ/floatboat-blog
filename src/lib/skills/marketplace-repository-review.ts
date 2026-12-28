@@ -25,6 +25,8 @@ const repositoryReview = z.object({
       z.object({
         scope: z.literal("reviewed-project"),
         reviewedAt: z.string().date(),
+        resourceKind: z.literal("standalone-software").optional(),
+        softwareEvidence: text.optional(),
         officialIdentity: text,
         maintenance: text,
         taskValue: text,
@@ -41,6 +43,10 @@ const repositoryReview = z.object({
 for (const [repository, review] of Object.entries(repositoryReview.repositories)) {
   const approval = review.projectApproval;
   if (approval?.scope === "reviewed-project") {
+    // Keep earlier reviews intact until the next assessment.
+    if (approval.reviewedAt >= "2026-12-28" && (!approval.resourceKind || !approval.softwareEvidence)) {
+      throw new Error(`Missing standalone software review for ${repository}`);
+    }
     validateExecutionPaths(repository, approval.executionPath, approval.hosts);
   }
 }

@@ -42,8 +42,8 @@
       "zh": "围绕产品需求确定视觉方向，构建或重做有明确层级与表达的前端界面。"
     },
     "cardDescription": {
-      "en": "Create or reshape frontend interfaces with deliberate visual choices tied to the product brief.",
-      "zh": "围绕产品需求确定视觉方向，构建或重做有明确层级与表达的前端界面。"
+      "en": "Choose a visual direction for a landing page and check whether its main action stays visible on a phone.",
+      "zh": "为落地页选定视觉方向，在手机上检查主按钮是否醒目。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
     "overview": {
@@ -278,8 +278,8 @@
       "zh": "通过任务定义、代表性测试请求和结果比较，创建并持续改进 Agent Skills。"
     },
     "cardDescription": {
-      "en": "Create and improve Agent Skills through task definition, representative test prompts, and iterative evaluation.",
-      "zh": "通过任务定义、代表性测试请求和结果比较，创建并持续改进 Agent Skills。"
+      "en": "Test a draft Skill against requests that should trigger it and near misses that should leave it idle.",
+      "zh": "用正反两组请求试跑草稿，检查 Skill 是否漏触发或误触发。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install example-skills@anthropic-agent-skills",
     "overview": {
@@ -514,8 +514,8 @@
       "zh": "按任务读取、整理、创建或处理 PDF 文件，并核对内容与页面结果。"
     },
     "cardDescription": {
-      "en": "Read, organize, create, or process PDF files with task-specific extraction and document workflows.",
-      "zh": "按任务读取、整理、创建或处理 PDF 文件，并核对内容与页面结果。"
+      "en": "Extract a table with page references and flag cells that need a second look at the scan.",
+      "zh": "提取表格时附上页码，把需要回看扫描件的单元格单独标出。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
     "overview": {
@@ -750,8 +750,8 @@
       "zh": "创建和编辑 Word 文档，组织结构化内容，保留必要格式并检查渲染页面。"
     },
     "cardDescription": {
-      "en": "Create and edit Word documents with structured content, careful preservation, and rendered-page checks.",
-      "zh": "创建和编辑 Word 文档，组织结构化内容，保留必要格式并检查渲染页面。"
+      "en": "Update a report section and check that tables, comments and headings survive the edit.",
+      "zh": "改写报告中的指定章节，核对表格、批注和标题层级是否保留。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
     "overview": {
@@ -986,8 +986,8 @@
       "zh": "创建或更新可编辑演示文稿，规划幻灯片结构并核对实际渲染效果。"
     },
     "cardDescription": {
-      "en": "Create or update editable presentations, with slide-structure planning and rendered-slide verification.",
-      "zh": "创建或更新可编辑演示文稿，规划幻灯片结构并核对实际渲染效果。"
+      "en": "Replace last quarter’s charts in a slide template and spot overflowing labels before presenting.",
+      "zh": "在模板里换上本季度图表，放映前找出越界的标签。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
     "overview": {
@@ -1222,8 +1222,8 @@
       "zh": "创建和编辑表格文件，清理数据，使用可追溯公式并核对重新计算的结果。"
     },
     "cardDescription": {
-      "en": "Create and edit spreadsheet files with traceable formulas, data cleanup, and recalculated-output checks.",
-      "zh": "创建和编辑表格文件，清理数据，使用可追溯公式并核对重新计算的结果。"
+      "en": "Trace a surprising subtotal back to its source rows and check how blanks affect the formula.",
+      "zh": "从异常小计追查到原始行，核对公式怎样处理空值。"
     },
     "upstreamInstall": "/plugin marketplace add anthropics/skills\n/plugin install document-skills@anthropic-agent-skills",
     "overview": {
@@ -1458,8 +1458,8 @@
       "zh": "通过单个 Skill 与专项命令设计、检查和优化界面，并核对实际渲染结果。"
     },
     "cardDescription": {
-      "en": "Design, audit, and refine interfaces through a single Skill with focused commands and rendered verification.",
-      "zh": "通过单个 Skill 与专项命令设计、检查和优化界面，并核对实际渲染结果。"
+      "en": "Find where keyboard navigation or unclear errors interrupt a form submission before changing the layout.",
+      "zh": "改版前先查表单，找出键盘操作卡住或报错含糊的地方。"
     },
     "upstreamInstall": "npx impeccable install",
     "overview": {
@@ -1705,13 +1705,13 @@
       "en": {
         "title": "About Figma Design to Code",
         "paragraphs": [
-          "Figma Design to Code is the current implementation Skill in the Figma plugin distributed through the OpenAI plugin repository. It must be loaded before an agent calls get_design_context. The design node supplies layout, assets and semantic context, while the destination repository supplies the framework, component APIs and tokens. Compare rendered code against the selected frame at an equivalent width and use the design file to resolve disparities."
+          "Figma Design to Code is the current implementation Skill in the Figma plugin distributed through the OpenAI plugin repository. It must be loaded before an agent calls get_design_context. The design node supplies layout, assets and semantic context, while the destination repository supplies the framework, component APIs and tokens. Compare rendered code against the selected frame at an equivalent width and use the design file to resolve disparities. If a heading wraps earlier in the browser, compare the font and available width before changing the copy."
         ]
       },
       "zh": {
         "title": "关于 Figma Design to Code",
         "paragraphs": [
-          "Figma Design to Code 是 OpenAI 插件仓库所发行 Figma 插件的当前实现指南。Agent 在调用 get_design_context 前须先加载它。设计节点提供版式、素材与语义上下文，目标仓库则决定框架、组件接口和变量。验收时用匹配的宽度对比浏览器渲染与所选画板，并回到设计文件解决偏差。"
+          "Figma Design to Code 是 OpenAI 插件仓库所发行 Figma 插件的当前实现指南。Agent 在调用 get_design_context 前须先加载它。设计节点提供版式、素材与语义上下文，目标仓库则决定框架、组件接口和变量。验收时用匹配的宽度对比浏览器渲染与所选画板，并回到设计文件解决偏差。标题提前换行时，先查字体和可用宽度，再决定是否改文案。"
         ]
       }
     },
@@ -1905,6 +1905,10 @@
       "contexts": {
         "codex-app": "app"
       }
+    },
+    "cardDescription": {
+      "en": "Turn a specific Figma frame into a component and compare the rendered result with the design.",
+      "zh": "把指定 Figma 画板实现为组件，对照设计稿检查渲染结果。"
     }
   },
   {
@@ -1949,13 +1953,13 @@
       "en": {
         "title": "About Figma Use",
         "paragraphs": [
-          "Figma Use is the companion guidance for the use_figma tool in the Figma plugin distributed through OpenAI’s plugin repository. It provides the reference and operating rules for code executed in a Figma document. Work in small calls, load fonts before text changes and preserve stable target IDs. Returning a value gives the agent an explicit receipt it can compare with a subsequent read or screenshot."
+          "Figma Use is the companion guidance for the use_figma tool in the Figma plugin distributed through OpenAI’s plugin repository. It provides the reference and operating rules for code executed in a Figma document. Work in small calls, load fonts before text changes and preserve stable target IDs. Returning a value gives the agent an explicit receipt it can compare with a subsequent read or screenshot. For example, read the edited label and its sibling back together to catch a change applied to the wrong layer."
         ]
       },
       "zh": {
         "title": "关于 Figma Use",
         "paragraphs": [
-          "Figma Use 是 OpenAI 插件仓库发行的 Figma 插件中，配合 use_figma 工具使用的指南。它描述 Figma 文档内运行代码所需的参考资料和操作规则。将改动分成小批次，修改文本前加载字体，保持目标节点 ID 明确。调用返回的结果可以与后续回读或截图对照。"
+          "Figma Use 是 OpenAI 插件仓库发行的 Figma 插件中，配合 use_figma 工具使用的指南。它描述 Figma 文档内运行代码所需的参考资料和操作规则。将改动分成小批次，修改文本前加载字体，保持目标节点 ID 不变。调用返回的结果可以与后续回读或截图对照。例如，改完按钮文字后，同时回读它和相邻按钮的标签，排除误改图层。"
         ]
       }
     },
@@ -2149,6 +2153,10 @@
       "contexts": {
         "codex-app": "app"
       }
+    },
+    "cardDescription": {
+      "en": "Change selected nodes in a test file and read back the properties before editing the shared design.",
+      "zh": "先在测试文件中修改选定节点，回读属性后再动共享设计稿。"
     }
   },
   {
@@ -2193,13 +2201,13 @@
       "en": {
         "title": "About Stitch DESIGN.md",
         "paragraphs": [
-          "The design-md Skill ships in the stitch-utilities plugin from Google Labs Code. It turns screenshots, HTML and any available Stitch project metadata into a semantic description of the project’s design language. Give colors and surfaces explicit roles, describe the type hierarchy in terms useful to a designer, and retain layout patterns that appear across multiple screens. The resulting DESIGN.md can guide a later generation request."
+          "The design-md Skill ships in the stitch-utilities plugin from Google Labs Code. It turns screenshots, HTML and any available Stitch project metadata into a semantic description of the project’s design language. Give colors and surfaces explicit roles, describe the type hierarchy in terms useful to a designer, and retain layout patterns that appear across multiple screens. The resulting DESIGN.md can guide a later generation request. If a color appears only in an error message, record that limited role before reusing it on other screens."
         ]
       },
       "zh": {
         "title": "关于 Stitch DESIGN.md",
         "paragraphs": [
-          "design-md 由 Google Labs Code 在 stitch-utilities 插件中维护。它根据截图、HTML 和可取得的 Stitch 项目元数据，归纳项目的视觉语言。需要解释颜色与表面的用途，用设计人员能理解的方式记录文字层级，并优先保留跨页面重复出现的布局特征。生成的 DESIGN.md 可供后续页面生成请求复用。"
+          "design-md 由 Google Labs Code 在 stitch-utilities 插件中维护。它根据截图、HTML 和可取得的 Stitch 项目元数据，归纳项目的视觉语言。需要解释颜色与表面的用途，用设计人员能理解的方式记录文字层级，并优先保留跨页面重复出现的布局特征。生成的 DESIGN.md 可供后续页面生成请求复用。只在报错中出现的颜色，应注明用途，避免后续页面把它当成主色。"
         ]
       }
     },
@@ -2283,8 +2291,8 @@
           "zh": "选择页面证据"
         },
         "description": {
-          "en": "Connect and authorize Stitch MCP. Open the target project through MCP and retrieve metadata and assets for the representative screens.",
-          "zh": "连接并授权 Stitch MCP。通过 MCP 打开目标项目，读取代表性页面的元数据和设计素材。"
+          "en": "Confirm access to the Stitch Effective Prompting Guide and authorize Stitch MCP. Open the project and retrieve the selected screens and their metadata.",
+          "zh": "确认能查阅 Stitch 提示指南并授权 Stitch MCP，打开项目，读取所选页面及其元数据。"
         }
       },
       {
@@ -2384,6 +2392,10 @@
         "en": "Authorize Stitch MCP and select a Stitch project with at least one designed screen.",
         "zh": "授权 Stitch MCP，并选定至少有一个设计页面的 Stitch 项目。"
       }
+    },
+    "cardDescription": {
+      "en": "Extract color values and recurring layout decisions from a set of Stitch screens into DESIGN.md.",
+      "zh": "对照多张 Stitch 界面，把色值和反复出现的布局规则写进 DESIGN.md。"
     }
   },
   {
@@ -2428,13 +2440,13 @@
       "en": {
         "title": "About shadcn/ui Skill",
         "paragraphs": [
-          "The official shadcn/ui Skill helps coding agents work with a project’s components.json and registry items. The CLI exposes the project’s installed components and conventions, while the Skill guides the agent toward existing component APIs, semantic colors and appropriate composition. Registry additions put source files into the repository. Review the resulting diff against aliases, styles and dependencies before merging."
+          "The official shadcn/ui Skill helps coding agents work with a project’s components.json and registry items. The CLI exposes the project’s installed components and conventions, while the Skill guides the agent toward existing component APIs, semantic colors and appropriate composition. Adding a component from the registry can write source files to the repository. Review the resulting diff against aliases, styles and dependencies before merging. For example, check whether the new component imports a second copy of a utility the project already has."
         ]
       },
       "zh": {
         "title": "关于 shadcn/ui Skill",
         "paragraphs": [
-          "shadcn/ui 官方 Skill 指导代码 Agent 处理项目中的 components.json 和注册表条目。CLI 用于查看已装组件和项目约定，Skill 则帮助使用已有组件接口、语义颜色和恰当的组合方式。添加注册表条目会把源码写入仓库，合并前应检查差异里的导入别名、样式和依赖。"
+          "shadcn/ui 官方 Skill 指导代码 Agent 处理项目中的 components.json 和注册表条目。CLI 用于查看已装组件和项目约定，Skill 则帮助使用已有组件接口、语义颜色和恰当的组合方式。从注册表添加组件时可能会向仓库写入源码，合并前应检查差异里的导入别名、样式和依赖。例如，核对新组件是否重复引入项目已有的工具函数。"
         ]
       }
     },
@@ -2625,7 +2637,11 @@
           "zh": "官方安装说明"
         }
       }
-    ]
+    ],
+    "cardDescription": {
+      "en": "Check local components and registry options before wiring a new interaction into an existing app.",
+      "zh": "在现有应用中加入交互前，先核对本地组件和注册表中的可用选项。"
+    }
   },
   {
     "slug": "internal-comms",

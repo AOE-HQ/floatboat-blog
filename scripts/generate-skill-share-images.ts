@@ -11,15 +11,18 @@ function lines(text: string) {
   const result: string[] = [];
   for (const word of text.split(/\s+/)) {
     const last = result.at(-1);
-    if (last && last.length + word.length + 1 <= 27) result[result.length - 1] = `${last} ${word}`;
+    if (last && last.length + word.length + 1 <= 25) result[result.length - 1] = `${last} ${word}`;
     else result.push(word);
   }
   return result;
 }
 
 async function main() {
+const requested = new Set(process.argv.slice(2));
+const selected = FEATURED_SKILLS.filter(skill => !requested.size || requested.has(`${skill.authorHandle}/${skill.slug}`));
+if (requested.size && selected.length !== requested.size) throw new Error("Unknown Skill ID");
 const logo = (await readFile(path.resolve("public/blog/brand/floatboat-logo.svg"))).toString("base64");
-for (const skill of FEATURED_SKILLS) {
+for (const skill of selected) {
   const title = lines(skill.name);
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
 <rect width="1200" height="630" fill="#f1efea"/>
@@ -35,7 +38,7 @@ ${title.map((line, index) => `<text x="76" y="${260 + index * 86}" font-family="
   await mkdir(path.dirname(filename), { recursive: true });
   await writeFile(filename, await sharp(Buffer.from(svg)).webp({ quality: 88 }).toBuffer());
 }
-console.log(`Generated ${FEATURED_SKILLS.length} Skill share images (1200×630 WebP).`);
+console.log(`Generated ${selected.length} Skill share images (1200×630 WebP).`);
 
 }
 

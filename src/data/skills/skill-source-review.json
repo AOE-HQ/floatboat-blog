@@ -571,11 +571,11 @@
       "stars": 60359,
       "fork": false,
       "archived": false,
-      "sourceUrl": "https://github.com/emilkowalski/skills/blob/main/skills/animate/SKILL.md",
+      "sourceUrl": "https://github.com/emilkowalski/skills/blob/82d613b20ae1ef6e8c1951232d8f8edabf784f95/skills/animate/SKILL.md",
       "sourceHttpStatus": 200,
       "sourceNameMatches": true,
       "evidenceUrl": "https://api.github.com/repos/emilkowalski/skills",
-      "checkedAt": "2026-11-27",
+      "checkedAt": "2026-12-28",
       "status": "approved",
       "catalogApproval": "existing-listing"
     },
@@ -2203,6 +2203,105 @@
         ],
         "searchDemand": "Query intent: gstack benchmark page performance. Volume unknown.",
         "reason": "Compares a measured baseline with a matched retest."
+      }
+    },
+    "fal-ai-community/fal-video-generation": {
+      "repository": "fal-ai-community/skills",
+      "stars": 301,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/fal-ai-community/skills/blob/main/skills/fal-video-generation/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/fal-video-generation/SKILL.md",
+      "checkedAt": "2026-12-28",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "fal-ai-community/skills maintained by the GitHub organization fal-ai-community. MIT.",
+        "maintenance": "Public original repository, unarchived. Reviewed main at d002845b98ab6c19757cab9d73f5865407baa940 on 2026-12-28.",
+        "taskValue": "Turn a still into a product shot and flag a sampled frame where the lettering changes.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/skills",
+            "sourceUrl": "https://github.com/fal-ai-community/skills/blob/d002845b98ab6c19757cab9d73f5865407baa940/skills/fal-video-generation/SKILL.md",
+            "setup": "npx skills add fal-ai-community/skills --skill fal-video-generation -a claude-code",
+            "dependencies": "Select the individual Skill. The terminal workflow also needs genmedia, a fal account and permission to spend credits.",
+            "permissions": "Obtain approval for external processing and API spending. Keep credentials in protected local configuration.",
+            "input": "Plan a slow push from the approved jam jar photo. Show me the fal endpoint and cost before upload. After approval, submit once and flag any altered letters.",
+            "invocation": "Show the endpoint price, asset destination and prompt. Once approved, pass the authorized still and motion through the listed fields of genmedia run.",
+            "expectedOutput": "One review clip with three frame checks or a specific upload blocker.",
+            "verification": "Save the returned video and compare the first, middle and final frames with the photograph. If the lid doubles, mark the first bad frame before proposing a retry."
+          }
+        ],
+        "searchDemand": "fal image to video — Animate One Product Photo (volume unknown)",
+        "reason": "Use the fal Skill to find a compatible image endpoint. Compare three sampled frames with the original label after rendering."
+      }
+    },
+    "bytedance/byted-seedance-video-generate": {
+      "repository": "bytedance/agentkit-samples",
+      "stars": 513,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/bytedance/agentkit-samples/blob/main/skills/byted-seedance-video-generate/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/bytedance/agentkit-samples/blob/aca03a7bc3a7ef1f8bcca0cc446a622d67963ee1/skills/byted-seedance-video-generate/SKILL.md",
+      "checkedAt": "2026-12-28",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "bytedance/agentkit-samples maintained by the GitHub organization bytedance. Apache-2.0.",
+        "maintenance": "Public original repository, unarchived. Reviewed main at aca03a7bc3a7ef1f8bcca0cc446a622d67963ee1 on 2026-12-28.",
+        "taskValue": "Check the path between a closed box and an open lid with two Seedance frame references.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/skills",
+            "sourceUrl": "https://github.com/bytedance/agentkit-samples/blob/aca03a7bc3a7ef1f8bcca0cc446a622d67963ee1/skills/byted-seedance-video-generate/SKILL.md",
+            "setup": "npx skills add bytedance/agentkit-samples --skill byted-seedance-video-generate -a claude-code",
+            "dependencies": "Run from the Skill folder with Python and httpx. Set ARK_API_KEY in an authorized environment and verify the model and cost before submission.",
+            "permissions": "Obtain approval for external processing and API spending. Keep credentials in protected local configuration.",
+            "input": "Show me which model supports both box photos before spending. Once approved, generate a single reveal. I will check that the watch stays in its recess.",
+            "invocation": "After approval, run python scripts/video_generate.py -m MODEL -p \"Open lid slowly\" -n reveal -f START -l END with the model ID and approved URLs substituted.",
+            "expectedOutput": "A clip ready for a midpoint check of the hinge and watch position.",
+            "verification": "For a pending ID use python scripts/video_generate.py -q TASK_ID with the returned ID. Open the success URL and scrub through the hinge movement before saving the take."
+          }
+        ],
+        "searchDemand": "Seedance first and last frame — Connect Two Keyframes (volume unknown)",
+        "reason": "The AgentKit helper pairs two frame URLs with a motion prompt so you can check whether Seedance preserves the path between them."
+      }
+    },
+    "modelslab/modelslab-video-generation": {
+      "repository": "ModelsLab/skills",
+      "stars": 14,
+      "fork": false,
+      "archived": false,
+      "sourceUrl": "https://github.com/ModelsLab/skills/blob/main/video-generation/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/ModelsLab/skills/blob/6fbe40790f96dc36e36dd4084a79c19307169cb3/video-generation/SKILL.md",
+      "checkedAt": "2026-12-28",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "ModelsLab/skills maintained by the GitHub organization ModelsLab. MIT.",
+        "maintenance": "Public original repository, unarchived. Reviewed main at 6fbe40790f96dc36e36dd4084a79c19307169cb3 on 2026-12-28.",
+        "taskValue": "Trace a text prompt through the v7 API and recover the output from its request ID.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/vercel-labs/skills",
+            "sourceUrl": "https://github.com/ModelsLab/skills/blob/6fbe40790f96dc36e36dd4084a79c19307169cb3/video-generation/SKILL.md",
+            "setup": "npx skills add ModelsLab/skills --skill modelslab-video-generation -a claude-code",
+            "dependencies": "Use Python with requests and approved ModelsLab API access. The example calls a paid external service.",
+            "permissions": "Obtain approval for external processing and API spending. Keep credentials in protected local configuration.",
+            "input": "Prepare one locked shot of blue ink in water. Show the cost first. On approval submit once, save the ID and retrieve the same job until completion or timeout.",
+            "invocation": "After approval, POST once to https://modelslab.com/api/v7/video-fusion/text-to-video with key, model_id, prompt and any chosen negative_prompt. Stop on error. On success check output[0]. For pending work save id.",
+            "expectedOutput": "A request ID with a checked output link or the latest known status.",
+            "verification": "For a pending job, replace {id} in https://modelslab.com/api/v7/video-fusion/fetch/{id} with the job ID and POST the API key in the key field. Stop on error or timeout. On success play output[0] to check the ink dispersal."
+          }
+        ],
+        "searchDemand": "ModelsLab video fusion fetch — Track a Video Fusion Job (volume unknown)",
+        "reason": "ModelsLab Video Fusion v7 separates job creation from retrieval. A saved ID lets an editor check an unfinished render later."
       }
     }
   }

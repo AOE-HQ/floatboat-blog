@@ -390,5 +390,21 @@
   "panniantong": {
     "en": "Pnant’s Agent Reach helps agents consult original posts across public channels.",
     "zh": "Pnant 的 Agent Reach 让 Agent 能够跨渠道查阅公开原帖。"
+  },
+  "fal-ai-community": {
+    "en": "Find out whether your terminal or plugin can call a fal model, then check the input fields for the shot you want.",
+    "zh": "先确认终端或插件能否调用 fal 模型，再核对目标镜头需要的输入字段。"
+  },
+  "modelslab": {
+    "en": "Which ModelsLab resource do you need for your Video Fusion setup?",
+    "zh": "准备使用 Video Fusion 时，该从 ModelsLab 的哪个入口开始？"
+  },
+  "runwayml": {
+    "en": "Which parts of a Runway setup come from GitHub, and which depend on your API workspace?",
+    "zh": "准备使用 Runway 时，哪些内容从 GitHub 获取，哪些取决于 API 工作区？"
+  },
+  "lightricks": {
+    "en": "Can this workstation use the local video tools in LTX Desktop?",
+    "zh": "这台工作站能使用 LTX Desktop 的本地视频工具吗？"
   }
 }
