@@ -407,6 +407,18 @@
       "bytedance/byted-seedance-video-generate",
       "modelslab/modelslab-video-generation",
       "heygen-com/hyperframes"
+    ],
+    "obra/requesting-code-review": [
+      "obra/receiving-code-review",
+      "mattpocock/code-review",
+      "knowifylab/understand-diff",
+      "mattpocock/tdd"
+    ],
+    "obra/receiving-code-review": [
+      "obra/requesting-code-review",
+      "mattpocock/code-review",
+      "knowifylab/understand-diff",
+      "mattpocock/tdd"
     ]
   },
   "publishers": {
@@ -913,6 +925,18 @@
       "comfy-org",
       "bytedance",
       "heygen-com"
+    ],
+    "reviewdog": [
+      "bachmann1234",
+      "obra",
+      "mattpocock",
+      "knowifylab"
+    ],
+    "bachmann1234": [
+      "reviewdog",
+      "obra",
+      "mattpocock",
+      "knowifylab"
     ]
   },
   "skill-categories": {
@@ -935,7 +959,7 @@
       "coding"
     ],
     "testing-debugging": [
-      "frontend-react",
+      "code-review",
       "browser-automation",
       "security-review",
       "coding"
@@ -963,6 +987,12 @@
       "testing-debugging",
       "frontend-react",
       "deployment-browser"
+    ],
+    "code-review": [
+      "coding",
+      "development",
+      "testing-debugging",
+      "frontend-react"
     ]
   }
 }

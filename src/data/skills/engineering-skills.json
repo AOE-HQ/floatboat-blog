@@ -1235,8 +1235,8 @@
             "zh": "复核发布差异"
           },
           "description": {
-            "en": "A release audit needs a fixed release tag, target commit, and explicit exclusions. Keep that reference stable while inspecting the diff so another reviewer can reproduce the same scope. Leave later unreleased changes out of the findings rather than allowing a moving branch to enlarge the review silently.",
-            "zh": "版本审计需要固定发布标签、目标提交和排除范围。检查差异时保持这些参照稳定，让其他审阅者能够复现相同范围。后续尚未发布的修改不混入本次结论，避免移动中的分支静默扩大审阅内容。"
+            "en": "Record the release tag and target commit. Check HEAD, local changes and untracked files. If a later release is mixed in, pause to agree on the scope before reviewing.",
+            "zh": "将发布标签和目标提交写入记录。核对当前 HEAD、未提交改动与未跟踪文件。若混有下一版的工作，先暂停并确认审查范围，避免把它算进本次发布。"
           }
         },
         {
@@ -1258,8 +1258,8 @@
           "zh": "固定比较点"
         },
         "description": {
-          "en": "Supply a commit, branch, tag, or other valid reference. Confirm the merge-base diff covers the intended work.",
-          "zh": "提供有效提交、分支或标签，并确认合并基点差异覆盖目标工作。"
+          "en": "Resolve the reference with git rev-parse. Inspect the scope of git diff --merge-base main and git ls-files --others --exclude-standard. Stop if unrelated files appear.",
+          "zh": "用 git rev-parse 核对基准版本。先查看 git diff --merge-base main 和 git ls-files --others --exclude-standard 的范围，遇到无关文件先停下。"
         }
       },
       {
@@ -1268,8 +1268,8 @@
           "zh": "提供规范与需求"
         },
         "description": {
-          "en": "Point to repository conventions and the originating requirement. Make any missing specification explicit.",
-          "zh": "指出仓库约定与原始需求；缺少需求说明时明确记录。"
+          "en": "Look for tickets referenced by commits before using a supplied specification path. Ask the author if the ticket and import document disagree.",
+          "zh": "先查提交引用的工单，再核对提供的规格路径。若工单与导入文档指向不同要求，先请作者确认。"
         }
       },
       {
@@ -1278,8 +1278,8 @@
           "zh": "分别核对两组结果"
         },
         "description": {
-          "en": "Read Standards and Spec findings independently. Decide which changes need correction without treating a pass on one axis as approval of the other.",
-          "zh": "独立阅读规范和需求发现，不把某一轴通过当作另一轴也合格。"
+          "en": "Keep Standards and Spec separate. Give a count and the most severe issue for each. Identify a skipped specification check.",
+          "zh": "分列 Standards 和 Spec，分别统计数量及最严重的问题。未提供规格时说明跳过了哪一项。"
         }
       }
     ],
@@ -1290,8 +1290,8 @@
           "zh": "流程使用哪种 Git 比较？"
         },
         "answer": {
-          "en": "It uses a three-dot comparison between the chosen reference and HEAD, so the review is based on their merge base. Confirm that scope matches your intent.",
-          "zh": "它使用所选参考与 HEAD 的三点比较，基于二者合并基点审查。应先确认该范围符合目标。"
+          "en": "Upstream uses git diff --merge-base <fixed-point> and lists untracked files with git ls-files --others --exclude-standard. Local edits can enter the review.",
+          "zh": "上游使用 git diff --merge-base <fixed-point>，另用 git ls-files --others --exclude-standard 列出未跟踪文件。工作区里的本地改动也可能进入范围。"
         }
       },
       {
@@ -8741,5 +8741,526 @@
         }
       }
     ]
+  },
+  {
+    "authorHandle": "obra",
+    "slug": "requesting-code-review",
+    "publisher": "Jesse Vincent",
+    "publisherType": "Person",
+    "name": "Requesting Code Review",
+    "sourceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md",
+    "repositoryUrl": "https://github.com/obra/superpowers",
+    "seo": {
+      "title": {
+        "en": "Requesting Code Review: Request a second review of a refund branch",
+        "zh": "Requesting Code Review：给退款分支找一位独立审阅者"
+      },
+      "description": {
+        "en": "Ask a separate reviewer to inspect two commits and determine whether repeating the same refund request can change the balance twice.",
+        "zh": "一个订单收到两次相同的退款请求。请另一位审阅者从固定的提交范围判断，第二次请求是否还会改变余额。"
+      },
+      "keywords": {
+        "zh": [
+          "Requesting Code Review",
+          "requesting-code-review",
+          "委派一次退款复核"
+        ],
+        "en": [
+          "Requesting Code Review",
+          "requesting-code-review",
+          "Delegate a refund review"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Requesting Code Review",
+        "zh": "Requesting Code Review"
+      },
+      "description": {
+        "en": "Ask a separate reviewer to inspect two commits and determine whether repeating the same refund request can change the balance twice.",
+        "zh": "一个订单收到两次相同的退款请求。请另一位审阅者从固定的提交范围判断，第二次请求是否还会改变余额。"
+      }
+    },
+    "overview": {
+      "zh": {
+        "title": "从独立视角核对一条要求",
+        "paragraphs": [
+          "审阅者只知道你交给他的材料。把退款前后的余额、重复请求号和成功条件写清楚，就能检查重试分支有没有绕过防重逻辑。Requesting Code Review 使用 Superpowers 的审阅模板，向另一个上下文提供实现摘要、原始要求、起始与结束提交。审阅者根据差异列出问题和建议。主 Agent 还要核对证据，尤其是报告中引用的测试是否真的执行过。即使审阅者建议合并，也要由有权限的人另行决定。"
+        ]
+      },
+      "en": {
+        "title": "Give the reviewer a testable rule",
+        "paragraphs": [
+          "A fresh reviewer needs enough context to challenge the implementation. For a refund retry, state the starting balance, the repeated request ID and the expected final balance. Requesting Code Review uses a Superpowers template to brief another agent with the implementation summary, original requirement and two commit IDs. The reviewer can then trace the retry path and flag an untested branch. Check each claim against the cited lines and any actual test output before acting. A recommendation to merge leaves the decision with the repository owner."
+        ]
+      }
+    },
+    "summary": {
+      "en": "Delegate a fixed commit range and ask for findings tied to the acceptance rule.",
+      "zh": "按固定提交范围委派复核，让审阅者对照验收条件标出问题位置和影响。"
+    },
+    "cardDescription": {
+      "en": "Send a reviewer two commits and a business rule for a ranked assessment.",
+      "zh": "把两个提交和一条业务规则交给独立审阅者，取得分级报告。"
+    },
+    "upstreamInstall": "/plugin install superpowers@claude-plugins-official",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin install superpowers@claude-plugins-official"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      },
+      "note": {
+        "en": "Run in Claude Code to install the Superpowers plugin. Check the source and permissions first, then confirm requesting-code-review is available.",
+        "zh": "在 Claude Code 对话中安装完整的 Superpowers 插件，再确认能加载 requesting-code-review。安装前核对插件来源和权限。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to request a separate review",
+        "zh": "如何发起独立复核"
+      },
+      "howDescription": {
+        "en": "For first use in Claude Code, verify the plugin source and obtain permission before running /plugin install superpowers@claude-plugins-official. Confirm delegation is available.",
+        "zh": "首次使用时在 Claude Code 里核对插件来源，获准后运行 /plugin install superpowers@claude-plugins-official。确认宿主允许委派。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Pin the range",
+          "zh": "固定比较点"
+        },
+        "description": {
+          "en": "Confirm the plugin is loaded in Claude Code. Resolve both revisions with git rev-parse and inspect git diff BASE_SHA HEAD_SHA using the actual IDs.",
+          "zh": "在 Claude Code 中确认已加载插件。用 git rev-parse 核对两端，查看 git diff BASE_SHA HEAD_SHA，替换为真实提交。"
+        }
+      },
+      {
+        "title": {
+          "en": "Brief the reviewer",
+          "zh": "填写审阅模板"
+        },
+        "description": {
+          "en": "Invoke requesting-code-review. Fill in code-reviewer.md with the change, requirement, commit IDs and retry example. Delegate to a fresh subagent once approved.",
+          "zh": "调用 requesting-code-review，按 code-reviewer.md 填入实现摘要、需求、起止提交和要检查的反例。确认后交给独立子代理。"
+        }
+      },
+      {
+        "title": {
+          "en": "Verify the findings",
+          "zh": "复核结论"
+        },
+        "description": {
+          "en": "Check each file and line. Separate blocking defects from improvements and open questions. Distinguish tests actually run from proposed cases.",
+          "zh": "逐项对照文件和行号，区分必须修复、建议改进和待核实的问题。把执行过的测试与建议补充的测试分开写。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "Where a second opinion helps",
+        "zh": "哪些改动值得再看一次？"
+      },
+      "description": {
+        "en": "Choose a counterexample the author might miss and describe the expected behavior.",
+        "zh": "选一个可能被作者忽略的反例，明确它在代码中应该怎样处理。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Repeated callbacks",
+            "zh": "重复回调"
+          },
+          "description": {
+            "en": "Trace two callbacks with one refund ID. Check where duplicates are recognized before a balance update and note any untested branch.",
+            "zh": "对照同一退款号的两次回调，检查写入余额前是否已经识别重复请求。列出没有测试覆盖的分支。"
+          }
+        },
+        {
+          "title": {
+            "en": "Cancellation in progress",
+            "zh": "取消中的订单"
+          },
+          "description": {
+            "en": "Attach the product state table and ask which order states can still reach the refund function.",
+            "zh": "将产品规定的状态表附在请求中，请审阅者指出哪些状态仍能进入退款函数。"
+          }
+        },
+        {
+          "title": {
+            "en": "Release review",
+            "zh": "发布前复查"
+          },
+          "description": {
+            "en": "Compare a release tag with the candidate commit. Keep later edits outside the report and list any missing release evidence.",
+            "zh": "把发布标签和候选提交配成一组，要求报告只引用本次发布范围，另列后续改动。"
+          }
+        },
+        {
+          "title": {
+            "en": "Behavior after refactoring",
+            "zh": "重构后的旧行为"
+          },
+          "description": {
+            "en": "Supply a previous receipt and trace rounding after a refactor. Locate the first step where the amounts diverge.",
+            "zh": "提供旧版收据样例，核对重构后的金额舍入规则。要求标明行为差异首次出现的位置。"
+          }
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "What if I only have one commit?",
+          "zh": "只有一个提交怎么办？"
+        },
+        "answer": {
+          "en": "Identify the version before the change. If history is incomplete, recover the baseline before delegating.",
+          "zh": "先找出这次改动之前的基准版本。若提交历史不完整，先补齐比较依据再发起审阅。"
+        }
+      },
+      {
+        "question": {
+          "en": "Are staged edits included?",
+          "zh": "暂存区会包含在内吗？"
+        },
+        "answer": {
+          "en": "A two-commit comparison excludes pending edits. For a staged-only view, consider Understand Diff.",
+          "zh": "比较两个提交时不会带上尚未提交的改动。若只想看暂存区，可以改用 Understand Diff。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does the reviewer need the whole chat?",
+          "zh": "需要转交整个会话吗？"
+        },
+        "answer": {
+          "en": "Share only the approved requirements, change scope and relevant evidence needed to evaluate the work.",
+          "zh": "只传递审阅所需且获准共享的要求、改动范围和相关证据，避免带入无关讨论。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if delegation is unavailable?",
+          "zh": "宿主无法委派怎么办？"
+        },
+        "answer": {
+          "en": "Return the review brief for another reviewer. A second reading by the author cannot establish independence.",
+          "zh": "停在审阅任务书这一步，交给另一位审阅者。作者自己读一遍不能算作独立复核。"
+        }
+      },
+      {
+        "question": {
+          "en": "Does a positive review allow deployment?",
+          "zh": "报告说可以合并就能上线吗？"
+        },
+        "answer": {
+          "en": "It records a recommendation. The repository’s checks and approval process still govern merging and release.",
+          "zh": "它表达审阅者的判断。仍需按仓库的检查和授权流程决定是否合并及发布。"
+        }
+      },
+      {
+        "question": {
+          "en": "How should I handle the findings?",
+          "zh": "收到意见后怎样继续？"
+        },
+        "answer": {
+          "en": "Verify the evidence first. Use Receiving Code Review to work through conflicting suggestions one at a time.",
+          "zh": "先核实依据。需要处理相互矛盾的建议时，用 Receiving Code Review 逐条判断。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md",
+        "label": {
+          "en": "Plugin installation",
+          "zh": "插件安装"
+        }
+      },
+      {
+        "href": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/code-reviewer.md",
+        "label": {
+          "en": "Review template",
+          "zh": "审阅模板"
+        }
+      },
+      {
+        "href": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+        "label": {
+          "en": "MIT",
+          "zh": "许可"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use Requesting Code Review for the refund change between my two commits. A repeated request ID must refund only once. Give a separate reviewer this rule and the approved diff. Rank findings with locations, impact, missing tests and recommendations. Separate unverified claims.",
+        "zh": "用 Requesting Code Review 审查我指定的两个提交之间的退款改动。重复使用同一请求号时只能退款一次。给独立审阅者传递这条要求和允许读取的差异。请按严重性列出位置、影响、缺失的测试和建议，未经验证的部分单列。"
+      }
+    }
+  },
+  {
+    "authorHandle": "obra",
+    "slug": "receiving-code-review",
+    "publisher": "Jesse Vincent",
+    "publisherType": "Person",
+    "name": "Receiving Code Review",
+    "sourceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+    "repositoryUrl": "https://github.com/obra/superpowers",
+    "seo": {
+      "title": {
+        "en": "Receiving Code Review: Evaluate PR feedback before editing",
+        "zh": "Receiving Code Review：逐条核实 PR 反馈"
+      },
+      "description": {
+        "en": "A reviewer wants to remove a legacy import mapping. Trace who still sends the old format before accepting the suggestion or asking the reviewer for more detail.",
+        "zh": "有人建议删除导入器的旧字段映射。先查谁还会发送旧格式，再决定哪些建议可以采纳，哪些需要回到评审者那里澄清。"
+      },
+      "keywords": {
+        "zh": [
+          "Receiving Code Review",
+          "receiving-code-review",
+          "整理导入器的两条反馈"
+        ],
+        "en": [
+          "Receiving Code Review",
+          "receiving-code-review",
+          "Triage two importer comments"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Receiving Code Review",
+        "zh": "Receiving Code Review"
+      },
+      "description": {
+        "en": "A reviewer wants to remove a legacy import mapping. Trace who still sends the old format before accepting the suggestion or asking the reviewer for more detail.",
+        "zh": "有人建议删除导入器的旧字段映射。先查谁还会发送旧格式，再决定哪些建议可以采纳，哪些需要回到评审者那里澄清。"
+      }
+    },
+    "overview": {
+      "zh": {
+        "title": "先把建议还原成行为",
+        "paragraphs": [
+          "“删掉旧字段”可能暗含一个没有写出来的前提，即所有客户都已迁移。Receiving Code Review 引导 Agent 先读完整组意见，再用自己的话复述请求，并对照当前代码验证。旧格式样本、字段约定和真实调用点比评论中的语气更能说明兼容风险。如果两条建议互相影响，应先问清它们的范围。得到修改授权后，逐项修改和测试才能把失败追溯到具体决定。本例只交付建议，保留原始讨论状态。"
+        ]
+      },
+      "en": {
+        "title": "Turn feedback into a claim",
+        "paragraphs": [
+          "A request to delete a field can hide an assumption that every client has migrated. Receiving Code Review guides an agent through reading the whole discussion, restating each request and checking it against the current code. A fixture from an older client can overturn a plausible suggestion. Ask about unclear dependencies between comments before implementing any of them. After approval, changing and testing one item at a time helps trace a regression to the decision that caused it. This example ends with a decision log and leaves the discussion open."
+        ]
+      }
+    },
+    "summary": {
+      "en": "Check suggestions against implementation details and preserve the technical rationale for each decision.",
+      "zh": "对照实现和兼容要求核实反馈，保留每条决定的技术依据。"
+    },
+    "cardDescription": {
+      "en": "Check whether an older client still relies on a field a reviewer wants deleted.",
+      "zh": "查清旧客户是否仍依赖即将移除的字段，再决定如何回应。"
+    },
+    "upstreamInstall": "/plugin install superpowers@claude-plugins-official",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin install superpowers@claude-plugins-official"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      },
+      "note": {
+        "en": "Run in Claude Code to install the Superpowers plugin. Check the source and permissions first, then confirm receiving-code-review is available.",
+        "zh": "在 Claude Code 对话中安装完整的 Superpowers 插件，再确认能加载 receiving-code-review。安装前核对插件来源和权限。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to prepare a response",
+        "zh": "如何整理处理意见"
+      },
+      "howDescription": {
+        "en": "For first use in Claude Code, verify the plugin source and obtain permission before running /plugin install superpowers@claude-plugins-official. Keep the original comment numbers.",
+        "zh": "首次使用时在 Claude Code 里核对插件来源，获准后运行 /plugin install superpowers@claude-plugins-official。给每条意见保留原编号。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Restore context",
+          "zh": "还原上下文"
+        },
+        "description": {
+          "en": "In Claude Code with Superpowers loaded, invoke receiving-code-review. Supply the related comments together and restate the intended behavior.",
+          "zh": "在已加载 Superpowers 的 Claude Code 中调用 receiving-code-review，贴入全部相关意见，复述预期行为。"
+        }
+      },
+      {
+        "title": {
+          "en": "Check dependencies",
+          "zh": "核实依赖"
+        },
+        "description": {
+          "en": "Trace the field reader to the old fixture and check support dates and tests. Ask which versions remain supported if unclear.",
+          "zh": "从字段读取处追踪到旧客户样本，核对支持期限和现有测试。未说明兼容版本时先提问。"
+        }
+      },
+      {
+        "title": {
+          "en": "Hand decisions to the author",
+          "zh": "提交给作者判断"
+        },
+        "description": {
+          "en": "Give the author evidence, a recommendation and a check for each item. Only implement with permission and record each test separately.",
+          "zh": "为每条意见写明证据、建议和验证方法。另获授权后才逐项实施，每项单独记录测试结果。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "When a comment needs evidence",
+        "zh": "哪些意见需要补充证据？"
+      },
+      "description": {
+        "en": "Connect each comment to a behavior or contract and retain an example the reviewer can inspect.",
+        "zh": "把每条评论对应到一项行为或约定，并保留可供对方复核的例子。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "Retiring a mapping",
+            "zh": "删除旧映射"
+          },
+          "description": {
+            "en": "Find an import sample that still uses customer_id. Record the last supported version and what the removal would break.",
+            "zh": "找到仍在使用 customer_id 的导入样本。记录最后支持的格式版本和删除后的具体影响。"
+          }
+        },
+        {
+          "title": {
+            "en": "Stricter validation",
+            "zh": "更严格的校验"
+          },
+          "description": {
+            "en": "Separate missing fields, empty strings and valid zero values. Ask which inputs the reviewer expects to reject.",
+            "zh": "区分字段缺失、空字符串和合法的零值。让评审者确认哪些输入需要拒绝。"
+          }
+        },
+        {
+          "title": {
+            "en": "Conflicting advice",
+            "zh": "互相矛盾的反馈"
+          },
+          "description": {
+            "en": "Compare the request to preserve compatibility with the cleanup request against the same migration plan.",
+            "zh": "一人要求保留兼容逻辑，另一人要求清理。把两条意见放在同一份迁移计划下核对。"
+          }
+        },
+        {
+          "title": {
+            "en": "Unreproduced behavior",
+            "zh": "无法复现的报告"
+          },
+          "description": {
+            "en": "Record fixture version, code path and observation. Ask for missing environment details before deciding.",
+            "zh": "记录样本版本、执行路径与观察结果。向评论者索要缺失的环境条件后再下结论。"
+          }
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Do I need the PR URL?",
+          "zh": "没有 PR 地址能用吗？"
+        },
+        "answer": {
+          "en": "Supply complete excerpts, the relevant change and the contract. Flag missing context that might alter the interpretation.",
+          "zh": "可以直接提供完整的评论摘录、相关差异和约定。请注明遗漏的上下文，避免误解建议。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can a clear comment go straight to implementation?",
+          "zh": "意见很明确就直接改吗？"
+        },
+        "answer": {
+          "en": "Check that it applies to this version. A request for assessment alone ends with the decision and its rationale.",
+          "zh": "仍要先确认它适用于当前版本。只要求评估时，交付决定和理由即可。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if two suggestions interact?",
+          "zh": "两条建议互相影响怎么办？"
+        },
+        "answer": {
+          "en": "Map the dependency and clarify the goal before the first edit changes how the second can be tested.",
+          "zh": "先写出依赖关系并澄清目标，否则采纳前一条后可能无法正确验证后一条。"
+        }
+      },
+      {
+        "question": {
+          "en": "How can I challenge a suggestion?",
+          "zh": "怎样说明建议不适用？"
+        },
+        "answer": {
+          "en": "Cite the contract or failing example, identify affected clients and propose a checkable alternative.",
+          "zh": "引用具体契约或失败样本，说明按建议修改会影响哪一类客户，并提出可验证的替代做法。"
+        }
+      },
+      {
+        "question": {
+          "en": "Will it close review threads?",
+          "zh": "它会自动关闭评论吗？"
+        },
+        "answer": {
+          "en": "This example uses material you provide. Posting, resolving threads and committing changes require separate permission.",
+          "zh": "本例只读取你提供的材料。公开回复、标记已解决和提交修改都需要单独授权。"
+        }
+      },
+      {
+        "question": {
+          "en": "How can I verify a fix?",
+          "zh": "修改后怎样确认问题解决？"
+        },
+        "answer": {
+          "en": "Run the targeted regression case again and keep its result. Mark the item unverified if the test cannot run.",
+          "zh": "重新运行对应的回归用例并保留结果。若测试不能执行，就把该条标为尚未验证。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md",
+        "label": {
+          "en": "Plugin installation",
+          "zh": "插件安装"
+        }
+      },
+      {
+        "href": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/LICENSE",
+        "label": {
+          "en": "MIT",
+          "zh": "许可"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use Receiving Code Review to assess removing the customer_id mapping and rejecting empty IDs. Compare the contract with both sample generations. Give a reasoned decision and a regression case for each comment.",
+        "zh": "用 Receiving Code Review 核实两条建议：删除 customer_id 旧映射，拒绝空编号。查当前契约和两代样本，按编号给出采纳、保留或待澄清的依据和回归测试建议。"
+      }
+    }
   }
 ]

@@ -108,7 +108,7 @@
     "zh": "Z.ai 发布编程工作台与 Agent Harness ZCode。通过代表项目了解桌面、Web、终端入口及公开运行时。"
   },
   "dietrichgebert": {
-    "en": "Creates Ponytail: reuse-first coding rules, change reviews, and repository audits for existing agents.",
+    "en": "DietrichGebert publishes Ponytail with reuse-first coding rules, change reviews, and repository audits for existing agents.",
     "zh": "维护 Ponytail，以代码复用、修改审查和仓库审计改进编程 Agent 的工作方式。"
   },
   "milind-soni": {
@@ -406,5 +406,13 @@
   "lightricks": {
     "en": "Can this workstation use the local video tools in LTX Desktop?",
     "zh": "这台工作站能使用 LTX Desktop 的本地视频工具吗？"
+  },
+  "reviewdog": {
+    "en": "Calibrate the filter with one old warning and one new warning before trusting the full report.",
+    "zh": "先用一条已知旧警告和一条新增警告校准过滤范围，再处理整份报告。"
+  },
+  "bachmann1234": {
+    "en": "Match a patch and test report from one revision to locate a missing case in three new lines.",
+    "zh": "用同一版本的补丁和测试报告核对三行新增逻辑，找出还要补测的条件。"
   }
 }

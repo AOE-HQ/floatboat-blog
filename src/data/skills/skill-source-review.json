@@ -2336,6 +2336,72 @@
         "searchDemand": "storyboard to short film fal / timed multi-shot video (intent only, volume unknown)",
         "reason": "The animation of a single photo is already covered. This guide adds stage recovery, shot continuity, assembly and export review."
       }
+    },
+    "obra/requesting-code-review": {
+      "stars": 344909,
+      "fork": false,
+      "archived": false,
+      "repository": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md",
+      "checkedAt": "2026-12-29",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "obra/superpowers MIT, official Superpowers plugin with a dedicated requesting-code-review manifest.",
+        "maintenance": "main at 522986dabe61efd8bee711a6ffe30df679cf6195, last push 2026-12-25",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md",
+            "sourceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/requesting-code-review/SKILL.md",
+            "setup": "/plugin install superpowers@claude-plugins-official",
+            "dependencies": "Claude Code, Superpowers, subagent delegation, readable Git history and reviewer template.",
+            "permissions": "Review only. Confirm delegation and the material I allow you to share. Do not edit, commit, comment publicly or merge.",
+            "input": "Use Requesting Code Review for the refund change between my two commits. A repeated request ID must refund only once. Give a separate reviewer this rule and the approved diff. Rank findings with locations, impact, missing tests and recommendations. Separate unverified claims.",
+            "invocation": "Invoke requesting-code-review. Fill in code-reviewer.md with the change, requirement, commit IDs and retry example. Delegate to a fresh subagent once approved.",
+            "expectedOutput": "A report with the commit range, ranked findings and a merge recommendation.",
+            "verification": "Check each file and line. Separate blocking defects from improvements and open questions. Distinguish tests actually run from proposed cases."
+          }
+        ],
+        "taskValue": "Give a fresh reviewer the commit range, refund requirement and existing test results to assess independently.",
+        "searchDemand": "request a separate branch review (query intent, volume unknown)",
+        "reason": "Delegate a fixed commit range and ask for findings tied to the acceptance rule."
+      }
+    },
+    "obra/receiving-code-review": {
+      "stars": 344909,
+      "fork": false,
+      "archived": false,
+      "repository": "obra/superpowers",
+      "sourceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+      "checkedAt": "2026-12-29",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "obra/superpowers MIT, official Superpowers plugin with a dedicated receiving-code-review manifest.",
+        "maintenance": "main at 522986dabe61efd8bee711a6ffe30df679cf6195, last push 2026-12-25",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/README.md",
+            "sourceUrl": "https://github.com/obra/superpowers/blob/522986dabe61efd8bee711a6ffe30df679cf6195/skills/receiving-code-review/SKILL.md",
+            "setup": "/plugin install superpowers@claude-plugins-official",
+            "dependencies": "Claude Code, Superpowers, review comments, contract and relevant source files.",
+            "permissions": "Check the evidence in read-only mode. Ask about ambiguous feedback. Wait for approval before editing, replying or closing threads.",
+            "input": "Use Receiving Code Review to assess removing the customer_id mapping and rejecting empty IDs. Compare the contract with both sample generations. Give a reasoned decision and a regression case for each comment.",
+            "invocation": "Trace the field reader to the old fixture and check support dates and tests. Ask which versions remain supported if unclear.",
+            "expectedOutput": "A numbered decision log with compatibility evidence, clarification questions and suggested tests.",
+            "verification": "Give the author evidence, a recommendation and a check for each item. Only implement with permission and record each test separately."
+          }
+        ],
+        "taskValue": "Translate each comment into a behavior you can check against the contracts of existing clients.",
+        "searchDemand": "evaluate conflicting code review comments (query intent, volume unknown)",
+        "reason": "Check suggestions against implementation details and preserve the technical rationale for each decision."
+      }
     }
   }
 }

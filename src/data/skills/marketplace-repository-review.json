@@ -1861,6 +1861,86 @@
           "https://github.com/HKUDS/ViMax/blob/a7bc956e1f1251c15fedd2300505743259d50936/LICENSE"
         ]
       }
+    },
+    "reviewdog/reviewdog": {
+      "stars": 9841,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "A linter produces the findings. Reviewdog reads the reported paths and positions and matches them to a patch. Start with a report from the same revision as the new side of the diff.",
+        "reviewedAt": "2026-12-29",
+        "officialIdentity": "reviewdog/reviewdog maintained under MIT by reviewdog.",
+        "maintenance": "master at 8f67f36dfe9574955494437f42d3ba2e8388b94f, last push 2026-12-28",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/README.md",
+            "sourceUrl": "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/cmd/reviewdog/main.go",
+            "setup": "Use a shell with input redirection at the repository root. Installation via go install github.com/reviewdog/reviewdog/cmd/reviewdog@latest requires Go and permission to access the network.",
+            "dependencies": "Codex terminal, Git, reviewdog and a line-oriented lint report.",
+            "permissions": "Read local inputs with the local reporter. Do not install tools, push, post comments or upload code.",
+            "input": "Use reviewdog on lint.txt for HEAD in file:line:column: message format. Compare HEAD with its merge base with main. In src/cart.ts line 8 is unchanged and line 24 is new. Check both warnings before and after filtering and explain the exit code. Stop on a path or revision mismatch.",
+            "invocation": "Check for a record like src/cart.ts:24:3: unused in lint.txt. Run reviewdog -efm=\"%f:%l:%c: %m\" -diff=\"git diff main...HEAD\" -filter-mode=added -reporter=local < lint.txt",
+            "expectedOutput": "Added-line diagnostics with source locations, comparison range and unmatched inputs.",
+            "verification": "Look for the line 24 message. If both disappear, inspect the path prefix and input format before interpreting the result."
+          }
+        ],
+        "taskValue": "Calibrate the filter with one old warning and one new warning before trusting the full report.",
+        "searchDemand": "filter linter diagnostics by added lines (query intent, volume unknown)",
+        "reason": "Filtering out a warning leaves the underlying code untouched. Keep the original report, resolved commits and filter mode so a teammate can explain why the list shrank.",
+        "hosts": [
+          "codex"
+        ],
+        "evidence": [
+          "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/README.md",
+          "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/cmd/reviewdog/main.go",
+          "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/LICENSE",
+          "https://github.com/reviewdog/reviewdog/blob/8f67f36dfe9574955494437f42d3ba2e8388b94f/filter/diff_filter.go"
+        ]
+      }
+    },
+    "bachmann1234/diff_cover": {
+      "stars": 862,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "Diff-cover consumes coverage data from a previous test run. It matches the new side of a patch against measurable lines in the report and calculates coverage for the overlap.",
+        "reviewedAt": "2026-12-29",
+        "officialIdentity": "Bachmann1234/diff_cover maintained under Apache-2.0 by Bachmann1234.",
+        "maintenance": "main at 37eafc056a8bce9e1db614add9cc33ed80cc99fa, last push 2026-12-06",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/README.rst",
+            "sourceUrl": "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/diff_cover/diff_cover_tool.py",
+            "setup": "This example assumes diff-cover is installed. The reviewed source requires Python 3.11 or later. Check the environment before installing with pip install diff-cover.",
+            "dependencies": "Codex terminal, Python 3.11+, diff-cover, matching XML and patch.",
+            "permissions": "Read the inputs and write only the agreed new report. Stop on an existing destination or no matching lines. Do not rerun tests or upload files.",
+            "input": "Use diff-cover on coverage.xml and changes.diff. Check three new executable lines in refunds.py. If paths agree, write a new review.json. List uncovered lines and suggested tests by file. Treat missing data as inconclusive.",
+            "invocation": "Confirm review.json is a new, permitted destination. Run diff-cover coverage.xml --diff-file=changes.diff --format json:review.json.",
+            "expectedOutput": "A diff coverage report with the eligible line count, uncovered locations and proposed tests.",
+            "verification": "Check that three lines qualify against the XML hit counts. Identify the missing condition and write down an input and expected result."
+          }
+        ],
+        "taskValue": "Match a patch and test report from one revision to locate a missing case in three new lines.",
+        "searchDemand": "measure patch coverage from XML (query intent, volume unknown)",
+        "reason": "If the XML lacks the file entirely, check the revision and working directory first. An empty comparison leaves the refund behavior unverified.",
+        "hosts": [
+          "codex"
+        ],
+        "evidence": [
+          "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/README.rst",
+          "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/diff_cover/diff_cover_tool.py",
+          "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/LICENSE",
+          "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/pyproject.toml"
+        ]
+      }
     }
   }
 }

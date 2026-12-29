@@ -1654,6 +1654,30 @@
       "repositories": [
         "Lightricks/LTX-Desktop"
       ]
+    },
+    "reviewdog": {
+      "status": "approved",
+      "checkedAt": "2026-12-29",
+      "representativeRepository": "reviewdog/reviewdog",
+      "reason": "reviewdog publishes reviewdog/reviewdog under MIT. Identity verified against https://github.com/reviewdog.",
+      "repositories": [
+        "reviewdog/reviewdog"
+      ],
+      "stars": 9841,
+      "fork": false,
+      "archived": false
+    },
+    "bachmann1234": {
+      "status": "approved",
+      "checkedAt": "2026-12-29",
+      "representativeRepository": "Bachmann1234/diff_cover",
+      "reason": "Matt Bachmann publishes Bachmann1234/diff_cover under Apache-2.0. Identity verified against https://github.com/Bachmann1234.",
+      "repositories": [
+        "Bachmann1234/diff_cover"
+      ],
+      "stars": 862,
+      "fork": false,
+      "archived": false
     }
   }
 }

@@ -1,0 +1,210 @@
+{
+  "resources": {
+    "obra/requesting-code-review": {
+      "kind": "skill",
+      "alternate": "obra/receiving-code-review",
+      "zh": {
+        "title": "把退款反例交给另一位审阅者",
+        "input": "给出可读取的起止提交、同一请求号和预期余额，说明哪些测试确实跑过。",
+        "check": "报告应能指出重复请求到达余额写入点之前走了哪条分支，并标出证据行号。",
+        "recovery": "若提交经变基发生变化，废弃旧范围，重新核对差异再委派。",
+        "choice": "已经收到反馈？逐条核实建议"
+      },
+      "en": {
+        "title": "Hand off a refund counterexample",
+        "input": "Supply the two accessible commits, a repeated request ID and the expected balance. Identify tests actually run.",
+        "check": "Look for the branch taken by a retry before the balance write and a citation to the relevant lines.",
+        "recovery": "If a rebase changed the commits, discard the old range and verify the new patch before delegating.",
+        "choice": "Already have feedback? Evaluate the comments"
+      }
+    },
+    "obra/receiving-code-review": {
+      "kind": "skill",
+      "alternate": "obra/requesting-code-review",
+      "zh": {
+        "title": "旧格式真的可以删除吗？",
+        "input": "一份旧样本只有 customer_id，新样本使用新字段。把支持版本和原评论编号放在一起。",
+        "check": "分别写出保留旧字段与拒绝空值的预期行为。每个决定都要能指回约定或样本。",
+        "recovery": "若迁移日期与发布说明冲突，记录两种说法并请负责人确认，先不改解析器。",
+        "choice": "需要另一位审阅者？发起独立复核"
+      },
+      "en": {
+        "title": "Can the old format be retired?",
+        "input": "Pair an old customer_id fixture and its replacement with the supported versions and thread IDs.",
+        "check": "Describe the expected behavior for legacy fields and empty values separately. Link each decision to a contract or fixture.",
+        "recovery": "If migration dates conflict with release notes, record both and ask the owner before changing the parser.",
+        "choice": "Need another opinion? Request a separate review"
+      }
+    },
+    "reviewdog/reviewdog": {
+      "kind": "cli",
+      "alternate": "bachmann1234/diff-cover",
+      "zh": {
+        "title": "用已知警告验证过滤器",
+        "input": "标记购物车第 8 行旧消息和第 24 行新增消息。两条记录必须来自补丁右侧的版本。",
+        "check": "预期输入两条、保留一条。将第 24 行的文本与补丁逐字核对，记录工具退出码。",
+        "recovery": "若保留零条，先确认检查器确有输出，再核对路径、列号和比较基准。",
+        "choice": "要找没有执行过的新增行？查看 diff-cover"
+      },
+      "en": {
+        "title": "Calibrate the filter with known warnings",
+        "input": "Mark the old cart warning on line 8 and the new one on line 24. Both must come from the revision on the right side of the patch.",
+        "check": "Expect two inputs and one match. Compare the text on line 24 with the patch and record the exit status.",
+        "recovery": "If neither survives, check for linter output before investigating paths, columns and the baseline.",
+        "choice": "Looking for unexecuted lines? See diff-cover"
+      }
+    },
+    "bachmann1234/diff-cover": {
+      "kind": "cli",
+      "alternate": "reviewdog/reviewdog",
+      "zh": {
+        "title": "逐行解释覆盖率",
+        "input": "在退款补丁里选三行有测量记录的代码，圈出 XML 中命中数为零的那一行。",
+        "check": "如果只有两行被执行，分母应为三。把缺失行对应到触发退款失败的输入。",
+        "recovery": "若分母为零，先检查 XML 文件名、源码版本和路径前缀。不要根据空报告调整门槛。",
+        "choice": "已有检查器警告？用 reviewdog 筛选"
+      },
+      "en": {
+        "title": "Account for each measured line",
+        "input": "Pick three measured lines in the refund patch and mark the one with zero hits in the XML.",
+        "check": "If two ran, the denominator should still be three. Connect the uncovered line to a declined refund input.",
+        "recovery": "For a zero denominator, inspect XML filenames, revisions and path prefixes before changing any threshold.",
+        "choice": "Have lint warnings? Filter them with reviewdog"
+      }
+    },
+    "mattpocock/code-review": {
+      "kind": "skill",
+      "alternate": "knowifylab/understand-diff",
+      "zh": {
+        "title": "分开核对规范和导入要求",
+        "input": "核对 main 与 HEAD，逐项确认工作区改动和未跟踪文件可读且可委派。给出导入规格中关于重复行的规则，以及仓库的错误提示约定。",
+        "check": "一份文件可能正确显示错误却仍重复写入。规范栏引用提示规则，需求栏记录写入次数和对应代码位置。",
+        "recovery": "差异为空就停下。缺少需求先询问，确认没有时将需求检查标为跳过。",
+        "choice": "只想先查哪些调用方受影响？查看 Understand Diff"
+      },
+      "en": {
+        "title": "Separate conventions from import behavior",
+        "input": "Resolve main and HEAD. Confirm permission to read and delegate local edits and untracked files. Supply the duplicate-row rule and the repository convention for error messages.",
+        "check": "An importer can display the right error and still write twice. Cite the message rule under standards and the write count and code location under requirements.",
+        "recovery": "Stop on an empty diff. Ask for a missing specification, then mark that check skipped if none exists.",
+        "choice": "Need to locate callers first? See Understand Diff"
+      }
+    },
+    "knowifylab/understand-diff": {
+      "kind": "skill",
+      "alternate": "mattpocock/code-review",
+      "zh": {
+        "title": "只追踪暂存的免邮改动",
+        "input": "先列出暂存文件、当前项目根目录与图谱版本。保留未暂存的对照文件，确认它不在目标列表内。",
+        "check": "沿一跳调用关系核对结算摘要。若门槛为满 50 免邮，49.99 应收运费，50 和 50.01 应免邮。",
+        "recovery": "图谱过期时列出未匹配路径，直接核查调用位置。未经确认不要重建图谱。",
+        "choice": "需要核对原始需求？查看 Code Review"
+      },
+      "en": {
+        "title": "Trace the staged shipping change only",
+        "input": "List staged paths, project root and graph version. Check that an unstaged control file stays outside the selected inputs.",
+        "check": "Inspect the checkout summary one hop away. With free shipping at 50, charge shipping at 49.99 and waive it at 50 and 50.01.",
+        "recovery": "For stale graphs, list unmatched paths and inspect call sites directly. Ask before rebuilding the graph.",
+        "choice": "Ready to check the specification? See Code Review"
+      }
+    },
+    "dietrichgebert/ponytail": {
+      "kind": "plugin",
+      "alternate": "obra/receiving-code-review",
+      "zh": {
+        "title": "字段改名后谁还在用旧名字？",
+        "input": "给出导入模块的改名差异、一个旧文件和新的字段约定。在 Claude Code 中先确认 /ponytail-review 可用。",
+        "check": "逐个对照读取、校验和导出位置，把会导致旧文件读空的改动排在命名清理之前。",
+        "recovery": "若宿主只有精简规则，说明缺少审查命令。不要为了完成这次检查自行装钩子。",
+        "choice": "已有评审建议？核实每条建议"
+      },
+      "en": {
+        "title": "Who still reads the old field name?",
+        "input": "Supply the import rename, an older file and the new field contract. Check for /ponytail-review in Claude Code.",
+        "check": "Trace readers, validators and exports. Rank a blank legacy import above optional naming cleanup.",
+        "recovery": "If only lightweight rules are available, flag the missing review command. Ask before installing hooks.",
+        "choice": "Already have comments? Check each recommendation"
+      }
+    },
+    "obra/superpowers": {
+      "kind": "framework",
+      "alternate": "obra/requesting-code-review",
+      "zh": {
+        "title": "把实现计划和复核范围对齐",
+        "input": "列出获准修改的文件、一个会失败的回归用例及完成标准。注明宿主是否允许委派。",
+        "check": "逐项关联未提交的补丁与实测结果，已有提交另列。最后核对获准的全部差异，检查多个任务组合后的行为。",
+        "recovery": "若只有局部测试通过，列出还没运行的联合检查。缺少委派能力时保留交接材料。",
+        "choice": "已经完成实现？单独发起代码复核"
+      },
+      "en": {
+        "title": "Match the review to the implementation plan",
+        "input": "List authorized files, a failing regression case and completion criteria. Specify whether the host allows delegation.",
+        "check": "Map each requirement to the pending patch and test results. List existing commits separately. Check interactions across the full approved diff.",
+        "recovery": "If only unit checks passed, list integration checks still outstanding. Keep a handoff brief if delegation is unavailable.",
+        "choice": "Implementation ready? Request a dedicated review"
+      }
+    }
+  },
+  "publishers": {
+    "obra": {
+      "zh": [
+        "先选工程流程，再选审查动作",
+        "从 Superpowers 总览确认宿主和插件。需要别人检查时选 Requesting Code Review，已有意见就选 Receiving Code Review。两者共用插件，分别交付审阅报告和反馈处理决定。"
+      ],
+      "en": [
+        "Choose a workflow and a review step",
+        "Check host and plugin support in Superpowers. Requesting Code Review briefs another reviewer. Receiving Code Review evaluates incoming advice. One plugin supports both a review report and a decision log."
+      ]
+    },
+    "mattpocock": {
+      "zh": [
+        "同一条需求可以用三种方式检查",
+        "目标有歧义，先用 Grill Me 追问。要把行为写成可执行样例，选 TDD。已经有分支和验收条件，就用 Code Review 对照规范和需求。"
+      ],
+      "en": [
+        "Three ways to check one requirement",
+        "Use Grill Me to clarify the goal, TDD to turn behavior into an executable example and Code Review to compare the implemented branch with standards and requirements."
+      ]
+    },
+    "knowifylab": {
+      "zh": [
+        "先看图谱能回答什么",
+        "Understand Anything 仓库维护插件和图谱工具。已有图谱时用 Understand Diff 定位直接关联文件，若刚移动过模块，先核查图谱时效和未匹配路径。"
+      ],
+      "en": [
+        "Check what the graph can tell you",
+        "The Understand Anything repository houses the plugin and graph tools. Use Understand Diff for direct neighbors. After a module move, verify graph freshness and unmapped paths first."
+      ]
+    },
+    "dietrichgebert": {
+      "zh": [
+        "按修改范围选 Ponytail 入口",
+        "一次字段改名先用 /ponytail-review 追踪关联代码。要比较整个项目的清理顺序再查 /ponytail-audit。接手已有工程时核对宿主安装方式，规则文件和插件提供的命令不同。"
+      ],
+      "en": [
+        "Choose the Ponytail review scope",
+        "Start a field rename with /ponytail-review. For repository-wide priorities, check /ponytail-audit. Verify the host integration because a rules file and a plugin expose different commands."
+      ]
+    },
+    "reviewdog": {
+      "zh": [
+        "先复现一条诊断",
+        "团队接入前先用命令行核对已知警告。若本地位置正确而 PR 上找不到，再检查报告器、比较提交和平台权限。"
+      ],
+      "en": [
+        "Reproduce one finding first",
+        "Check a known warning with the CLI before adopting a CI integration. If its local position is correct but the PR lacks the finding, inspect reporter settings, revisions and platform permissions."
+      ]
+    },
+    "bachmann1234": {
+      "zh": [
+        "从测试工具追到补丁",
+        "拿到一份有行号的 XML 时选 diff-cover 检查覆盖率。若文件里只有风格违规，先核对同包 diff-quality 是否支持该检查器。"
+      ],
+      "en": [
+        "Trace test output back to the patch",
+        "Use diff-cover with line coverage XML. If the file only contains style violations, check whether the bundled diff-quality command supports that linter."
+      ]
+    }
+  }
+}
