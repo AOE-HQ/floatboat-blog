@@ -414,5 +414,13 @@
   "bachmann1234": {
     "en": "Match a patch and test report from one revision to locate a missing case in three new lines.",
     "zh": "用同一版本的补丁和测试报告核对三行新增逻辑，找出还要补测的条件。"
+  },
+  "qodo-ai": {
+    "en": "Qodo publishes the core coding agent plugin. Check which part your editor manages and which review features depend on the connected deployment.",
+    "zh": "Qodo 发布编程助手的核心插件。先分清编辑器负责管理的部分，以及需要连接服务才能使用的审查功能。"
+  },
+  "the-pr-agent": {
+    "en": "The PR Agent maintains the open-source PR-Agent project. Match a release to its command help before giving a reviewer access to a pull request.",
+    "zh": "The PR Agent 社区维护开源项目 PR-Agent。先比对发行版本与命令帮助，再决定如何授予审查工具读取拉取请求的权限。"
   }
 }

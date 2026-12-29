@@ -1678,6 +1678,30 @@
       "stars": 862,
       "fork": false,
       "archived": false
+    },
+    "qodo-ai": {
+      "status": "approved",
+      "checkedAt": "2026-12-29",
+      "representativeRepository": "qodo-ai/qodo-skills",
+      "reason": "qodo-ai is the GitHub Organization maintaining qodo-ai/qodo-skills under MIT. Verified at https://github.com/qodo-ai.",
+      "repositories": [
+        "qodo-ai/qodo-skills"
+      ],
+      "stars": 63,
+      "fork": false,
+      "archived": false
+    },
+    "the-pr-agent": {
+      "status": "approved",
+      "checkedAt": "2026-12-29",
+      "representativeRepository": "The-PR-Agent/pr-agent",
+      "reason": "The-PR-Agent is the GitHub Organization maintaining The-PR-Agent/pr-agent under MIT. Verified at https://github.com/The-PR-Agent.",
+      "repositories": [
+        "The-PR-Agent/pr-agent"
+      ],
+      "stars": 17341,
+      "fork": false,
+      "archived": false
     }
   }
 }

@@ -15212,5 +15212,234 @@
         }
       ]
     }
+  },
+  {
+    "author": "the-pr-agent",
+    "slug": "pr-agent",
+    "name": "PR-Agent",
+    "repository": "https://github.com/The-PR-Agent/pr-agent",
+    "website": "https://github.com/The-PR-Agent/pr-agent",
+    "documentation": "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/README.md",
+    "license": "MIT",
+    "licenseUrl": "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/LICENSE",
+    "classification": "agent-tool",
+    "reviewedAt": "2026-12-29",
+    "related": [
+      "reviewdog/reviewdog",
+      "bachmann1234/diff-cover",
+      "obra/superpowers",
+      "dietrichgebert/ponytail"
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/pr_agent/cli.py",
+        "label": {
+          "en": "Review command",
+          "zh": "审查命令"
+        }
+      },
+      {
+        "href": "https://pypi.org/project/pr-agent/0.51.0/",
+        "label": {
+          "en": "Python package",
+          "zh": "Python 发行包"
+        }
+      },
+      {
+        "href": "https://github.com/The-PR-Agent/pr-agent/releases/tag/v0.51.0",
+        "label": {
+          "en": "Release notes",
+          "zh": "发行说明"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "PR-Agent: Save a GitHub pull request review to Markdown",
+      "seoDescription": "Use the PR-Agent CLI to review a GitHub pull request, keep the draft off the discussion thread and verify its findings against the current commit.",
+      "description": "Ask for a Markdown review of an existing pull request. Check the evidence before deciding what to share with the author.",
+      "kind": "Pull request review CLI",
+      "overviewTitle": "Keep the first draft out of the conversation",
+      "overview": [
+        "A pull request changes how a shop exports orders. The author promises to keep the old CSV header so buyers can import new files into an existing spreadsheet. A reviewer needs the exact changed line and a way to check that promise.",
+        "PR-Agent reads a hosted pull request and uses the configured model to produce a review. In the 0.51.0 CLI, the hosted review command with --output saves Markdown without posting the review. The report can still contain private code or customer details.",
+        "Record the head commit before starting. Compare it again when the file arrives. If the author pushed a fix, preserve the draft as a record of the earlier investigation and check the change before forwarding a warning."
+      ],
+      "capabilitiesTitle": "What the draft can establish",
+      "capabilitiesIntro": "Separate a model observation from a result you can reproduce.",
+      "capabilities": [
+        {
+          "title": "Identify the source",
+          "description": "Use the PR URL, base and head to locate the proposed export change. Record any files outside the review scope."
+        },
+        {
+          "title": "Keep a private draft",
+          "description": "For a hosted review in 0.51.0, --output disables publication of the review and captures Markdown for a file. It does not prevent model requests."
+        },
+        {
+          "title": "Detect missing output",
+          "description": "The CLI checks for a usable review before replacing the destination. An error can leave an old file untouched. Choose a new private path and verify its contents."
+        }
+      ],
+      "howTo": {
+        "title": "How to save a review without posting it",
+        "description": "Use a Codex terminal with an approved Python environment and access to the intended GitHub repository.",
+        "items": [
+          {
+            "title": "Verify the installation",
+            "description": "With permission, use Python 3.12 or later and pip install \"pr-agent[github]==0.51.0\" in an isolated environment. Confirm pr-agent --help lists --output."
+          },
+          {
+            "title": "Set the boundaries",
+            "description": "Confirm the GitHub identity, read access, configured model, cost and permitted data. Use protected configuration for credentials. Stop if a write integration is active."
+          },
+          {
+            "title": "Write and inspect the draft",
+            "description": "In a private empty directory, set PR_URL to the approved link. Run pr-agent --pr_url \"$PR_URL\" --output draft.md review. Check the exit status, file contents and head commit."
+          }
+        ]
+      },
+      "useCases": {
+        "title": "Four checks for an order export",
+        "description": "A file can look right in a spreadsheet and still break the importer.",
+        "items": [
+          {
+            "title": "Column names",
+            "description": "If order_id becomes id, record the broken naming contract even if an alias still works. Run the old reader on a synthetic row and report its compatibility as a separate result."
+          },
+          {
+            "title": "Column order",
+            "description": "Export two units at 15 each. A reader that swaps the fields still computes 30. Inspect the parsed quantity and unit price separately and flag a quantity of 15."
+          },
+          {
+            "title": "Quoting",
+            "description": "Export a product called Tea, green in a single quoted field. Check that the reader returns the full name in one field and that the next column still contains the expected price."
+          },
+          {
+            "title": "An updated PR",
+            "description": "When a later commit restores the old header, find the exact diff that corrected it. Mark the naming warning obsolete but keep the column order check open until you have inspected a fresh sample."
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "Is PR-Agent the Qodo service?",
+          "answer": "The community maintains PR-Agent separately. A Qodo plan does not establish access to the model configured here."
+        },
+        {
+          "question": "Can I omit --output?",
+          "answer": "A normal hosted review can publish comments. If the flag is unavailable, stop and check the installed release."
+        },
+        {
+          "question": "Is the whole review offline?",
+          "answer": "The CLI fetches PR material from GitHub. The chosen model endpoint may also receive the diff and surrounding context."
+        },
+        {
+          "question": "Is there a charge?",
+          "answer": "The repository uses MIT licensing. Check the chosen model provider’s rate and request limits before running."
+        },
+        {
+          "question": "Can I reuse an old draft path?",
+          "answer": "A successful write can replace the destination. Choose a fresh name and protect earlier reports from accidental replacement."
+        },
+        {
+          "question": "What if the file is missing?",
+          "answer": "Check command errors, access, provider responses and the destination directory. A missing file leaves the review unresolved."
+        }
+      ]
+    },
+    "zh": {
+      "seoTitle": "PR-Agent：把 GitHub 拉取请求的审查结果保存为 Markdown",
+      "seoDescription": "用 PR-Agent 命令行审查 GitHub 拉取请求，将草稿留在本地。对照最新提交验证发现，再决定是否向作者反馈。",
+      "description": "为已有拉取请求生成一份 Markdown 审查草稿，先核对证据，再决定向作者反馈哪些问题。",
+      "kind": "拉取请求审查工具",
+      "overviewTitle": "先把初稿留在讨论区外",
+      "overview": [
+        "商店的拉取请求改了订单导出逻辑。作者承诺保留旧版 CSV 表头，让买家能把新文件直接导入原有表格。审阅者需要找到相关改动，再设计一个能验证兼容性的例子。",
+        "PR-Agent 读取托管平台上的拉取请求，通过已配置的模型生成审查意见。0.51.0 版命令行审查托管 PR 时，加上 --output 可以将意见写入 Markdown，不在 PR 下发布这份审查。报告仍可能包含私有代码和客户信息。",
+        "开始前记下源分支最新提交。收到文件后重新核对。若作者中途推送了修复，保留初稿作为先前调查的记录，重新检查相关差异后再决定是否转述警告。"
+      ],
+      "capabilitiesTitle": "草稿能帮助确认什么",
+      "capabilitiesIntro": "把模型提出的疑点与能用样本复现的结果分开。",
+      "capabilities": [
+        {
+          "title": "定位来源",
+          "description": "利用 PR 地址、目标版本和源版本定位导出改动，另记这次没有审查的文件。"
+        },
+        {
+          "title": "保留草稿",
+          "description": "在 0.51.0 的托管审查中，--output 关闭审查意见发布，将 Markdown 留给文件输出。模型请求仍可能发生。"
+        },
+        {
+          "title": "识别输出缺失",
+          "description": "命令行确认审查结果可用后才替换目标文件。运行出错时旧文件可能原封不动，因此要选用新的私有路径并核对内容。"
+        }
+      ],
+      "howTo": {
+        "title": "如何保存审查意见而不发评论",
+        "description": "使用有权读取目标 GitHub 仓库的 Codex 终端，先准备获准使用的 Python 环境。",
+        "items": [
+          {
+            "title": "核对安装",
+            "description": "经同意，在独立的 Python 3.12 或更高版本环境执行 pip install \"pr-agent[github]==0.51.0\"。确认 pr-agent --help 列出 --output。"
+          },
+          {
+            "title": "限定权限",
+            "description": "确认 GitHub 身份、读取权限、模型、费用与允许发送的数据。凭据由受保护的配置提供。如有能回写平台的集成处于启用状态，先暂停。"
+          },
+          {
+            "title": "生成并检查草稿",
+            "description": "在仅自己可读的空目录中，将 PR_URL 设为核准的链接。执行 pr-agent --pr_url \"$PR_URL\" --output draft.md review。核对退出状态、文件内容和源分支最新提交。"
+          }
+        ]
+      },
+      "useCases": {
+        "title": "订单导出的四项核对",
+        "description": "表格软件能打开文件，导入程序仍可能读错。",
+        "items": [
+          {
+            "title": "列名",
+            "description": "若 order_id 变成 id，即便别名仍可用，也要记录列名违约。再让旧读取器处理一行虚构数据，将读取兼容性作为另一项结果。"
+          },
+          {
+            "title": "列顺序",
+            "description": "导出两件单价 15 元的商品。数量与单价错位后，乘积仍是 30。分别检查读取后的数量和单价，若数量变成 15 就标记错列。"
+          },
+          {
+            "title": "引号",
+            "description": "用一对双引号包住含英文逗号的商品名 Tea, green。确认读取器将全名解析为一个字段，下一列仍然读出预期单价。"
+          },
+          {
+            "title": "审查期间有更新",
+            "description": "若后来的提交恢复了旧表头，找到实际修正列名的差异。将列名警告标为过期，但在检查新样本前仍要保留列顺序这项待查任务。"
+          }
+        ]
+      },
+      "faq": [
+        {
+          "question": "这就是 Qodo 服务吗？",
+          "answer": "PR-Agent 由社区单独维护。已有 Qodo 套餐也要另查这里配置的模型是否可用。"
+        },
+        {
+          "question": "可以省略 --output 吗？",
+          "answer": "普通托管审查可能发布评论。找不到这个参数时先暂停，核对实际安装版本。"
+        },
+        {
+          "question": "整个过程都能离线吗？",
+          "answer": "命令行需要从 GitHub 读取 PR 材料。所选模型端点也可能接收差异及相关上下文。"
+        },
+        {
+          "question": "会产生费用吗？",
+          "answer": "项目仓库采用 MIT 许可。执行前应另查模型服务商的计费标准及请求限制。"
+        },
+        {
+          "question": "能重复使用旧草稿路径吗？",
+          "answer": "写入成功可能替换目标文件。请为新报告另取文件名，避免覆盖先前的审查记录。"
+        },
+        {
+          "question": "没有生成文件怎么办？",
+          "answer": "依次核对命令错误、访问权限、模型响应与目标目录。缺少文件时保留待审状态。"
+        }
+      ]
+    }
   }
 ]

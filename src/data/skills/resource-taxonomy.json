@@ -2440,6 +2440,25 @@
         "code-review",
         "testing"
       ]
+    },
+    "qodo-ai/qodo-review": {
+      "categories": [
+        "development",
+        "code-review"
+      ],
+      "tags": [
+        "code-review"
+      ]
+    },
+    "project:github.com/the-pr-agent/pr-agent": {
+      "categories": [
+        "development",
+        "code-review"
+      ],
+      "tags": [
+        "code-review",
+        "github"
+      ]
     }
   }
 }

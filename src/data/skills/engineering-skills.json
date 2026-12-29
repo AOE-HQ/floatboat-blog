@@ -9262,5 +9262,269 @@
         "zh": "用 Receiving Code Review 核实两条建议：删除 customer_id 旧映射，拒绝空编号。查当前契约和两代样本，按编号给出采纳、保留或待澄清的依据和回归测试建议。"
       }
     }
+  },
+  {
+    "authorHandle": "qodo-ai",
+    "slug": "qodo-review",
+    "publisher": "Qodo",
+    "publisherType": "Organization",
+    "name": "Qodo Review",
+    "sourceUrl": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/packages/qodo/skills/qodo-review/SKILL.md",
+    "repositoryUrl": "https://github.com/qodo-ai/qodo-skills",
+    "seo": {
+      "title": {
+        "en": "Qodo Review: Check unpushed changes in Claude Code",
+        "zh": "Qodo Review：在 Claude Code 中审查尚未推送的改动"
+      },
+      "description": {
+        "en": "Before you push a checkout change, ask Qodo to check whether an expired coupon can still reduce the total. Verify the files it will collect first.",
+        "zh": "结算代码还没推送，过期优惠券却可能继续抵扣。用 Qodo 发起审查前，先查明哪些文件和会话信息会随请求发出。"
+      },
+      "keywords": {
+        "en": [
+          "Qodo Review",
+          "qodo-review",
+          "review uncommitted changes"
+        ],
+        "zh": [
+          "Qodo Review",
+          "qodo-review",
+          "审查未提交改动"
+        ]
+      }
+    },
+    "hero": {
+      "title": {
+        "en": "Qodo Review",
+        "zh": "Qodo Review"
+      },
+      "description": {
+        "en": "Before you push a checkout change, ask Qodo to check whether an expired coupon can still reduce the total. Verify the files it will collect first.",
+        "zh": "结算代码还没推送，过期优惠券却可能继续抵扣。用 Qodo 发起审查前，先查明哪些文件和会话信息会随请求发出。"
+      }
+    },
+    "summary": {
+      "en": "Review a working tree against a remote base and verify findings against your own test cases.",
+      "zh": "对照远端基准审查工作区，再用手里的测试样本核实发现。"
+    },
+    "cardDescription": {
+      "en": "Check which edits will leave your machine, then follow one Qodo request to its result.",
+      "zh": "先查清会发出去的改动，再跟踪同一次 Qodo 请求直到取回报告。"
+    },
+    "upstreamInstall": "/plugin marketplace add qodo-ai/qodo-skills\n/plugin install qodo@qodo",
+    "installation": {
+      "supportedAgents": [
+        "claude-code"
+      ],
+      "commands": {
+        "claude-code": "/plugin marketplace add qodo-ai/qodo-skills\n/plugin install qodo@qodo"
+      },
+      "contexts": {
+        "claude-code": "agent"
+      },
+      "note": {
+        "en": "Run the two commands separately in Claude Code after approving the marketplace and plugin. The CLI runtime requires separate verification.",
+        "zh": "核准市场与插件来源后，在 Claude Code 内逐条执行。另行核对 CLI 运行环境。"
+      }
+    },
+    "sectionTitles": {
+      "how": {
+        "en": "How to check a coupon change before pushing",
+        "zh": "如何在推送前检查优惠券改动"
+      },
+      "howDescription": {
+        "en": "In Claude Code, add /plugin marketplace add qodo-ai/qodo-skills with permission, then run /plugin install qodo@qodo. Confirm qodo-review loads.",
+        "zh": "在 Claude Code 获准后执行 /plugin marketplace add qodo-ai/qodo-skills，再执行 /plugin install qodo@qodo。确认能加载 qodo-review。"
+      }
+    },
+    "steps": [
+      {
+        "title": {
+          "en": "Check the runtime",
+          "zh": "确认运行环境"
+        },
+        "description": {
+          "en": "Use the trusted installed Qodo CLI. Run qodo --version and require 2.0.0 or later with review API v2. Check qodo review --help and verify the signed-in identity with the Skill.",
+          "zh": "用可信的已安装程序执行 qodo --version。需要 2.0.0 或更高版本并支持审查 API v2。核对 qodo review --help，再按清单确认登录身份。"
+        }
+      },
+      {
+        "title": {
+          "en": "Agree on what leaves the checkout",
+          "zh": "核准提交材料"
+        },
+        "description": {
+          "en": "Verify the remote target. Compare git diff origin/main...HEAD for a main target with the intended commits. Inspect git diff HEAD and git status --short --untracked-files=all. Check session notes and exclusions. Stop on any mismatch.",
+          "zh": "核对远端目标。以 main 为例，用 git diff origin/main...HEAD 检查已提交范围。再查看 git diff HEAD 和 git status --short --untracked-files=all。核准会话记录和排除项，范围不符就停。"
+        }
+      },
+      {
+        "title": {
+          "en": "Follow the original request",
+          "zh": "跟踪原请求"
+        },
+        "description": {
+          "en": "After approval, submit once with context. Read a direct result or poll qodo review status with the operation ID. Reject mismatched snapshots or incomplete pages. Mark any identity you cannot verify.",
+          "zh": "获准后携带上下文提交一次。读取直接结果，或把操作编号交给 qodo review status 查询。快照不符或返回页不全时拒收，无法验证的身份另行标记。"
+        }
+      }
+    ],
+    "useCases": {
+      "title": {
+        "en": "Where a coupon review can go wrong",
+        "zh": "优惠券审查容易遗漏什么"
+      },
+      "description": {
+        "en": "Use the same cart and change one input at a time.",
+        "zh": "固定购物车内容，每次只改一个条件。"
+      },
+      "items": [
+        {
+          "title": {
+            "en": "An exact expiry time",
+            "zh": "刚好到期"
+          },
+          "description": {
+            "en": "Keep the time zone and basket fixed. Check that the discount applies at 11:59 and ends at noon. If both totals match, inspect how the application converts the expiry timestamp before blaming the comparison operator.",
+            "zh": "固定时区和购物车内容。确认 11:59 仍可抵扣，12:00 刚好失效。若两次金额相同，先查应用如何转换到期时间，再判断比较运算符是否写错。"
+          }
+        },
+        {
+          "title": {
+            "en": "A fixture outside Git",
+            "zh": "样本未纳入版本控制"
+          },
+          "description": {
+            "en": "An untracked fixture directory may hide a customer address. List the individual paths before capture. If the approved files cannot be isolated, stop and request a synthetic sample. Check the session notes for copies of the original data too.",
+            "zh": "未跟踪的样本目录里可能藏有客户地址。收集前逐项列出路径，无法隔离时暂停并索取虚构样本。还要检查会话记录里是否留有原数据。"
+          }
+        },
+        {
+          "title": {
+            "en": "A stacked branch",
+            "zh": "依赖上一层分支"
+          },
+          "description": {
+            "en": "When checkout builds on pricing, compare the parent branch with the reported target. If the report includes unrelated pricing work, hold those findings and resolve the intended parent before anyone acts on them.",
+            "zh": "结算分支基于定价分支时，把父分支与报告中的目标对照。若报告混入无关定价修改，先搁置这些意见，确认需要比较哪一层后再处理。"
+          }
+        },
+        {
+          "title": {
+            "en": "A late edit",
+            "zh": "等待时又改了代码"
+          },
+          "description": {
+            "en": "If rounding changed while the service was working, compare the current patch with the submitted one. Keep findings tied to the earlier snapshot and mark the new lines unreviewed. A second request needs its own approval.",
+            "zh": "等待期间若修改了舍入规则，对照提交时和当前的补丁。原有发现归到旧快照，新行标为未审。再次发起请求需要另行批准。"
+          }
+        }
+      ]
+    },
+    "faq": [
+      {
+        "question": {
+          "en": "Does the code stay on my laptop?",
+          "zh": "代码只留在电脑上吗？"
+        },
+        "answer": {
+          "en": "The CLI collects files locally and sends review material to the configured deployment. Confirm the destination and data policy. Never include secrets in the session context.",
+          "zh": "命令行在本地收集文件，并将审查材料发往配置的服务。先核对接收方和数据政策。会话上下文中不得包含密钥。"
+        }
+      },
+      {
+        "question": {
+          "en": "Can I assume only staged edits are included?",
+          "zh": "默认只查暂存区吗？"
+        },
+        "answer": {
+          "en": "Ordinary capture includes staged and unstaged changes and eligible untracked files. Stop if you cannot enforce a narrower scope.",
+          "zh": "通常也会收集未暂存改动与符合条件的未跟踪文件。无法保证限定范围就先暂停。"
+        }
+      },
+      {
+        "question": {
+          "en": "Must I push my branch?",
+          "zh": "必须推送分支吗？"
+        },
+        "answer": {
+          "en": "Your edits can remain unpushed. The comparison base must exist remotely and be reachable for the selected review.",
+          "zh": "改动可以不推送。用于比较的基准必须在远端存在，并且能在这次审查中取到。"
+        }
+      },
+      {
+        "question": {
+          "en": "What if the request is pending?",
+          "zh": "一直等待怎么办？"
+        },
+        "answer": {
+          "en": "Acceptance only means the service received the request. Keep the operation ID and poll it. On failure, expiry or missing coverage, stop and report what remains unchecked. Do not submit again.",
+          "zh": "受理只说明服务收到了请求。保留操作编号继续查询。若失败、过期或覆盖不全，停下并报告未查范围，不要重新提交。"
+        }
+      },
+      {
+        "question": {
+          "en": "Is service usage included with the plugin?",
+          "zh": "插件包含服务额度吗？"
+        },
+        "answer": {
+          "en": "The core package has MIT metadata. Verify account entitlements and any charge for a review with your administrator.",
+          "zh": "核心包标注 MIT 许可，服务权限、可用额度和每次审查费用仍需向管理员核实。"
+        }
+      },
+      {
+        "question": {
+          "en": "What about findings already on a PR?",
+          "zh": "已有 PR 意见怎么办？"
+        },
+        "answer": {
+          "en": "Qodo directs existing findings to qodo-review-resolver. To evaluate a colleague’s comments, start with the original thread.",
+          "zh": "已有的 Qodo 发现应转给 qodo-review-resolver。处理同事意见时，先保留原讨论和对应版本。"
+        }
+      }
+    ],
+    "sourceLinks": [
+      {
+        "href": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/README.md",
+        "label": {
+          "en": "Core package",
+          "zh": "核心插件"
+        }
+      },
+      {
+        "href": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/packages/qodo/skills/qodo-review/references/cli-execution.md",
+        "label": {
+          "en": "CLI preflight",
+          "zh": "运行前检查"
+        }
+      },
+      {
+        "href": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/LICENSE",
+        "label": {
+          "en": "License",
+          "zh": "许可"
+        }
+      }
+    ],
+    "example": {
+      "prompt": {
+        "en": "Use qodo-review against origin/main. In the same time zone, a coupon worth 10 on a cart of 60 expires at noon. Expect 50 at 11:59 and 60 at 12:00. Show scope, destination, context and cost first. After approval submit once. Verify the snapshot, cite the comparison and list missing tests. Leave project files unchanged.",
+        "zh": "用 qodo-review 对照 origin/main 审查。订单原价 60 元，10 元优惠券中午到期。同一时区内，11:59 应付 50 元，12:00 应付 60 元。先列范围、接收方、上下文和费用。获准后仅提交一次。核对快照，指出判断条件与缺失测试。不要改动项目文件。"
+      }
+    },
+    "overview": {
+      "en": {
+        "title": "Which version of checkout did the reviewer see?",
+        "paragraphs": [
+          "A teammate can read the committed checkout code and still miss the failing case on your machine. The expiry check might be staged while a second discount calculation sits in an unstaged edit. Qodo Review asks a coding agent to collect the current changes against a known base. Before sending anything, agree on the files, the relevant session notes and a review budget. Keep a record of the snapshot. When the report arrives, compare the cited condition with your expiry rule and record which boundary cases still need a test."
+        ]
+      },
+      "zh": {
+        "title": "审阅者看到的是哪一版结算代码？",
+        "paragraphs": [
+          "同事只看已经提交的结算代码，可能找不到你电脑上出现的错误。到期判断进了暂存区，另一处计算折扣的修改却还没暂存。Qodo Review 让编程助手对照已知基准，收集当前工作区的改动。发送前先确认允许读取的文件、相关会话记录和本次预算。记下提交时的工作区状态，收到报告后，把引用的判断条件与优惠券规则逐条对照，注明哪些时间边界仍缺测试。"
+        ]
+      }
+    }
   }
 ]

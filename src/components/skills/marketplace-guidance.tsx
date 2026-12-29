@@ -29,6 +29,8 @@ export function CategoryGuide({locale, entries, slug}: {locale: SkillLocale; ent
   const skills = entries.filter(e => e.entryType === "skill").length;
   const projects = entries.length - skills;
   const rows = reviewing ? [
+    ["qodo-ai/qodo-review", zh ? "未推送的改动" : "Unpushed work", zh ? "列出收集范围与会话材料。" : "List edits and session context.", zh ? "核准接收方、未跟踪文件和额度。" : "Check destination, untracked files and budget."],
+    ["the-pr-agent/pr-agent", zh ? "GitHub PR 链接" : "GitHub PR URL", zh ? "用 --output 保存审查草稿。" : "Save a draft with --output.", zh ? "核对 0.51.0 与源提交。缺少参数或启用回写就停。" : "Check 0.51.0 and head. Stop if the flag is missing or writes are enabled."],
     ["knowifylab/understand-diff", zh ? "暂存差异" : "Staged edits", zh ? "列出直接关联的调用方。" : "Map neighboring callers.", zh ? "核对图谱版本与写入范围。" : "Check graph freshness and write scope."],
     ["mattpocock/code-review", zh ? "工作区与工单" : "Working tree and ticket", zh ? "分列规范和需求缺口。" : "Separate conventions from missing behavior.", zh ? "核准基准、工作区改动和未跟踪文件的读取及委派范围。" : "Verify the base and permission to read and delegate edits and untracked files."],
     ["obra/requesting-code-review", zh ? "实现摘要" : "Change summary", zh ? "交给独立审阅者核对。" : "Brief a separate reviewer.", zh ? "限定可共享材料。" : "Limit shared material."],

@@ -2462,5 +2462,43 @@
       "example": "Use diff-cover on coverage.xml and changes.diff. Check three new executable lines in refunds.py. If paths agree, write a new review.json. List uncovered lines and suggested tests by file. Treat missing data as inconclusive.",
       "outcome": "A diff coverage report with the eligible line count, uncovered locations and proposed tests."
     }
+  },
+  "qodo-ai/qodo-review": {
+    "en": {
+      "title": "Check a coupon before pushing",
+      "description": "Compare the worktree with the intended remote base and test the expiry rule against two times.",
+      "inputLabel": "Which edits and expiry rule should I check?",
+      "inputHint": "Give the target branch, approved context and excluded paths. Include the cart total, coupon value, expiry time, time zone and expected totals one minute before expiry and at expiry.",
+      "conditions": "One review submission at most. Verify scope including untracked files, destination, context and cost. Obtain approval before sending or writing temporary data. Do not edit code, commit, push or dismiss findings.",
+      "outcome": "The reviewed snapshot, operation reference if issued, expiry evidence and outstanding tests."
+    },
+    "zh": {
+      "title": "推送前检查优惠券",
+      "description": "对照远端基准核实工作区范围，用两个时刻检查失效规则。",
+      "inputLabel": "要查哪些改动与失效规则？",
+      "inputHint": "注明目标分支、可共享的上下文和排除路径。请提供订单原价、优惠券抵扣额、失效时间、时区，以及失效前一分钟和失效时的预期应付金额。",
+      "conditions": "最多提交一次审查。核准范围（含未跟踪文件）、接收方、上下文与费用。发送或写临时材料前先获准。不得改代码、提交代码、推送或关闭发现。",
+      "outcome": "受审快照、服务返回的操作编号（如有）、到期判断证据与待补测试。"
+    }
+  },
+  "the-pr-agent/pr-agent": {
+    "en": {
+      "title": "Save a private PR draft",
+      "description": "Compare an export change with the existing CSV contract and verify the head before handing off the draft.",
+      "inputLabel": "Which pull request and output directory are approved?",
+      "inputHint": "Give the PR URL, expected head, header contract and private directory. Confirm PR-Agent 0.51.0. Omit credentials.",
+      "conditions": "Confirm read access, model transfer and cost first. Use a new file only. Stop if --output is missing or any platform writes are enabled. Do not post, edit or merge.",
+      "example": "Use PR-Agent 0.51.0 on my approved GitHub PR. The CSV header must still include order_id. Confirm the head and model destination before sending anything. After approval use --output draft.md in the approved empty directory. Check the file and head again, report evidence and unresolved questions, and do not post comments.",
+      "outcome": "A private Markdown review, commit check and a list of claims still needing reproduction."
+    },
+    "zh": {
+      "title": "保存一份内部审查草稿",
+      "description": "对照既有 CSV 约定检查导出改动，交接草稿前确认源版本。",
+      "inputLabel": "允许读取哪个 PR，草稿存在哪里？",
+      "inputHint": "填写 PR 地址、预期提交、表头约定和私有目录。确认 PR-Agent 版本为 0.51.0。不要填凭据。",
+      "conditions": "先核准读取、向模型发送数据和费用。仅写新文件。缺少 --output 或启用平台回写时暂停。不得评论、修改代码或合并。",
+      "example": "用 PR-Agent 0.51.0 审查核准的 GitHub PR。CSV 表头须保留 order_id。发送前先核对源提交和模型接收方。获准后在指定空目录用 --output draft.md 生成草稿，再查文件和源提交。列出证据和疑问，不发评论。",
+      "outcome": "内部 Markdown 草稿、版本核对结果和仍需复现的疑点。"
+    }
   }
 }

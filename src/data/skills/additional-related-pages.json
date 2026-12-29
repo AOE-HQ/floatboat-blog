@@ -419,6 +419,12 @@
       "mattpocock/code-review",
       "knowifylab/understand-diff",
       "mattpocock/tdd"
+    ],
+    "qodo-ai/qodo-review": [
+      "mattpocock/code-review",
+      "knowifylab/understand-diff",
+      "obra/requesting-code-review",
+      "obra/receiving-code-review"
     ]
   },
   "publishers": {
@@ -937,6 +943,18 @@
       "obra",
       "mattpocock",
       "knowifylab"
+    ],
+    "the-pr-agent": [
+      "qodo-ai",
+      "reviewdog",
+      "bachmann1234",
+      "obra"
+    ],
+    "qodo-ai": [
+      "the-pr-agent",
+      "mattpocock",
+      "knowifylab",
+      "obra"
     ]
   },
   "skill-categories": {

@@ -143,6 +143,42 @@
         "recovery": "If only unit checks passed, list integration checks still outstanding. Keep a handoff brief if delegation is unavailable.",
         "choice": "Implementation ready? Request a dedicated review"
       }
+    },
+    "qodo-ai/qodo-review": {
+      "kind": "skill",
+      "alternate": "the-pr-agent/pr-agent",
+      "en": {
+        "title": "Check the snapshot at noon",
+        "input": "Set expiry to 12:00 local time. Record the parent, current HEAD and changed paths, including a new test fixture.",
+        "check": "With a ten-unit coupon on a cart worth 60, expect 50 at 11:59 and 60 at noon. Ask for the condition that changes the result.",
+        "recovery": "If a sample was excluded, record a coverage gap. Never assume an unchanged HEAD means a matching worktree.",
+        "choice": "Already have a GitHub pull request? Save a draft with PR-Agent"
+      },
+      "zh": {
+        "title": "核对中午这次快照",
+        "input": "把到期时间设为当地 12:00。记下父分支、当前提交和改动路径，包含新增的测试样本。",
+        "check": "订单原价 60 元，优惠券抵扣 10 元。11:59 应付 50 元，中午应付 60 元。要求指出改变结果的判断条件。",
+        "recovery": "若样本被排除，记录覆盖缺口。即使提交号没变，也要再查工作区。",
+        "choice": "已有 GitHub 拉取请求？用 PR-Agent 保存草稿"
+      }
+    },
+    "the-pr-agent/pr-agent": {
+      "kind": "cli",
+      "alternate": "qodo-ai/qodo-review",
+      "en": {
+        "title": "Test an importer by column name",
+        "input": "Use the old header order_id,total and a synthetic row A7,25. Record the PR head and proposed header id,total.",
+        "check": "The missing order_id header violates the contract. Check separately whether an alias still maps id to A7 for the old reader.",
+        "recovery": "When the PR changes or the file is empty, hold the draft. Confirm the reviewed revision and inspect errors before spending another request.",
+        "choice": "Still working before a push? Inspect the worktree with Qodo Review"
+      },
+      "zh": {
+        "title": "验证按列名导入的程序",
+        "input": "准备旧表头 order_id,total 和虚构数据 A7,25。记录 PR 源提交与拟议的新表头 id,total。",
+        "check": "缺少 order_id 就违反表头约定。再单独核对旧读取器能否通过别名从 id 列读出 A7。",
+        "recovery": "PR 有更新或文件为空时先保留草稿，核对版本并排查错误后再决定是否再次调用。",
+        "choice": "尚未推送？用 Qodo Review 检查工作区"
+      }
     }
   },
   "publishers": {
@@ -204,6 +240,26 @@
       "en": [
         "Trace test output back to the patch",
         "Use diff-cover with line coverage XML. If the file only contains style violations, check whether the bundled diff-quality command supports that linter."
+      ]
+    },
+    "qodo-ai": {
+      "en": [
+        "Start with the state of your code",
+        "For work that has yet to reach a PR, check the local review guide. If Qodo has already posted findings, keep the original thread and look for the resolver in the core package."
+      ],
+      "zh": [
+        "先看代码处于哪一步",
+        "代码还没进入 PR 时，先看工作区审查指南。若 Qodo 已发布发现，保留原讨论，在核心插件中查找处理已有意见的 resolver。"
+      ]
+    },
+    "the-pr-agent": {
+      "en": [
+        "Choose where the result goes",
+        "For an internal draft, check the CLI output option in the project guide. Publishing a review through an integration calls for a separate decision about platform permissions."
+      ],
+      "zh": [
+        "先决定报告写到哪里",
+        "准备内部草稿时，先查项目指南中的输出参数。若要通过集成发布审查意见，需要另行核准平台权限。"
       ]
     }
   }

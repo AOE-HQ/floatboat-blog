@@ -1941,6 +1941,52 @@
           "https://github.com/Bachmann1234/diff_cover/blob/37eafc056a8bce9e1db614add9cc33ed80cc99fa/pyproject.toml"
         ]
       }
+    },
+    "the-pr-agent/pr-agent": {
+      "stars": 17341,
+      "fork": false,
+      "archived": false,
+      "private": false,
+      "projectApproval": {
+        "scope": "reviewed-project",
+        "resourceKind": "standalone-software",
+        "softwareEvidence": "PR-Agent reads a hosted pull request and uses the configured model to produce a review. In the 0.51.0 CLI, the hosted review command with --output saves Markdown without posting the review. The report can still contain private code or customer details.",
+        "reviewedAt": "2026-12-29",
+        "officialIdentity": "Community project maintained under The-PR-Agent, MIT.",
+        "maintenance": "main at 7d2f080b63e2cd0d8f783491baac9e6b89b834e2, last push 2026-12-28",
+        "taskValue": "Compare an export change with the existing CSV contract and verify the head before handing off the draft.",
+        "searchDemand": "PR-Agent save hosted review without publishing (query intent, volume unknown)",
+        "reason": "Produces a review artifact from an existing PR with a controlled destination and independent CLI.",
+        "executionPath": [
+          {
+            "host": "codex",
+            "documentationUrl": "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/README.md",
+            "sourceUrl": "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/pr_agent/cli.py",
+            "setup": "With permission, use Python 3.12 or later and pip install \"pr-agent[github]==0.51.0\" in an isolated environment. Confirm pr-agent --help lists --output.",
+            "dependencies": "Python 3.12+, pr-agent[github] 0.51.0, GitHub read access and configured model.",
+            "permissions": "Confirm read access, model transfer and cost first. Use a new file only. Stop if --output is missing or any platform writes are enabled. Do not post, edit or merge.",
+            "input": "Use PR-Agent 0.51.0 on my approved GitHub PR. The CSV header must still include order_id. Confirm the head and model destination before sending anything. After approval use --output draft.md in the approved empty directory. Check the file and head again, report evidence and unresolved questions, and do not post comments.",
+            "invocation": "In a private empty directory, set PR_URL to the approved link. Run pr-agent --pr_url \"$PR_URL\" --output draft.md review. Check the exit status, file contents and head commit.",
+            "expectedOutput": "A private Markdown review, commit check and a list of claims still needing reproduction.",
+            "verification": "Verify a nonempty Markdown artifact, unchanged PR head and the reported header difference."
+          }
+        ],
+        "hosts": [
+          "codex"
+        ],
+        "evidence": [
+          "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/README.md",
+          "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/pr_agent/cli.py",
+          "https://pypi.org/project/pr-agent/0.51.0/",
+          "https://github.com/The-PR-Agent/pr-agent/blob/v0.51.0/LICENSE"
+        ]
+      }
+    },
+    "qodo-ai/qodo-skills": {
+      "stars": 63,
+      "fork": false,
+      "archived": false,
+      "private": false
     }
   }
 }

@@ -2402,6 +2402,39 @@
         "searchDemand": "evaluate conflicting code review comments (query intent, volume unknown)",
         "reason": "Check suggestions against implementation details and preserve the technical rationale for each decision."
       }
+    },
+    "qodo-ai/qodo-review": {
+      "stars": 63,
+      "fork": false,
+      "archived": false,
+      "repository": "qodo-ai/qodo-skills",
+      "sourceUrl": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/packages/qodo/skills/qodo-review/SKILL.md",
+      "sourceHttpStatus": 200,
+      "sourceNameMatches": true,
+      "evidenceUrl": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/packages/qodo/skills/qodo-review/SKILL.md",
+      "checkedAt": "2026-12-29",
+      "status": "approved",
+      "catalogApproval": {
+        "sourceTrust": "Official qodo-ai/qodo-skills core package with MIT metadata, marketplace manifest and CLI execution reference.",
+        "maintenance": "main at cc44ef0a5a8731804d05d3c9004473231730cedd, last push 2026-12-28",
+        "taskValue": "Compare the worktree with the intended remote base and test the expiry rule against two times.",
+        "searchDemand": "Qodo review uncommitted files in Claude Code (query intent, volume unknown)",
+        "reason": "The Skill scopes a worktree, submits a review and retrieves findings. Installation counts unknown.",
+        "executionPath": [
+          {
+            "host": "claude-code",
+            "documentationUrl": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/README.md",
+            "sourceUrl": "https://github.com/qodo-ai/qodo-skills/blob/cc44ef0a5a8731804d05d3c9004473231730cedd/packages/qodo/skills/qodo-review/SKILL.md",
+            "setup": "/plugin marketplace add qodo-ai/qodo-skills\n/plugin install qodo@qodo",
+            "dependencies": "Claude Code, Qodo core plugin, Qodo CLI 2.0.0+ with review API v2, authorized account and remote base.",
+            "permissions": "One review submission at most. Verify scope including untracked files, destination, context and cost. Obtain approval before sending or writing temporary data. Do not edit code, commit, push or dismiss findings.",
+            "input": "Use qodo-review against origin/main. In the same time zone, a coupon worth 10 on a cart of 60 expires at noon. Expect 50 at 11:59 and 60 at 12:00. Show scope, destination, context and cost first. After approval submit once. Verify the snapshot, cite the comparison and list missing tests. Leave project files unchanged.",
+            "invocation": "Invoke qodo-review for working changes. Follow the CLI execution reference for qodo review --context-file with --async --json, then collect the original operation.",
+            "expectedOutput": "The reviewed snapshot, operation reference if issued, expiry evidence and outstanding tests.",
+            "verification": "Confirm the selected files, operation identity, cited comparison and both expiry examples."
+          }
+        ]
+      }
     }
   }
 }

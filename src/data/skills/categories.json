@@ -1771,11 +1771,11 @@
     "hero": {
       "en": {
         "title": "What should you check in this change?",
-        "description": "A requirement, a lint report and a review comment call for different evidence. Start with the question you need answered."
+        "description": "Choose a review for unpushed edits, an open pull request or feedback you already have. Check the data destination before you share a diff."
       },
       "zh": {
         "title": "这次代码改动需要查什么？",
-        "description": "一条需求、一份检查报告和一条评审意见需要不同的证据。先确定要回答的问题，再选工具。"
+        "description": "还没推送、已经发起拉取请求、收到审阅意见，这三个阶段需要的材料不同。共享代码前，先确认差异会发到哪里。"
       }
     },
     "overviewTitle": {
@@ -1799,12 +1799,12 @@
     "decisions": [
       {
         "en": {
-          "title": "The scope is unclear",
-          "description": "Use Understand Diff to locate direct callers. Bring the product rule to Code Review to check omissions."
+          "title": "A draft or a published comment?",
+          "description": "Check Qodo account access and collection scope before sending unpushed edits. For a GitHub PR, verify the model and cost. In PR-Agent 0.51.0, confirm --output is available and disable write integrations. Publishing comments requires separate approval."
         },
         "zh": {
-          "title": "还没弄清影响范围",
-          "description": "用 Understand Diff 查直接调用方。再把产品规则交给 Code Review，对照修改和遗漏。"
+          "title": "草稿还是公开评论？",
+          "description": "未推送的改动先核对 Qodo 账号权限与收集范围。已有 GitHub PR 时，先确认模型与费用。在 PR-Agent 0.51.0 中确认支持 --output 并停用回写集成。发布评论需要另行批准。"
         }
       },
       {
@@ -1853,6 +1853,10 @@
         {
           "question": "What if the branch changes after review?",
           "answer": "Keep the reviewed commit ID and inspect subsequent changes. Re-establish the baseline after a rebase."
+        },
+        {
+          "question": "Does a local report keep code offline?",
+          "answer": "The file destination and the model endpoint are separate choices. Check the files, context and service before authorizing a request."
         }
       ],
       "zh": [
@@ -1862,7 +1866,7 @@
         },
         {
           "question": "怎么找到漏掉的业务要求？",
-          "answer": "向 Code Review 提供原始工单和固定比较点。若需求轴被跳过，报告应说明原因，不能据此认定功能完整。"
+          "answer": "向 Code Review 提供原始工单和固定比较点。若需求检查被跳过，报告应说明原因，不能据此认定功能完整。"
         },
         {
           "question": "测试覆盖和检查器警告有什么区别？",
@@ -1879,6 +1883,10 @@
         {
           "question": "审查后分支又更新了怎么办？",
           "answer": "保留原报告对应的提交编号，检查新增差异。若变基改写了历史，就重新确定比较点再审。"
+        },
+        {
+          "question": "报告存在本地，代码就不会外发吗？",
+          "answer": "报告保存位置和模型接收方是两件事。发起请求前，先核对要发送的文件、上下文和接收服务。"
         }
       ]
     }

@@ -8036,5 +8036,227 @@
       "ctaTitle": "核对一次测试报告",
       "ctaDescription": "在项目指南里对照一份补丁和 XML，选出下一条需要补充的回归用例。"
     }
+  },
+  "qodo-ai": {
+    "name": "Qodo",
+    "type": "Organization",
+    "profileUrl": "https://github.com/qodo-ai",
+    "logo": "/blog/brand/publishers/qodo-ai.webp",
+    "links": [
+      {
+        "href": "https://github.com/qodo-ai",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://github.com/qodo-ai/qodo-skills",
+        "label": {
+          "en": "qodo-ai/qodo-skills",
+          "zh": "qodo-ai/qodo-skills"
+        }
+      },
+      {
+        "href": "https://www.qodo.ai/",
+        "label": {
+          "en": "Website",
+          "zh": "官网"
+        }
+      }
+    ],
+    "projects": [],
+    "en": {
+      "seoTitle": "Qodo: Choose a review workflow before pushing",
+      "seoDescription": "Qodo publishes the core coding agent plugin. Check which part your editor manages and which review features depend on the connected deployment.",
+      "heroTitle": "Qodo",
+      "heroDescription": "Qodo publishes the core coding agent plugin. Check which part your editor manages and which review features depend on the connected deployment.",
+      "aboutTitle": "One plugin, separate update paths",
+      "about": "A new plugin can appear in Claude Code while an older CLI still runs in your terminal. The marketplace supplies the instructions. The CLI handles identity and review requests. When a teammate can review a change and you cannot, compare the plugin source, executable version and account deployment before sharing any session material.",
+      "projectsTitle": "Qodo projects",
+      "skillsTitle": "Qodo Skills",
+      "skillsIntro": "Check the target branch and list excluded files. Keep a synthetic example handy so you can challenge a finding without sharing production data.",
+      "faq": [
+        {
+          "question": "Who publishes these instructions?",
+          "answer": "The qodo-ai organization publishes qodo-skills on GitHub. The core plugin comes from its packages/qodo directory."
+        },
+        {
+          "question": "Does the plugin update my runtime?",
+          "answer": "A marketplace update changes plugin content. Check the installed CLI version separately before using newer review options."
+        },
+        {
+          "question": "Which package covers local changes?",
+          "answer": "The core qodo package includes worktree review. The separate Plan Review preview requires an enabled workspace and is absent from the marketplace index."
+        },
+        {
+          "question": "Who can confirm account access?",
+          "answer": "Ask your deployment administrator about identity, quota and data handling. Keep credentials out of issue reports."
+        },
+        {
+          "question": "What details help diagnose a missing Skill?",
+          "answer": "Check the plugin source and version. Report the host, package and missing name with a sanitized reproduction."
+        },
+        {
+          "question": "Is PR-Agent the same distribution?",
+          "answer": "The community project lives under The-PR-Agent and runs its own CLI. This plugin uses the Qodo runtime."
+        }
+      ],
+      "ctaTitle": "Check the core package",
+      "ctaDescription": "Verify which account will receive the request before sending changes from a shared workstation."
+    },
+    "zh": {
+      "seoTitle": "Qodo：选择推送前的审查方式",
+      "seoDescription": "Qodo 发布编程助手的核心插件。先分清编辑器负责管理的部分，以及需要连接服务才能使用的审查功能。",
+      "heroTitle": "Qodo",
+      "heroDescription": "Qodo 发布编程助手的核心插件。先分清编辑器负责管理的部分，以及需要连接服务才能使用的审查功能。",
+      "aboutTitle": "插件和运行程序各自更新",
+      "about": "Claude Code 中已经出现新版插件，终端调用的命令行程序却可能仍是旧版。市场提供操作指引，命令行负责身份与审查请求。同事能审查同一份改动而你不能时，先对比插件来源、程序版本与账号所在的服务环境，排查时不要直接分享会话内容。",
+      "projectsTitle": "Qodo 项目",
+      "skillsTitle": "Qodo 的 Skills",
+      "skillsIntro": "先核准目标分支，列出排除的文件。准备一份虚构样本，便于在不共享生产数据的情况下验证审查意见。",
+      "faq": [
+        {
+          "question": "谁发布这套指引？",
+          "answer": "GitHub 上的 qodo-ai 组织维护 qodo-skills，核心插件位于 packages/qodo 目录。"
+        },
+        {
+          "question": "插件更新会升级运行程序吗？",
+          "answer": "市场更新负责插件内容。使用新的审查选项前，需要单独确认命令行版本。"
+        },
+        {
+          "question": "哪个包负责工作区改动？",
+          "answer": "核心 qodo 包提供工作区审查。单独的计划评审仍在封闭预览，需要工作区开通，也未列入市场索引。"
+        },
+        {
+          "question": "谁能确认账号权限？",
+          "answer": "向所属服务的管理员确认身份、额度与数据处理方式。问题报告中不要放入凭据。"
+        },
+        {
+          "question": "找不到 Skill 时该提供什么？",
+          "answer": "先查插件来源与版本，再用去除私有信息的复现步骤说明宿主、包名和缺失的指令名称。"
+        },
+        {
+          "question": "PR-Agent 也由这个插件分发吗？",
+          "answer": "社区项目由 The-PR-Agent 维护，有独立命令行。这里的插件走 Qodo 运行环境。"
+        }
+      ],
+      "ctaTitle": "检查核心插件",
+      "ctaDescription": "在共享电脑上提交改动前，先确认本次请求使用哪个账号。"
+    }
+  },
+  "the-pr-agent": {
+    "name": "The PR Agent",
+    "type": "Organization",
+    "profileUrl": "https://github.com/The-PR-Agent",
+    "logo": "/blog/brand/publishers/the-pr-agent.webp",
+    "links": [
+      {
+        "href": "https://github.com/The-PR-Agent",
+        "label": {
+          "en": "GitHub",
+          "zh": "GitHub"
+        }
+      },
+      {
+        "href": "https://github.com/The-PR-Agent/pr-agent",
+        "label": {
+          "en": "The-PR-Agent/pr-agent",
+          "zh": "The-PR-Agent/pr-agent"
+        }
+      }
+    ],
+    "projects": [
+      {
+        "name": "PR-Agent",
+        "url": "https://github.com/The-PR-Agent/pr-agent",
+        "en": {
+          "kind": "Pull request review CLI",
+          "description": "Ask for a Markdown review of an existing pull request. Check the evidence before deciding what to share with the author."
+        },
+        "zh": {
+          "kind": "拉取请求审查工具",
+          "description": "为已有拉取请求生成一份 Markdown 审查草稿，先核对证据，再决定向作者反馈哪些问题。"
+        }
+      }
+    ],
+    "en": {
+      "seoTitle": "The PR Agent: Community releases and review tools",
+      "seoDescription": "The PR Agent maintains the open-source PR-Agent project. Match a release to its command help before giving a reviewer access to a pull request.",
+      "heroTitle": "The PR Agent",
+      "heroDescription": "The PR Agent maintains the open-source PR-Agent project. Match a release to its command help before giving a reviewer access to a pull request.",
+      "aboutTitle": "Trace a command back to a release",
+      "about": "A colleague may link to an older Qodo repository or an example from the main branch. Start at The-PR-Agent/pr-agent, find the release that matches your installation and inspect its CLI entry point. For an output problem, record the package version and whether you supplied a URL or a patch. With --pr_url, place --output and the path before review to keep the review off the PR. With --diff-file the patch is the input and the report goes to standard output or a chosen file.",
+      "projectsTitle": "PR-Agent releases and usage",
+      "skillsTitle": "The PR Agent Skills",
+      "skillsIntro": "Review instructions for coding agents.",
+      "faq": [
+        {
+          "question": "Who maintains PR-Agent today?",
+          "answer": "The PR Agent organization hosts the community repository. Qodo’s commercial service has a separate product and support path."
+        },
+        {
+          "question": "What if a guide links to an old owner?",
+          "answer": "Follow the repository transfer and compare the final owner and release tag with your installation before reusing commands."
+        },
+        {
+          "question": "Which version matters for a CLI issue?",
+          "answer": "Start with the installed distribution and its help output. A development branch can include changes missing from your package."
+        },
+        {
+          "question": "Where do I report a missing option?",
+          "answer": "Use the Issues tab at The-PR-Agent/pr-agent. Include Python and package versions, command structure and a redacted error. Remove private URLs and credentials."
+        },
+        {
+          "question": "Does the organization supply model access?",
+          "answer": "You must arrange access to the chosen model separately. Confirm data retention and pricing with that provider."
+        },
+        {
+          "question": "What does MIT cover here?",
+          "answer": "Consult the license at your selected release for project code. Hosting platforms and model providers set their own terms."
+        }
+      ],
+      "ctaTitle": "Inspect the release before granting access",
+      "ctaDescription": "Bring the installed version and a redacted example to the community if the documented command behaves differently."
+    },
+    "zh": {
+      "seoTitle": "The PR Agent：社区版本与审查工具",
+      "seoDescription": "The PR Agent 社区维护开源项目 PR-Agent。先比对发行版本与命令帮助，再决定如何授予审查工具读取拉取请求的权限。",
+      "heroTitle": "The PR Agent",
+      "heroDescription": "The PR Agent 社区维护开源项目 PR-Agent。先比对发行版本与命令帮助，再决定如何授予审查工具读取拉取请求的权限。",
+      "aboutTitle": "从命令追溯到发行版本",
+      "about": "同事可能发来旧的 Qodo 仓库链接，也可能转发主线中的示例。请从 The-PR-Agent/pr-agent 找到与安装版本一致的发行记录，再看命令入口。排查报告输出问题时，记下包版本，注明使用的是链接还是补丁文件。用 --pr_url 读取托管 PR 时，将 --output 和路径放在 review 前，避免发布审查意见。用 --diff-file 时，输入是补丁文件，报告写到标准输出或指定文件。",
+      "projectsTitle": "PR-Agent 版本与用法",
+      "skillsTitle": "The PR Agent 的 Skills",
+      "skillsIntro": "编程助手的审查指引。",
+      "faq": [
+        {
+          "question": "目前由谁维护 PR-Agent？",
+          "answer": "The PR Agent 组织托管社区仓库。Qodo 商业服务有自己的产品和支持渠道。"
+        },
+        {
+          "question": "教程指向旧账号怎么办？",
+          "answer": "跟随仓库迁移后的地址，核对最终所有者和发行标签，再决定能否沿用旧命令。"
+        },
+        {
+          "question": "排查命令问题看哪个版本？",
+          "answer": "优先检查本机安装包和帮助内容，开发分支可能包含尚未进入安装包的改动。"
+        },
+        {
+          "question": "如何反馈缺少选项？",
+          "answer": "到 The-PR-Agent/pr-agent 的 Issues 区反馈。附上 Python 与包版本、命令形式和脱敏错误，先删去私有链接及凭据。"
+        },
+        {
+          "question": "组织提供模型调用权限吗？",
+          "answer": "使用者需要另行配置模型访问权限，并向相应服务商确认数据留存和计费规则。"
+        },
+        {
+          "question": "这里的 MIT 许可覆盖什么？",
+          "answer": "项目代码应查看所选发行版的许可文件。托管平台与模型服务商另有各自的使用条款。"
+        }
+      ],
+      "ctaTitle": "授权前核对发行版本",
+      "ctaDescription": "若命令表现与文档不一致，向社区提供实际版本和脱敏示例。"
+    }
   }
 }
